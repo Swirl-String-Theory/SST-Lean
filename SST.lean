@@ -6,3 +6,4 @@ import SST.SwirlClock.Bounds
 import SST.SwirlClock.WeakSwirl
 import SST.SwirlClock.CircularKinematics
 import SST.ElectronClosure.HornMass
+import SST.ElectronClosure.SwirlEnergyDensity

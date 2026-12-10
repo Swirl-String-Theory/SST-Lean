@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "theorems": [
+    {
+      "id": "SST_T001",
+      "status": "PROVEN",
+      "declarations": [
+        "SST.CanonV0836.inventory_complete",
+        "SST.CanonV0836.inventory_unique",
+        "SST.CanonV0836.canonicalFormula_dimensions",
+        "SST.CanonV0836.circulationQuantum_dimension",
+        "SST.CanonV0836.coreFrequency_dimension",
+        "SST.CanonV0836.weakSwirlPowers_dimension",
+        "SST.CanonV0836.massEquivalentDensity_conversion_dimensions",
+        "SST.CanonV0836.hornClosure_conversion_dimensions",
+        "SST.CanonV0836.hornRescaling_dimensions",
+        "SST.CanonV0836.historicalDensity_dimension_mismatch",
+        "SST.CanonV0836.formulaDependencies_close",
+        "SST.CanonV0836.reducedForm_massInputs",
+        "SST.MechanicalDimension.swirlClockArgument_dimension",
+        "SST.MechanicalDimension.massEquivalentDensity_dimension",
+        "SST.MechanicalDimension.hornDensity_dimension",
+        "SST.MechanicalDimension.hornMass_dimension"
+      ],
+      "canon": ["primitive_status", "horn_radius", "compton_frequency", "core_frequency", "circulation_quantum", "swirl_clock", "internal_swirl_clock", "mass_equivalent_density", "horn_density", "effective_density"],
+      "inventory": "SST/Constants/CanonV0836.lean",
+      "scope": "SI dimensions and provenance of the Main Canon's foundational chain and canonical normalization scales, with open and legacy entries marked explicitly",
+      "assumptions": ["Declared source quantities carry their assigned SI dimensions", "Literal coefficients and plane angles are dimensionless"]
+    },
+    {
+      "id": "SST_T002",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.circleUnitTangent_norm", "SST.circulation_circle_of_constant_tangent"],
+      "canon": ["circulation_integral", "circulation_quantum", "horn_radius"],
+      "scope": "The oriented velocity line integral along one planar circular turn equals 2π r_c v_*",
+      "assumptions": [
+        "The radius r_c is positive and the center is arbitrary in the plane",
+        "The angle increases from 0 to 2π, giving one counterclockwise turn",
+        "At every angle on the loop, the velocity is v_* times the forward unit tangent, with v_* constant and signed"
+      ],
+      "related_theorems": ["SST_T001"],
+      "dimension_check": "SST.CanonV0836.circulationQuantum_dimension"
+    },
+    {
+      "id": "SST_T003",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.hasDerivAt_circleTrajectory",
+        "SST.coreFrequency_eq_speed_div_radius",
+        "SST.circulation_circle_of_coreFrequency",
+        "SST.coreFrequency_compton_calibration"
+      ],
+      "canon": ["horn_radius", "compton_frequency", "core_frequency", "circulation_quantum"],
+      "scope": "Signed angular rate from the time derivative of a planar circle, its one-turn circulation form, and consistency with the Canon's Compton calibration",
+      "assumptions": [
+        "The planar circle has fixed center and positive fixed radius r_c",
+        "At the selected time the angle derivative is omega_c and the path velocity is v_* times the forward unit tangent",
+        "In the circulation corollary the field has that same signed tangential speed around the whole circle as in T002",
+        "The calibration identity uses the Canon's expressions for v_* and r_c with nonzero alpha, c, m_e and hbar"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002"],
+      "dimension_check": "SST.CanonV0836.coreFrequency_dimension"
+    },
+    {
+      "id": "SST_T004",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.swirlClock_bounds",
+        "SST.swirlClock_bounds_of_abs_le",
+        "SST.swirlClock_neg",
+        "SST.swirlClock_rest",
+        "SST.swirlClock_atC",
+        "SST.swirlClock_atNegC",
+        "SST.swirlRatio_eq_of_coreFrequency",
+        "SST.swirlRatio_eq_of_circleCirculation"
+      ],
+      "canon": ["swirl_clock", "internal_swirl_clock", "core_frequency", "circulation_quantum"],
+      "scope": "Nonnegative radicand and rate in [0, 1], evenness in signed velocity, endpoint values and circular substitutions for the normalized speed",
+      "assumptions": [
+        "0 < c and |v| ≤ c for the bounds; 0 < c at v = ±c",
+        "The angular-rate substitution uses the same internal tangential speed at the selected time as in T003",
+        "The circulation substitution uses that same signed speed along the entire loop as in T002"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T003"],
+      "dimension_check": "SST.CanonV0836.weakSwirlPowers_dimension"
+    },
+    {
+      "id": "SST_T005",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.swirlClock_quadratic_remainder",
+        "SST.swirlClock_quadratic_error_bounds",
+        "SST.swirlClock_quadratic_isBigO"
+      ],
+      "canon": ["swirl_clock", "internal_swirl_clock"],
+      "scope": "Quadratic approximation 1 − (v/c)²/2 with an exact signed remainder, uniform two-sided quartic error bounds, and a Big-O theorem as v tends to zero",
+      "assumptions": [
+        "0 < c and |v| ≤ c for the exact remainder and uniform inequalities",
+        "c is fixed and positive in the Big-O theorem as v tends to zero",
+        "Using the circular substitutions also requires the corresponding T002 or T003 assumptions for the same internal speed"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T003", "SST_T004"],
+      "dimension_check": "SST.CanonV0836.weakSwirlPowers_dimension"
+    },
+    {
+      "id": "SST_T006",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.massEquivalentDensity_iff",
+        "SST.massEquivalentDensity_iff_energyDensity",
+        "SST.massEquivalentDensity_eq_of_swirlClock",
+        "SST.massEquivalentDensity_swirlClock_remainder",
+        "SST.massEquivalentDensity_swirlClock_error_bound"
+      ],
+      "canon": ["mass_equivalent_density", "local_swirl_energy_density", "swirl_clock"],
+      "scope": "Reversibility of the mass-equivalent conversion and the conditional clock identity and quartic error for the local kinetic model",
+      "assumptions": [
+        "The algebraic equivalence holds for real densities and c ≠ 0",
+        "The clock identities use c > 0, |v| ≤ c, and rho_E = rho_eff v²/2 with the same signed v in the clock",
+        "The absolute error bound allows a real response coefficient with either sign"
+      ],
+      "related_theorems": ["SST_T001", "SST_T004", "SST_T005"],
+      "dimension_check": "SST.CanonV0836.massEquivalentDensity_conversion_dimensions"
+    },
+    {
+      "id": "SST_T007",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.hornDensity_iff_mass",
+        "SST.hornDensityFormula_iff_massClosure",
+        "SST.hornMass_iff_massEquivalentDensity",
+        "SST.massFromHorn_hornDensity",
+        "SST.massFromCalibratedHorn_eq_electronMass",
+        "SST.CanonV0836.hornClosure_electronMassProvenance"
+      ],
+      "canon": ["horn_density", "horn_density_normalization", "horn_radius", "primitive_status", "mass_equivalent_density"],
+      "scope": "Algebraic equivalence of the two written-out formulas, T006 on horn-normalized densities, and exact recovery of the electron mass in the calibrated chain",
+      "assumptions": [
+        "The horn-envelope density equivalence uses real inputs and v ≠ 0, r ≠ 0, c ≠ 0",
+        "The normalized T006 comparison uses r ≠ 0 and c ≠ 0",
+        "The calibrated reconstruction uses v_* = αc/2 and r_c = αℏ/(2m_e c) with nonzero α, ℏ, m_e and c"
+      ],
+      "related_theorems": ["SST_T001", "SST_T006"],
+      "dimension_check": "SST.CanonV0836.hornClosure_conversion_dimensions",
+      "provenance_check": "SST.CanonV0836.hornClosure_electronMassProvenance"
+    },
+    {
+      "id": "SST_T008",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.massFromHorn_scale",
+        "SST.hornDensity_iff_rescale",
+        "SST.massFromHorn_eq_iff_product",
+        "SST.massFromHorn_eq_iff_compensating_density",
+        "SST.massFromHorn_not_identifiable"
+      ],
+      "canon": ["horn_density", "horn_radius", "primitive_status"],
+      "scope": "Invariance under compensating rescalings, exact characterization of equal-mass triples, and non-identifiability of the individual parameters from the mass alone",
+      "assumptions": [
+        "Both dimensionless scale factors are nonzero for the algebraic invariance at fixed c",
+        "The T007 link uses v, r and c nonzero in the original closure",
+        "The equal-mass characterization uses fixed nonzero c; the explicit compensating density also uses nonzero candidate speed and radius",
+        "The non-identifiability witness allows the three inputs to vary and has positive density and radius and a speed strictly between zero and c"
+      ],
+      "related_theorems": ["SST_T001", "SST_T007"],
+      "dimension_check": "SST.CanonV0836.hornRescaling_dimensions"
+    },
+    {"id": "SST_T009", "status": "UNRESOLVED", "scope": "Kelvin circulation conservation under Euler hypotheses"},
+    {"id": "SST_T010", "status": "UNRESOLVED", "scope": "Helicity conservation under Euler hypotheses"}
+  ]
+}

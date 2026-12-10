@@ -110,7 +110,7 @@ private def defined (symbol : String) (dimension : SIDimension) (origin : Origin
     (massFreeForm : Option Formula := none) : Entry :=
   ⟨symbol, dimension, origin, source, some formula, provenance, massFreeForm⟩
 
-/-- The source locations resolve against the pinned files in Integration/CanonMapping.json. -/
+/-- The source locations resolve against the pinned files in CANON_MAPPING.json. -/
 def entry : Constant → Entry
   | .pi => declared "π" (si 0 0 0) .mathematical (location 1571)
       "Mathematical circle constant in the circulation quantum."
@@ -286,6 +286,33 @@ theorem weakSwirlPowers_dimension :
     Formula.dimension dimensionOf ((ref .swirlSpeed / ref .lightSpeed) ^ (4 : ℕ)) =
       some (dimensionOf .internalSwirlClock) := by decide
 
+/-- The T006 conversion and its inverse preserve the T001 density dimensions. -/
+theorem massEquivalentDensity_conversion_dimensions :
+    Formula.dimension dimensionOf (ref .swirlEnergyDensity / ref .lightSpeed ^ (2 : ℕ)) =
+      some (dimensionOf .massEquivalentDensity) ∧
+    Formula.dimension dimensionOf (ref .massEquivalentDensity * ref .lightSpeed ^ (2 : ℕ)) =
+      some (dimensionOf .swirlEnergyDensity) :=
+  ⟨of_decide_eq_true (canonicalFormula_dimensions .massEquivalentDensity).1, by decide⟩
+
+/-- T001 dimensions of the two written-out T007 formulas. -/
+theorem hornClosure_conversion_dimensions :
+    Formula.dimension dimensionOf (ref .electronMass * ref .lightSpeed ^ (2 : ℕ) /
+      (scalar "2" * ref .pi * ref .swirlSpeed ^ (2 : ℕ) * ref .hornRadius ^ (3 : ℕ))) =
+      some (dimensionOf .hornDensity) ∧
+    Formula.dimension dimensionOf (scalar "2" * ref .pi * ref .hornDensity *
+      ref .swirlSpeed ^ (2 : ℕ) * ref .hornRadius ^ (3 : ℕ) / ref .lightSpeed ^ (2 : ℕ)) =
+      some (dimensionOf .electronMass) :=
+  ⟨of_decide_eq_true (canonicalFormula_dimensions .hornDensity).1, by decide⟩
+
+/-- Dimensionless scaling factors preserve the T001 units of the three T008 inputs. -/
+theorem hornRescaling_dimensions :
+    Formula.dimension dimensionOf (scalar "a" * ref .swirlSpeed) =
+      some (dimensionOf .swirlSpeed) ∧
+    Formula.dimension dimensionOf (scalar "b" * ref .hornRadius) =
+      some (dimensionOf .hornRadius) ∧
+    Formula.dimension dimensionOf (ref .hornDensity / (scalar "a" ^ (2 : ℕ) * scalar "b" ^ (3 : ℕ))) =
+      some (dimensionOf .hornDensity) := by decide
+
 /-- The invalid VAM-7 derivation cannot dimensionally produce the declared benchmark density. -/
 theorem historicalDensity_dimension_mismatch :
     ((entry .vamMicroinertia).formula.bind (Formula.dimension dimensionOf)) ≠
@@ -334,6 +361,14 @@ def electronMassUse (id : Constant) : ElectronMassUse :=
   else if reachesWithin reducedInputs (fun input => (entry input).origin == .physicallyUnfixed)
       inventory.length id then .unfixedInput
   else .absentFromDeclaredRoute
+
+/-- Electron-mass provenance of the inputs in the Canon horn closure. -/
+theorem hornClosure_electronMassProvenance :
+    electronMassUse .hornDensity = .direct ∧
+    dependsOn .hornDensity .hornRadius = true ∧
+    electronMassUse .hornRadius = .inherited ∧
+    electronMassUse .swirlSpeed = .cancelsInReducedForm ∧
+    dependsOn .swirlSpeed .electronMass = false := by decide
 
 /-- A recorded reduction omits the electron mass throughout its declared input chain. -/
 theorem reducedForm_massInputs (id : Constant) :

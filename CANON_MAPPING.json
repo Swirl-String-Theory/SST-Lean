@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "version": "0.8.36",
   "role": "provisional baseline",
   "repository": "https://github.com/Swirl-String-Theory/Swirl-String-Theory",
@@ -13,6 +14,7 @@
   },
   "sources": {
     "swirl_clock": {"anchor": "eq:swirl_clock", "line": 1922, "role": "defined rate with an SST physical interpretation"},
+    "internal_swirl_clock": {"anchor": "eq:swirl_clock_canonical_internal_evaluation", "line": 1929, "role": "internal clock evaluation at the characteristic tangential speed"},
     "primitive_status": {"anchor": "eq:primitive_status_sets_v0832", "line": 1342, "role": "calibration and source status"},
     "horn_radius": {"anchor": "eq:rc_definition", "line": 1534, "role": "electron-calibrated radius"},
     "compton_frequency": {"anchor": "eq:omega_c_compton", "line": 1539, "role": "electron Compton angular-frequency calibration"},
@@ -20,7 +22,9 @@
     "circulation_integral": {"line": 1565, "role": "circulation as an oriented line integral"},
     "circulation_quantum": {"anchor": "eq:gamma0", "line": 1572, "role": "canonical scale for a single circular turn"},
     "mass_equivalent_density": {"line": 2037, "role": "conversion definition"},
+    "local_swirl_energy_density": {"line": 2147, "role": "local kinetic energy density with the quasi-static effective response coefficient"},
     "horn_density": {"anchor": "eq:core_density", "line": 2053, "role": "electron-anchored envelope normalization"},
+    "horn_density_normalization": {"anchor": "eq:rho_horn_eff", "line": 6661, "role": "horn-envelope density from electron rest energy"},
     "effective_density": {"line": 2154, "role": "unfixed response coefficient"}
   }
 }

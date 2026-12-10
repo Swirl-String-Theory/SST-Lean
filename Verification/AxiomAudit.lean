@@ -1,27 +1,52 @@
 import SST
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
 
-#print axioms SST.CanonV0836.inventory_complete
-#print axioms SST.CanonV0836.inventory_unique
-#print axioms SST.CanonV0836.canonicalFormula_dimensions
-#print axioms SST.CanonV0836.circulationQuantum_dimension
-#print axioms SST.CanonV0836.coreFrequency_dimension
-#print axioms SST.CanonV0836.historicalDensity_dimension_mismatch
-#print axioms SST.CanonV0836.formulaDependencies_close
-#print axioms SST.CanonV0836.reducedForm_massInputs
-#print axioms SST.MechanicalDimension.swirlClockArgument_dimension
-#print axioms SST.MechanicalDimension.massEquivalentDensity_dimension
-#print axioms SST.MechanicalDimension.hornDensity_dimension
-#print axioms SST.MechanicalDimension.hornMass_dimension
-#print axioms SST.circleUnitTangent_norm
-#print axioms SST.circulation_circle_of_constant_tangent
-#print axioms SST.hasDerivAt_circleTrajectory
-#print axioms SST.coreFrequency_eq_speed_div_radius
-#print axioms SST.circulation_circle_of_coreFrequency
-#print axioms SST.coreFrequency_compton_calibration
-#print axioms SST.swirlClock_bounds
-#print axioms SST.swirlClock_rest
-#print axioms SST.swirlClock_atC
-#print axioms SST.massEquivalentDensity_iff
-#print axioms SST.hornDensity_iff_mass
-#print axioms SST.massFromHorn_hornDensity
-#print axioms SST.massFromHorn_scale
+open Lean Elab.Command
+
+private structure RegistryEntry where
+  id : String
+  declarations : Option (Array String)
+  deriving FromJson
+
+private structure Registry where
+  theorems : Array RegistryEntry
+  deriving FromJson
+
+private def trustedAxioms : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+
+private def projectModules : IO (Array Name) := do
+  let files ← System.FilePath.walkDir "SST"
+  return #[`SST] ++ (files.filterMap fun path =>
+    if path.extension == some "lean" then
+      some ((path.withExtension "").components.foldl Name.str .anonymous)
+    else none)
+
+run_cmd do
+  let raw ← IO.FS.readFile "THEOREM_REGISTRY.json"
+  let registry ← ofExcept (Json.parse raw >>= fromJson? (α := Registry))
+  let env ← getEnv
+  let modules ← projectModules
+  let mut audited : Std.HashMap Name (Array Name) := {}
+  for moduleName in modules do
+    let some index := env.getModuleIdx? moduleName
+      | throwError "Project module {moduleName} is missing from the SST import graph"
+    for info in env.header.moduleData[index.toNat]!.constants do
+      if let .axiomInfo _ := info then
+        throwError "Project axiom {info.name} in {moduleName}"
+      let axioms ← collectAxioms info.name
+      let forbidden := axioms.filter fun axiomName => !(trustedAxioms.contains axiomName)
+      unless forbidden.isEmpty do
+        throwError "{info.name} depends on disallowed axioms {forbidden.toList}"
+      if let .thmInfo _ := info then
+        audited := audited.insert info.name axioms
+
+  let mut count := 0
+  for entry in registry.theorems do
+    for declaration in entry.declarations.getD #[] do
+      let name := declaration.toName
+      let some axioms := audited[name]?
+        | throwError "{entry.id} declaration {name} is missing or is not an SST theorem"
+      liftIO <| IO.println s!"{entry.id} {name} {axioms.toList}"
+      count := count + 1
+  liftIO <| IO.println s!"PASS G3/G4: audited {modules.size} SST modules and {count} registered declarations"

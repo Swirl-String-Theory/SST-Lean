@@ -1,6 +1,6 @@
 # SST-Lean
 
-Lean 4 starter library for SST Formal Foundations and the Electron Closure provenance audit.
+Lean 4 library and v0.1.0 Bootstrap & Certification Framework for SST Formal Foundations and the Electron Closure provenance audit.
 The provisional source baseline is SST Canon v0.8.36. The project pins Lean and Mathlib.
 
 ## Formal foundations
@@ -8,31 +8,30 @@ The provisional source baseline is SST Canon v0.8.36. The project pins Lean and 
 - **SST_T001.** SI dimensions and provenance for the Main Canon's foundational constant chain, its canonical normalization scales and their external inputs. The inventory includes defined quantities, open coefficients and historical benchmarks under their own source statuses. [Lean inventory](SST/Constants/CanonV0836.lean)
 - **SST_T002.** The oriented velocity line integral over one circular turn at constant tangential speed equals `2π r_c v_*`. [Lean proof](SST/Vorticity/Circulation.lean)
 - **SST_T003.** The signed angular rate of a time-parametrized circle is `ω_c = v_*/r_c`. With the T002 field assumption the circulation is `2π r_c² ω_c`. [Lean proof](SST/Vorticity/CoreFrequency.lean)
-- **SST_T004.** Bounds for the Swirl Clock radicand and rate when `0 ≤ v ≤ c` and `0 < c`, including the two endpoints.
-- **SST_T006.** Reversible conversion between energy density and mass-equivalent density for `c ≠ 0`.
-- **SST_T007.** Equivalence of the horn-density and mass equations when `v`, `r` and `c` are nonzero. Substitution of the electron-anchored density recovers exactly the supplied mass.
-- **SST_T008.** Rescaling speed by `a` and radius by `b`, with density divided by `a² b³`, leaves the mass expression invariant. In the positive domain, positive scales yield another admissible triple.
+- **SST_T004.** The Swirl Clock rate lies in `[0, 1]` for `|v| ≤ c` and `c > 0`. Its value is 1 at rest and 0 at either signed luminal endpoint. [Lean proof](SST/SwirlClock/Bounds.lean)
+- **SST_T005.** The weak-swirl approximation `1 − (v/c)²/2` has an exact quartic remainder and uniform two-sided error bounds. [Lean proof](SST/SwirlClock/WeakSwirl.lean)
+- **SST_T006.** `ρ_m = ρ_E/c²` is equivalent to `ρ_E = ρ_m c²` for `c ≠ 0`, with a conditional link to the Swirl Clock in the local kinetic model. [Lean proof](SST/ElectronClosure/HornMass.lean)
+- **SST_T007.** The horn-density equation and the mass-closure equation are equivalent when `v`, `r` and `c` are nonzero. The calibrated chain recovers exactly the supplied electron mass. [Lean proof](SST/ElectronClosure/HornMass.lean)
+- **SST_T008.** Rescaling speed by `a` and radius by `b`, with density divided by `a² b³`, leaves the mass expression invariant. At fixed nonzero `c`, the mass determines the product `ρ_horn v_*² r_c³`. [Lean proof](SST/ElectronClosure/HornMass.lean)
 
 The Canon's `rho_horn` is a horn-envelope normalization. Local tube-material density and the effective response coefficient `rho_eff` have distinct physical meanings. The Swirl Clock proofs concern the defined square-root function. The physical clock response and an independent electron-mass closure remain open.
 
 ## Reproduce the checks
 
-With Elan and Git available, run from the project root. The dependency audit uses Python 3 and its standard library.
+With Elan, Git and Python 3 on `PATH`, run the bootstrap from the project root. It fetches the Mathlib cache required by the pinned imports, builds the library and runs the certification gates.
 
-```sh
-lake exe cache get Mathlib.Data.Int.Basic Mathlib.Analysis.Real.Sqrt Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Analysis.InnerProductSpace.Basic Mathlib.MeasureTheory.Integral.CircleIntegral Mathlib.Tactic.Linarith Mathlib.Tactic.FieldSimp
-lake build
-lake env lean Verification/AxiomAudit.lean
-lake env lean --run Verification/ConstantAudit.lean
-python -B Verification/DependencyAudit/audit.py
+```cmd
+scripts\bootstrap.cmd
+scripts\certify.cmd
 ```
 
-`lake build` checks the Lean library with warnings treated as errors.
-The [Lean proof validation reference](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) describes the transitive axiom check.
+Use `certify.cmd` for subsequent runs. On other platforms, run `python -B Verification/certify.py --bootstrap` for a fresh checkout and omit `--bootstrap` for subsequent runs. The full certification retrieves three pinned public sources. With the dependencies available locally, pass `--offline` to `certify.cmd` or the Python runner to leave remote source verification at `NOT_RUN`.
+
+GitHub Actions uses the same runner. The architecture and validation record describe the scope of each gate. [Workflow](.github/workflows/certification.yml) · [Architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md)
 
 ## Canon constant provenance
 
-T001 uses the primitive status sets and density ontology in Formal Foundations, the horn/Compton chain in Full Derivations, and the named normalization scales and external inputs used in the tension, atomic, clock and EM–gravity formulas. The Research Track supplies the historical VAM-7 trace. The inventory treats open densities and inertia coefficients as declared dimensions with unfixed values. SI inputs and external measured constants use the metrology conventions adopted by the Canon. [Canon mapping](Integration/CanonMapping.json) · [NIST SI definitions](https://www.nist.gov/pml/special-publication-330/sp-330-section-2) · [CODATA 2022](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)
+T001 uses the primitive status sets and density ontology in Formal Foundations, the horn/Compton chain in Full Derivations, and the named normalization scales and external inputs used in the tension, atomic, clock and EM–gravity formulas. The Research Track supplies the historical VAM-7 trace. The inventory treats open densities and inertia coefficients as declared dimensions with unfixed values. SI inputs and external measured constants use the metrology conventions adopted by the Canon. [Canon mapping](CANON_MAPPING.json) · [NIST SI definitions](https://www.nist.gov/pml/special-publication-330/sp-330-section-2) · [CODATA 2022](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)
 
 The audit command prints JSON with one record per entry. Each record gives the formula and source locator, a provenance note, and the SI exponents in the order `kg, m, s, A, K, mol, cd`. `electronMassInSourceRoute` traces the original formula chain. `electronMassAfterReduction` traces the recorded reduced chain, treating external inputs as declared. Lean verifies the dimensions of the formulas and the dependency graph of the recorded reductions. Algebraic equivalence of the reductions is described in the provenance notes.
 
@@ -47,17 +46,47 @@ The audit command prints JSON with one record per entry. Each record gives the f
 
 T002 uses the planar circle `circleMap center r_c` with `r_c > 0` and one counterclockwise turn through angles `0` to `2π`. At every angle, the field velocity equals the same signed scalar `v_*` times the forward unit tangent. A positive `v_*` is motion with the orientation of the loop. A negative `v_*` describes the field pointing in the opposite direction.
 
-The angular derivative of the circle has norm `r_c`. Lean verifies that the dot product in the line integral is therefore constant and equal to `r_c v_*`. Integrating over the full turn gives the Canon scale `Γ₀ = 2π r_c v_*` under these assumptions. The T001 specialization checks that the same factors give `m² s⁻¹`. The T001 provenance entry traces the Canon value through `r_c` to the electron-mass input. [Circulation proof](SST/Vorticity/Circulation.lean) · [T001 dimension check](SST/Constants/CanonV0836.lean) · [Canon mapping](Integration/CanonMapping.json)
+The angular derivative of the circle has norm `r_c`. Lean verifies that the dot product in the line integral is therefore constant and equal to `r_c v_*`. Integrating over the full turn gives the Canon scale `Γ₀ = 2π r_c v_*` under these assumptions. The T001 specialization checks that the same factors give `m² s⁻¹`. The T001 provenance entry traces the Canon value through `r_c` to the electron-mass input. [Circulation proof](SST/Vorticity/Circulation.lean) · [T001 dimension check](SST/Constants/CanonV0836.lean) · [Canon mapping](CANON_MAPPING.json)
 
 ## Core angular frequency
 
-T003 uses the same fixed planar circle with `r_c > 0` and a time-dependent angle `θ(t)`. At a time where `θ′(t) = ω_c`, the chain rule gives the velocity as `ω_c r_c` times the forward unit tangent. When the observed path velocity is `v_*` times that tangent at the same time, uniqueness of the derivative gives `v_* = ω_c r_c`. The result holds locally at that time and uses signed rates. `ω_c` here denotes the angular rate of the path. The Canon uses a separate symbol for local fluid vorticity. [T003 proof](SST/Vorticity/CoreFrequency.lean) · [Canon mapping](Integration/CanonMapping.json)
+T003 uses the same fixed planar circle with `r_c > 0` and a time-dependent angle `θ(t)`. At a time where `θ′(t) = ω_c`, the chain rule gives the velocity as `ω_c r_c` times the forward unit tangent. When the observed path velocity is `v_*` times that tangent at the same time, uniqueness of the derivative gives `v_* = ω_c r_c`. The result holds locally at that time and uses signed rates. `ω_c` here denotes the angular rate of the path. The Canon uses a separate symbol for local fluid vorticity. [T003 proof](SST/Vorticity/CoreFrequency.lean) · [Canon mapping](CANON_MAPPING.json)
 
 T001 verifies that `[v_*/r_c] = s⁻¹`, the declared dimension of `ω_c`. The Compton identification uses the Canon inputs `v_* = αc/2` and `r_c = αℏ/(2m_e c)`. Lean checks that their quotient is `m_e c²/ℏ` when `α`, `c`, `m_e` and `ℏ` are nonzero. The source of that value is the electron calibration recorded in T001. With the additional T002 hypothesis of the same constant signed tangential speed around the entire circle, the line integral becomes `Γ₀ = 2π r_c² ω_c`. [T001 dimension and provenance](SST/Constants/CanonV0836.lean) · [T002 and T003 link](SST/Vorticity/CoreFrequency.lean)
 
+## Swirl Clock and weak swirl
+
+Write `β = v/c` and `S = √(1 − β²)` for the chosen clock input speed. T004 establishes a nonnegative radicand and `0 ≤ S ≤ 1` for `c > 0` and `|v| ≤ c`. The rate is even in a signed velocity component. T005 uses these bounds to rationalize the square root and proves the exact signed error
+
+`S − (1 − β²/2) = −β⁴ / (2(1 + S)²)`.
+
+The quadratic approximation overestimates `S` by an amount between `β⁴/8` and `β⁴/2` on this entire domain. For fixed `c > 0`, Lean also verifies the `IsBigO` statement as `v → 0` with constant `1/2`. [T004 bounds](SST/SwirlClock/Bounds.lean) · [T005 remainder](SST/SwirlClock/WeakSwirl.lean)
+
+T001 checks that `β²` and `β⁴` have the dimensionless unit of the clock rate. For the Canon's internal-speed evaluation, the T003 assumptions identify `β` with `ω_c r_c/c` at the selected time. The T002 uniform tangential field assumption identifies it with `Γ₀/(2πr_c c)` on the same circle. The clock analysis uses the same internal speed in either substitution. The Canon's interpretation of that function as a physical clock response has its own derivation and evidence requirements. [T001 dimensions](SST/Constants/CanonV0836.lean) · [T002 and T003 substitutions](SST/SwirlClock/CircularKinematics.lean) · [Canon source locators](CANON_MAPPING.json)
+
+## Mass-equivalent density and the Swirl Clock
+
+T006 treats `ρ_m` and `ρ_E` as real scalars and uses `c ≠ 0` to multiply by or divide by `c²`. T001 checks both directions. Dividing `kg m⁻¹ s⁻²` by `m² s⁻²` gives `kg m⁻³`, and multiplying by `c²` recovers the energy-density dimension. [Conversion proof](SST/ElectronClosure/HornMass.lean) · [T001 dimension check](SST/Constants/CanonV0836.lean)
+
+For the clock link, assume the Canon's local kinetic expression `ρ_E = ρ_eff v²/2`, with the same `v` in `S = √(1 − (v/c)²)`, `c > 0`, and `|v| ≤ c`. T004 gives `S² = 1 − (v/c)²` on that domain, yielding `ρ_m = ρ_eff (1 − S²)/2`. T005 then gives an exact signed remainder for approximating `ρ_m` by `ρ_eff (1 − S)`. The absolute error is at most `|ρ_eff| (v/c)⁴/2`. The effective response `ρ_eff` remains an input with an unfixed physical value. [Lean clock link](SST/ElectronClosure/SwirlEnergyDensity.lean) · [Canon source locators](CANON_MAPPING.json)
+
+## Horn-envelope mass closure
+
+T007 proves `ρ_horn = m_e c² / (2π v_*² r_c³)` if and only if `m_e = 2π ρ_horn v_*² r_c³ / c²`. The assumptions `v_* ≠ 0`, `r_c ≠ 0` and `c ≠ 0` allow cancellation of both denominators. T001 checks that the first right-hand side has units `kg m⁻³` and the second has units `kg`. [T007 proof](SST/ElectronClosure/HornMass.lean) · [T001 dimension check](SST/Constants/CanonV0836.lean)
+
+For the T006 link, let `V_h = 2πr_c³` be the horn normalization factor with volume units. The mass equation is equivalent to `m_e/V_h = (ρ_horn v_*²)/c²`. The left-hand side is mass per normalization volume and `ρ_horn v_*²` is the energy-density factor in the horn closure. This is the T006 conversion for these two normalized quantities. [T006 link](SST/ElectronClosure/HornMass.lean)
+
+In the calibrated chain, `ρ_horn` uses the electron mass explicitly and also inherits it through `r_c = αℏ/(2m_e c)`. The reduced swirl speed is `v_* = αc/2`. Lean proves that substituting these inputs and the calibrated `ρ_horn` into the mass equation recovers the supplied `m_e` exactly. The provenance audit records the paths back to the measured mass. Independent closure would require independently established inputs. [Lean calibration](SST/ElectronClosure/HornMass.lean) · [Lean provenance check](SST/Constants/CanonV0836.lean) · [Dependency graph](Integration/ElectronMassDependencies.json)
+
+## Horn rescaling and identifiability
+
+T008 keeps `c` fixed and sends `(ρ_horn, v_*, r_c)` to `(ρ_horn/(a² b³), a v_*, b r_c)` for nonzero scale factors `a` and `b`. T001 treats both factors as dimensionless and verifies that the three input units are preserved. When `v_*`, `r_c` and `c` are nonzero, T007 carries the mass invariance over to the horn-density equation for the same mass. Positive scales preserve positivity. A subluminal application also requires `a v_* < c`.
+
+Lean proves that two triples give equal mass exactly when they have the same product `P = ρ_horn v_*² r_c³`, provided `c` is fixed and nonzero. For any proposed nonzero `v′` and `r′`, the unique compensating density is `P/(v′² r′³)`. The three separate inputs therefore require additional constraints. The theorem includes the explicit alternative `(ρ_horn/2, v_*/2, 2r_c)`, which changes all three inputs while keeping a positive subluminal triple and the same mass. The Canon's external calibration relations supply additional information about `v_*` and `r_c`. [T008 proofs](SST/ElectronClosure/HornMass.lean) · [T001 units](SST/Constants/CanonV0836.lean)
+
 ## Integration
 
-- [Theorem registry](Integration/TheoremRegistry.json) records assumptions, Canon references and open theorem IDs.
-- [Canon mapping](Integration/CanonMapping.json) and [Workbench mapping](Integration/WorkbenchMapping.json) pin the checked source files. The Workbench C001 entry is a reference for a future registry import.
+- [Theorem registry](THEOREM_REGISTRY.json) records assumptions, Canon references and open theorem IDs.
+- [Canon mapping](CANON_MAPPING.json) and [Workbench mapping](Integration/WorkbenchMapping.json) pin the checked source files. The Workbench C001 entry is a reference for a future registry import.
 - [Electron-mass dependency graph](Integration/ElectronMassDependencies.json) declares inputs explicitly. The audit reports all declared paths to the measured mass and lists unresolved inputs. `NO_DECLARED_TARGET_PATH` describes the graph under review. Establishing physical independence requires checking the origin of its inputs, including any external calibration such as the source for `alpha`.
 - [Validation record](VALIDATION.md) records the verification gates.
