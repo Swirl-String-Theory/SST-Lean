@@ -1,0 +1,26 @@
+{
+  "version": "0.8.36",
+  "role": "provisional baseline",
+  "repository": "https://github.com/Swirl-String-Theory/Swirl-String-Theory",
+  "source_commit": "38fc8c3e39b2135d388b324b71fc56be491b9818",
+  "source_path": "SST-CANON/been_processed/v0.8.36/SST_CANON-v0.8.36.tex",
+  "sha256_lf": "b3736bbf0f32d496a3fad282628b8fdd0102e2f115c8bd22f91b424ab7023419",
+  "research_track": {
+    "source_commit": "38fc8c3e39b2135d388b324b71fc56be491b9818",
+    "source_path": "SST-CANON/been_processed/v0.8.36/SST_CANON-v0.8.36-research-track.tex",
+    "sha256_lf": "f863dcd51ac75a3f8b56fa210eb022dfd1fd2a114061813d1855bbbb4d58afde",
+    "role": "Historical VAM-7 provenance and dimensional adjudication"
+  },
+  "sources": {
+    "swirl_clock": {"anchor": "eq:swirl_clock", "line": 1922, "role": "defined rate with an SST physical interpretation"},
+    "primitive_status": {"anchor": "eq:primitive_status_sets_v0832", "line": 1342, "role": "calibration and source status"},
+    "horn_radius": {"anchor": "eq:rc_definition", "line": 1534, "role": "electron-calibrated radius"},
+    "compton_frequency": {"anchor": "eq:omega_c_compton", "line": 1539, "role": "electron Compton angular-frequency calibration"},
+    "core_frequency": {"line": 4874, "role": "carrier-local angular rate Omega_0 = v_*/r_c = omega_c"},
+    "circulation_integral": {"line": 1565, "role": "circulation as an oriented line integral"},
+    "circulation_quantum": {"anchor": "eq:gamma0", "line": 1572, "role": "canonical scale for a single circular turn"},
+    "mass_equivalent_density": {"line": 2037, "role": "conversion definition"},
+    "horn_density": {"anchor": "eq:core_density", "line": 2053, "role": "electron-anchored envelope normalization"},
+    "effective_density": {"line": 2154, "role": "unfixed response coefficient"}
+  }
+}

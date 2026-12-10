@@ -1,0 +1,41 @@
+{
+  "target": "measured_electron_mass",
+  "routes": ["canonical_reconstructed_mass", "independent_horn_candidate"],
+  "nodes": {
+    "measured_electron_mass": {"kind": "external", "inputs": []},
+    "light_speed": {"kind": "external", "inputs": []},
+    "fine_structure_constant": {"kind": "external", "inputs": []},
+    "reduced_planck_constant": {"kind": "external", "inputs": []},
+    "canonical_swirl_speed": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "light_speed"],
+      "canon": "primitive_status",
+      "formula": "alpha * c / 2"
+    },
+    "canonical_horn_radius": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+      "canon": "horn_radius",
+      "formula": "alpha * hbar / (2 * m_e * c)"
+    },
+    "canonical_horn_density": {
+      "kind": "derived",
+      "inputs": ["measured_electron_mass", "light_speed", "canonical_swirl_speed", "canonical_horn_radius"],
+      "canon": "horn_density",
+      "formula": "m_e * c^2 / (2 * pi * v_star^2 * r_c^3)"
+    },
+    "canonical_reconstructed_mass": {
+      "kind": "derived",
+      "inputs": ["canonical_horn_density", "canonical_swirl_speed", "canonical_horn_radius", "light_speed"],
+      "canon": "horn_density",
+      "formula": "2 * pi * rho_horn * v_star^2 * r_c^3 / c^2"
+    },
+    "candidate_horn_equivalent_density": {"kind": "unresolved", "inputs": []},
+    "candidate_swirl_speed": {"kind": "unresolved", "inputs": []},
+    "candidate_horn_radius": {"kind": "unresolved", "inputs": []},
+    "independent_horn_candidate": {
+      "kind": "derived",
+      "inputs": ["candidate_horn_equivalent_density", "candidate_swirl_speed", "candidate_horn_radius", "light_speed"]
+    }
+  }
+}

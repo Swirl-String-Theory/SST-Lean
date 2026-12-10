@@ -1,0 +1,95 @@
+{
+  "theorems": [
+    {
+      "id": "SST_T001",
+      "status": "PROVEN",
+      "declarations": [
+        "SST.CanonV0836.inventory_complete",
+        "SST.CanonV0836.inventory_unique",
+        "SST.CanonV0836.canonicalFormula_dimensions",
+        "SST.CanonV0836.circulationQuantum_dimension",
+        "SST.CanonV0836.coreFrequency_dimension",
+        "SST.CanonV0836.historicalDensity_dimension_mismatch",
+        "SST.CanonV0836.formulaDependencies_close",
+        "SST.CanonV0836.reducedForm_massInputs",
+        "SST.MechanicalDimension.swirlClockArgument_dimension",
+        "SST.MechanicalDimension.massEquivalentDensity_dimension",
+        "SST.MechanicalDimension.hornDensity_dimension",
+        "SST.MechanicalDimension.hornMass_dimension"
+      ],
+      "canon": ["primitive_status", "horn_radius", "compton_frequency", "core_frequency", "circulation_quantum", "swirl_clock", "mass_equivalent_density", "horn_density", "effective_density"],
+      "inventory": "SST/Constants/CanonV0836.lean",
+      "scope": "SI dimensions and provenance of the Main Canon's foundational chain and canonical normalization scales, with open and legacy entries marked explicitly",
+      "assumptions": ["Declared source quantities carry their assigned SI dimensions", "Literal coefficients and plane angles are dimensionless"]
+    },
+    {
+      "id": "SST_T002",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.circleUnitTangent_norm", "SST.circulation_circle_of_constant_tangent"],
+      "canon": ["circulation_integral", "circulation_quantum", "horn_radius"],
+      "scope": "The oriented velocity line integral along one planar circular turn equals 2π r_c v_*",
+      "assumptions": [
+        "The radius r_c is positive and the center is arbitrary in the plane",
+        "The angle increases from 0 to 2π, giving one counterclockwise turn",
+        "At every angle on the loop, the velocity is v_* times the forward unit tangent, with v_* constant and signed"
+      ],
+      "related_theorems": ["SST_T001"],
+      "dimension_check": "SST.CanonV0836.circulationQuantum_dimension"
+    },
+    {
+      "id": "SST_T003",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.hasDerivAt_circleTrajectory",
+        "SST.coreFrequency_eq_speed_div_radius",
+        "SST.circulation_circle_of_coreFrequency",
+        "SST.coreFrequency_compton_calibration"
+      ],
+      "canon": ["horn_radius", "compton_frequency", "core_frequency", "circulation_quantum"],
+      "scope": "Signed angular rate from the time derivative of a planar circle, its one-turn circulation form, and consistency with the Canon's Compton calibration",
+      "assumptions": [
+        "The planar circle has fixed center and positive fixed radius r_c",
+        "At the selected time the angle derivative is omega_c and the path velocity is v_* times the forward unit tangent",
+        "In the circulation corollary the field has that same signed tangential speed around the whole circle as in T002",
+        "The calibration identity uses the Canon's expressions for v_* and r_c with nonzero alpha, c, m_e and hbar"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002"],
+      "dimension_check": "SST.CanonV0836.coreFrequency_dimension"
+    },
+    {
+      "id": "SST_T004",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.swirlClock_bounds", "SST.swirlClock_rest", "SST.swirlClock_atC"],
+      "canon": ["swirl_clock"],
+      "scope": "Radicand and rate bounds, with the two endpoint values",
+      "assumptions": ["0 < c and 0 ≤ v ≤ c for the bounds", "0 < c at v = c"]
+    },
+    {"id": "SST_T005", "status": "UNRESOLVED", "scope": "Weak-swirl asymptotics"},
+    {
+      "id": "SST_T006",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.massEquivalentDensity_iff"],
+      "canon": ["mass_equivalent_density"],
+      "scope": "Reversibility of the mass-equivalent conversion",
+      "assumptions": ["c ≠ 0"]
+    },
+    {
+      "id": "SST_T007",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.hornDensity_iff_mass", "SST.massFromHorn_hornDensity"],
+      "canon": ["horn_density", "horn_radius"],
+      "scope": "Algebraic equivalence and exact recovery of the calibration input",
+      "assumptions": ["v ≠ 0", "r ≠ 0", "c ≠ 0"]
+    },
+    {
+      "id": "SST_T008",
+      "status": "CONDITIONAL",
+      "declarations": ["SST.massFromHorn_scale"],
+      "canon": ["horn_density"],
+      "scope": "Invariance under changes in speed and radius with compensating density",
+      "assumptions": ["Both scale factors are nonzero"]
+    },
+    {"id": "SST_T009", "status": "UNRESOLVED", "scope": "Kelvin circulation conservation under Euler hypotheses"},
+    {"id": "SST_T010", "status": "UNRESOLVED", "scope": "Helicity conservation under Euler hypotheses"}
+  ]
+}

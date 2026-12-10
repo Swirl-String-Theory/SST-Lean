@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+  "electron_closure": {
+    "tranche": "D0.1/D1.1",
+    "source_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+    "source_path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+    "sha256_lf": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+    "locators": ["P03", "P05", "P07", "P09", "C1"],
+    "scope": "Provenance reference for the horn-envelope reconstruction"
+  },
+  "evidence_registry": {
+    "id": "C001",
+    "version": "0.1.1 DEVELOPMENT",
+    "path": "02_libraries/C_mathematical_evidence/C001_Mathematical_Evidence_Registry",
+    "status": "REFERENCE_ONLY"
+  }
+}

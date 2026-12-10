@@ -1,0 +1,16 @@
+# SST-Lean validation
+
+- **G0 · CHECKED FOR THE IMPLEMENTED FORMULAS.** The constant audit resolved the source locators against the v0.8.36 Main Canon and Research Track. The SHA-256 digests were checked against pinned Git content and the local files with line endings normalized to LF. [Canon mapping](Integration/CanonMapping.json) · [Workbench mapping](Integration/WorkbenchMapping.json)
+- **G1 · PASS FOR T001 AND ITS T002 AND T003 LINKS.** The 48-entry inventory assigns seven SI exponents per entry and checks every recorded formula and reduction against them. The circulation product in T002 has SI dimensions `m² s⁻¹`. The quotient in T003 has dimension `s⁻¹`, as declared for the Compton angular frequency. Lean proves the dimensional mismatch between the VAM-7 generating expression and the reference density. [Canon constants](SST/Constants/CanonV0836.lean)
+- **G2 · PASS.** `lake build` succeeded with `warningAsError = true` on Lean `v4.34.0-rc2` and Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
+- **G3 · PASS.** The SST-Lean sources contain zero proof placeholders.
+- **G4 · PASS.** `lake env lean Verification/AxiomAudit.lean` covered all 25 registered declarations. The axiom sets are subsets of `propext`, `Classical.choice` and `Quot.sound`. The universal dimension check, circulation and core-frequency dimension theorems, and historical mismatch theorem are axiom-free. [Axiom audit](Verification/AxiomAudit.lean)
+- **G5 · TARGET_DEPENDENT / UNRESOLVED.** The canonical reconstruction reaches the measured electron mass through three declared paths. The candidate reconstruction still needs a horn-equivalent density, a speed and a radius with independent provenance. The audit was also exercised with a missing node, a cycle and a graph without a declared target path. [Dependency graph](Integration/ElectronMassDependencies.json)
+- **G6 · PASS FOR THE IMPLEMENTED STATEMENTS.** Lean verified the Swirl Clock values at `v = 0` and `v = c` and the bound on the stated domain. The closure conversion and rearrangement state the required nonzero denominators explicitly. T002 was checked with a translated circle of radius 2 and signed tangential speeds `+2` and `−2`, yielding `+8π` and `−8π`. [Circulation proof](SST/Vorticity/Circulation.lean)
+- **G7 · NOT_RUN.** Independent review of the statements and proof evidence remains open.
+- **G8 · NOT_RUN.** Numerical parity with Workbench evidence remains open.
+- **G9 · NOT_RUN.** Physical clock response and a prediction of the electron mass remain open.
+
+`lake env lean --run Verification/ConstantAudit.lean` exported the inventory with source locators, SI exponents, formulas, declared inputs and electron-mass status. The validation checked the two source hashes, the exported locations and the expected statuses for 18 entries spanning direct, inherited, cancelling, external, open and historical routes.
+
+T003 was exercised at `t = 1` with angle `−t²` on a translated circle of radius 3. Lean checked `v_* = −6`, `ω_c = −2`, and the T002 corollary `Γ₀ = −36π` for a field with that constant signed speed around the loop. A nonzero rational instance of the Compton calibration identity also compiled. [Core-frequency proof](SST/Vorticity/CoreFrequency.lean)
