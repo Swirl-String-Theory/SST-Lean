@@ -274,6 +274,36 @@ theorem circulationQuantum_dimension :
       some ⟨⟨0, 2, -1⟩, 0, 0, 0, 0⟩ :=
   of_decide_eq_true (canonicalFormula_dimensions .circulationQuantum).1
 
+/-- T001 dimensions for circulation, its time derivative, and the kinetic and pressure terms. -/
+theorem kelvinCirculation_dimensions :
+    Formula.dimension dimensionOf (ref .swirlSpeed * ref .hornRadius) =
+      some (dimensionOf .circulationQuantum) ∧
+    Formula.dimension dimensionOf (ref .circulationQuantum / ref .turnoverTime) =
+      some ⟨⟨0, 2, -2⟩, 0, 0, 0, 0⟩ ∧
+    Formula.dimension dimensionOf (ref .swirlEnergyDensity / ref .substrateDensity) =
+      some ⟨⟨0, 2, -2⟩, 0, 0, 0, 0⟩ ∧
+    Formula.dimension dimensionOf (ref .swirlSpeed * ref .swirlSpeed) =
+      some ⟨⟨0, 2, -2⟩, 0, 0, 0, 0⟩ := by decide
+
+/-- T010 units for vorticity, helicity density, its flux and total helicity. -/
+theorem helicity_dimensions :
+    let vel := ref .swirlSpeed
+    let len := ref .hornRadius
+    let dur := ref .turnoverTime
+    let vort := vel / len
+    let h := vel * vort
+    let j := h * vel
+    let H := h * len ^ (3 : ℕ)
+    Formula.dimension dimensionOf vort = some (si 0 0 (-1)) ∧
+      Formula.dimension dimensionOf h = some (si 0 1 (-2)) ∧
+      Formula.dimension dimensionOf j = some (si 0 2 (-3)) ∧
+      Formula.dimension dimensionOf ((ref .swirlEnergyDensity / ref .substrateDensity) * vort) =
+        Formula.dimension dimensionOf j ∧
+      Formula.dimension dimensionOf (j / len) = Formula.dimension dimensionOf (h / dur) ∧
+      Formula.dimension dimensionOf H = some (si 0 4 (-2)) ∧
+      Formula.dimension dimensionOf H =
+        Formula.dimension dimensionOf (ref .circulationQuantum ^ (2 : ℕ)) := by decide
+
 /-- The T003 quotient has the T001 dimension of the Compton angular frequency. -/
 theorem coreFrequency_dimension :
     Formula.dimension dimensionOf (ref .swirlSpeed / ref .hornRadius) =

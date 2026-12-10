@@ -13,6 +13,8 @@ The provisional source baseline is SST Canon v0.8.36. The project pins Lean and 
 - **SST_T006.** `ρ_m = ρ_E/c²` is equivalent to `ρ_E = ρ_m c²` for `c ≠ 0`, with a conditional link to the Swirl Clock in the local kinetic model. [Lean proof](SST/ElectronClosure/HornMass.lean)
 - **SST_T007.** The horn-density equation and the mass-closure equation are equivalent when `v`, `r` and `c` are nonzero. The calibrated chain recovers exactly the supplied electron mass. [Lean proof](SST/ElectronClosure/HornMass.lean)
 - **SST_T008.** Rescaling speed by `a` and radius by `b`, with density divided by `a² b³`, leaves the mass expression invariant. At fixed nonzero `c`, the mass determines the product `ρ_horn v_*² r_c³`. [Lean proof](SST/ElectronClosure/HornMass.lean)
+- **SST_T009.** Kelvin circulation conservation for a smooth closed material loop in an unforced incompressible Euler flow. T002 supplies the conserved value for an initially circular loop. [Lean proof](SST/Vorticity/Kelvin.lean)
+- **SST_T010.** Local balance of kinetic helicity and conservation of total helicity on a fixed Cartesian box with zero net outward helicity flux. [Lean proof](SST/Vorticity/Helicity.lean)
 
 The Canon's `rho_horn` is a horn-envelope normalization. Local tube-material density and the effective response coefficient `rho_eff` have distinct physical meanings. The Swirl Clock proofs concern the defined square-root function. The physical clock response and an independent electron-mass closure remain open.
 
@@ -83,6 +85,22 @@ In the calibrated chain, `ρ_horn` uses the electron mass explicitly and also in
 T008 keeps `c` fixed and sends `(ρ_horn, v_*, r_c)` to `(ρ_horn/(a² b³), a v_*, b r_c)` for nonzero scale factors `a` and `b`. T001 treats both factors as dimensionless and verifies that the three input units are preserved. When `v_*`, `r_c` and `c` are nonzero, T007 carries the mass invariance over to the horn-density equation for the same mass. Positive scales preserve positivity. A subluminal application also requires `a v_* < c`.
 
 Lean proves that two triples give equal mass exactly when they have the same product `P = ρ_horn v_*² r_c³`, provided `c` is fixed and nonzero. For any proposed nonzero `v′` and `r′`, the unique compensating density is `P/(v′² r′³)`. The three separate inputs therefore require additional constraints. The theorem includes the explicit alternative `(ρ_horn/2, v_*/2, 2r_c)`, which changes all three inputs while keeping a positive subluminal triple and the same mass. The Canon's external calibration relations supply additional information about `v_*` and `r_c`. [T008 proofs](SST/ElectronClosure/HornMass.lean) · [T001 units](SST/Constants/CanonV0836.lean)
+
+## Kelvin circulation on a material loop
+
+T009 works in a finite-dimensional real inner-product space, including Euclidean three-space. The spatial domain is open and the times lie in an open preconnected set. The velocity and pressure per unit mass are jointly `C¹` and satisfy unforced constant-density Euler, with zero trace of the spatial velocity derivative. The prescribed loop parametrization `γ(t,s)` is jointly `C²` on an open neighborhood in its label coordinate. It stays in the spatial domain, its endpoints coincide, and `∂ₜγ(t,s) = u(t, γ(t,s))` along the integration interval.
+
+Lean derives that the time derivative of the circulation integrand is the label derivative of `‖∂ₜγ‖²/2 − p(t, γ)`. It uses symmetry of the second derivative of `γ`, the Euler momentum equation, and a compact-interval bound to differentiate under the integral. The fundamental theorem of calculus reduces the result to the endpoint difference, which vanishes for the closed material loop. [Lean proof](SST/Vorticity/Kelvin.lean) · [Canon locators](CANON_MAPPING.json) · [Classical derivation](https://web.mit.edu/fluids-modules/www/potential_flows/LecturesHTML/lec07/kelvintheoproof/kelvintheoproof.html)
+
+T001 verifies `m² s⁻¹` for circulation and `m² s⁻²` for its time derivative and pressure per unit mass. T002 uses the same oriented line integral. If the material loop is initially the T002 circle with radius `r_c` and constant signed tangential speed `v_*`, its circulation remains `2πr_c v_*` at later times in the interval, including when the loop deforms. [T001 units](SST/Constants/CanonV0836.lean) · [Material circulation and initial circle](SST/Vorticity/Kelvin.lean)
+
+## Kinetic helicity in Euler flow
+
+T010 uses the same unforced constant-density Euler hypothesis as T009 in right-handed Euclidean three-space. Velocity and pressure per unit mass are jointly `C²` on an open neighborhood of the integration region and times. Lean derives the local balance `∂ₜh + div J = 0` for `ω = curl u`, `h = u · ω` and `J = h u + (p − |u|²/2) ω`. It differentiates the volume integral of `h` on a fixed compact region and applies the divergence theorem on a Cartesian box. The two-time conservation theorem uses an open preconnected time set. [Lean proof](SST/Vorticity/Helicity.lean) · [Canon locators](CANON_MAPPING.json)
+
+The boundary condition on a box is zero net outward helicity flux at each time. Lean proves cancellation on a periodic cell from spatial periodicity of velocity and pressure. At a wall, `u · n = 0` and `ω · n = 0` make the normal helicity flux zero pointwise. With only `u · n = 0`, the term `(p − |u|²/2)(ω · n)` remains in the flux. For a general compact region, the conservation theorem takes zero volume integral of `div J` as its hypothesis. [Conservation and boundary lemmas](SST/Vorticity/Helicity.lean)
+
+T001 checks `s⁻¹` for vorticity, `m s⁻²` for helicity density, `m² s⁻³` for its flux and `m⁴ s⁻²` for total helicity. Total helicity has the dimension of circulation squared. T009 and T010 both use Euler momentum with the same pressure normalization. T009 integrates along a moving closed loop, while T010 integrates over a fixed volume and includes its boundary flux. [T001 units](SST/Constants/CanonV0836.lean) · [T009 hypotheses](SST/Vorticity/Kelvin.lean)
 
 ## Integration
 

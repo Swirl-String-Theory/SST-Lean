@@ -5,8 +5,9 @@ namespace SST
 
 open scoped InnerProductSpace
 
-/-- The oriented line integral of a planar velocity field along a parametrized curve. -/
-noncomputable def circulationAlong (velocity : ℂ → ℂ) (path : ℝ → ℂ) (a b : ℝ) : ℝ :=
+/-- The oriented velocity line integral along a parametrized curve. -/
+noncomputable def circulationAlong {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (velocity : E → E) (path : ℝ → E) (a b : ℝ) : ℝ :=
   ∫ θ in a..b, ⟪velocity (path θ), deriv path θ⟫_ℝ
 
 /-- The tangent in the direction of increasing angle, of unit length for positive radius. -/

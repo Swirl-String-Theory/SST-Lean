@@ -2,14 +2,9 @@
 
 ## v0.1.0 bootstrap
 
-- Keep the SST T001–T008 foundation proofs reproducible under the pinned compiler and Mathlib.
+- Keep the SST T001–T010 foundation proofs reproducible under the pinned compiler and Mathlib.
 - Maintain stable theorem IDs, explicit assumptions, Canon locators and the audit of the calibrated electron-mass route.
 - Run the same automated certification gates through Windows scripts and GitHub Actions.
-
-## Open proof obligations
-
-- **SST_T009.** Formalize Kelvin circulation conservation after specifying the Euler regularity assumptions, material-loop transport and the domain.
-- **SST_T010.** Formalize helicity conservation after specifying the Euler hypotheses and the boundary, periodicity or decay conditions needed by the integration argument.
 
 ## Open evidence gates
 

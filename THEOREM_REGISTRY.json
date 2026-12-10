@@ -9,6 +9,8 @@
         "SST.CanonV0836.inventory_unique",
         "SST.CanonV0836.canonicalFormula_dimensions",
         "SST.CanonV0836.circulationQuantum_dimension",
+        "SST.CanonV0836.kelvinCirculation_dimensions",
+        "SST.CanonV0836.helicity_dimensions",
         "SST.CanonV0836.coreFrequency_dimension",
         "SST.CanonV0836.weakSwirlPowers_dimension",
         "SST.CanonV0836.massEquivalentDensity_conversion_dimensions",
@@ -165,7 +167,51 @@
       "related_theorems": ["SST_T001", "SST_T007"],
       "dimension_check": "SST.CanonV0836.hornRescaling_dimensions"
     },
-    {"id": "SST_T009", "status": "UNRESOLVED", "scope": "Kelvin circulation conservation under Euler hypotheses"},
-    {"id": "SST_T010", "status": "UNRESOLVED", "scope": "Helicity conservation under Euler hypotheses"}
+    {
+      "id": "SST_T009",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.kelvin_hasDerivAt",
+        "SST.kelvin_circulation",
+        "SST.kelvin_circulation_of_initial_circle"
+      ],
+      "canon": ["circulation_integral", "circulation_quantum", "incompressible_euler", "kelvin_circulation"],
+      "scope": "Kelvin circulation conservation for a prescribed smooth material loop, with T002 supplying the initial value for a planar circle",
+      "assumptions": [
+        "A finite-dimensional real inner-product space and an open spatial domain, with both times in an open preconnected time set",
+        "Velocity and pressure per unit mass are C¹ on the spacetime product and satisfy divergence-free, unforced constant-density Euler",
+        "The loop parametrization is jointly C² on the open time and label domain, with the compact integration interval contained in the label domain",
+        "The loop stays inside the spatial domain, its endpoints coincide, and its time derivative equals the fluid velocity along it",
+        "The T002 specialization has a planar circular loop at the initial time, positive radius and the same constant signed tangential speed around the circle"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002"],
+      "dimension_check": "SST.CanonV0836.kelvinCirculation_dimensions"
+    },
+    {
+      "id": "SST_T010",
+      "status": "CONDITIONAL",
+      "declarations": [
+        "SST.Helicity.local_balance",
+        "SST.Helicity.hasDerivAt_total",
+        "SST.Helicity.conserved_of_zero_integrated_divergence",
+        "SST.Helicity.hasDerivAt_total_box",
+        "SST.Helicity.conserved_on_box",
+        "SST.Helicity.boxBoundaryFlux_eq_zero_of_matching_faces",
+        "SST.Helicity.flux_eq_zero_of_tangent",
+        "SST.Helicity.boxBoundaryFlux_eq_zero_of_tangent",
+        "SST.Helicity.boxBoundaryFlux_eq_zero_of_periodic"
+      ],
+      "canon": ["incompressible_euler", "helicity_invariance", "kinetic_helicity"],
+      "scope": "Local kinetic helicity balance, compact-region conservation under zero integrated flux divergence, and Cartesian-box conservation under zero net outward helicity flux",
+      "assumptions": [
+        "Euclidean three-space with its standard orientation, an open spatial domain, and an open time set that is preconnected for conservation between two times",
+        "Velocity and pressure per unit mass are jointly C² and satisfy the unforced, incompressible, constant-density Euler hypotheses of SST_T009",
+        "The compact integration region is fixed and contained in the open spatial domain",
+        "For a general compact region the volume integral of the helicity-flux divergence vanishes at every time",
+        "For the box conservation theorem the net outward helicity flux vanishes at every time, for example by matching flux components on opposite faces or by tangency of both velocity and vorticity on every face"
+      ],
+      "related_theorems": ["SST_T001", "SST_T009"],
+      "dimension_check": "SST.CanonV0836.helicity_dimensions"
+    }
   ]
 }
