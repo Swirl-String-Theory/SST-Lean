@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "campaign": "GeometryComparisonCampaign",
+  "version": "0.2.1",
+  "scientific_status": "PREP_NOT_RUN",
+  "notes": [
+    "Preparation only for v0.2.1. Do not treat as G8 PASS.",
+    "Fixtures keyed from P1 fixture_ledger.json.",
+    "P1 BEM smoke remains execution evidence only; v18 exponent gate stays FAIL_NOT_ENOUGH_KNOTS."
+  ],
+  "lanes": {
+    "independent_reference": {"status": "NOT_RUN", "backend": "numpy_reference"},
+    "gpu": {"status": "NOT_RUN", "backend": "unspecified_gpu"}
+  },
+  "fixtures": [
+    {"id": "ruban_a075", "role": "trefoil_modern", "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89", "bundled": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"},
+    {"id": "gilbert_ideal", "role": "trefoil_archival", "path_p1": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/bem_smoke/ideal.txt", "L_cert_historical": 16.371637, "D_database": 1.0},
+    {"id": "unit_circle", "role": "unknot_control"},
+    {"id": "boocher_4_1", "role": "figure_eight_control"},
+    {"id": "ruban_mirror_x", "role": "mirrored_trefoil_control"}
+  ],
+  "preserved_p1_evidence": {
+    "bem_v18_gate": "FAIL_NOT_ENOUGH_KNOTS",
+    "report": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/bem_smoke/bemv18_multiknot_report.md",
+    "summary": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json"
+  }
+}

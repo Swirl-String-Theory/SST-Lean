@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v8\routeB_RT_bem_v8_pair_length_budget.py", line 778, in <module>
+    main()
+    ~~~~^^
+  File "C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v8\routeB_RT_bem_v8_pair_length_budget.py", line 747, in main
+    raise FileNotFoundError(f"BEMv5 script not found: {v5_script}")
+FileNotFoundError: BEMv5 script not found: C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v8\routeB_RT_bem_v5_soft_hk_falsifier.py

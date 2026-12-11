@@ -1,3 +1,5 @@
+import SST.Dimensions.Mechanical
+import SST.ElectronClosure.HornMass
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace SST
@@ -12,6 +14,14 @@ theorem hollowCore_cavitation_normalization {ρ v r : ℝ}
     (ρ * v ^ 2 / 2) * (2 * Real.pi ^ 2 * r ^ 3) / (ρ * v ^ 2 * r ^ 3) = Real.pi ^ 2 := by
   field_simp
 
+open MechanicalDimension in
+/-- Link to T001: the cavity-work energy and its normalization scale both have
+SI energy dimensions, so their ratio `χ_cav` is dimensionless. -/
+theorem hollowCore_cavitation_dimensions :
+    let energy : MechanicalDimension := ⟨1, 2, -2⟩
+    let scale := massDensity * speed ^ (2 : ℕ) * lengthDimension ^ (3 : ℕ)
+    scale = energy ∧ scale / scale = dimensionless := by decide
+
 /-- Conditional exclusion of the value `2π` when the whole positive cavity work is included. -/
 theorem hollowCore_cavitation_excludes_two_pi {χK χE : ℝ}
     (hK : 0 ≤ χK) (hEnergy : χE = χK + Real.pi ^ 2) :
@@ -20,5 +30,59 @@ theorem hollowCore_cavitation_excludes_two_pi {χK χE : ℝ}
   have hLower : 2 * Real.pi < Real.pi ^ 2 := by nlinarith [Real.pi_pos]
   rw [hEnergy]
   exact ⟨by linarith, by linarith, by linarith⟩
+
+/-- Any nonnegative physical kinetic energy `E_K` normalized by a positive scale
+`ρ v² r³` supplies `0 ≤ χK` and excludes `2π` under full positive-cavitation accounting. -/
+theorem hollowCore_excludes_two_pi_of_nonneg_kinetic {E_K ρ v r χE : ℝ}
+    (hEK : 0 ≤ E_K) (hρ : 0 < ρ) (hv : v ≠ 0) (hr : 0 < r)
+    (hEnergy : χE = E_K / (ρ * v ^ 2 * r ^ 3) + Real.pi ^ 2) :
+    Real.pi ^ 2 ≤ χE ∧ 2 * Real.pi < χE ∧ χE ≠ 2 * Real.pi := by
+  have hScale : 0 < ρ * v ^ 2 * r ^ 3 := by positivity
+  exact hollowCore_cavitation_excludes_two_pi (div_nonneg hEK hScale.le) hEnergy
+
+/-- Link to T006 and T007: under full positive-cavitation accounting (`χE = χK + π²`
+with `0 ≤ χK`), the `E / c²` mass exceeds the T007 horn-envelope mass `massFromHorn`. -/
+theorem hollowCore_mass_gt_massFromHorn {χK χE ρ v r c : ℝ}
+    (hK : 0 ≤ χK) (hEnergy : χE = χK + Real.pi ^ 2)
+    (hρ : 0 < ρ) (hv : v ≠ 0) (hr : 0 < r) (hc : c ≠ 0) :
+    massFromHorn ρ v r c < massEquivalentDensity (χE * ρ * v ^ 2 * r ^ 3) c := by
+  have hGt : 2 * Real.pi < χE := (hollowCore_cavitation_excludes_two_pi hK hEnergy).2.1
+  have hFactor : 0 < ρ * v ^ 2 * r ^ 3 / c ^ 2 := by positivity
+  have hLHS : massFromHorn ρ v r c = (2 * Real.pi) * (ρ * v ^ 2 * r ^ 3 / c ^ 2) := by
+    unfold massFromHorn hornFactor
+    ring
+  have hRHS : massEquivalentDensity (χE * ρ * v ^ 2 * r ^ 3) c =
+      χE * (ρ * v ^ 2 * r ^ 3 / c ^ 2) := by
+    unfold massEquivalentDensity
+    ring
+  rw [hLHS, hRHS]
+  exact mul_lt_mul_of_pos_right hGt hFactor
+
+/-- Link to T007 calibrated closure: inserting the electron-anchored `hornDensity`
+into the positive-cavitation hollow-horn mass yields a mass strictly above `m`. -/
+theorem hollowCore_mass_gt_calibrated_mass {χK χE m v r c : ℝ}
+    (hK : 0 ≤ χK) (hEnergy : χE = χK + Real.pi ^ 2)
+    (hm : 0 < m) (hv : v ≠ 0) (hr : 0 < r) (hc : c ≠ 0) :
+    m < massEquivalentDensity (χE * hornDensity m v r c * v ^ 2 * r ^ 3) c := by
+  have hρ : 0 < hornDensity m v r c := by
+    unfold hornDensity hornFactor
+    have hPi : 0 < Real.pi := Real.pi_pos
+    positivity
+  have hGt := hollowCore_mass_gt_massFromHorn hK hEnergy hρ hv hr hc
+  rwa [massFromHorn_hornDensity hv hr.ne' hc] at hGt
+
+/-- Link to T008: the positive-cavitation hollow-horn mass has the same `(v, r, ρ)`
+rescaling invariance as `massFromHorn`, so T008 rescaling cannot remove the excess. -/
+theorem hollowCore_mass_scale {χE ρ v r c speedScale radiusScale : ℝ}
+    (hs : speedScale ≠ 0) (hr : radiusScale ≠ 0) :
+    massEquivalentDensity
+      (χE * (ρ / (speedScale ^ 2 * radiusScale ^ 3)) *
+        (speedScale * v) ^ 2 * (radiusScale * r) ^ 3) c =
+      massEquivalentDensity (χE * ρ * v ^ 2 * r ^ 3) c := by
+  unfold massEquivalentDensity
+  have hscale : speedScale ^ 2 * radiusScale ^ 3 ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 2 hs) (pow_ne_zero 3 hr)
+  congr 1
+  field_simp [hscale]
 
 end SST

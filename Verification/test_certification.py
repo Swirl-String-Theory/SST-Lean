@@ -1,6 +1,8 @@
 """Regression tests for the certification metadata and claims."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -49,6 +51,109 @@ class DependencyTests(unittest.TestCase):
         self.graph["nodes"]["canonical_horn_radius"]["inputs"].append("canonical_swirl_speed")
         with self.assertRaisesRegex(ValueError, "Cycle in declared inputs"):
             audit(self.graph, self.contract)
+
+
+class FineStructureDependencyTests(unittest.TestCase):
+    def setUp(self):
+        self.graph = read_json("Integration/FineStructureDependencies.json")
+        self.contract = read_json("Integration/FineStructureRouteContract.json")
+
+    def test_baseline(self):
+        routes = audit(self.graph, self.contract)
+        canonical = routes["canonical_alpha_dependent_circulation"]
+        candidate = routes["independent_alpha_candidate"]
+        self.assertEqual(canonical["status"], "TARGET_DEPENDENT")
+        self.assertGreaterEqual(len(canonical["target_paths"]), 1)
+        self.assertEqual(candidate["status"], "UNRESOLVED")
+        self.assertEqual(len(candidate["unresolved_inputs"]), 3)
+
+    def test_omissions_even_when_route_status_is_unchanged(self):
+        for node, dependency in (
+            ("canonical_swirl_speed", "fine_structure_constant"),
+            ("canonical_horn_radius", "fine_structure_constant"),
+            ("independent_alpha_candidate", "candidate_independent_geometry_length"),
+        ):
+            with self.subTest(node=node):
+                graph = read_json("Integration/FineStructureDependencies.json")
+                graph["nodes"][node]["inputs"].remove(dependency)
+                self.assertEqual(
+                    audit(graph)["canonical_alpha_dependent_circulation"]["status"], "TARGET_DEPENDENT")
+                self.assertEqual(audit(graph)["independent_alpha_candidate"]["status"], "UNRESOLVED")
+                with self.assertRaisesRegex(ValueError, "Omitted required dependency"):
+                    audit(graph, self.contract)
+
+    def test_missing_node(self):
+        del self.graph["nodes"]["light_speed"]
+        with self.assertRaisesRegex(ValueError, "Unknown inputs"):
+            audit(self.graph, self.contract)
+
+    def test_cycle(self):
+        self.graph["nodes"]["canonical_swirl_speed"]["inputs"].append("canonical_horn_radius")
+        self.graph["nodes"]["canonical_horn_radius"]["inputs"].append("canonical_swirl_speed")
+        with self.assertRaisesRegex(ValueError, "Cycle in declared inputs"):
+            audit(self.graph, self.contract)
+
+
+class RouteBAlphaDependencyTests(unittest.TestCase):
+    def setUp(self):
+        self.graph = read_json("Integration/RouteBAlphaDependencies.json")
+        self.contract = read_json("Integration/RouteBAlphaRouteContract.json")
+
+    def test_baseline(self):
+        routes = audit(self.graph, self.contract)
+        canonical = routes["canonical_alpha_calibrated_geometry"]
+        candidate = routes["route_b_alpha_candidate"]
+        self.assertEqual(canonical["status"], "TARGET_DEPENDENT")
+        self.assertGreaterEqual(len(canonical["target_paths"]), 1)
+        self.assertEqual(candidate["status"], "UNRESOLVED")
+        self.assertIn("L_cert", candidate["unresolved_inputs"])
+        self.assertIn("DeltaF_pair", candidate["unresolved_inputs"])
+
+    def test_missing_provenance_omission(self):
+        graph = read_json("Integration/RouteBAlphaDependencies.json")
+        graph["nodes"]["route_b_alpha_candidate"]["inputs"].remove("L_cert")
+        with self.assertRaisesRegex(ValueError, "Omitted required dependency"):
+            audit(graph, self.contract)
+
+    def test_reclassify_unresolved_as_external_is_not_verified(self):
+        graph = read_json("Integration/RouteBAlphaDependencies.json")
+        for name in (
+            "L_cert", "N_soft", "V_soft", "M_max", "DeltaF_pair",
+            "overall_factor_half", "boundary_geometry", "regularization_and_subtraction",
+        ):
+            graph["nodes"][name] = {"kind": "external", "inputs": []}
+        routes = audit(graph)
+        self.assertEqual(routes["route_b_alpha_candidate"]["status"], "NO_DECLARED_TARGET_PATH")
+        self.assertEqual(routes["route_b_alpha_candidate"]["unresolved_inputs"], [])
+        self.assertEqual(routes["route_b_alpha_candidate"]["target_paths"], [])
+
+    def test_target_dependent_geometry_selection(self):
+        graph = read_json("Integration/RouteBAlphaDependencies.json")
+        graph["nodes"]["L_cert"] = {
+            "kind": "derived",
+            "inputs": ["canonical_horn_radius"],
+            "formula": "alpha-tuned geometry length",
+        }
+        routes = audit(graph)
+        self.assertEqual(routes["route_b_alpha_candidate"]["status"], "TARGET_DEPENDENT")
+
+
+class RubanCertificateTests(unittest.TestCase):
+    def test_generator_sha_mismatch_exits_nonzero(self):
+        root = Path(__file__).resolve().parents[1]
+        fixture = root / "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+        self.assertTrue(fixture.is_file())
+        with TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.xyz"
+            bad.write_bytes(fixture.read_bytes() + b"\n# tampered\n")
+            proc = subprocess.run(
+                [sys.executable, "-B", "Verification/generate_ruban_t023_certificate.py", str(bad)],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("SHA mismatch", proc.stderr)
 
 
 class RegistryTests(unittest.TestCase):

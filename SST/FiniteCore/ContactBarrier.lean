@@ -70,18 +70,85 @@ private theorem gap_pos {D y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) : 0 < D - 2 * y :
 private theorem contactRatio_pos {D y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) : 0 < contactRatio D y :=
   div_pos (mul_pos (by norm_num) hy.1) (gap_pos hy)
 
-theorem hasDerivAt_contactBarrier {D p y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
-    HasDerivAt (contactBarrier D p)
-      (p * contactRatio D y ^ (p - 1) * (2 * D / (D - 2 * y) ^ 2)) y := by
+private theorem hasDerivAt_contactRatio {D y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
+    HasDerivAt (contactRatio D) (2 * D / (D - 2 * y) ^ 2) y := by
   have hNumerator := (hasDerivAt_id' y).const_mul (2 : ℝ)
   have hDenominator := (hasDerivAt_const y D).sub hNumerator
-  have hRatio : HasDerivAt (contactRatio D) (2 * D / (D - 2 * y) ^ 2) y := by
-    convert hNumerator.div hDenominator (gap_pos hy).ne' using 1 <;> try rfl
-    change 2 * D / (D - 2 * y) ^ 2 =
-      (2 * 1 * (D - 2 * y) - 2 * y * (0 - 2 * 1)) / (D - 2 * y) ^ 2
-    congr 1
+  convert hNumerator.div hDenominator (gap_pos hy).ne' using 1 <;> try rfl
+  change 2 * D / (D - 2 * y) ^ 2 =
+    (2 * 1 * (D - 2 * y) - 2 * y * (0 - 2 * 1)) / (D - 2 * y) ^ 2
+  congr 1
+  ring
+
+theorem hasDerivAt_contactBarrier {D p y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
+    HasDerivAt (contactBarrier D p)
+      (p * contactRatio D y ^ (p - 1) * (2 * D / (D - 2 * y) ^ 2)) y :=
+  (Real.hasDerivAt_rpow_const (p := p) (Or.inl (contactRatio_pos hy).ne')).comp y
+    (hasDerivAt_contactRatio hy)
+
+/-- Curvature of the v9.3 barrier on the positive-gap interval. -/
+theorem hasDerivAt_deriv_contactBarrier {D p y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
+    HasDerivAt (deriv (contactBarrier D p))
+      (p * (p - 1) * contactRatio D y ^ (p - 2) * (2 * D / (D - 2 * y) ^ 2) ^ 2 +
+        p * contactRatio D y ^ (p - 1) * (8 * D / (D - 2 * y) ^ 3)) y := by
+  have hGap := (hasDerivAt_const y D).sub ((hasDerivAt_id' y).const_mul (2 : ℝ))
+  have hRatioSlope : HasDerivAt (fun x => 2 * D / (D - 2 * x) ^ 2)
+      (8 * D / (D - 2 * y) ^ 3) y := by
+    convert (hasDerivAt_const y (2 * D)).div (hGap.pow 2) (pow_ne_zero _ (gap_pos hy).ne') using 1 <;>
+      try rfl
+    change 8 * D / (D - 2 * y) ^ 3 =
+      (0 * (D - 2 * y) ^ 2 - 2 * D * (2 * (D - 2 * y) ^ (2 - 1 : ℕ) * (0 - 2 * 1))) /
+        ((D - 2 * y) ^ 2) ^ 2
+    field_simp [(gap_pos hy).ne']
     ring
-  exact (Real.hasDerivAt_rpow_const (p := p) (Or.inl (contactRatio_pos hy).ne')).comp y hRatio
+  have hPower := (Real.hasDerivAt_rpow_const (p := p - 1) (Or.inl (contactRatio_pos hy).ne')).comp y
+    (hasDerivAt_contactRatio hy)
+  have hSlope := (hPower.const_mul p).mul hRatioSlope
+  have hNear : ∀ᶠ x in 𝓝 y, x ∈ Ioo 0 (D / 2) := isOpen_Ioo.mem_nhds hy
+  have hEq : deriv (contactBarrier D p) =ᶠ[𝓝 y]
+      fun x => p * contactRatio D x ^ (p - 1) * (2 * D / (D - 2 * x) ^ 2) :=
+    hNear.mono fun _ hx => (hasDerivAt_contactBarrier (p := p) hx).deriv
+  convert hSlope.congr_of_eventuallyEq hEq using 1 <;> try rfl
+  simp only [Function.comp_apply]
+  rw [show p - 1 - 1 = p - 2 by ring]
+  ring
+
+theorem contactBarrier_curvature_pos {D p y : ℝ} (hD : 0 < D) (hp : 1 ≤ p)
+    (hy : y ∈ Ioo 0 (D / 2)) : 0 < deriv (deriv (contactBarrier D p)) y := by
+  rw [(hasDerivAt_deriv_contactBarrier hy).deriv]
+  have hp0 : 0 < p := zero_lt_one.trans_le hp
+  have hpSub : 0 ≤ p - 1 := sub_nonneg.mpr hp
+  have hPower : 0 ≤ contactRatio D y ^ (p - 2) := Real.rpow_nonneg (contactRatio_pos hy).le _
+  have hPower' : 0 < contactRatio D y ^ (p - 1) := Real.rpow_pos_of_pos (contactRatio_pos hy) _
+  have hGap := gap_pos hy
+  exact add_pos_of_nonneg_of_pos (by positivity) (by positivity)
+
+private theorem contactBarrier_deriv_strictMonoOn {D p : ℝ} (hD : 0 < D) (hp : 1 ≤ p) :
+    StrictMonoOn (deriv (contactBarrier D p)) (Ioo 0 (D / 2)) := by
+  apply strictMonoOn_of_deriv_pos (convex_Ioo _ _)
+  · exact fun y hy => (hasDerivAt_deriv_contactBarrier (p := p) hy).continuousAt.continuousWithinAt
+  · rw [interior_Ioo]
+    exact fun _ hy => contactBarrier_curvature_pos hD hp hy
+
+theorem contactBarrier_strictConvexOn {D p : ℝ} (hD : 0 < D) (hp : 1 ≤ p) :
+    StrictConvexOn ℝ (Ioo 0 (D / 2)) (contactBarrier D p) := by
+  apply StrictMonoOn.strictConvexOn_of_deriv (convex_Ioo _ _)
+  · exact fun y hy => (hasDerivAt_contactBarrier (p := p) hy).continuousAt.continuousWithinAt
+  · rw [interior_Ioo]
+    exact contactBarrier_deriv_strictMonoOn hD hp
+
+/-- Any positive reference radius, including the v9.3 choice, preserves
+admissibility when both the radius and clearance are divided by it. -/
+theorem v93_radius_mem_Ioo_iff {d a r : ℝ} (hr : 0 < r) :
+    a / r ∈ Ioo 0 (d / r / 2) ↔ a ∈ Ioo 0 (d / 2) := by
+  rw [show d / r / 2 = (d / 2) / r by ring]
+  simp only [mem_Ioo, div_pos_iff_of_pos_right hr, div_lt_div_iff_of_pos_right hr]
+
+theorem v93_contactBarrier_rescale {d p a r : ℝ} (hr : 0 < r) (ha : a ∈ Ioo 0 (d / 2)) :
+    contactBarrier (d / r) p (a / r) = contactBarrier d p a := by
+  unfold contactBarrier contactRatio
+  congr 1
+  field_simp [hr.ne', (gap_pos ha).ne']
 
 theorem hasDerivAt_contactEnergy (A B ell strength : ℝ) {D p y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
     HasDerivAt (contactEnergy A B ell strength D p) (contactSlope A strength D p y) y := by
@@ -91,38 +158,18 @@ theorem hasDerivAt_contactEnergy (A B ell strength : ℝ) {D p y : ℝ} (hy : y 
     using 1
   all_goals first | rfl | (unfold contactSlope; ring)
 
-private theorem contactRatio_mono {D : ℝ} (hD : 0 < D) :
-    MonotoneOn (contactRatio D) (Ioo 0 (D / 2)) := by
-  intro x hx y hy hxy
-  apply (div_le_div_iff₀ (gap_pos hx) (gap_pos hy)).2
-  nlinarith [mul_nonneg hD.le (sub_nonneg.mpr hxy)]
-
 private theorem barrierSlope_mono {D p : ℝ} (hD : 0 < D) (hp : 1 ≤ p) :
     MonotoneOn (fun y => p * contactRatio D y ^ (p - 1) * (2 * D / (D - 2 * y) ^ 2))
       (Ioo 0 (D / 2)) := by
   intro x hx y hy hxy
-  have hPower := Real.rpow_le_rpow (contactRatio_pos hx).le (contactRatio_mono hD hx hy hxy)
-    (sub_nonneg.mpr hp)
-  have hDenom : (D - 2 * y) ^ 2 ≤ (D - 2 * x) ^ 2 := by
-    have hgap : D - 2 * y ≤ D - 2 * x := by linarith
-    exact pow_le_pow_left₀ (gap_pos hy).le hgap _
-  have hInv : 2 * D / (D - 2 * x) ^ 2 ≤ 2 * D / (D - 2 * y) ^ 2 :=
-    div_le_div_of_nonneg_left (show 0 ≤ 2 * D by positivity) (pow_pos (gap_pos hy) _) hDenom
-  have hFraction : 0 ≤ 2 * D / (D - 2 * x) ^ 2 :=
-    div_nonneg (mul_nonneg (by norm_num) hD.le) (sq_nonneg _)
-  exact mul_le_mul (mul_le_mul_of_nonneg_left hPower (by linarith)) hInv hFraction
-    (mul_nonneg (by linarith) (Real.rpow_nonneg (contactRatio_pos hy).le _))
+  dsimp only
+  rw [← (hasDerivAt_contactBarrier (p := p) hx).deriv,
+    ← (hasDerivAt_contactBarrier (p := p) hy).deriv]
+  exact (contactBarrier_deriv_strictMonoOn hD hp).monotoneOn hx hy hxy
 
 theorem contactBarrier_convexOn {D p : ℝ} (hD : 0 < D) (hp : 1 ≤ p) :
-    ConvexOn ℝ (Ioo 0 (D / 2)) (contactBarrier D p) := by
-  apply MonotoneOn.convexOn_of_deriv (convex_Ioo _ _)
-  · exact fun y hy => (hasDerivAt_contactBarrier (p := p) hy).continuousAt.continuousWithinAt
-  · rw [interior_Ioo]
-    exact fun y hy => (hasDerivAt_contactBarrier (p := p) hy).differentiableAt.differentiableWithinAt
-  · rw [interior_Ioo]
-    intro x hx y hy hxy
-    rw [(hasDerivAt_contactBarrier (p := p) hx).deriv, (hasDerivAt_contactBarrier (p := p) hy).deriv]
-    exact barrierSlope_mono hD hp hx hy hxy
+    ConvexOn ℝ (Ioo 0 (D / 2)) (contactBarrier D p) :=
+  (contactBarrier_strictConvexOn hD hp).convexOn
 
 theorem contactSlope_strictMonoOn {A strength D p : ℝ}
     (hA : 0 < A) (hStrength : 0 ≤ strength) (hD : 0 < D) (hp : 1 ≤ p) :
@@ -146,6 +193,45 @@ theorem contactEnergy_strictConvexOn {A B ell strength D p : ℝ}
     rw [(hasDerivAt_contactEnergy A B ell strength (p := p) hx).deriv,
       (hasDerivAt_contactEnergy A B ell strength (p := p) hy).deriv]
     exact contactSlope_strictMonoOn hA hStrength hD hp hx hy hxy
+
+/-- Add the nonnegative-strength v9.3 penalty to T020's strictly convex
+contact-free energy on the admissible physical interval. -/
+theorem radiusEnergyWithContact_strictConvexOn {ρ Γ L A B v strength d p : ℝ}
+    (hρ : 0 < ρ) (hL : 0 < L) (hA : 0 ≤ A) (hv : 0 < v)
+    (hStrength : 0 ≤ strength) (hd : 0 < d) (hp : 1 ≤ p) :
+    StrictConvexOn ℝ (Ioo 0 (d / 2)) (radiusEnergyWithContact ρ Γ L A B v strength d p) := by
+  have hKinetic := (radiusEnergy_strictConvexOn (Γ := Γ) (B := B) hρ hL hA hv).subset
+    (s := Ioo 0 (d / 2)) (fun _ ha => ha.1) (convex_Ioo _ _)
+  have hPenalty := (contactBarrier_convexOn hd hp).smul (c := ρ * Γ ^ 2 * L * strength) (by positivity)
+  have hSum : radiusEnergyWithContact ρ Γ L A B v strength d p =
+      radiusEnergy ρ Γ L A B v + (fun a => (ρ * Γ ^ 2 * L * strength) • contactBarrier d p a) := by
+    funext a
+    unfold radiusEnergyWithContact contactBarrier contactRatio
+    simp only [Pi.add_apply, smul_eq_mul]
+    ring
+  rw [hSum]
+  exact hKinetic.add_convexOn hPenalty
+
+/-- With positive contact strength every stationary normalized radius lies
+below the contact-free radius from T020. -/
+theorem contactEnergy_stationary_lt_contactFree {A B ell strength D p y : ℝ}
+    (hA : 0 < A) (hStrength : 0 < strength) (hD : 0 < D) (hp : 1 ≤ p)
+    (hy : y ∈ Ioo 0 (D / 2)) (hStationary : deriv (contactEnergy A B ell strength D p) y = 0) :
+    y < Real.sqrt (A / Real.pi) := by
+  have hZero := (hasDerivAt_contactEnergy A B ell strength hy).deriv.symm.trans hStationary
+  simp only [contactSlope, neg_div] at hZero
+  have hp0 : 0 < p := zero_lt_one.trans_le hp
+  have hPower : 0 < contactRatio D y ^ (p - 1) := Real.rpow_pos_of_pos (contactRatio_pos hy) _
+  have hGap := gap_pos hy
+  have hContact : 0 < strength * p * contactRatio D y ^ (p - 1) * (2 * D / (D - 2 * y) ^ 2) :=
+    by positivity
+  have hBase : Real.pi * y < A / y := by linarith
+  have hSq : y ^ 2 < A / Real.pi := by
+    apply (lt_div_iff₀ Real.pi_pos).2
+    have h := (lt_div_iff₀ hy.1).1 hBase
+    nlinarith
+  rw [← Real.sq_sqrt (show 0 ≤ A / Real.pi by positivity)] at hSq
+  exact lt_of_not_ge fun h => (not_lt_of_ge (pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2)) hSq
 
 private theorem scaledContactSlope {A strength D p y : ℝ} (hy : y ∈ Ioo 0 (D / 2)) :
     contactSlope A strength D p y * (y * (D - 2 * y) ^ 2) =
@@ -257,6 +343,31 @@ theorem contactEnergy_unique_minimum {A B ell strength D p : ℝ}
 def shiftFree (g : ℝ → ℝ) (anchor y : ℝ) : ℝ :=
   g y - g anchor - deriv g anchor * (y - anchor)
 
+/-- The v9.3 tangent-subtracted postcheck has the same strict convexity. -/
+theorem shiftFree_contact_strictConvexOn {D p : ℝ} (hD : 0 < D) (hp : 1 ≤ p) (anchor : ℝ) :
+    StrictConvexOn ℝ (Ioo 0 (D / 2)) (shiftFree (contactBarrier D p) anchor) := by
+  let g := contactBarrier D p
+  have hAffine : ConcaveOn ℝ (Ioo 0 (D / 2)) (fun y => g anchor + deriv g anchor * (y - anchor)) := by
+    refine ⟨convex_Ioo _ _, fun x y _ _ u v _ _ huv => le_of_eq ?_⟩
+    simp only [smul_eq_mul]
+    linear_combination (g anchor - deriv g anchor * anchor) * huv
+  have hSub : shiftFree g anchor = g - (fun y => g anchor + deriv g anchor * (y - anchor)) := by
+    funext y
+    simp only [shiftFree, Pi.sub_apply]
+    ring
+  change StrictConvexOn ℝ (Ioo 0 (D / 2)) (shiftFree g anchor)
+  rw [hSub]
+  exact (contactBarrier_strictConvexOn hD hp).sub_concaveOn hAffine
+
+/-- Identify the archived postcheck with the tangent at `x = 1`.
+The condition `2 < beta` places that anchor in the admissible interval. -/
+theorem v93_shiftFree_contact_eq {beta p x : ℝ} (hBeta : 2 < beta) :
+    shiftFree (contactBarrier beta p) 1 x =
+      contactBarrier beta p x - contactBarrier beta p 1 -
+        (p * contactRatio beta 1 ^ (p - 1) * (2 * beta / (beta - 2) ^ 2)) * (x - 1) := by
+  have hAnchor : (1 : ℝ) ∈ Ioo 0 (beta / 2) := ⟨zero_lt_one, by linarith⟩
+  rw [shiftFree, (hasDerivAt_contactBarrier (p := p) hAnchor).deriv, mul_one]
+
 theorem shiftFree_zero (g : ℝ → ℝ) (anchor : ℝ) : shiftFree g anchor anchor = 0 := by
   simp [shiftFree]
 
@@ -294,6 +405,47 @@ theorem shiftFree_add_preserves_minimum {f g : ℝ → ℝ} {s : Set ℝ} {a str
   rw [shiftFree_zero, mul_zero, add_zero]
   exact (hMin hy).trans (le_add_of_nonneg_right
     (mul_nonneg hStrength (shiftFree_nonneg hConvex ha hy hd)))
+
+/-- On the admissible interval the anchored contact remainder vanishes
+exactly at its anchor, by T021 strict convexity. -/
+theorem shiftFree_contact_eq_zero_iff {D p a y : ℝ} (hD : 0 < D) (hp : 1 ≤ p)
+    (ha : a ∈ Ioo 0 (D / 2)) (hy : y ∈ Ioo 0 (D / 2)) :
+    shiftFree (contactBarrier D p) a y = 0 ↔ y = a := by
+  have hMin : IsMinOn (shiftFree (contactBarrier D p) a) (Ioo 0 (D / 2)) a := by
+    intro z hz
+    exact (shiftFree_zero _ a).le.trans (shiftFree_contact_nonneg hD hp ha hz)
+  constructor
+  · intro hZero
+    have hMinY : IsMinOn (shiftFree (contactBarrier D p) a) (Ioo 0 (D / 2)) y :=
+      fun z hz => hZero.le.trans (shiftFree_contact_nonneg hD hp ha hz)
+    exact (shiftFree_contact_strictConvexOn hD hp a).eq_of_isMinOn hMinY hMin hy ha
+  · rintro rfl
+    exact shiftFree_zero _ _
+
+/-- T022 for the v9.3 postcheck in its source coordinate x = a/r_c. -/
+theorem v93_shiftFree_anchor {beta p : ℝ} (hBeta : 2 < beta) (hp : 1 ≤ p) :
+    let b := shiftFree (contactBarrier beta p) 1
+    b 1 = 0 ∧ HasDerivAt b 0 1 ∧ ∀ x ∈ Ioo 0 (beta / 2), 0 ≤ b x ∧ (b x = 0 ↔ x = 1) := by
+  have hAnchor : (1 : ℝ) ∈ Ioo 0 (beta / 2) := ⟨zero_lt_one, by linarith⟩
+  have hD : 0 < beta := by linarith
+  exact ⟨shiftFree_zero _ _, shiftFree_hasDerivAt_zero
+    (hasDerivAt_contactBarrier (p := p) hAnchor).differentiableAt, fun _ hx =>
+    ⟨shiftFree_contact_nonneg hD hp hAnchor hx, shiftFree_contact_eq_zero_iff hD hp hAnchor hx⟩⟩
+
+/-- Anchoring at the admissible T020 minimum preserves that minimum for
+the dimensional T019 kinetic energy plus the weighted contact remainder. -/
+theorem shiftFree_preserves_stationaryRadius {ρ Γ L A B v d p strength : ℝ}
+    (hρ : 0 < ρ) (hΓ : Γ ≠ 0) (hL : 0 < L) (hA : 0 < A) (hv : 0 < v)
+    (hp : 1 ≤ p) (hStrength : 0 ≤ strength) (hGap : stationaryRadius Γ A v < d / 2) :
+    let s := stationaryRadius Γ A v
+    IsMinOn (fun a => radiusEnergy ρ Γ L A B v a +
+      (ρ * Γ ^ 2 * L * strength) * shiftFree (contactBarrier d p) s a) (Ioo 0 (d / 2)) s := by
+  obtain ⟨hs, hMin, _⟩ := stationaryRadius_global_minimum (B := B) hρ hL hΓ hA hv
+  have hd : 0 < d := by linarith
+  have hAnchor : stationaryRadius Γ A v ∈ Ioo 0 (d / 2) := ⟨hs, hGap⟩
+  exact shiftFree_add_preserves_minimum (hMin.on_subset fun _ ha => ha.1)
+    (contactBarrier_convexOn hd hp) hAnchor (hasDerivAt_contactBarrier hAnchor).differentiableAt
+    (by positivity)
 
 end
 end SST.FiniteCore

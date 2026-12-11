@@ -31,6 +31,7 @@ CACHE_MODULES = (
     "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
     "Mathlib.Analysis.Calculus.ParametricIntegral",
     "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
     "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
     "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
     "Mathlib.Analysis.Real.Pi.Bounds",
@@ -291,7 +292,9 @@ def check_axioms(registry, modules):
     return evidence
 
 
-def dependency_results(graph, contract, mapping, inventory):
+def dependency_results(graph, contract, mapping, inventory, *, check_electron_mass_flags=False,
+                       expected_canonical="TARGET_DEPENDENT", expected_independent="UNRESOLVED",
+                       label="G5"):
     for name, node in graph["nodes"].items():
         if "canon" in node:
             require(node["canon"] in mapping["sources"], f"Unknown Canon locator for dependency graph node {name}")
@@ -299,12 +302,13 @@ def dependency_results(graph, contract, mapping, inventory):
     columns = {record["id"]: record for record in inventory["constants"]}
     canonical = routes[contract["canonical_route"]]
     independent = routes[contract["candidate_route"]]
-    for name, constant in contract["lean_constants"].items():
-        has_target = any(name in path for path in canonical["target_paths"])
-        require(has_target == columns[constant]["electronMassAfterReduction"],
-                f"Lean provenance and graph target paths differ at {name}")
-    require(canonical["status"] == "TARGET_DEPENDENT" and independent["status"] == "UNRESOLVED",
-            "G5 route results differ from the v0.1.1 provenance baseline")
+    if check_electron_mass_flags:
+        for name, constant in contract["lean_constants"].items():
+            has_target = any(name in path for path in canonical["target_paths"])
+            require(has_target == columns[constant]["electronMassAfterReduction"],
+                    f"Lean provenance and graph target paths differ at {name}")
+    require(canonical["status"] == expected_canonical and independent["status"] == expected_independent,
+            f"{label} route results differ from the expected provenance baseline")
     return {"canonical": canonical, "independent": independent}
 
 
@@ -363,9 +367,29 @@ def certify(args, report):
 
     report["dependency_audit"] = run_check(report, "dependency_audit", lambda: dependency_results(
         read_json("Integration/ElectronMassDependencies.json"),
-        read_json("Integration/ElectronMassRouteContract.json"), mapping, inventory))
+        read_json("Integration/ElectronMassRouteContract.json"), mapping, inventory,
+        check_electron_mass_flags=True, label="G5-mass"))
+    report["fine_structure_dependency_audit"] = run_check(
+        report, "fine_structure_dependency_audit",
+        lambda: dependency_results(
+            read_json("Integration/FineStructureDependencies.json"),
+            read_json("Integration/FineStructureRouteContract.json"), mapping, inventory,
+            check_electron_mass_flags=False, label="G5-alpha"))
+    report["route_b_dependency_audit"] = run_check(
+        report, "route_b_dependency_audit",
+        lambda: dependency_results(
+            read_json("Integration/RouteBAlphaDependencies.json"),
+            read_json("Integration/RouteBAlphaRouteContract.json"), mapping, inventory,
+            check_electron_mass_flags=False, label="G5-routeB"))
+    ruban_cert = read_json("Integration/RubanT023GeometryCertificate.json")
+    require(ruban_cert.get("seed", {}).get("sha_match") is True,
+            "Ruban T023 geometry certificate SHA mismatch")
     print("G5 audit_execution=PASS canonical_mass_route=TARGET_DEPENDENT "
           "independent_mass_route=UNRESOLVED physical_closure=UNRESOLVED", flush=True)
+    print("G5-alpha audit_execution=PASS canonical_alpha_route=TARGET_DEPENDENT "
+          "independent_alpha_route=UNRESOLVED", flush=True)
+    print("G5-routeB audit_execution=PASS canonical_route_b_geometry=TARGET_DEPENDENT "
+          "independent_route_b_candidate=UNRESOLVED", flush=True)
     run_check(report, "boundary_examples", lambda: lake(
         "env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean"))
     run_check(report, "negative_regressions", lambda: subprocess.run(

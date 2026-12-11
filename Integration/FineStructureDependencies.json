@@ -1,0 +1,44 @@
+{
+  "target": "fine_structure_constant",
+  "routes": ["canonical_alpha_dependent_circulation", "independent_alpha_candidate"],
+  "nodes": {
+    "fine_structure_constant": {"kind": "external", "inputs": []},
+    "light_speed": {"kind": "external", "inputs": []},
+    "reduced_planck_constant": {"kind": "external", "inputs": []},
+    "measured_electron_mass": {"kind": "external", "inputs": []},
+    "canonical_swirl_speed": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "light_speed"],
+      "canon": "primitive_status",
+      "formula": "alpha * c / 2"
+    },
+    "canonical_horn_radius": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+      "canon": "horn_radius",
+      "formula": "alpha * hbar / (2 * m_e * c)"
+    },
+    "canonical_circulation": {
+      "kind": "derived",
+      "inputs": ["canonical_horn_radius", "canonical_swirl_speed"],
+      "canon": "circulation_quantum",
+      "formula": "2 * pi * r_c * v_star"
+    },
+    "canonical_alpha_dependent_circulation": {
+      "kind": "derived",
+      "inputs": ["canonical_circulation"],
+      "formula": "Gamma_0 via calibrated r_c and v_star"
+    },
+    "candidate_independent_geometry_length": {"kind": "unresolved", "inputs": []},
+    "candidate_independent_circulation": {"kind": "unresolved", "inputs": []},
+    "candidate_independent_spectral_normalizer": {"kind": "unresolved", "inputs": []},
+    "independent_alpha_candidate": {
+      "kind": "derived",
+      "inputs": [
+        "candidate_independent_geometry_length",
+        "candidate_independent_circulation",
+        "candidate_independent_spectral_normalizer"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "target": "fine_structure_constant",
+  "canonical_route": "canonical_alpha_calibrated_geometry",
+  "candidate_route": "route_b_alpha_candidate",
+  "historical_model_choices": {
+    "soft_index_count": 4,
+    "unit_ball_normalization": true,
+    "status": "HISTORICAL_NOT_INDEPENDENTLY_DERIVED"
+  },
+  "required_inputs": {
+    "canonical_swirl_speed": ["fine_structure_constant", "light_speed"],
+    "canonical_horn_radius": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+    "alpha_calibrated_geometry_length": ["canonical_horn_radius"],
+    "canonical_alpha_calibrated_geometry": ["alpha_calibrated_geometry_length", "canonical_swirl_speed"],
+    "N_soft_V_soft": ["N_soft", "V_soft"],
+    "N_RT": ["M_max", "L_cert"],
+    "route_b_alpha_candidate": [
+      "overall_factor_half",
+      "N_soft_V_soft",
+      "L_cert",
+      "DeltaF_pair",
+      "N_RT",
+      "boundary_geometry",
+      "regularization_and_subtraction"
+    ]
+  },
+  "lean_constants": {},
+  "notes": [
+    "NO_DECLARED_TARGET_PATH is not verified independent provenance.",
+    "Route-B candidate remains UNRESOLVED until alpha-free geometry and spectral inputs exist.",
+    "Companion inventory: Integration/RouteBSpectralDependencies.json (exploratory, non-executable)."
+  ]
+}

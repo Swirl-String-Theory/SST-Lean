@@ -1,0 +1,2 @@
+target,reference,L_cert,Mmax,DeltaF_pair_raw,leading_half_alpha_inv_cert,NsoftV,normalizer_used_source,alpha_inv_pred_blind_v13_source,source_run_dir,gate_source
+3_1,0_1,16.371637,19.0,-130.71260556764864,137.15470540383689,16.755160819145562,M_Lcert2,137.14187176947596,C:\workspace\projects\SST-Lean\Integration\P1_DiscreteTrefoilCampaign_v0.1.0-outputs\bem_smoke\runs\3_1,PASS_SUBLEADING_CORRECTION

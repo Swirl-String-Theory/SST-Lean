@@ -1,0 +1,103 @@
+{
+  "gate": "G8",
+  "status": "PASS",
+  "suite_version": "0.1.0",
+  "suite_sha256_lf": "6b6763d36d230fbbff4464f176f5bbdb892eb359d009a899c163f7a9b7b895f7",
+  "workbench": {
+    "tranche": "D0.1/D1.1",
+    "source_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+    "source_path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+    "sha256_lf": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+    "locators": [
+      "P03",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "C1"
+    ],
+    "scope": "Provenance reference for the horn-envelope reconstruction"
+  },
+  "host": "i",
+  "lean_base_commit": "4d190339045fe3d9f1a921e4b02175c7a95ee996",
+  "lean_source_sha256_lf": {
+    "SST/Vorticity/Circulation.lean": "e39ec2d8542d85246671b1fdb79a14e468216c50359584ef624fb32debdb9311",
+    "SST/ElectronClosure/HornMass.lean": "b2e2407713ed512daf787eb48fe474a2e1d9641f32e14d772621a1bac94d6d5b"
+  },
+  "lean_exact_bounds_exit_code": 0,
+  "cases": [
+    {
+      "id": "G8-WB-001",
+      "locator": "P06",
+      "inputs": {
+        "r_c": {
+          "value": "1.40897017E-15",
+          "unit": "m"
+        },
+        "v_star": {
+          "value": "1093845.63",
+          "unit": "m s^-1"
+        }
+      },
+      "unit": "m^2 s^-1",
+      "reference": "9.68361918E-9",
+      "observed_binary64": 9.683619203488876e-09,
+      "absolute_error": "2.348887603730692985419536978E-17",
+      "tolerance": "9.68361918E-15",
+      "numeric_pass": true
+    },
+    {
+      "id": "G8-WB-002",
+      "locator": "P08",
+      "inputs": {
+        "rho_ref": {
+          "value": "7.0E-7",
+          "unit": "kg m^-3"
+        },
+        "v_star": {
+          "value": "1093845.63",
+          "unit": "m s^-1"
+        },
+        "c": {
+          "value": "299792458",
+          "unit": "m s^-1"
+        }
+      },
+      "unit": "kg m^-3",
+      "reference": "4.65949E-12",
+      "observed_binary64": 4.65949350504008e-12,
+      "absolute_error": "3.505040080105722291834277461E-18",
+      "tolerance": "2.329745E-17",
+      "numeric_pass": true
+    },
+    {
+      "id": "G8-WB-003",
+      "locator": "P09",
+      "inputs": {
+        "m_e": {
+          "value": "9.1093837139E-31",
+          "unit": "kg"
+        },
+        "c": {
+          "value": "299792458",
+          "unit": "m s^-1"
+        },
+        "r_c": {
+          "value": "1.40897017E-15",
+          "unit": "m"
+        },
+        "v_star": {
+          "value": "1093845.63",
+          "unit": "m s^-1"
+        }
+      },
+      "unit": "kg m^-3",
+      "reference": "3.89344E+18",
+      "observed_binary64": 3.893436230245438e+18,
+      "absolute_error": "3769754562048",
+      "tolerance": "19467200000000.0",
+      "numeric_pass": true
+    }
+  ]
+}

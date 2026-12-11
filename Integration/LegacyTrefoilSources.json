@@ -9,7 +9,7 @@
     "legacy_calculation": {"file": "sst_calculation.py", "sha256_lf": "154c455cb34dc87f8ddd5ac99bfee6e62d8d58c6745ba5292fafc9f6064960fb", "locator": "E_K_phys, dE_K_da, stationarity search"},
     "legacy_stability": {"file": "sst_trefoil_stability.py", "sha256_lf": "8870c1263c4cb04b35bdfd7c5eb8c7d8d1ac0fd0b04a453a7c8b057134cae713", "locator": "E_K_phys at line 216 and dE_K_da at line 226"},
     "option_b": {"file": "sst_trefoil_optionB_sweep.py", "sha256_lf": "aeecf760a4c332a17c4701f2d6b4475571a8038e5a10b57d3c9f1a0829b644b5", "locator": "E_contact_phys, dE_da, stationary_radius, run_case"},
-    "v93": {"file": "sst_ideal_trefoil_robustness_sweep_v9_3.py", "sha256_lf": "3fd470bd0582236c9edd5e4f31204dab4df16c8677da7eb6496c07f7d655b7c4", "locator": "PREFERRED_FIT_METHOD line 188, coarse_min_self_distance line 623, select_best_row line 1352"},
+    "v93": {"file": "sst_ideal_trefoil_robustness_sweep_v9_3.py", "sha256_lf": "3fd470bd0582236c9edd5e4f31204dab4df16c8677da7eb6496c07f7d655b7c4", "locator": "PREFERRED_FIT_METHOD line 188, NumPy ordered-pair chord cutoff and energy lines 397–422, per-length log fit lines 770–781, coarse_min_self_distance line 623, contact_force_dimensionless lines 815–833, E_K_phys lines 860–886, select_best_row line 1352"},
     "hollow_horn": {"archive": "sstcore_chie_v8", "member": "sstcore_chiE_local_v8/sst_horn_torus_chiE.py", "sha256": "45253aab9424b7869c7a38b563d746d26995ab065dcb4e863aaf8728787dc74b", "locator": "xi_cavitation, chi_from_xi and mass_xi_components at lines 241–262"}
   },
   "archives": {
@@ -21,11 +21,13 @@
     "ffs_helicity": {"file": "sst_ffs_research_package_v4_helicity(1).zip", "sha256": "c19974bddbc214ebcef9e8a8b1f119c52b72349b481526a0f415356933a072e0", "entries": 151}
   },
   "modern_geometry": {
-    "status": "NOT_RUN",
+    "status": "P1_CPU_REFERENCE",
     "provider": "A075-v0.2.9 under the A075-v0.2.15.1 canonical frozen basis",
     "seed": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
     "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
     "framework_version": "1.1.2",
-    "trajectory_generator_version": "0.4.0"
+    "trajectory_generator_version": "0.4.0",
+    "p1_campaign": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json",
+    "scientific_status": "REFERENCE_NOT_PROMOTED"
   }
 }

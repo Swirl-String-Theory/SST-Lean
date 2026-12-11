@@ -14,7 +14,8 @@ AUTOMATED_CHECKS = {
     "G6": ("boundary_examples", "negative_regressions"),
 }
 CHECKS = sorted({name for names in AUTOMATED_CHECKS.values() for name in names}
-                | {"cache_bootstrap", "dependency_audit"})
+                | {"cache_bootstrap", "dependency_audit", "fine_structure_dependency_audit",
+                   "route_b_dependency_audit"})
 EXTERNAL_GATES = {
     "G7": "Independent review",
     "G8": "Workbench numerical parity",
@@ -45,10 +46,20 @@ def claims(report):
     gates = {gate: {"status": gate_status([checks[name] for name in names])}
              for gate, names in AUTOMATED_CHECKS.items()}
     routes = report.get("dependency_audit", {})
+    alpha = report.get("fine_structure_dependency_audit", {})
+    route_b = report.get("route_b_dependency_audit", {})
+    alpha_exec = checks.get("fine_structure_dependency_audit", "NOT_RUN")
+    route_b_exec = checks.get("route_b_dependency_audit", "NOT_RUN")
     gates["G5"] = {
         "audit_execution": checks["dependency_audit"],
         "canonical_mass_route": routes.get("canonical", {}).get("status", "NOT_RUN"),
         "independent_mass_route": routes.get("independent", {}).get("status", "NOT_RUN"),
+        "fine_structure_audit_execution": alpha_exec,
+        "canonical_alpha_route": alpha.get("canonical", {}).get("status", "NOT_RUN"),
+        "independent_alpha_route": alpha.get("independent", {}).get("status", "NOT_RUN"),
+        "route_b_audit_execution": route_b_exec,
+        "canonical_route_b_geometry": route_b.get("canonical", {}).get("status", "NOT_RUN"),
+        "independent_route_b_candidate": route_b.get("independent", {}).get("status", "NOT_RUN"),
         "physical_closure": "UNRESOLVED",
     }
     gates.update({gate: {"status": "NOT_RUN", "description": text}
@@ -78,9 +89,25 @@ def validate_report(report):
         if (audit.get("canonical", {}).get("status"), audit.get("independent", {}).get("status")) != (
             "TARGET_DEPENDENT", "UNRESOLVED"
         ):
-            raise ValueError("Invalid G5 route claim for the v0.1.1 baseline")
+            raise ValueError("Invalid G5 route claim for the mass baseline")
     elif "dependency_audit" in report:
         raise ValueError("Route results require a completed dependency audit")
+    if checks.get("fine_structure_dependency_audit") == "PASS":
+        alpha = report.get("fine_structure_dependency_audit", {})
+        if (alpha.get("canonical", {}).get("status"), alpha.get("independent", {}).get("status")) != (
+            "TARGET_DEPENDENT", "UNRESOLVED"
+        ):
+            raise ValueError("Invalid G5-alpha route claim for the fine-structure baseline")
+    elif "fine_structure_dependency_audit" in report:
+        raise ValueError("Route results require a completed fine-structure dependency audit")
+    if checks.get("route_b_dependency_audit") == "PASS":
+        route_b = report.get("route_b_dependency_audit", {})
+        if (route_b.get("canonical", {}).get("status"), route_b.get("independent", {}).get("status")) != (
+            "TARGET_DEPENDENT", "UNRESOLVED"
+        ):
+            raise ValueError("Invalid G5-routeB claim for the Route-B alpha baseline")
+    elif "route_b_dependency_audit" in report:
+        raise ValueError("Route results require a completed Route-B dependency audit")
     proof_status = gate_status([checks[name] for gate in ("G2", "G3", "G4")
                                 for name in AUTOMATED_CHECKS[gate]])
     for theorem in report["theorems"]:

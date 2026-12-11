@@ -77,10 +77,25 @@ def audit(graph, contract=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", nargs="?", type=Path, default=DEFAULT_GRAPH)
+    parser.add_argument(
+        "--contract",
+        type=Path,
+        default=None,
+        help="Route contract JSON (defaults to sibling *RouteContract.json of the graph)",
+    )
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_text(encoding="utf-8"))
-        contract = json.loads(DEFAULT_CONTRACT.read_text(encoding="utf-8"))
+        contract_path = args.contract
+        if contract_path is None:
+            name = args.graph.name
+            if name.endswith("Dependencies.json"):
+                contract_path = args.graph.with_name(
+                    name.replace("Dependencies.json", "RouteContract.json")
+                )
+            else:
+                contract_path = DEFAULT_CONTRACT
+        contract = json.loads(Path(contract_path).read_text(encoding="utf-8"))
         print(json.dumps(audit(graph, contract), indent=2))
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(2, f"Dependency audit failed: {error}\n")

@@ -1,0 +1,73 @@
+{
+  "target": "fine_structure_constant",
+  "routes": ["canonical_alpha_calibrated_geometry", "route_b_alpha_candidate"],
+  "notes": {
+    "soft_index_count": 4,
+    "soft_index_status": "HISTORICAL_MODEL_CHOICE_NOT_DERIVED",
+    "unit_ball_normalization": "HISTORICAL_MODEL_CHOICE_NOT_DERIVED",
+    "NO_DECLARED_TARGET_PATH_meaning": "Does not constitute verified independent provenance"
+  },
+  "nodes": {
+    "fine_structure_constant": {"kind": "external", "inputs": []},
+    "light_speed": {"kind": "external", "inputs": []},
+    "measured_electron_mass": {"kind": "external", "inputs": []},
+    "reduced_planck_constant": {"kind": "external", "inputs": []},
+    "canonical_swirl_speed": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "light_speed"],
+      "canon": "primitive_status",
+      "formula": "alpha * c / 2"
+    },
+    "canonical_horn_radius": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+      "canon": "horn_radius",
+      "formula": "alpha * hbar / (2 * m_e * c)"
+    },
+    "alpha_calibrated_geometry_length": {
+      "kind": "derived",
+      "inputs": ["canonical_horn_radius"],
+      "formula": "geometry selected or scaled using calibrated r_c"
+    },
+    "canonical_alpha_calibrated_geometry": {
+      "kind": "derived",
+      "inputs": ["alpha_calibrated_geometry_length", "canonical_swirl_speed"],
+      "formula": "TARGET_DEPENDENT geometry/speed selection"
+    },
+    "L_cert": {"kind": "unresolved", "inputs": [], "role": "diameter-normalized certified centreline length"},
+    "N_soft": {"kind": "unresolved", "inputs": [], "role": "soft-sector mode factor; historical soft_index_count=4"},
+    "V_soft": {"kind": "unresolved", "inputs": [], "role": "soft-sector volume; unit-ball normalization historical"},
+    "N_soft_V_soft": {
+      "kind": "derived",
+      "inputs": ["N_soft", "V_soft"],
+      "formula": "N_soft * V_soft; historical candidate 16*pi/3 not axiomatized"
+    },
+    "M_max": {"kind": "unresolved", "inputs": [], "role": "spectral soft index / mode cutoff"},
+    "DeltaF_pair": {"kind": "unresolved", "inputs": [], "role": "pair-subtracted finite spectral correction"},
+    "N_RT": {
+      "kind": "derived",
+      "inputs": ["M_max", "L_cert"],
+      "formula": "M_max * L_cert^2; formal interface only"
+    },
+    "overall_factor_half": {"kind": "unresolved", "inputs": [], "role": "overall factor 1/2 in historical alpha_inv budget"},
+    "boundary_geometry": {"kind": "unresolved", "inputs": [], "role": "boundary geometry / knot complement data"},
+    "regularization_and_subtraction": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "heat-kernel / principal-symbol regularization and subtraction choices"
+    },
+    "route_b_alpha_candidate": {
+      "kind": "derived",
+      "inputs": [
+        "overall_factor_half",
+        "N_soft_V_soft",
+        "L_cert",
+        "DeltaF_pair",
+        "N_RT",
+        "boundary_geometry",
+        "regularization_and_subtraction"
+      ],
+      "formula": "0.5 * (N_soft_V_soft * L_cert + DeltaF_pair / N_RT); HISTORICAL_CANDIDATE_NOT_PROMOTED"
+    }
+  }
+}

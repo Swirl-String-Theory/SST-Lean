@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "theorem_id": "SST_T036",
+  "scientific_status": "REFERENCE_NOT_PROMOTED",
+  "seed": {
+    "name": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "path_bundled": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "path_workbench": "C:/workspace/projects/SST-Lean/Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "expected_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "sha_match": true,
+    "n_points": 2048,
+    "framework_version": "1.1.2",
+    "trajectory_generator_version": "0.4.0"
+  },
+  "geometry_estimates": {
+    "method": "discrete_polyline_from_frozen_xyz",
+    "L": 12.901005611216423,
+    "mesh_h_mean": 0.006299319146101769,
+    "K_discrete_tangent": 1.098080220227893,
+    "local_window_h": 0.4507867375092768,
+    "Kh": 0.49500000000000005,
+    "Kh_le_half": true,
+    "far_separation_d": 0.30799999999999994,
+    "cutoff_kappa": 1.0,
+    "exclude_neighbor_indices": 72,
+    "continuum_remainder_envelope_delta": 2.3053915228786805,
+    "t034_uniform_shift_bound": 1.713276292086701,
+    "target_free_root": 0.15915494309189535,
+    "precision_radius_capable": false,
+    "notes": [
+      "K is a discrete tangent difference quotient, not a certified C1 Lipschitz constant of a smooth filament.",
+      "d is a discrete chord lower bound excluding near-index neighbors; Separated(h,d) for a smooth lift remains a Lean hypothesis.",
+      "DiscreteToSmoothFilamentGap is an explicit unresolved obligation in RubanGeometryCertificate.",
+      "Absolute T023 envelope delta\u22482.30539 yields T034 shift\u22481.713 \u226b y0\u22480.159; insufficient for precision radius closure."
+    ]
+  },
+  "t023_hypotheses_status": {
+    "periodic_arclength_filament": "OPEN_DISCRETIZATION_GAP",
+    "unit_tangent_lipschitz": "DISCRETE_ESTIMATE_ONLY",
+    "local_window_Kh_le_half": "PASS_ON_DISCRETE_ESTIMATE",
+    "far_separation": "DISCRETE_ESTIMATE_ONLY",
+    "cutoff_kappa": "FIXED_TO_1"
+  },
+  "related_artifacts": {
+    "p1_summary": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json",
+    "lean_module": "SST/FiniteCore/RubanGeometry.lean",
+    "remainder_research_spec": "Integration/T035_RemainderBoundResearchSpec.md"
+  }
+}

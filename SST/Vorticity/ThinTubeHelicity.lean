@@ -21,11 +21,11 @@ private theorem density_eq (u : Velocity) (q : Helicity.SpaceTime) :
   simp [Helicity.density, Helicity.dot, Helicity.components, vorticity, Helicity.fromCoordinates,
     mul_comm]
 
-private theorem total_eq_mixed (u : Velocity) (region : Set Helicity.Coordinates) (t : ℝ) :
+theorem total_eq_mixed (u : Velocity) (region : Set Helicity.Coordinates) (t : ℝ) :
     Helicity.total u region t = mixedHelicity u u region t := by
   simp only [Helicity.total, mixedHelicity, density_eq]
 
-private theorem vorticity_add {u v : Velocity} {q : Helicity.SpaceTime}
+theorem vorticity_add {u v : Velocity} {q : Helicity.SpaceTime}
     (hu : DifferentiableAt ℝ u q) (hv : DifferentiableAt ℝ v q) :
     vorticity (u + v) q = vorticity u q + vorticity v q := by
   have hPart (i j : Fin 3) : Helicity.spacePartial i (Helicity.components (u + v) j) q =
@@ -56,7 +56,7 @@ private theorem vorticity_add {u v : Velocity} {q : Helicity.SpaceTime}
   · exact hAdd 2 0 0 2
   · exact hAdd 0 1 1 0
 
-private theorem continuousAt_vorticity {v : Velocity} {q : Helicity.SpaceTime}
+theorem continuousAt_vorticity {v : Velocity} {q : Helicity.SpaceTime}
     (h : ContDiffAt ℝ 1 v q) : ContinuousAt (vorticity v) q := by
   refine Helicity.fromCoordinates.continuous.continuousAt.comp (continuousAt_pi.2 fun i => ?_)
   have hPart (i j : Fin 3) : ContinuousAt (Helicity.spacePartial i (Helicity.components v j)) q := by
@@ -69,7 +69,7 @@ private theorem continuousAt_vorticity {v : Velocity} {q : Helicity.SpaceTime}
   · exact (hPart 2 0).sub (hPart 0 2)
   · exact (hPart 0 1).sub (hPart 1 0)
 
-private theorem integrable_pairing {u v : Velocity} {region : Set Helicity.Coordinates} {t : ℝ}
+theorem integrable_pairing {u v : Velocity} {region : Set Helicity.Coordinates} {t : ℝ}
     (hRegion : IsCompact region)
     (hu : ∀ x ∈ region, ContDiffAt ℝ 1 u (t, Helicity.fromCoordinates x))
     (hv : ∀ x ∈ region, ContDiffAt ℝ 1 v (t, Helicity.fromCoordinates x)) :

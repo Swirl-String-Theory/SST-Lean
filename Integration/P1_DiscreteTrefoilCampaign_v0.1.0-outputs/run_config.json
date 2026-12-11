@@ -1,0 +1,19 @@
+{
+  "campaign": "P1_cpu_reference",
+  "version": "0.1.0",
+  "started_utc": "2026-12-11T22:34:26Z",
+  "finished_utc": "2026-12-11T22:34:41Z",
+  "host": "i",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "workbench": "C:/workspace/projects/SST-Workbench",
+  "n_a": 16,
+  "A_req": 0.07957747154594767,
+  "backends": {
+    "a_fit": "numpy",
+    "bem": "BEM_V5_SOFT_INDEX_HEAT_KERNEL (via B004-v18 smoke)"
+  },
+  "scientific_status": "REFERENCE_NOT_PROMOTED",
+  "N_RT_promoted": false,
+  "config_hash_sha256": "41b8169244b363efe28d12b2e75118f30d8da1c9d9b759905c4ee280eeed12d2"
+}

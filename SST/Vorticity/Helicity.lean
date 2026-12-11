@@ -119,12 +119,19 @@ private theorem cross_smooth {u v : VectorField} {q : SpaceTime} {n : ℕ∞ω}
     ContDiffAt ℝ n (cross u v i) q := by
   rcases fin3_cases i with rfl | rfl | rfl <;> exact ((hu _).mul (hv _)).sub ((hu _).mul (hv _))
 
-private theorem spatial_decomposition (v : EulerSpace3) :
-    (1, v) = timeDirection + v 0 • spaceDirection 0 +
-      v 1 • spaceDirection 1 + v 2 • spaceDirection 2 := by
+theorem spaceDirection_decomposition (v : EulerSpace3) :
+    ((0, v) : SpaceTime) =
+      v 0 • spaceDirection 0 + v 1 • spaceDirection 1 + v 2 • spaceDirection 2 := by
   have hv := (EuclideanSpace.basisFun (Fin 3) ℝ).sum_repr v
   rw [Fin.sum_univ_three] at hv
   exact Prod.ext (by simp) (by simpa [spaceDirection] using hv.symm)
+
+private theorem spatial_decomposition (v : EulerSpace3) :
+    (1, v) = timeDirection + v 0 • spaceDirection 0 +
+      v 1 • spaceDirection 1 + v 2 • spaceDirection 2 := by
+  calc
+    _ = timeDirection + (0, v) := by simp
+    _ = _ := by rw [spaceDirection_decomposition]; abel
 
 private theorem momentum_components {u : SpaceTime → EulerSpace3} {p : ScalarField}
     {times : Set ℝ} {domain : Set EulerSpace3} (hTimes : IsOpen times)
@@ -155,7 +162,7 @@ private theorem dot_partial {u v : VectorField} {q : SpaceTime} (d : SpaceTime)
   simp (disch := field_diff) only [dot, partial_add, partial_mul, Pi.add_apply, Pi.mul_apply]
   ring
 
-private theorem div_mul {v : VectorField} {f : ScalarField} {q : SpaceTime}
+theorem div_mul {v : VectorField} {f : ScalarField} {q : SpaceTime}
     (hf : DifferentiableAt ℝ f q) (hv : ∀ i, DifferentiableAt ℝ (v i) q) :
     div (fun i => f * v i) q = dot (grad f) v q + f q * div v q := by
   simp (disch := field_diff) only [div, dot, grad, partial_mul, Pi.add_apply, Pi.mul_apply]
@@ -339,7 +346,7 @@ private theorem directional_continuous {f : ScalarField} {q : SpaceTime}
     (hf : ContDiffAt ℝ 1 f q) (d : SpaceTime) : ContinuousAt (directional d f) q :=
   ((hf.fderiv_right (m := 0) (by norm_num)).continuousAt.clm_apply continuousAt_const)
 
-private theorem integral_time_derivative {f : ScalarField} {times : Set ℝ}
+theorem integral_time_derivative {f : ScalarField} {times : Set ℝ}
     {domain : Set EulerSpace3} {region : Set Coordinates} {t : ℝ}
     (hTimes : IsOpen times) (hDomain : IsOpen domain) (ht : t ∈ times)
     (hRegion : IsCompact region)
@@ -447,9 +454,10 @@ private theorem spatialSlice_hasFDerivAt (t : ℝ) (x : Coordinates) :
     HasFDerivAt (spatialSlice t) spatialLinear x :=
   (hasFDerivAt_const t x).prodMk fromCoordinates.hasFDerivAt
 
-private theorem integral_div_eq_boxBoundaryFlux {F : VectorField} {a b : Coordinates} {t : ℝ}
-    (hab : a ≤ b) (hF : ∀ x ∈ Icc a b, ∀ i, ContDiffAt ℝ 1 (F i) (spatialSlice t x)) :
-    (∫ x in Icc a b, div F (spatialSlice t x)) = boxBoundaryFlux F a b t := by
+theorem integral_div_eq_boxBoundaryFlux {F : VectorField} {a b : Coordinates} {t : ℝ}
+    (hab : a ≤ b) (hF : ∀ x ∈ Icc a b, ∀ i, ContDiffAt ℝ 1 (F i) (t, fromCoordinates x)) :
+    (∫ x in Icc a b, div F (t, fromCoordinates x)) = boxBoundaryFlux F a b t := by
+  change ∀ x ∈ Icc a b, ∀ i, ContDiffAt ℝ 1 (F i) (spatialSlice t x) at hF
   let D (i : Fin 3) (x : Coordinates) := fderiv ℝ (F i) (spatialSlice t x) ∘L spatialLinear
   have hDiag (x : Coordinates) (i : Fin 3) :
       D i x (Pi.single i 1) = spacePartial i (F i) (spatialSlice t x) := by
@@ -560,6 +568,22 @@ private theorem flux_periodic {u : SpaceTime → EulerSpace3} {p : ScalarField} 
   simp only [flux, density, dot, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, Pi.div_apply,
     Pi.ofNat_apply, huComp, hVort, hp]
 
+/-- Translation by a cell period takes the lower face to the upper face. -/
+theorem boxFace_translate (a b : Coordinates) (t : ℝ) (i : Fin 3) (y : Fin 2 → ℝ) :
+    ((t, fromCoordinates (i.insertNth (a i) y)) : SpaceTime) +
+      (0, fromCoordinates (Pi.single i (b i - a i))) =
+        (t, fromCoordinates (i.insertNth (b i) y)) := by
+  have hFaces : (i.insertNth (a i) y : Coordinates) + Pi.single i (b i - a i) =
+      i.insertNth (b i) y := by
+    funext j
+    rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
+    · simp [Fin.insertNth_apply_same]
+    · simp [Fin.insertNth_apply_succAbove, Fin.succAbove_ne]
+  apply Prod.ext (add_zero t)
+  change fromCoordinates (i.insertNth (a i) y) + fromCoordinates (Pi.single i (b i - a i)) =
+    fromCoordinates (i.insertNth (b i) y)
+  rw [← map_add, hFaces]
+
 /-- In a periodic cell the two face integrals in each coordinate direction cancel. -/
 theorem boxBoundaryFlux_eq_zero_of_periodic {u : SpaceTime → EulerSpace3} {p : ScalarField}
     {a b : Coordinates} {t : ℝ}
@@ -570,20 +594,7 @@ theorem boxBoundaryFlux_eq_zero_of_periodic {u : SpaceTime → EulerSpace3} {p :
     boxBoundaryFlux (flux u p) a b t = 0 := by
   apply boxBoundaryFlux_eq_zero_of_matching_faces
   intro i y _
-  have hFaces : (i.insertNth (a i) y : Coordinates) + Pi.single i (b i - a i) =
-      i.insertNth (b i) y := by
-    funext j
-    rcases Fin.eq_self_or_eq_succAbove i j with rfl | ⟨k, rfl⟩
-    · simp [Fin.insertNth_apply_same]
-    · simp [Fin.insertNth_apply_succAbove, Fin.succAbove_ne]
-  have heq : (t, fromCoordinates (i.insertNth (a i) y)) +
-      (0, fromCoordinates (Pi.single i (b i - a i))) =
-        (t, fromCoordinates (i.insertNth (b i) y)) := by
-    apply Prod.ext (add_zero t)
-    change fromCoordinates (i.insertNth (a i) y) + fromCoordinates (Pi.single i (b i - a i)) =
-      fromCoordinates (i.insertNth (b i) y)
-    rw [← map_add, hFaces]
-  rw [← heq]
+  rw [← boxFace_translate a b t i y]
   exact flux_periodic (hVelocity i) (hPressure i) i _
 
 end

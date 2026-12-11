@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "library_version": "0.2.1",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "evidence_bundle_dir": ".lake/certification/v0.2.1-evidence",
+  "files": [
+    {
+      "path": ".lake/certification/t034-t037-v0.2.1.json",
+      "sha256": "a3b755cac0a58cd288b84b1f082c84d83ab0a2f8c75caadb64113d25130e5073",
+      "bytes": 138375
+    },
+    {
+      "path": "THEOREM_REGISTRY.json",
+      "sha256": "bbbae80012b9fcaf5dab3871c93757a756dbd319bb26881db92bca6cf0bf508e",
+      "bytes": 69054
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "0689056b642ddb36846e434388b6a622ca3fb28ef7967290f8e43b55508840f7",
+      "bytes": 295
+    },
+    {
+      "path": ".github/workflows/certification.yml",
+      "sha256": "45d29b97cfb29aed413fad7bc38ea38adef5db254e194473e478c94c77bc7d6c",
+      "bytes": 1454
+    },
+    {
+      "path": "Integration/RubanT023GeometryCertificate.json",
+      "sha256": "8b5f62a4646ba7d10c7314c6224b8425ccbae774f325d49b045481f3cd05b4a8",
+      "bytes": 2369
+    },
+    {
+      "path": "Integration/RouteBAlphaDependencies.json",
+      "sha256": "783b0f9ddf5db8cd6be979ab7a1cf46f7359a4e1c5b71fdd29de28eb1b75ea26",
+      "bytes": 3186
+    },
+    {
+      "path": "Integration/RouteBAlphaRouteContract.json",
+      "sha256": "aea6883df5dbf18bf9bb1871cb34b5e06ea5a62aba1e13f580f362e1dd2d05a6",
+      "bytes": 1323
+    },
+    {
+      "path": "Integration/FineStructureDependencies.json",
+      "sha256": "4488a6176eb5b654c6a11596155907cc4a72eb3a0a1d8c954c10d3f2b3b485c8",
+      "bytes": 1724
+    },
+    {
+      "path": "Integration/GeometryComparisonCampaign_v0.2.1-plan.json",
+      "sha256": "e27f2014f43cb1925d1f18003fea3b559c036f0341b3b0a465388c45807074e4",
+      "bytes": 1408
+    },
+    {
+      "path": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+      "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+      "bytes": 150918
+    },
+    {
+      "path": "Integration/T035_RemainderBoundResearchSpec.md",
+      "sha256": "6df47357252444b43b5de8da63ecdd575cd115efa928008f18e1f1aab0812adc",
+      "bytes": 1698
+    },
+    {
+      "path": "Integration/PhaseB_T038_T039_ProofSpec.md",
+      "sha256": "ec0eee3d2f6c46a758585d8aa73fcad4d09d9778ea3cf6de2e24b5e90bef85a8",
+      "bytes": 3685
+    }
+  ],
+  "gates_not_run": [
+    "G7",
+    "G8",
+    "G9"
+  ],
+  "p1_v18_gate_preserved": "FAIL_NOT_ENOUGH_KNOTS"
+}

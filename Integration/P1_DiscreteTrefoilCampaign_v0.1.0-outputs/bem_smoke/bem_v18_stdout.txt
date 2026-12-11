@@ -1,0 +1,12 @@
+==============================================================================
+Route B BEMv18 multi-knot exponent test complete
+==============================================================================
+outdir: C:\workspace\projects\SST-Lean\Integration\P1_DiscreteTrefoilCampaign_v0.1.0-outputs\bem_smoke
+targets requested: 1
+valid budgets: 1
+certificate: FAIL_NOT_ENOUGH_KNOTS
+selected formula: 
+wrote: bemv18_target_catalog.csv, bemv18_run_manifest.csv,
+       bemv18_raw_multiknot_budget.csv, bemv18_length_exponent_scan.csv,
+       bemv18_exponent_certificate.csv, bemv18_multiknot_appendix.tex,
+       bemv18_multiknot_report.md

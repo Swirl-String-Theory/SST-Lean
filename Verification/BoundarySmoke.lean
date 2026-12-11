@@ -26,6 +26,7 @@ example : massFromHorn 3 1 2 0 = massFromHorn 6 2 2 0 ∧
   norm_num [massFromHorn]
 
 open SST.FiniteCore
+open Set
 
 example : stationaryRadius (-2) Real.pi 1 = 2 := by
   norm_num [stationaryRadius, div_self Real.pi_ne_zero]
@@ -43,6 +44,79 @@ example : 0 ≤ shiftFree (contactBarrier 1 2) (1 / 4) (1 / 3) :=
 
 example : (0 : ℝ) + Real.pi ^ 2 ≠ 2 * Real.pi :=
   (hollowCore_cavitation_excludes_two_pi le_rfl rfl).2.2
+
+-- T024 sensitivity: with zero remainder the continuum shift bound collapses to the target-free root.
+example {y : ℝ} (hy : 0 < y)
+    (hStat : deriv (fun z => FiniteCore.normalizedEnergy FiniteCore.optionB_logCoefficient 0 1 z +
+      (fun _ => (0 : ℝ)) z) y = 0) :
+    |y - 1 / (2 * Real.pi)| ≤ 0 / Real.pi :=
+  FiniteCore.targetFree_continuum_shift (ε := 0) (G := fun _ => 0) (G' := fun _ => 0)
+    (fun z _ => hasDerivAt_const z 0) (fun z _ => by simp) hy hStat
+
+-- T034: zero uniform remainder forces any global minimizer onto the target-free root.
+example {y : ℝ} (hy : 0 < y)
+    (hMin : IsMinOn (FiniteCore.normalizedEnergy FiniteCore.optionB_logCoefficient 0 1)
+      (Ioi 0) y) :
+    y = 1 / (2 * Real.pi) := by
+  have h := FiniteCore.global_minimizer_shift_zero_remainder
+    FiniteCore.optionB_logCoefficient_pos hy hMin
+  rwa [FiniteCore.targetFree_dimensionless_stationary] at h
+
+-- T034 a↔y: dimensionless pullback recovers the physical trial radius.
+example : FiniteCore.dimensionlessRadius 2 4 (3 * |(2 : ℝ)| / 4) = (3 : ℝ) :=
+  FiniteCore.physicalRadius_of_dimensionless (by norm_num : (2 : ℝ) ≠ 0) (by norm_num)
+
+-- T036: intrinsic L_cert is scale-invariant.
+example : FiniteCore.diameterNormalizedCertifiedLength (6 : ℝ) 2 =
+    FiniteCore.diameterNormalizedCertifiedLength (3 * 6) (3 * 2) :=
+  (FiniteCore.intrinsicNormalizedLength_scale_invariant 6 2 3 (by norm_num) (by norm_num)).symm
+
+-- T036 Gilbert unit-diameter convention recovers L_cert.
+example : FiniteCore.diameterNormalizedCertifiedLength (16.371637 : ℝ) (1 / 2) = 16.371637 :=
+  (FiniteCore.gilbert_diameter_convention_unit_D 16.371637).2
+
+-- T025 linked to T006/T007: full positive cavitation exceeds the calibrated horn mass.
+example : (1 : ℝ) < massEquivalentDensity
+    ((0 + Real.pi ^ 2) * hornDensity 1 2 1 3 * 2 ^ 2 * 1 ^ 3) 3 :=
+  hollowCore_mass_gt_calibrated_mass le_rfl rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+-- T026: linear potential φ(t, x) = x₀ generates unit uniform harmonic flow on the unit box,
+-- and a nonzero-period vortex loop admits no global scalar potential.
+example : FiniteCore.spatialCirculation (fun _ => EuclideanSpace.single 0 1) 0
+    (fun s => s • EuclideanSpace.single 0 1) 0 1 = 1 := by
+  let φ : Helicity.ScalarField := fun q => q.2 0
+  have hφ : ∀ s ∈ Set.uIcc (0 : ℝ) 1,
+      DifferentiableAt ℝ φ (0, s • EuclideanSpace.single 0 1) := fun s _ =>
+    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) ∘L
+      ContinuousLinearMap.snd ℝ ℝ EulerSpace3).differentiableAt
+  have hGrad : ∀ s ∈ Set.uIcc (0 : ℝ) 1, ∀ i,
+      Helicity.components (fun _ => EuclideanSpace.single 0 1) i
+        (0, s • EuclideanSpace.single 0 1) =
+      Helicity.grad φ i (0, s • EuclideanSpace.single 0 1) := by
+    intro s _ i
+    have hf : fderiv ℝ φ (0, s • EuclideanSpace.single 0 1) =
+        EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) ∘L ContinuousLinearMap.snd ℝ ℝ EulerSpace3 :=
+      ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) ∘L
+        ContinuousLinearMap.snd ℝ ℝ EulerSpace3).hasFDerivAt).fderiv
+    change (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) i =
+      fderiv ℝ φ (0, s • EuclideanSpace.single 0 1) (Helicity.spaceDirection i)
+    rw [hf]
+    fin_cases i <;> simp [Helicity.spaceDirection, EuclideanSpace.basisFun_apply]
+  have hγ : ∀ s ∈ Set.uIcc (0 : ℝ) 1,
+      DifferentiableAt ℝ (fun r : ℝ => r • EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) s :=
+    fun s _ => ((hasDerivAt_id' s).smul_const _).differentiableAt
+  have hInt : IntervalIntegrable (fun s =>
+      inner ℝ (EuclideanSpace.single (0 : Fin 3) (1 : ℝ))
+        (deriv (fun r : ℝ => r • EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) s))
+      MeasureTheory.volume 0 1 := by
+    have hD : ∀ s, deriv (fun r : ℝ => r • EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) s =
+        EuclideanSpace.single (0 : Fin 3) (1 : ℝ) := fun s => by
+      simpa only [one_smul] using ((hasDerivAt_id' s).smul_const
+        (EuclideanSpace.single (0 : Fin 3) (1 : ℝ))).deriv
+    simp only [hD]
+    exact intervalIntegrable_const
+  rw [FiniteCore.spatialCirculation_exact_eq_sub (φ := φ) hγ hφ hGrad hInt]
+  simp [φ]
 
 private noncomputable def gaussSmokeAxis (x : SST.ThinTube.Space) : SST.ThinTube.Core where
   position := fun _ => x
@@ -122,3 +196,206 @@ example : gaussLinking (translatedCircle 0 1) (translatedCircle 1 1) =
     PiLp.single_apply, h20, h21] at hz
 
 end MovingLinkSmoke
+
+open scoped Interval
+
+-- T014 local profile at a 3–4–5 choice of width, cutoff and denominator.
+example : (∫ x in (-4 : ℝ)..4, SST.ThinTube.ribbonLocalProfile 3 x) = 8 / 5 := by
+  rw [SST.ThinTube.integral_ribbonLocalProfile (by norm_num : (0 : ℝ) < 3)]
+  have h : Real.sqrt ((4 : ℝ) ^ 2 + 3 ^ 2) = 5 := by
+    rw [show (4 : ℝ) ^ 2 + 3 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  rw [h]
+  norm_num
+
+section SingleTubeSmoke
+
+open SST.ThinTube
+
+-- A negative reference link gives the single self term 3² · (−2).
+example {u : Velocity} {region : Set Helicity.Coordinates} {t ε width : ℝ} {T : Tube}
+    {P : Profile} {R : Ribbon} (h : SelfRealization u region t T P 3 ε)
+    (hP : ∀ a : Space, P.measure {a} = 0) (hR : CoherentRibbon T P R ε width)
+    (hLink : R.selfLinking width = -2) : Helicity.total u region t = -18 := by
+  rw [total_eq_ribbonSelfHelicity h hP hR, hLink]
+  norm_num
+
+end SingleTubeSmoke
+
+section FiniteLinkSmoke
+
+open SST.ThinTube
+open scoped BigOperators
+
+-- Three distinct pairs contribute −12, 40 and −90 with signed links −1, 2 and −3.
+example :
+    (∑ ij ∈ tubePairs ({0, 1, 2} : Finset ℕ),
+      linkageTerm (if ij.1 = 0 then 2 else 3) (if ij.2 = 1 then 3 else 5)
+        (if ij.1 = 0 ∧ ij.2 = 1 then -1 else if ij.1 = 0 then 2 else -3)) = -62 := by
+  have hPairs : tubePairs ({0, 1, 2} : Finset ℕ) = {(0, 1), (0, 2), (1, 2)} := by decide
+  rw [hPairs]
+  norm_num [Finset.sum_insert, linkageTerm]
+
+end FiniteLinkSmoke
+
+section EulerEnergySmoke
+
+open Set MeasureTheory
+open scoped InnerProductSpace
+
+private noncomputable def accelerationAxis : EulerSpace3 := EuclideanSpace.basisFun (Fin 3) ℝ 0
+
+private noncomputable def acceleratedVelocity (q : Helicity.SpaceTime) : EulerSpace3 :=
+  q.1 • accelerationAxis
+
+private noncomputable def linearPressure (q : Helicity.SpaceTime) : ℝ := -(q.2 0)
+
+private theorem acceleratedVelocity_fderiv (q : Helicity.SpaceTime) :
+    fderiv ℝ acceleratedVelocity q =
+      (ContinuousLinearMap.fst ℝ ℝ EulerSpace3).smulRight accelerationAxis :=
+  ((ContinuousLinearMap.fst ℝ ℝ EulerSpace3).hasFDerivAt.smul_const accelerationAxis).fderiv
+
+private theorem linearPressure_fderiv (q : Helicity.SpaceTime) :
+    fderiv ℝ linearPressure q =
+      -(EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) ∘L ContinuousLinearMap.snd ℝ ℝ EulerSpace3) :=
+  (((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3) ∘L
+    ContinuousLinearMap.snd ℝ ℝ EulerSpace3).hasFDerivAt).neg (x := q)).fderiv
+
+private theorem acceleratedEuler :
+    IncompressibleEulerOn acceleratedVelocity linearPressure univ univ where
+  domain_open := isOpen_univ
+  velocity_smooth := (contDiff_fst.smul contDiff_const).contDiffOn
+  pressure_smooth := ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).contDiff.comp
+    contDiff_snd).neg.contDiffOn
+  divergence_free := by
+    intro t _ x _
+    change LinearMap.trace ℝ EulerSpace3
+      (fderiv ℝ (fun _ : EulerSpace3 => t • accelerationAxis) x).toLinearMap = 0
+    simp
+  momentum := by
+    intro t _ x _ w
+    rw [acceleratedVelocity_fderiv, linearPressure_fderiv]
+    simp [accelerationAxis]
+    rw [real_inner_comm, ← EuclideanSpace.basisFun_apply, EuclideanSpace.inner_basisFun_real]
+
+-- A pressure gradient accelerates the entire unit box. The positive energy
+-- derivative equals minus the negative outward pressure-work flux.
+example : Helicity.boxBoundaryFlux (EulerEnergy.flux acceleratedVelocity linearPressure)
+    (0 : Helicity.Coordinates) 1 2 = -2 := by
+  let box : Set Helicity.Coordinates := Icc 0 1
+  have hVol : (volume.restrict box).real univ = 1 := by
+    rw [measureReal_def, Measure.restrict_apply_univ]
+    simp [box, Real.volume_Icc_pi]
+  have hEnergy : EulerEnergy.total acceleratedVelocity box = fun t => t ^ 2 / 2 := by
+    funext t
+    have hDensity (x : Helicity.Coordinates) :
+        EulerEnergy.density acceleratedVelocity (t, Helicity.fromCoordinates x) = t ^ 2 / 2 := by
+      have hNorm : ‖accelerationAxis‖ = 1 := (EuclideanSpace.basisFun (Fin 3) ℝ).norm_eq_one 0
+      simp [EulerEnergy.density, acceleratedVelocity, norm_smul, hNorm, Real.norm_eq_abs, sq_abs]
+    simp only [EulerEnergy.total, hDensity, integral_const, hVol, one_smul]
+  have hExact : HasDerivAt (EulerEnergy.total acceleratedVelocity box) 2 2 := by
+    rw [hEnergy]
+    simpa using ((hasDerivAt_id' (2 : ℝ)).pow 2).div_const 2
+  have hBudget := EulerEnergy.hasDerivAt_total_box (a := 0) (b := 1) (t := 2)
+    isOpen_univ acceleratedEuler (by intro i; exact zero_le_one) (fun _ _ => mem_univ _) (mem_univ _)
+  linarith [hExact.unique hBudget]
+
+end EulerEnergySmoke
+
+-- A negative helical mode attains the energy bound through the magnitude of H.
+example :
+    |Helicity.total (EulerEnergy.helicalVelocity 0 1 (-2)) EulerEnergy.unitCell 0| /
+        (2 * 2) = EulerEnergy.total (EulerEnergy.helicalVelocity 0 1 (-2)) EulerEnergy.unitCell 0 := by
+  rw [EulerEnergy.helicalVelocity_helicity, EulerEnergy.helicalVelocity_energy]
+  norm_num
+
+-- A negative circulation contributes the square of its strength to the annular energy.
+example :
+    FiniteCore.shellKineticEnergy 1 2 (fun r => ((-1 : ℝ) / (2 * Real.pi * r)) ^ 2) 1 2 =
+      Real.log 2 / (2 * Real.pi) := by
+  have hΓ (r : ℝ) (hr : r ∈ Set.Icc (1 : ℝ) 2) :
+      2 * Real.pi * r * (-1 / (2 * Real.pi * r)) = -1 := by
+    have hrpos : 0 < r := lt_of_lt_of_le zero_lt_one hr.1
+    field_simp
+  rw [FiniteCore.shellKineticEnergy_annulus (by norm_num) (by norm_num) hΓ]
+  norm_num
+  field_simp [Real.pi_ne_zero]
+  norm_num
+
+-- The archived contact rule rejects equality at the clearance.
+example : FiniteCore.legacyTrefoilEnergy 1 1 3 1 0 1 1 2 2 1 = ⊤ := by
+  rw [FiniteCore.legacyTrefoilEnergy_eq_top_iff]
+  norm_num
+
+-- A stationary radius of 2 is clipped to the included endpoint at 1.
+example : IsMinOn (FiniteCore.radiusEnergy 1 (-2) 4 Real.pi 7 1) (Set.Ioc 0 1) 1 := by
+  have ⟨_, hMin, _⟩ := FiniteCore.radiusEnergy_existsUnique_min_Ioc
+    (ρ := 1) (Γ := -2) (L := 4) (B := 7) (v := 1) (R := 1)
+    (by norm_num) (by norm_num) (by norm_num) Real.pi_pos (by norm_num) (by norm_num)
+  norm_num [FiniteCore.stationaryRadius, div_self Real.pi_ne_zero] at hMin
+  exact hMin
+
+-- The open cutoff still excludes the minimizer when it equals the stationary radius.
+example : ¬ ∃ a ∈ Set.Ioo 0 2,
+    IsMinOn (FiniteCore.radiusEnergy 1 (-2) 4 Real.pi 7 1) (Set.Ioo 0 2) a := by
+  rw [FiniteCore.radiusEnergy_min_Ioo_iff (by norm_num) (by norm_num) (by norm_num)
+    Real.pi_pos (by norm_num)]
+  norm_num [FiniteCore.stationaryRadius, div_self Real.pi_ne_zero]
+
+-- At p = 1 the remaining curvature term is still strictly positive.
+example : deriv (deriv (FiniteCore.contactBarrier 2 1)) (1 / 2) = 16 := by
+  have h : (1 / 2 : ℝ) ∈ Set.Ioo 0 (2 / 2) := by norm_num [Set.mem_Ioo]
+  rw [(FiniteCore.hasDerivAt_deriv_contactBarrier (p := 1) h).deriv]
+  norm_num [FiniteCore.contactRatio]
+
+-- The v9.3 postcheck subtracts the full tangent at the reference radius.
+example : FiniteCore.shiftFree (FiniteCore.contactBarrier 4 2) 1 (1 / 2) = 10 / 9 := by
+  rw [FiniteCore.v93_shiftFree_contact_eq (by norm_num)]
+  norm_num [FiniteCore.contactBarrier, FiniteCore.contactRatio, Real.rpow_natCast]
+
+-- v9.3 excludes pairs whose Euclidean chord equals the cutoff, in either orientation.
+example {L : ℝ} {K : NNReal} (G : FiniteCore.BSFilament L K) (s e u : ℝ) :
+    G.kernel (G.chord s e u) e s u = 0 := by simp [FiniteCore.BSFilament.kernel]
+
+-- T024: target-free Option B stationary radius at Γ = -2, v = 1 gives a_* = 1/π and y_* = 1/(2π).
+example :
+    FiniteCore.stationaryRadius (-2) FiniteCore.optionB_logCoefficient 1 = 1 / Real.pi ∧
+      FiniteCore.dimensionlessRadius (-2) 1
+        (FiniteCore.stationaryRadius (-2) FiniteCore.optionB_logCoefficient 1) =
+        1 / (2 * Real.pi) := by
+  refine ⟨?_, FiniteCore.dimensionlessRadius_targetFree (by norm_num) (by norm_num)⟩
+  rw [FiniteCore.targetFree_stationaryRadius]
+  norm_num
+  ring
+
+-- T027: Route-B certified normalizer scales as lam²; horn-effective differs at χ_h = 2.
+example :
+    FiniteCore.routeB_normalizer 3 (2 * 5) = 2 ^ 2 * FiniteCore.routeB_normalizer 3 5 ∧
+      FiniteCore.routeB_hornEffective 3 5 2 ≠ FiniteCore.routeB_normalizer 3 5 :=
+  ⟨FiniteCore.routeB_normalizer_scale 3 5 2,
+    FiniteCore.routeB_hornEffective_ne_certified (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+-- T028: DtN form recovers twice the kinetic energy from the Green flux identity.
+example : (4 : ℝ) = 2 * 2 :=
+  FiniteCore.DtN_form_eq_twice_energy (show (2 : ℝ) = (1 / 2) * 4 by norm_num)
+
+-- T029: Madelung patch shift by 2π leaves the wave invariant.
+example : FiniteCore.madelungWave 3 (Real.pi / 4) =
+    FiniteCore.madelungWave 3 (Real.pi / 4 + 2 * Real.pi * (1 : ℤ)) :=
+  (FiniteCore.phase_patch_compatible 3 (Real.pi / 4) 1).symm
+
+-- T030/T031: healing length input and positive healing length.
+example :
+    FiniteCore.healingLengthSq 2 8 = (1 / 4 : ℝ) ∧
+      0 < FiniteCore.healingLengthSq 2 8 := by
+  constructor
+  · norm_num [FiniteCore.healingLengthSq]
+  · exact FiniteCore.healingLengthSq_pos (by norm_num) (by norm_num)
+
+-- T032: matched energy without interface term is a plain sum.
+example : FiniteCore.matchedEnergy 3 5 0 = (8 : ℝ) := by
+  rw [FiniteCore.matched_energy_no_double_count]; norm_num
+
+-- T033: independent mass interval from ordered energies is ordered.
+example :
+    (massInterval_of_energy 2 8 2).1 ≤ (massInterval_of_energy 2 8 2).2 :=
+  mass_interval_nonempty_of_bounds (by norm_num : (2 : ℝ) ≤ 8)

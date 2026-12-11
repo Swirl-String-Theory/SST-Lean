@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "fine_structure_constant",
+  "canonical_route": "canonical_alpha_dependent_circulation",
+  "candidate_route": "independent_alpha_candidate",
+  "required_inputs": {
+    "canonical_swirl_speed": ["fine_structure_constant", "light_speed"],
+    "canonical_horn_radius": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+    "canonical_circulation": ["canonical_horn_radius", "canonical_swirl_speed"],
+    "canonical_alpha_dependent_circulation": ["canonical_circulation"],
+    "independent_alpha_candidate": [
+      "candidate_independent_geometry_length",
+      "candidate_independent_circulation",
+      "candidate_independent_spectral_normalizer"
+    ]
+  },
+  "lean_constants": {
+    "canonical_swirl_speed": "swirlSpeed",
+    "canonical_horn_radius": "hornRadius"
+  }
+}

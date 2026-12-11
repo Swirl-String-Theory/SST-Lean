@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "purpose": "P0 inventory for the T033 independent mass-scale route. Catalog candidate sources for circulation Gamma, swirl speed v and kinetic energy E (or equivalent energy bounds) without using measured electron mass as an input.",
+  "related": {
+    "lean_module": "SST/ElectronClosure/IndependentMassScale.lean",
+    "calibrated_contrast": "Integration/ElectronMassDependencies.json",
+    "calibrated_contrast_sha256_lf": "b30b86e2806373053c9cdc12d0d566677a3e7f872653f832accaf1f960edd11a",
+    "source_manifest": "Integration/LegacyTrefoilSources.json",
+    "source_manifest_sha256_lf": "939fff71f88af1574ef41a7a38321ace0634af8a070b0165b5d170e0e1faa722",
+    "inventory_path": "Integration/IndependentMassProvenance.json",
+    "inventory_sha256_lf": "4e07a150925309524e1a4e375b75fdc1f77df756c8d9458a03f85c4984bf1f57",
+    "theorem_ids": [
+      "SST_T006",
+      "SST_T024",
+      "SST_T033"
+    ],
+    "priority": "P0",
+    "inventory_filled_at": "2026-12-11"
+  },
+  "status_vocabulary": {
+    "independent": "Value and provenance do not depend on measured electron mass or on a target-tuned fit to that mass",
+    "calibrated": "Value inherits measured electron mass or another declared target-dependent path",
+    "missing": "No acceptable source recorded yet",
+    "excluded": "Candidate inspected and rejected for the independent route"
+  },
+  "input_schema": {
+    "id": "Stable snake_case identifier",
+    "quantity": "One of: circulation_Gamma | swirl_speed_v | kinetic_energy_E | energy_bound_lo | energy_bound_hi | light_speed_c | correction_lo | correction_hi",
+    "si_unit": "SI unit string, e.g. m^2/s, m/s, J, m/s",
+    "status": "independent | calibrated | missing | excluded",
+    "source": {
+      "repository": "Workbench path, archive name, Canon locator, or empty when missing",
+      "path": "Relative path or archive member",
+      "sha256": "Content digest when available, else empty",
+      "workbench_commit": "Pinned commit when applicable, else empty",
+      "notes": "Free-text provenance notes"
+    },
+    "forbids_measured_electron_mass": "Boolean; must be true for any input used on the independent route",
+    "acceptance": "Criteria that must hold before the value may enter IndependentMassInputs"
+  },
+  "required_inputs": [
+    "circulation_Gamma",
+    "swirl_speed_v",
+    "kinetic_energy_E_or_bounds",
+    "light_speed_c"
+  ],
+  "inputs": [
+    {
+      "id": "circulation_Gamma",
+      "quantity": "circulation_Gamma",
+      "si_unit": "m^2/s",
+      "status": "missing",
+      "source": {
+        "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+        "path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+        "sha256": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+        "workbench_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+        "notes": "Inspected P06 Gamma_0 = 2 pi r_c v_* (~9.68361918e-9 m^2/s). That chain is CAL via r_c and is recorded separately as excluded. No independent physical-loop circulation value is selected yet. Candidate geometry lane: modern Ruban seed in LegacyTrefoilSources.modern_geometry (sha256 127de915...) and T002 circular specialization once an independent (r,v) pair exists."
+      },
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Nonzero Gamma with documented geometry and method; no electron-mass target in the fit"
+    },
+    {
+      "id": "swirl_speed_v",
+      "quantity": "swirl_speed_v",
+      "si_unit": "m/s",
+      "status": "missing",
+      "source": {
+        "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+        "path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+        "sha256": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+        "workbench_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+        "notes": "Inspected P03 v_* = alpha c / 2 (~1.09384563e6 m/s). Allowed as a conditional external benchmark ratio V/c = alpha/2, but independent dynamical speed selection remains OPEN per that provenance. Canonical swirl speed is recorded as calibrated/excluded below."
+      },
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Positive speed with provenance independent of measured electron mass"
+    },
+    {
+      "id": "kinetic_energy_E_or_bounds",
+      "quantity": "kinetic_energy_E",
+      "si_unit": "J",
+      "status": "missing",
+      "source": {
+        "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+        "path": "09_archive/trefoil_closure/archive/sst_ideal_trefoil_robustness_sweep_v9_3.py",
+        "sha256": "3fd470bd0582236c9edd5e4f31204dab4df16c8677da7eb6496c07f7d655b7c4",
+        "workbench_commit": "a55c9144faabb4f85cc67947e48eb7dcdabf5f67",
+        "notes": "Archival E_K_phys / per-length log fit (v9.3 locators). A numerical energy usable on the independent route still requires a P1 campaign that does not inherit calibrated rho_horn or m_e. Matched-energy (T032) / cut-domain (T026) totals remain admissible once so certified. A054 DD32 pilot is archived evidence only (no promoted scientific status)."
+      },
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Finite energy or ordered finite bounds; correction envelopes recorded separately"
+    },
+    {
+      "id": "light_speed_c",
+      "quantity": "light_speed_c",
+      "si_unit": "m/s",
+      "status": "independent",
+      "source": {
+        "repository": "SST-Lean",
+        "path": "SST/Constants/CanonV0836.lean",
+        "sha256": "4b0ccd53a5c0c96bcb7ecc26b6cca88d2399bb485336c4fe0e98e23add4990df",
+        "workbench_commit": "",
+        "notes": "Exact SI vacuum light speed declared in the pinned Canon inventory (ConstantFamily.lightSpeed). LF-normalized SHA-256 of CanonV0836.lean. External constant; does not use measured electron mass."
+      },
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Nonzero c from the pinned constant inventory"
+    },
+    {
+      "id": "correction_lo",
+      "quantity": "correction_lo",
+      "si_unit": "J",
+      "status": "independent",
+      "source": {
+        "repository": "SST-Lean",
+        "path": "Integration/IndependentMassProvenance.json",
+        "sha256": "",
+        "workbench_commit": "",
+        "notes": "Default envelope set to 0 J pending P1 remainder/correction quantification. Explicitly zero is allowed by the acceptance rule; replace with a certified bound when available. Path is this inventory file."
+      },
+      "value": 0,
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Finite ordered envelope or explicitly zero"
+    },
+    {
+      "id": "correction_hi",
+      "quantity": "correction_hi",
+      "si_unit": "J",
+      "status": "independent",
+      "source": {
+        "repository": "SST-Lean",
+        "path": "Integration/IndependentMassProvenance.json",
+        "sha256": "",
+        "workbench_commit": "",
+        "notes": "Default envelope set to 0 J pending P1 remainder/correction quantification. Must remain >= correction_lo."
+      },
+      "value": 0,
+      "forbids_measured_electron_mass": true,
+      "acceptance": "Finite ordered envelope or explicitly zero"
+    }
+  ],
+  "excluded_calibrated_inputs": [
+    {
+      "id": "canonical_swirl_speed_v_star",
+      "quantity": "swirl_speed_v",
+      "si_unit": "m/s",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+        "path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+        "sha256": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+        "workbench_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+        "notes": "P03 CAL v_* = alpha c / 2. Electron-anchored Canon set; not an independent-route default."
+      },
+      "forbids_measured_electron_mass": false,
+      "acceptance": "Contrast only"
+    },
+    {
+      "id": "canonical_circulation_Gamma_0",
+      "quantity": "circulation_Gamma",
+      "si_unit": "m^2/s",
+      "status": "excluded",
+      "source": {
+        "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+        "path": "10_docs/electron_closure/D0.1_D1.1/PROVENANCE.md",
+        "sha256": "1bf44acbeddf3fb6c4235eb9ce82cc3dc1cec49e95537acb50938bd308d95cf9",
+        "workbench_commit": "883f4d5aa1535795547f8626d44386b6c84b2607",
+        "notes": "P06 Gamma_0 = 2 pi r_c v_*. Inherits r_c which carries measured electron mass; excluded from independent route. G8 parity case P06 uses this calibrated chain."
+      },
+      "forbids_measured_electron_mass": false,
+      "acceptance": "Contrast only"
+    },
+    {
+      "id": "canonical_horn_density_mass_route",
+      "quantity": "kinetic_energy_E",
+      "si_unit": "J",
+      "status": "excluded",
+      "source": {
+        "repository": "SST-Lean",
+        "path": "Integration/ElectronMassDependencies.json",
+        "sha256": "b30b86e2806373053c9cdc12d0d566677a3e7f872653f832accaf1f960edd11a",
+        "workbench_commit": "",
+        "notes": "canonical_reconstructed_mass route reaches measured_electron_mass through hornDensity. Excluded."
+      },
+      "forbids_measured_electron_mass": false,
+      "acceptance": "Contrast only"
+    }
+  ],
+  "candidate_sources_to_inspect": [
+    {
+      "id": "route_b_bem_archive",
+      "archive": "RouteB_BEM.zip",
+      "sha256": "df4952167157b8e9016bb34126c46bd6296968930173a4f176867428e76d27a3",
+      "role": "Possible L_cert / M_max / geometry lane; not a mass target",
+      "status": "P1_CPU_REFERENCE",
+      "notes": "Pinned in LegacyTrefoilSources.archives.route_b_bem. P1 BEM smoke reported L_cert=16.371637, M_max=19.0 without promoting N_RT; see Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json."
+    },
+    {
+      "id": "a054_dd32_pilot",
+      "archive": "A054_v0.6.4_PILOT_DD32_20261211T022239Z_93afd0d0.zip",
+      "sha256": "748537f16131362d943be6e82a568e057d93c4ac9a22954743abab8a853e4129",
+      "role": "Archived evaluator pilot; no promoted scientific status",
+      "status": "inspected_not_promoted",
+      "notes": "Sidecar-verified in LegacyTrefoilSources. Cannot alone supply independent Gamma/v/E."
+    },
+    {
+      "id": "chiE_hollow_horn",
+      "archive": "sstcore_chiE_local_v8.zip",
+      "sha256": "b3201033d3c7ba211ee0081f1f6f12dd382db783727b390f7f06961a1d0ebd78",
+      "member": "sstcore_chiE_local_v8/sst_horn_torus_chiE.py",
+      "member_sha256": "45253aab9424b7869c7a38b563d746d26995ab065dcb4e863aaf8728787dc74b",
+      "role": "Energy-accounting modes; check independence from m_e before reuse",
+      "status": "inspected_pending_independence_check",
+      "notes": "Hollow-horn / chiE package. T025 covers positive-cavitation algebra; numerical mass from this package still needs independence audit."
+    },
+    {
+      "id": "v93_trefoil_energy",
+      "path": "09_archive/trefoil_closure/archive/sst_ideal_trefoil_robustness_sweep_v9_3.py",
+      "sha256_lf": "3fd470bd0582236c9edd5e4f31204dab4df16c8677da7eb6496c07f7d655b7c4",
+      "workbench_commit": "a55c9144faabb4f85cc67947e48eb7dcdabf5f67",
+      "role": "Archival E_K_phys and log-fit A; geometry/contact inputs for P1",
+      "status": "P1_CPU_REFERENCE_GEOMETRY_ONLY",
+      "notes": "P1 used the v9.3 kernel convention on frozen XYZ fixtures; archival script itself was not re-run as the production ladder."
+    },
+    {
+      "id": "modern_ruban_geometry",
+      "seed": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+      "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+      "role": "Modern equal-arclength trefoil seed for independent geometry/circulation once a speed is chosen",
+      "status": "P1_CPU_REFERENCE",
+      "notes": "Discrete NumPy A-fit executed in P1; A_K/A_req\u22480.971. Still not an independent (Gamma,v) source."
+    },
+    {
+      "id": "electron_mass_calibrated_horn",
+      "path": "Integration/ElectronMassDependencies.json",
+      "sha256_lf": "b30b86e2806373053c9cdc12d0d566677a3e7f872653f832accaf1f960edd11a",
+      "role": "Contrast only; calibrated route uses measured_electron_mass and is excluded from independent inputs",
+      "status": "excluded"
+    }
+  ],
+  "acceptance_gate": {
+    "independent_route_ready": false,
+    "rule": "Ready only when circulation_Gamma, swirl_speed_v, kinetic_energy_E_or_bounds and light_speed_c are status=independent with non-empty path or sha256, forbids_measured_electron_mass=true, and correction envelopes are ordered or zero",
+    "checklist": {
+      "light_speed_c": "PASS (independent, path+sha256)",
+      "correction_lo_hi": "PASS (explicitly 0 J pending P1)",
+      "circulation_Gamma": "FAIL (missing independent value; calibrated Gamma_0 excluded)",
+      "swirl_speed_v": "FAIL (missing independent value; calibrated v_* excluded)",
+      "kinetic_energy_E_or_bounds": "FAIL (missing independent certified energy; archival lanes pending P1)"
+    },
+    "notes": "P0 inventory filled with concrete paths and digests. Independent route remains blocked until Gamma, v and E have independent numerical sources."
+  }
+}

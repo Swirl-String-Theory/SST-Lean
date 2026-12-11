@@ -196,7 +196,7 @@ theorem gaussKernel_swap (x v y w : Space) : gaussKernel x v y w = gaussKernel y
     rw [← WithLp.ofLp_neg, neg_sub]
   rw [h, neg_dotProduct, neg_neg]
 
-private def coreKernel (C D : Core) (z : ℝ × ℝ) : ℝ :=
+def coreKernel (C D : Core) (z : ℝ × ℝ) : ℝ :=
   gaussKernel (C.position z.1) (C.tangent z.1) (D.position z.2) (D.tangent z.2)
 
 def gaussLinking (C D : Core) : ℝ :=

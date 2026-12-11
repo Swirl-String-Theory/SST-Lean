@@ -343,6 +343,191 @@
       "related_theorems": ["SST_T009", "SST_T011", "SST_T012"]
     },
     {
+      "id": "SST_T014",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.Ribbon.pushOff_zero",
+        "SST.ThinTube.Ribbon.kernel_at_equal_labels",
+        "SST.ThinTube.Ribbon.selfLinking_eq_of_widths",
+        "SST.ThinTube.Ribbon.selfLinking_eq_degree",
+        "SST.ThinTube.Ribbon.tendsto_offDiagonal",
+        "SST.ThinTube.tendsto_truncated_writhe",
+        "SST.ThinTube.Ribbon.tendsto_nearDiagonal",
+        "SST.ThinTube.Ribbon.selfLinking_eq_writhe_add_twist_of_nearDiagonal",
+        "SST.ThinTube.integral_ribbonLocalProfile",
+        "SST.ThinTube.tendsto_integral_ribbonLocalProfile",
+        "SST.ThinTube.Ribbon.selfLinking_eq_writhe_add_twist_of_coplanar"
+      ],
+      "scope": "Closed framed ribbons, planar Călugăreanu–White–Fuller identity, convergence of the off-diagonal Gauss integral, and reduction of the general identity to local band estimates",
+      "canon": ["gauss_linking", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
+      "assumptions": [
+        "The centerline is regular and simple modulo the seam, and the framing is a closed perpendicular unit normal",
+        "Width invariance uses C² centerline and normal positions with disjoint centerline and push-off traces through the width interval",
+        "T012 integer identification uses explicit degree data on a separated pair of ribbon edges",
+        "The planar identity uses a horizontal centerline and frame with horizontal tangents",
+        "The general reduction requires integrability of the Gauss self-integrand and a uniform bound comparing the near-diagonal integral with the twist as width and then the cutoff go to zero"
+      ],
+      "unresolved_obligations": [
+        "Derive integrability of the self-kernel across the periodic diagonal from smooth regular embedded centerline hypotheses",
+        "Prove the two-scale near-diagonal error bound for the actual ribbon kernel using the signed straight-axis local model, including the seam corners",
+        "Establish a sufficiently small interval of disjoint widths for the general ribbon class or keep disjointness as an explicit geometric input"
+      ],
+      "related_theorems": ["SST_T011", "SST_T012", "SST_T013"]
+    },
+    {
+      "id": "SST_T015",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.RibbonPairDeformation.linking_eq",
+        "SST.ThinTube.integrable_selfInteraction",
+        "SST.ThinTube.total_eq_selfInteraction",
+        "SST.ThinTube.selfInteraction_eq_ribbonLink",
+        "SST.ThinTube.total_eq_ribbonSelfHelicity",
+        "SST.ThinTube.tendsto_ribbonSelfHelicity",
+        "SST.ThinTube.tendsto_ribbonSelfHelicity_of_degree",
+        "SST.ThinTube.tendsto_ribbonSelfHelicity_of_writhe_add_twist",
+        "SST.ThinTube.ribbonSelfHelicity_dimension",
+        "SST.ThinTube.ribbonWeight_of_circular_strength",
+        "SST.ThinTube.swirlClock_bounds_of_ribbon_strength",
+        "SST.ThinTube.horn_rescale_and_ribbonWeight",
+        "SST.ThinTube.ribbonWeight_eq_of_material_loops",
+        "SST.ThinTube.ribbonWeights_eq_of_euler_limits",
+        "SST.ThinTube.integrable_selfBiotSavart_of_spatial_density",
+        "SST.ThinTube.SelfRealization.of_spatial_density",
+        "SST.ThinTube.tendsto_totalHelicity_of_coherentRibbons"
+      ],
+      "scope": "Exact same-tube Gauss interaction and finite-width and thin-tube self-helicity for coherently framed realized tubes, with an absolute integrability criterion",
+      "canon": ["circulation_integral", "circulation_quantum", "swirl_clock", "mass_equivalent_density", "horn_density", "kelvin_circulation", "helicity_invariance", "gauss_linking", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
+      "assumptions": [
+        "The signed vorticity current and the velocity on the sampled tube satisfy the same-tube free-space Biot–Savart realization",
+        "The vector kernel is absolutely Bochner integrable against the product sample measure. A bounded spatial push-forward density on a bounded support suffices",
+        "The transverse profile is an atomless probability measure",
+        "Almost every distinct pair of closed oriented strands admits a jointly C² disjoint deformation to the reference ribbon",
+        "The limit uses these realizations at all sufficiently small positive widths with the same current strength and reference ribbon",
+        "The integer form uses T012 degree data and the writhe–twist form uses the identity established in an applicable T014 case",
+        "The material and Euler corollaries use the T009 and T010 hypotheses, and the circular, clock and horn corollaries use their respective normalizations"
+      ],
+      "unresolved_obligations": [
+        "Construct the current and same-tube Biot–Savart realization and disjoint strand deformations for further classes of smooth vortex tubes",
+        "Apply the general T014 near-diagonal estimate once available to obtain the writhe–twist form for general smooth ribbons"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T003", "SST_T004", "SST_T005", "SST_T006", "SST_T007", "SST_T008", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014"]
+    },
+    {
+      "id": "SST_T016",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.mem_tubePairs",
+        "SST.ThinTube.sum_square_eq_diag_add_pairs",
+        "SST.ThinTube.total_sum_eq_self_add_mutual",
+        "SST.ThinTube.tendsto_totalHelicity_finset_of_selfLimits",
+        "SST.ThinTube.tendsto_totalHelicity_finset_of_ribbons",
+        "SST.ThinTube.tendsto_totalHelicity_finset_of_writhe_twist_degree",
+        "SST.ThinTube.finiteRibbonWeight_eq_of_material_loops"
+      ],
+      "scope": "Exact finite-superposition helicity split, thin-tube limit over a finite disjoint link, and material invariance of the assembled framed weight",
+      "canon": ["kelvin_circulation", "helicity_invariance", "kinetic_helicity", "gauss_linking", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
+      "assumptions": [
+        "The index set is finite with a linear order used to enumerate each pair once",
+        "The Eulerian fields are C¹ near the fixed compact integration region at the observation time",
+        "The tube axes have pairwise disjoint compact traces and each pair satisfies the T011 realization at sufficiently small positive widths",
+        "Either each self contribution has a supplied limit, or each tube meets the atomless coherent-framing and same-tube realization hypotheses of T015 for sufficiently small positive widths",
+        "The writhe and twist specialization uses T014 for each reference ribbon, and the integer mutual coefficients use T012 degree data",
+        "Material conservation uses T009 unforced Euler and T013 disjoint transport, with material core and reference push-off curves for each self term"
+      ],
+      "unresolved_obligations": [
+        "Establish the T011 and T015 realizations for each component in a concrete vortex link",
+        "Use the general T012 and T014 results once available to remove the explicit degree and writhe–twist identifications"
+      ],
+      "related_theorems": ["SST_T001", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015"]
+    },
+    {
+      "id": "SST_T017",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.EulerEnergy.density_nonneg",
+        "SST.EulerEnergy.total_nonneg",
+        "SST.EulerEnergy.local_balance",
+        "SST.EulerEnergy.hasDerivAt_total",
+        "SST.EulerEnergy.conserved_of_zero_integrated_divergence",
+        "SST.EulerEnergy.hasDerivAt_total_box",
+        "SST.EulerEnergy.conserved_on_box",
+        "SST.EulerEnergy.flux_eq_zero_of_tangent",
+        "SST.EulerEnergy.boxBoundaryFlux_eq_zero_of_impermeable",
+        "SST.EulerEnergy.boxBoundaryFlux_eq_zero_of_periodic",
+        "SST.EulerEnergy.conserved_on_impermeable_box",
+        "SST.EulerEnergy.conserved_on_periodic_box",
+        "SST.EulerEnergy.integral_constDensity_mul",
+        "SST.EulerEnergy.dimensions",
+        "SST.EulerEnergy.conserved_with_helicity_and_circulation"
+      ],
+      "scope": "Local specific kinetic-energy balance for C¹ unforced incompressible Euler, global balance on a fixed compact region, and conservation on impermeable or periodic boxes",
+      "canon": ["incompressible_euler", "local_swirl_energy_density", "kelvin_circulation", "kinetic_helicity", "helicity_invariance"],
+      "assumptions": [
+        "Velocity and pressure per unit mass satisfy the T009 unforced incompressible Euler model with C¹ regularity on an open spacetime product",
+        "The integration region is fixed and compact and lies in the open spatial domain",
+        "The time set is open and preconnected for two-time conservation",
+        "Global conservation uses zero integrated divergence of the energy flux. For a Cartesian box, impermeability or periodic velocity and pressure suffice",
+        "Physical energy uses the constant substrate mass density as a multiplier",
+        "The joint conservation statement additionally uses the T009 material loop and the T010 C² and helicity-flux hypotheses"
+      ],
+      "related_theorems": ["SST_T001", "SST_T006", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015", "SST_T016"]
+    },
+    {
+      "id": "SST_T018",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.EulerEnergy.enstrophy_nonneg",
+        "SST.EulerEnergy.helicity_sq_le_four_energy_enstrophy",
+        "SST.EulerEnergy.energy_lower_of_enstrophy_cap",
+        "SST.EulerEnergy.energy_lower_of_curl_cap",
+        "SST.EulerEnergy.enstrophy_lower_of_inverse_curl",
+        "SST.EulerEnergy.helicity_eq_two_mul_energy_of_beltrami",
+        "SST.EulerEnergy.enstrophy_eq_sq_mul_energy_of_beltrami",
+        "SST.EulerEnergy.energy_eq_of_beltrami",
+        "SST.EulerEnergy.energy_bounds_of_beltrami_band",
+        "SST.EulerEnergy.energy_lower_at_times_of_initial_curl_cap",
+        "SST.EulerEnergy.energy_limit_lower_of_helicity_limit",
+        "SST.EulerEnergy.energy_limit_lower_of_vortex_link",
+        "SST.EulerEnergy.helicity_energy_dimensions",
+        "SST.EulerEnergy.helicalVelocity_smooth",
+        "SST.EulerEnergy.helicalVelocity_euler",
+        "SST.EulerEnergy.helicalVelocity_periodic",
+        "SST.EulerEnergy.helicalVelocity_energy",
+        "SST.EulerEnergy.helicalVelocity_helicity",
+        "SST.EulerEnergy.periodic_euler_exists_of_energy_and_unit_helicity"
+      ],
+      "scope": "Kinetic energy and enstrophy bounds from kinetic helicity, exact Beltrami relation, Euler transport, framed vortex-link application, and fixed-periodic-cell counterexamples at unit helicity",
+      "canon": ["incompressible_euler", "local_swirl_energy_density", "kelvin_circulation", "kinetic_helicity", "helicity_invariance", "gauss_linking", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
+      "assumptions": [
+        "The integral estimates use a compact Cartesian integration region and joint C¹ velocity at the chosen time slice",
+        "A positive enstrophy cap or a finite upper curl scale supplies a kinetic energy lower bound",
+        "A positive lower curl scale supplies an enstrophy bound. A two-sided energy estimate uses a single constant nonzero Beltrami eigenvalue in the stated absolute band",
+        "Time transport uses an open preconnected time set, unforced incompressible Euler, C² velocity and pressure, a fixed box in the spatial domain, and zero net energy and helicity fluxes",
+        "The thin-tube application uses T011 pair and T015 self realizations on disjoint cores, atomless profiles, coherent framing, the applicable T014 identity, T012 degree data, a uniform upper curl scale for the summed velocities, and convergence of the normalized energy",
+        "The sharpness construction uses the fixed unit periodic cell and permits longitudinal mean flow"
+      ],
+      "unresolved_obligations": [
+        "Establish a usable upper curl or enstrophy bound for any concrete finite-core geometry and check the uniform bound and energy limit before applying the T016 thin-tube corollary"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015", "SST_T016", "SST_T017"]
+    },
+    {
       "id": "SST_T019",
       "formal_proof_status": "VERIFIED",
       "physical_applicability": "CONDITIONAL",
@@ -353,13 +538,34 @@
         "SST.FiniteCore.radiusEnergy_dimensions",
         "SST.FiniteCore.hasDerivAt_radiusEnergy",
         "SST.FiniteCore.radiusEnergy_normalization",
-        "SST.FiniteCore.radiusEnergyWithContact_normalization"
+        "SST.FiniteCore.radiusEnergyWithContact_normalization",
+        "SST.FiniteCore.shellKineticEnergy_core",
+        "SST.FiniteCore.shellKineticEnergy_annulus",
+        "SST.FiniteCore.shellKineticEnergy_annulus_of_circular_flow",
+        "SST.FiniteCore.radiusEnergy_eq_shell_model",
+        "SST.FiniteCore.legacyTrefoilEnergy_eq_top_iff",
+        "SST.FiniteCore.legacyTrefoilEnergy_eq_shell_model",
+        "SST.FiniteCore.radiusEnergy_le_radiusEnergyWithContact",
+        "SST.FiniteCore.radius_eq_of_fixed_circulation_and_boundary_speed",
+        "SST.FiniteCore.physicalEnergy_eq_radiusEnergy_of_radial_reduction",
+        "SST.FiniteCore.radiusEnergy_lower_of_helicity"
       ],
-      "scope": "Legacy prescribed radius energy, its derivative and normalization with free circulation",
-      "canon": ["circulation_quantum", "horn_radius"],
+      "scope": "Trefoil Stability radius functional derived within a cylindrical shell model, with the fitted exterior, contact admissibility, derivative and normalization, and conditional Euler-energy and helicity links",
+      "canon": ["circulation_integral", "circulation_quantum", "horn_radius", "incompressible_euler", "local_swirl_energy_density", "kelvin_circulation", "kinetic_helicity", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
       "research_sources": ["legacy_calculation", "legacy_stability", "option_b"],
-      "assumptions": ["The log and quadratic terms are inputs to the scalar model", "The radius and reference length are positive for the log-ratio formula", "The normalization uses positive density and speed and nonzero circulation"],
-      "related_theorems": ["SST_T001", "SST_T002"],
+      "assumptions": [
+        "The shell volume factor is 2πrL. The core has constant shell mean squared speed v², and the straight exterior reference flow has the same signed circulation on each positive-radius meridian",
+        "The radial reduction uses 0 < a ≤ L and the fitted exterior multiplies the straight-annulus energy by 4πA and adds the radius-independent offset ρΓ²LB",
+        "The finite branch of the legacy contact functional uses 0 < a and 2a < d. The nonnegative contact comparison also uses nonnegative density, length and strength",
+        "Only a varies in the scalar model. Density, circulation, length, fitted coefficients, core speed, and contact parameters are held fixed. Normalization uses positive density and speed and nonzero circulation",
+        "The T017 realization assumes a disjoint core and exterior with integrable kinetic density and the stated radial reductions on the two subregions",
+        "The T018 transfer assumes the compact-region regularity, an upper curl estimate, nonnegative constant density and a certified absolute difference between the Euler kinetic energy and the reduced energy"
+      ],
+      "unresolved_obligations": [
+        "Supply the T023 geometric constants and bound the discretization error for a concrete trefoil scan",
+        "Justify the model core profile, the geometric clearance and the kinetic energy approximation error for a concrete trefoil"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T006", "SST_T007", "SST_T008", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015", "SST_T016", "SST_T017", "SST_T018"],
       "dimension_check": "SST.FiniteCore.radiusEnergy_dimensions"
     },
     {
@@ -375,13 +581,28 @@
         "SST.FiniteCore.radiusSlope_eq_zero_at_stationaryRadius",
         "SST.FiniteCore.stationaryRadius_unique",
         "SST.FiniteCore.stationaryRadius_global_minimum",
+        "SST.FiniteCore.stationaryRadius_existsUnique",
+        "SST.FiniteCore.stationaryRadius_energy_gap",
+        "SST.FiniteCore.stationaryRadius_quadratic_gap",
+        "SST.FiniteCore.radiusEnergy_strictAntiOn_to_stationaryRadius",
+        "SST.FiniteCore.radiusEnergy_existsUnique_min_Ioc",
+        "SST.FiniteCore.radiusEnergy_min_Ioo_iff",
+        "SST.FiniteCore.stationaryRadius_eq_reference_iff",
+        "SST.FiniteCore.shell_model_unique_min_Ioc",
+        "SST.FiniteCore.dimensionlessRadius_stationaryRadius",
         "SST.FiniteCore.stationaryRadius_curvature"
       ],
-      "scope": "Contact-free radius stationary formula and unique global minimum on the positive half-line",
-      "canon": ["circulation_quantum", "horn_radius"],
+      "scope": "Unique contact-free stationary radius and global minimum, quantitative energy gap, geometric cutoffs, and calibration and shell-model specializations",
+      "canon": ["circulation_integral", "circulation_quantum", "horn_radius", "incompressible_euler", "local_swirl_energy_density", "kelvin_circulation", "kinetic_helicity"],
       "research_sources": ["legacy_stability", "option_b"],
-      "assumptions": ["Density, length, speed and log coefficient are positive and circulation is nonzero", "The radius alone varies and the contact barrier is omitted", "The global minimum is over all positive radii"],
-      "related_theorems": ["SST_T019"]
+      "assumptions": [
+        "Density, length, speed and log coefficient are positive, circulation is signed and nonzero, and the offset may be any real number",
+        "The radius alone varies. The core speed, circulation, length and exterior fit are held fixed and the contact penalty is omitted",
+        "The unconstrained minimum ranges over all positive radii. Closed and open upper cutoffs use their respective admissible sets",
+        "The T019 shell specialization uses the same signed meridian circulation throughout the model domain 0 < a ≤ L",
+        "Matching a prescribed circular reference radius uses circulation from T002 at that reference. A canonical electron-calibrated reference passes its dependence into this specialization"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T007", "SST_T008", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015", "SST_T016", "SST_T017", "SST_T018", "SST_T019"]
     },
     {
       "id": "SST_T021",
@@ -391,18 +612,34 @@
       "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.FiniteCore.hasDerivAt_contactBarrier",
+        "SST.FiniteCore.hasDerivAt_deriv_contactBarrier",
+        "SST.FiniteCore.contactBarrier_curvature_pos",
+        "SST.FiniteCore.contactBarrier_strictConvexOn",
+        "SST.FiniteCore.v93_radius_mem_Ioo_iff",
+        "SST.FiniteCore.v93_contactBarrier_rescale",
         "SST.FiniteCore.hasDerivAt_contactEnergy",
         "SST.FiniteCore.contactBarrier_convexOn",
         "SST.FiniteCore.contactSlope_strictMonoOn",
         "SST.FiniteCore.contactEnergy_strictConvexOn",
+        "SST.FiniteCore.radiusEnergyWithContact_strictConvexOn",
+        "SST.FiniteCore.contactEnergy_stationary_lt_contactFree",
+        "SST.FiniteCore.shiftFree_contact_strictConvexOn",
+        "SST.FiniteCore.v93_shiftFree_contact_eq",
         "SST.FiniteCore.contactEnergy_unique_stationary",
         "SST.FiniteCore.contactEnergy_unique_minimum"
       ],
-      "scope": "Legacy contact barrier convexity and unique stationary radius and minimizer in the dimensionless admissible interval",
-      "canon": ["horn_radius"],
+      "scope": "Strict convexity of the v9.3 legacy and tangent-subtracted barriers, equivalence of the radius domains, strict convexity of the physical total, and normalized legacy minimization and comparison with T020",
+      "canon": ["horn_radius", "circulation_quantum", "kelvin_circulation", "gauss_linking", "kinetic_helicity"],
       "research_sources": ["option_b", "v93"],
-      "assumptions": ["The gap parameter D is positive and the radius lies in (0,D/2)", "The exponent p is real with p at least one", "Strict convexity of the total uses a positive logarithmic coefficient and nonnegative strength", "Interior existence uses strictly positive contact strength"],
-      "related_theorems": ["SST_T019", "SST_T020"]
+      "assumptions": [
+        "The clearance is a fixed positive model input. The admissible physical interval is 0 < a < d/2, or 0 < x < beta/2 after scaling by a positive reference radius",
+        "The curvature and strict convexity statements use real p at least one. A positive strength preserves strict convexity of the weighted penalty, while strength zero gives a zero penalty",
+        "The physical legacy total uses positive density, length and speed, a nonnegative log coefficient and nonnegative contact strength",
+        "The normalized legacy interior existence and the strict comparison with the T020 contact-free radius use positive log coefficient and strictly positive contact strength",
+        "The v9.3 tangent-subtracted formula uses beta greater than two so the anchor x = 1 is in the open interval. Affine subtraction preserves the barrier curvature",
+        "Physical application needs an independently justified clearance for the embedded tube and the stated T019 kinetic-energy realization"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T009", "SST_T010", "SST_T011", "SST_T012", "SST_T013", "SST_T014", "SST_T015", "SST_T016", "SST_T017", "SST_T018", "SST_T019", "SST_T020"]
     },
     {
       "id": "SST_T022",
@@ -415,13 +652,86 @@
         "SST.FiniteCore.shiftFree_hasDerivAt_zero",
         "SST.FiniteCore.shiftFree_nonneg",
         "SST.FiniteCore.shiftFree_contact_nonneg",
-        "SST.FiniteCore.shiftFree_add_preserves_minimum"
+        "SST.FiniteCore.shiftFree_add_preserves_minimum",
+        "SST.FiniteCore.shiftFree_contact_eq_zero_iff",
+        "SST.FiniteCore.v93_shiftFree_anchor",
+        "SST.FiniteCore.shiftFree_preserves_stationaryRadius"
       ],
       "scope": "Value, first derivative and nonnegativity of the tangent-subtracted barrier",
       "canon": ["horn_radius"],
       "research_sources": ["v93"],
-      "assumptions": ["The barrier is differentiable at the anchor for the derivative identity", "Nonnegativity uses convexity on the domain containing anchor and evaluation point", "Choosing the Canon radius as anchor is an external calibration choice"],
-      "related_theorems": ["SST_T021"]
+      "assumptions": ["The v9.3 anchor x=1 lies in 0<x<beta/2, requiring beta>2", "For real p>=1, T021 strict convexity gives nonnegativity and a unique zero throughout that interval", "Preservation of the T019 energy minimum requires anchoring at the admissible T020 minimizer with nonnegative contact weight", "Choosing the Canon radius as anchor is an external calibration choice"],
+      "related_theorems": ["SST_T019", "SST_T020", "SST_T021"]
+    },
+    {
+      "id": "SST_T023",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.BSFilament.chord_error",
+        "SST.FiniteCore.BSFilament.normalizedEnergy_log_remainder",
+        "SST.FiniteCore.BSFilament.scaledCutoff_log_remainder",
+        "SST.FiniteCore.BSFilament.normalizedEnergy_log_coefficient",
+        "SST.FiniteCore.BSFilament.radiusEnergy_exterior_error"
+      ],
+      "scope": "Continuum ordered tangent-dot energy in periodic arclength coordinates with the strict v9.3 chord cutoff, normalized by length and by the physical density and circulation factors. Explicit uniform remainder and right-hand ratio limit for any fixed positive cutoff factor.",
+      "canon": ["circulation_integral", "kinetic_helicity", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Periodic arclength lift of length L in Euclidean three-space, unit tangent equal to its derivative, globally Lipschitz tangent with constant K",
+        "Fixed 0 < h <= L/2 and K h <= 1/2. For every base point and each orientation all chords at arclength offsets h through L/2 have length at least a fixed d > 0",
+        "Cutoff uses chord length strictly greater than kappa*a with kappa fixed and positive. The finite estimate assumes 0 < 2*kappa*a <= h. The v9.3 scan uses kappa = 1",
+        "Physical normalization by rho*Gamma^2*L uses positive density and nonzero circulation. The dimensional comparison adds the same quadratic core term and same contact penalty on both sides"
+      ],
+      "unresolved_obligations": [
+        "P1 CPU reference A-fits on unit circle / Ruban / Boocher are recorded under Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs; high-resolution mesh-convergence and Gilbert Fourier ladder remain open",
+        "T036 pins Ruban geometry estimates; a smooth filament realization discharging Separated remains open",
+        "T035 absolute |R| envelope is available; a hard-cutoff |R'| bound remains open (use T034 minimizer route when only |R| is known)"
+      ],
+      "related_theorems": ["SST_T019", "SST_T020", "SST_T021", "SST_T022", "SST_T034", "SST_T035", "SST_T036"]
+    },
+    {
+      "id": "SST_T024",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.optionB_logCoefficient_pos",
+        "SST.FiniteCore.normalizedEnergy_stationary",
+        "SST.FiniteCore.normalizedEnergy_global_minimum",
+        "SST.FiniteCore.targetFree_dimensionless_stationary",
+        "SST.FiniteCore.normalizedEnergy_targetFree_unique",
+        "SST.FiniteCore.dimensionlessRadius_targetFree",
+        "SST.FiniteCore.targetFree_stationaryRadius",
+        "SST.FiniteCore.contact_stationary_lt_targetFree",
+        "SST.FiniteCore.targetFree_min_Ioc",
+        "SST.FiniteCore.targetFree_min_Ioo_iff",
+        "SST.FiniteCore.shiftFree_preserves_targetFree",
+        "SST.FiniteCore.normalizedEnergy_hasDerivAt",
+        "SST.FiniteCore.stationary_shift_of_remainder_at",
+        "SST.FiniteCore.stationary_shift_of_remainder",
+        "SST.FiniteCore.targetFree_continuum_shift_at",
+        "SST.FiniteCore.targetFree_continuum_shift",
+        "SST.FiniteCore.stationary_shift_zero_remainder"
+      ],
+      "scope": "Target-free dimensionless stationary radius y_* = 1/(2π) in the contact-free Option B asymptotic specialization (A = 1/(4π), B = 0) of the T019/T020 normalized energy, together with dimensional form, contact root shift, cutoff clipping, T022 shift-free preservation, and pointwise stationary-shift lemmas (v0.2.1).",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["option_b", "v93"],
+      "assumptions": [
+        "T019 cylindrical shell model with fixed density, length, nonzero circulation Γ and positive core speed v, and constant mean-square core speed giving the π/2 quadratic coefficient in y = a v / |Γ|",
+        "Contact-free asymptotic specialization with no contact penalty; constant offset B does not affect stationarity",
+        "Option B / continuum exterior log coefficient A = 1/(4π), justified asymptotically by T023",
+        "Only the radius coordinate varies; the dimensionless root 1/(2π) uses no measured electron mass or Canon reference radius, while any absolute radius a_* = |Γ|/(2π v) still requires independent provenance for Γ and v"
+      ],
+      "unresolved_obligations": [
+        "T035 packages the |R'| hypothesis for targetFree_continuum_shift but does not discharge a hard-cutoff Biot–Savart derivative bound; smoothed cutoff or free-boundary analysis remains open",
+        "T036 supplies a pinned Ruban geometry certificate interface; discrete-to-smooth filament identification remains open",
+        "Establish independent numerical provenance for Γ and v before promoting an absolute radius claim (toward T033)"
+      ],
+      "related_theorems": ["SST_T019", "SST_T020", "SST_T021", "SST_T022", "SST_T023", "SST_T034", "SST_T035", "SST_T036"]
     },
     {
       "id": "SST_T025",
@@ -432,13 +742,369 @@
       "declarations": [
         "SST.hollowCore_horn_cavitation_coefficient",
         "SST.hollowCore_cavitation_normalization",
-        "SST.hollowCore_cavitation_excludes_two_pi"
+        "SST.hollowCore_cavitation_dimensions",
+        "SST.hollowCore_cavitation_excludes_two_pi",
+        "SST.hollowCore_excludes_two_pi_of_nonneg_kinetic",
+        "SST.hollowCore_mass_gt_massFromHorn",
+        "SST.hollowCore_mass_gt_calibrated_mass",
+        "SST.hollowCore_mass_scale"
       ],
-      "scope": "Conditional exclusion of 2π in the full positive-cavitation accounting for the hollow horn",
+      "scope": "Conditional exclusion of 2π in the full positive-cavitation accounting for the hollow horn, linked to T001 dimensions, T006 energy-to-mass conversion, T007 horn-mass closure and T008 rescaling invariance",
       "canon": ["horn_density", "horn_density_normalization"],
       "research_sources": ["hollow_horn"],
-      "assumptions": ["The horn limit uses the positive cavity coefficient π²", "The full cavity term is included additively and the normalized kinetic contribution is nonnegative", "The dimensional normalization uses nonzero density, speed and radius"],
-      "related_theorems": ["SST_T007"]
+      "assumptions": ["The horn limit uses the positive cavity coefficient π²", "The full cavity term is included additively and the normalized kinetic contribution is nonnegative", "The dimensional normalization uses nonzero density, speed and radius", "The T006/T007/T008 mass comparisons assume positive density and radius and nonzero speed and c"],
+      "related_theorems": ["SST_T001", "SST_T006", "SST_T007", "SST_T008"]
+    },
+    {
+      "id": "SST_T026",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.curl_grad_eq_zero",
+        "SST.FiniteCore.green_first_local",
+        "SST.FiniteCore.green_second_local",
+        "SST.FiniteCore.harmonic_of_harmonic_potential",
+        "SST.FiniteCore.density_eq_half_div_of_potential",
+        "SST.FiniteCore.green_first_box",
+        "SST.FiniteCore.neumann_compatibility_box",
+        "SST.FiniteCore.energy_eq_half_boxBoundaryFlux_of_potential",
+        "SST.FiniteCore.energy_eq_zero_of_zero_boxBoundaryFlux",
+        "SST.FiniteCore.green_energy_general_region",
+        "SST.FiniteCore.cut_domain_energy_of_period_and_flux",
+        "SST.FiniteCore.far_field_flux_vanishes_of_decay",
+        "SST.FiniteCore.potential_gauge_shift_preserves_grad",
+        "SST.FiniteCore.spatialCirculation_exact_eq_sub",
+        "SST.FiniteCore.spatialCirculation_exact_closed_eq_zero",
+        "SST.FiniteCore.no_global_potential_of_nonzero_period",
+        "SST.FiniteCore.cohomology_period_linearity",
+        "SST.FiniteCore.exteriorHarmonic_dimensions"
+      ],
+      "scope": "Exterior harmonic velocity (divergence-free and curl-free), pointwise and box Green identities, Neumann compatibility, cut-domain energy (1/2) ρ Γ Φ_cut with tube/cut/infinity decomposition, decay criterion for far-field flux, scalar gauge invariance, prescribed cohomology periods and obstruction to exact global potentials.",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "C² regularity of scalar potentials and C¹ regularity of velocity components on the exterior domain",
+        "On general curved exterior regions with a cut surface, the surface-integral divergence identity ∫_Ω div(φ u) = B_tube + B_cut + B_inf is supplied as an explicit hypothesis; on Cartesian boxes it is proved from Mathlib's divergence theorem",
+        "Vanishing of the far-field term uses an explicit power-law decay bound |B_inf(R)| <= C / R^δ with δ > 0",
+        "Prescribing periods on generators assumes a cohomology basis of harmonic fields with dual periods δ_{kj}"
+      ],
+      "unresolved_obligations": [
+        "Construct the smooth tubular exterior divergence theorem and harmonic cohomology basis for a concrete embedded knot complement in ℝ³"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T010", "SST_T017"]
+    },
+    {
+      "id": "SST_T027",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.surfaceAreaScale_pos",
+        "SST.FiniteCore.normal_invariant",
+        "SST.FiniteCore.harmonicGradient_scale",
+        "SST.FiniteCore.circulation_scale",
+        "SST.FiniteCore.normalizedEnergy_scale_volume",
+        "SST.FiniteCore.normalizedEnergy_scale",
+        "SST.FiniteCore.a_tube_of_horn",
+        "SST.FiniteCore.physicalLength_of_certified",
+        "SST.FiniteCore.routeB_normalizer_scale",
+        "SST.FiniteCore.routeB_hornEffective_ne_certified",
+        "SST.FiniteCore.physicalLength_sq",
+        "SST.FiniteCore.cut_domain_energy_scale",
+        "SST.FiniteCore.bemScale_dimensions"
+      ],
+      "scope": "Continuous BEM scale covariance under uniform dilation, Route-B scale roles a_tube/R_horn/L_cert and N_RT, linked to T001/T002/T017/T026",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Continuous identities on smooth geometries; no BEM mesh assumed",
+        "Filament convention rebuilds E from dilated Γ and L with fixed normalized coefficient A",
+        "Horn-effective N_eff is a separate scan mode, not the certified default"
+      ],
+      "unresolved_obligations": [
+        "P1 BEM smoke reports L_cert and M_max for Gilbert 3:1:1 without promoting N_RT; mesh-convergence production grids remain open"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T017", "SST_T026"]
+    },
+    {
+      "id": "SST_T028",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.DtN_selfAdjoint",
+        "SST.FiniteCore.DtN_nonneg",
+        "SST.FiniteCore.DtN_zeroMode",
+        "SST.FiniteCore.DtN_form_eq_twice_energy",
+        "SST.FiniteCore.heatKernel_normalizer_error",
+        "SST.FiniteCore.routeB_normalizer_unresolved",
+        "SST.FiniteCore.routeB_normalizer_DtN_scale",
+        "SST.FiniteCore.steklov_dimensions"
+      ],
+      "scope": "Abstract exterior DtN energy form with symmetry, nonnegativity and zero mode, conditional heat-kernel error bound, and unresolved physical status of N_RT = M_max L_cert^2",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "DtN form is supplied as an abstract bilinear energy form with the stated sign convention",
+        "Heat-kernel versus principal-symbol identification requires an explicit error bound before use",
+        "Physical identification of N_RT remains unresolved"
+      ],
+      "unresolved_obligations": [
+        "Concrete spectrum for a knot complement",
+        "Certified heat-kernel versus principal-symbol error for Route-B BEM"
+      ],
+      "notes": [
+        "heatKernel_normalizer_error and abstract DtN identities are FORMAL_INTERFACE (hypothesis-restating); they do not supply a certified Route-B spectral error"
+      ],
+      "related_theorems": ["SST_T001", "SST_T026", "SST_T027"]
+    },
+    {
+      "id": "SST_T029",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.madelung_norm_sq",
+        "SST.FiniteCore.madelung_norm_sq_complex",
+        "SST.FiniteCore.hydroVelocity_energy",
+        "SST.FiniteCore.phase_patch_compatible",
+        "SST.FiniteCore.no_global_phase_of_nonzero_winding",
+        "SST.FiniteCore.no_global_potential_of_madelung_period",
+        "SST.FiniteCore.madelung_dimensions"
+      ],
+      "scope": "Madelung norm decomposition, hydrodynamic velocity, phase-patch compatibility, nonzero winding obstruction linked to T026",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Smooth real amplitude and phase on the positive-amplitude locus",
+        "Global single-valued phase requires zero winding on every closed loop"
+      ],
+      "unresolved_obligations": [
+        "Treatment of nodal sets and vortex-line singularities"
+      ],
+      "related_theorems": ["SST_T001", "SST_T017", "SST_T026"]
+    },
+    {
+      "id": "SST_T030",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.radial_eulerLagrange_of_variation",
+        "SST.FiniteCore.healingLength_def",
+        "SST.FiniteCore.healingLength_not_radius",
+        "SST.FiniteCore.radial_centrifugal_eq_hydro",
+        "SST.FiniteCore.radialEL_ne_filament_stationarity",
+        "SST.FiniteCore.radialGP_dimensions"
+      ],
+      "scope": "Radial GP/NLSE energy, first variation and EL residual away from r=0, healing length as model input distinct from physical core radius",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Variations are supported in {r > 0}",
+        "Coefficients kappa and lam are model inputs",
+        "Identifying xi with a physical core radius is external calibration"
+      ],
+      "unresolved_obligations": [
+        "Full existence/regularity for singular cores",
+        "Matching to exterior harmonic data deferred to T032"
+      ],
+      "related_theorems": ["SST_T001", "SST_T019", "SST_T020", "SST_T029"]
+    },
+    {
+      "id": "SST_T031",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.singleModulus_winding_term",
+        "SST.FiniteCore.healingLengthSq_pos"
+      ],
+      "scope": "Single-modulus radial reduction companion to T030: centrifugal Madelung term and positive healing length",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Shares the T030 radial energy and variation hypotheses"
+      ],
+      "related_theorems": ["SST_T030", "SST_T029", "SST_T019"]
+    },
+    {
+      "id": "SST_T032",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.energy_add_of_partition",
+        "SST.FiniteCore.matched_energy_eq",
+        "SST.FiniteCore.matched_energy_no_double_count",
+        "SST.FiniteCore.matched_surface_independence",
+        "SST.FiniteCore.matched_physical_split",
+        "SST.FiniteCore.matched_with_cut_domain",
+        "SST.FiniteCore.matched_with_radialGP",
+        "SST.FiniteCore.matchedEnergy_dimensions"
+      ],
+      "scope": "Matched interior/exterior energy additivity without double counting, surface independence O(delta), links to T017/T026/T030",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Measurable partition with integrable densities",
+        "Interface term is zero or explicitly bounded",
+        "Surface-independence uses a modulus of continuity hypothesis on the energy pieces"
+      ],
+      "unresolved_obligations": [
+        "Concrete modulus for trefoil/horn geometry"
+      ],
+      "related_theorems": ["SST_T017", "SST_T019", "SST_T026", "SST_T029", "SST_T030"]
+    },
+    {
+      "id": "SST_T033",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.mass_interval_nonempty_of_bounds",
+        "SST.reject_missing_input_of_zero_c",
+        "SST.reject_unbounded_correction_of_rev",
+        "SST.independent_vs_calibrated",
+        "SST.independent_needs_Gamma_v",
+        "SST.independent_cavitation_excludes_two_pi",
+        "SST.independent_of_matched",
+        "SST.independentRouteResolved_gives_interval",
+        "SST.independent_not_from_normalizer_alone",
+        "SST.independentMass_dimensions"
+      ],
+      "scope": "Independent mass-scale route via E/c^2 with provenance gates, contrast to calibrated T007, links to T024/T025/T027/T032; no measured electron mass input",
+      "canon": ["horn_density", "horn_density_normalization"],
+      "research_sources": ["hollow_horn"],
+      "assumptions": [
+        "Acceptance criteria fixed before any mass target",
+        "Independent route forbids measured electron mass as an input",
+        "Correction terms must carry explicit finite ordered envelopes"
+      ],
+      "unresolved_obligations": [
+        "Concrete independent numerical sources for Gamma, v, E",
+        "Empirical closure against electron mass remains G9 NOT_RUN"
+      ],
+      "related_theorems": ["SST_T001", "SST_T006", "SST_T007", "SST_T008", "SST_T024", "SST_T025", "SST_T027", "SST_T032"]
+    },
+    {
+      "id": "SST_T034",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.normalizedEnergy_quadratic_gap",
+        "SST.FiniteCore.global_minimizer_shift_of_uniform_remainder",
+        "SST.FiniteCore.targetFree_global_minimizer_shift",
+        "SST.FiniteCore.global_minimizer_shift_zero_remainder",
+        "SST.FiniteCore.global_minimizer_shift_of_remainder_oscillation",
+        "SST.FiniteCore.global_minimizer_shift_on_admissible_set",
+        "SST.FiniteCore.targetFree_global_minimizer_shift_of_oscillation",
+        "SST.FiniteCore.physicalRadius_of_dimensionless",
+        "SST.FiniteCore.physicalRadius_eq_of_dimensionless",
+        "SST.FiniteCore.physicalRadius_shift_of_dimensionless"
+      ],
+      "scope": "Uniform/oscillation remainder minimizer shifts on (0,∞) or a common admissible set S; physical↔dimensionless radius pullback a = y|Γ|/v. Uses T020 quadratic gap; does not claim continuum stationarity from |R| alone",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["option_b", "v93"],
+      "assumptions": [
+        "Existence of a global minimizer of normalizedEnergy + R on the stated set S containing both y and y0",
+        "Remainder oscillation R(y0)-R(y) ≤ ω or uniform |R| ≤ δ on S",
+        "Contact-free normalized energy with positive log coefficient A",
+        "Physical radius map uses nonzero Γ and positive v"
+      ],
+      "unresolved_obligations": [
+        "Physical radius claims still require independent Γ and v provenance",
+        "Continuum stationarity via |R'| remains T035",
+        "Instantiating BS continuumLogRemainder as R(y) via a(y) remains conditional"
+      ],
+      "related_theorems": ["SST_T020", "SST_T023", "SST_T024", "SST_T035"]
+    },
+    {
+      "id": "SST_T035",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.BSFilament.continuumLogRemainder_abs_bound",
+        "SST.FiniteCore.BSFilament.continuumRemainderEnvelope_nonneg",
+        "SST.FiniteCore.global_remainder_deriv_implies_stationary_shift",
+        "SST.FiniteCore.continuum_envelope_minimizer_shift",
+        "SST.FiniteCore.admissible_remainder_deriv_implies_stationary_shift"
+      ],
+      "scope": "Named T023 continuum log remainder and absolute envelope; admissible/global |R'| packages that feed pointwise targetFree_continuum_shift_at (v0.2.1 correction: local package actually used). Hard-cutoff Biot–Savart differentiability in a is not discharged. Ruban absolute δ≈2.30539 is insufficient for precision radius closure",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["option_b", "v93"],
+      "assumptions": [
+        "Absolute remainder uses the T023 Separated and cutoff hypotheses",
+        "AdmissibleRemainderDerivative / GlobalRemainderDerivative must be supplied by a smoothed cutoff or free-boundary analysis before claiming continuum stationarity"
+      ],
+      "unresolved_obligations": [
+        "Construct a concrete uniform |R'| ≤ ε for BSFilament with hard chord cutoff, or replace the cutoff by an explicitly named smoothed model and prove the bound",
+        "Tighten Ruban oscillation/derivative bounds per Integration/T035_RemainderBoundResearchSpec.md"
+      ],
+      "related_theorems": ["SST_T023", "SST_T024", "SST_T034"]
+    },
+    {
+      "id": "SST_T036",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.ruban_certificate_log_remainder",
+        "SST.FiniteCore.ruban_certificate_remainder_envelope",
+        "SST.FiniteCore.discreteToSmooth_zero_gap_does_not_construct_lift",
+        "SST.FiniteCore.diameterNormalized_eq_physicalLength_inv",
+        "SST.FiniteCore.intrinsicNormalizedLength_scale_invariant",
+        "SST.FiniteCore.gilbert_diameter_convention_unit_D"
+      ],
+      "scope": "RubanGeometryCertificate with DiscreteToSmoothFilamentGap obligation; scale roles and diameter-normalized L_cert with scale invariance; Gilbert unit-diameter convention identity; pinned SHA 127de915… seed bundled under Integration/fixtures/ruban_t23/",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Certificate supplies a smooth (or controlled discrete-to-continuum) BSFilament realization with Separated(h,d)",
+        "DiscreteToSmoothFilamentGap tolerances do not by themselves construct a C1 lift",
+        "No alpha-tuned geometry; seed and SHA are frozen archival inputs; Ruban L is not retuned to Gilbert L_cert"
+      ],
+      "unresolved_obligations": [
+        "Discharge DiscreteToSmoothFilamentGap for the Ruban seed",
+        "Controls (unknot / figure-eight / mirror) remain documented reference only in this tranche"
+      ],
+      "related_theorems": ["SST_T023", "SST_T027", "SST_T034", "SST_T035"]
+    },
+    {
+      "id": "SST_T037",
+      "formal_proof_status": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "TARGET_DEPENDENT",
+      "provenance_scope": "Canonical alpha-dependent circulation and Route-B calibrated geometry through Canon v_star / r_c; independent FineStructure and Route-B alpha candidates unresolved until alpha-free geometry/spectral inputs exist. NO_DECLARED_TARGET_PATH is not verified provenance",
+      "empirical_status": "NOT_RUN",
+      "declarations": [],
+      "scope": "Fine-structure and Route-B target-independence audits: FineStructureDependencies plus executable RouteBAlphaDependencies/RouteBAlphaRouteContract covering L_cert, N_soft, V_soft, M_max, DeltaF_pair, N_RT, overall factor 1/2, boundary geometry, regularization. soft_index_count=4 and unit-ball normalization are historical model choices. RouteBSpectralDependencies.json remains an exploratory inventory companion",
+      "canon": ["primitive_status", "horn_radius", "circulation_quantum"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Alpha is an external calibration target, not a derived prediction in this tranche",
+        "Canonical routes must declare fine_structure_constant inputs of swirl speed and horn radius",
+        "Independent / Route-B candidates forbid alpha-calibrated geometry until alpha-free inputs are supplied"
+      ],
+      "unresolved_obligations": [
+        "Supply alpha-free geometry/spectral inputs for independent and Route-B candidate routes",
+        "Phase B spectral operator theorems (T038–T045) are out of scope for this family"
+      ],
+      "related_theorems": ["SST_T007", "SST_T024", "SST_T033"]
     }
   ]
 }

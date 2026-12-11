@@ -1,0 +1,36 @@
+{
+  "unit_circle": {
+    "path": "C:/workspace/projects/SST-Lean/Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/fixtures/unit_circle_ccw_xy_N1024.xyz",
+    "n": 1024,
+    "orientation": "ccw_xy",
+    "sha256": "6e3e437b0bdc0290900c6fb05d779f6d1326ec98787463d3cb1e7d45940dc8f4",
+    "notes": "Generated and frozen by P1 campaign; not a historical archive member."
+  },
+  "ruban_a075": {
+    "path": "C:/workspace/projects/SST-Workbench/01_research/A_falsifiers/A075_hydrodynamische_resonante_invanging/A075-v0.2.9/inputs/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "expected_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "sha_match": true,
+    "status": "FROZEN"
+  },
+  "boocher_4_1": {
+    "path": "C:/workspace/projects/SST-Workbench/01_research/A_falsifiers/A068_PKLSA_PhaseClock/A068_PKLSA_PhaseClock_v0.4.4_Framework_v1.0.10_LONG_TUBE_GPU_DIAGNOSTICS/A004_LIBRARY_PAYLOAD/data/twist_4_1_m2_boocher_uniform_s_polyline_N2400.xyz",
+    "sha256": "31886c83b2aa50648d56a0339b2eed4342a82b46f726b835ff408ff5ee886094",
+    "expected_sha256": "31886c83b2aa50648d56a0339b2eed4342a82b46f726b835ff408ff5ee886094",
+    "sha_match": true,
+    "status": "FROZEN"
+  },
+  "gilbert_ideal": {
+    "path": "C:/workspace/projects/SST-Workbench/01_research/B_closures/B004_route_b_rt_bem/knot-data/ideal.txt",
+    "sha256": "66404ee9356501a2441a29c399c36269f83172107f3b405ce802c4d5963b1dbf",
+    "expected_sha256": "66404ee9356501a2441a29c399c36269f83172107f3b405ce802c4d5963b1dbf",
+    "sha_match": true,
+    "status": "FROZEN"
+  },
+  "ruban_mirror_x": {
+    "path": "C:/workspace/projects/SST-Lean/Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/fixtures/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH_mirror_x.xyz",
+    "sha256": "9ba3e1163fd90c9a0f859e1fa9614330031e47638719dab1554897ebe56ef97a",
+    "transform": "(x,y,z)->(-x,y,z) point order preserved",
+    "status": "FROZEN"
+  }
+}

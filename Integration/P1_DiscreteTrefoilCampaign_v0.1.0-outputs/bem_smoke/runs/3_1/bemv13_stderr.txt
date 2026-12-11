@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v13\routeB_RT_bem_v13_certified_length_budget.py", line 582, in <module>
+    main()
+    ~~~~^^
+  File "C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v13\routeB_RT_bem_v13_certified_length_budget.py", line 557, in main
+    run_bemv8(v8_script, args, bemv8_dir)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\workspace\projects\SST-Workbench\01_research\B_closures\B004_route_b_rt_bem\B004-v13\routeB_RT_bem_v13_certified_length_budget.py", line 248, in run_bemv8
+    raise RuntimeError(f"BEMv8 subrun failed, see {outdir}/bemv8_stderr.txt")
+RuntimeError: BEMv8 subrun failed, see C:\workspace\projects\SST-Lean\Integration\P1_DiscreteTrefoilCampaign_v0.1.0-outputs\bem_smoke\runs\3_1\bemv8_base/bemv8_stderr.txt

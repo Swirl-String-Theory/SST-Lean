@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "purpose": "Exploratory inventory of Route-B spectral prediction terms. Not a Lean theorem family and not a certified alpha derivation.",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "superseded_for_audit_by": "Integration/RouteBAlphaDependencies.json",
+  "forbidden_inputs": ["fine_structure_constant", "measured_electron_mass", "canonical_swirl_speed", "canonical_horn_radius"],
+  "terms": {
+    "L_cert": {
+      "role": "Certified geometric length of the ideal/knot centreline",
+      "status": "geometry_input",
+      "notes": "Must come from alpha-blind geometry; Gilbert ideal L_cert historically 16.371637 for 3:1:1"
+    },
+    "M_max": {
+      "role": "Spectral mode cutoff / certified soft index",
+      "status": "spectral_input",
+      "notes": "Diagnostic only until operator theorems exist"
+    },
+    "DeltaF_pair": {
+      "role": "Pair-subtracted finite spectral correction",
+      "status": "spectral_input",
+      "notes": "Requires pair-subtraction cancellation theorems (Phase B)"
+    },
+    "N_soft_V_soft": {
+      "role": "Soft-sector product; historical candidate 16*pi/3",
+      "status": "unresolved_derivation",
+      "notes": "Do not insert 16*pi/3 as an axiom; derive or leave unresolved"
+    },
+    "N_RT": {
+      "role": "M_max * L_cert^2 diagnostic normalizer",
+      "status": "formal_interface_only",
+      "notes": "Algebraic identity only; physical origin open (T028 FORMAL_INTERFACE)"
+    }
+  },
+  "candidate_prediction": {
+    "formula": "alpha_inv = 0.5 * (N_soft_V_soft * L_cert + DeltaF_pair / N_RT)",
+    "status": "HISTORICAL_CANDIDATE_NOT_PROMOTED"
+  }
+}
