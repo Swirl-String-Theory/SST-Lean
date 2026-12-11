@@ -41,12 +41,16 @@ run_cmd do
       if let .thmInfo _ := info then
         audited := audited.insert info.name axioms
 
-  let mut count := 0
+  let mut declarations := #[]
   for entry in registry.theorems do
     for declaration in entry.declarations.getD #[] do
       let name := declaration.toName
       let some axioms := audited[name]?
         | throwError "{entry.id} declaration {name} is missing or is not an SST theorem"
-      liftIO <| IO.println s!"{entry.id} {name} {axioms.toList}"
-      count := count + 1
-  liftIO <| IO.println s!"PASS G3/G4: audited {modules.size} SST modules and {count} registered declarations"
+      declarations := declarations.push (Json.mkObj [
+        ("theorem_id", toJson entry.id),
+        ("name", toJson name.toString),
+        ("axioms", toJson (axioms.map Name.toString))])
+  liftIO <| IO.println (Json.mkObj [
+    ("modules", toJson (modules.map Name.toString)),
+    ("declarations", toJson declarations)]).compress

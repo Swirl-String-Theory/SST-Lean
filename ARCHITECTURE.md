@@ -1,4 +1,4 @@
-# SST-Lean v0.1.0 architecture
+# SST-Lean architecture
 
 `SST.lean` is the Lean library entry point. Lake builds it with the toolchain selected by `lean-toolchain`, the Mathlib revision and transitive dependencies locked in `lake-manifest.json`, and warnings treated as errors.
 
@@ -6,18 +6,21 @@
 
 - `SST/Dimensions/` provides SI exponent arithmetic and typed mechanical quantities.
 - `SST/Constants/CanonV0836.lean` defines the Canon inventory, its formula and dependency representation, and the associated dimension and provenance theorems.
-- `SST/Vorticity/` covers a signed line integral on a circle and its relation to the angular rate of a time-parametrized circle.
+- `SST/Vorticity/` builds from signed circular circulation and angular rate to Kelvin's material-loop theorem. The helicity module derives a local balance and integrates it with explicit boundary conditions. The filament and thin-tube modules handle separated Gauss interactions and their connection to Eulerian helicity.
 - `SST/SwirlClock/` covers the square-root clock function, its domain, the weak-swirl remainder and circular substitutions.
 - `SST/ElectronClosure/` covers the density conversions, calibrated horn mass and identifiability of the horn product.
+- `SST/FiniteCore/` gives the legacy variational radius model, its normalization, and contact and tangent-subtraction results under explicit model assumptions.
 
 ## Certification
 
-`THEOREM_REGISTRY.json` assigns stable IDs to statement families. Each implemented family records the exact Lean declarations, its scope and its Canon locators. `PROVEN` records checked mathematical statements such as the dimensional inventory. `CONDITIONAL` records checked statements whose application depends on the listed assumptions. `UNRESOLVED` names a future proof obligation.
+`THEOREM_REGISTRY.json` assigns stable IDs to statement families and records declarations, assumptions, scope and source locators. The registry tracks `formal_proof_status`, `physical_applicability`, `provenance_independence` and `empirical_status` separately. For example, a family can be `VERIFIED` with `CONDITIONAL` physical applicability and `NOT_RUN` empirical evidence. The report adds the formal verification execution outcome for the current run.
 
 `CANON_MAPPING.json` supplies the source locator IDs and document pins. The existing Workbench mapping and electron-mass dependency graph live under `Integration/`. See the provenance rules for updating any of these records. [Provenance](PROVENANCE.md)
 
-`Verification/certify.py` is the shared entry point for the Windows scripts and GitHub Actions. It checks the metadata, builds Lean, runs the Lean axiom audit, exports the constant inventory, verifies the pinned sources, and traces the electron-mass inputs. A failed gate returns a nonzero process status. An explicit offline run leaves external source verification at `NOT_RUN`.
+`Verification/certify.py` is the shared entry point for the Windows scripts and the Ubuntu and Windows GitHub Actions jobs. It checks metadata, builds Lean, compares the toolchain and Mathlib pins with the installed checkout, replays the SST modules in the kernel, audits axioms, exports the constant inventory, verifies pinned sources, audits electron-mass routes and runs Lean and Python regressions. Use Python 3.11 or newer. A failed check returns a nonzero status. An offline run leaves source-content verification at `NOT_RUN`.
+
+The runner writes `.lake/certification/report.json` by default. Use `--report PATH` for another destination. The report records execution outcomes, Lean and Mathlib versions, LF-normalized hashes, external pins, reviewed theorem metadata and measured axiom dependencies. Stable serialization and a sorted module inventory permit repeatability checks on the same inputs and mode. The workflow retains one JSON artifact per platform. Its hosted execution is separate from local command and workflow checks.
 
 `Verification/AxiomAudit.lean` checks that all `SST/` modules are reachable from `SST.lean`, examines their compiled declarations for project axioms and disallowed transitive dependencies, and resolves registered entries to project theorems. `Verification/ConstantAudit.lean` exports source locators from the checked Lean inventory for the provenance gate. `Verification/BoundarySmoke.lean` checks the signed clock endpoints and selected density and horn-mass boundary cases.
 
-The automated checks cover the contents and scope recorded here. External review, numerical parity and physical validation have their own gates. [Validation](VALIDATION.md)
+G5 distinguishes audit execution from the statuses of the canonical route, the independent route and physical closure. G7 exercises independent statement review. G8 compares declared quantities against versioned Workbench cases. Record the workstation, source commits, commands, observed values and comparison residuals for both sides before entering a case verdict. External review, Workbench comparisons and empirical validation are recorded as `NOT_RUN` by this automated release. [G7 review packet](Verification/IndependentReview.md) · [G8 case definitions](Integration/WorkbenchParityCases.json) · [Validation](VALIDATION.md)

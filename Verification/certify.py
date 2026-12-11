@@ -1,18 +1,23 @@
-"""Run the SST-Lean bootstrap certification gates from any working directory."""
+"""Run the SST-Lean certification gates from any working directory."""
 
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import sys
+import tomllib
 from urllib.parse import quote
 from urllib.request import urlopen
 
 from DependencyAudit.audit import audit
+from certification_report import TRUSTED_AXIOMS, new_report, write_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_REPORT = ROOT / ".lake/certification/report.json"
 CACHE_MODULES = (
     "Mathlib.Data.Int.Basic",
     "Mathlib.Analysis.Real.Sqrt",
@@ -21,12 +26,22 @@ CACHE_MODULES = (
     "Mathlib.Analysis.InnerProductSpace.Basic",
     "Mathlib.Analysis.InnerProductSpace.Calculus",
     "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.Normed.Lp.MeasurableSpace",
     "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
     "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
     "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.Real.Pi.Bounds",
     "Mathlib.LinearAlgebra.Trace",
+    "Mathlib.LinearAlgebra.CrossProduct",
     "Mathlib.MeasureTheory.Integral.CircleIntegral",
     "Mathlib.MeasureTheory.Integral.DivergenceTheorem",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Measure.WithDensity",
+    "Mathlib.Topology.MetricSpace.HausdorffDistance",
     "Mathlib.Tactic.Linarith",
     "Mathlib.Tactic.FieldSimp",
 )
@@ -58,13 +73,14 @@ def string_list(record, key):
 
 
 def check_registry(registry, mapping):
-    for name, document in (("THEOREM_REGISTRY.json", registry), ("CANON_MAPPING.json", mapping)):
-        require(type(document["schema_version"]) is int and document["schema_version"] == 1,
+    for name, document, version in (("THEOREM_REGISTRY.json", registry, 2), ("CANON_MAPPING.json", mapping, 1)):
+        require(type(document["schema_version"]) is int and document["schema_version"] == version,
                 f"Unsupported schema version in {name}")
     sources = mapping["sources"]
     require(isinstance(sources, dict) and sources, "Expected nonempty Canon source locators")
     entries = registry["theorems"]
     require(isinstance(entries, list) and entries, "Expected a nonempty theorem registry")
+    legacy = read_json("Integration/LegacyTrefoilSources.json")
     by_id, declarations = {}, set()
     for entry in entries:
         theorem_id = entry["id"]
@@ -75,14 +91,29 @@ def check_registry(registry, mapping):
         names = string_list(entry, "declarations")
         refs = string_list(entry, "canon")
         assumptions = string_list(entry, "assumptions")
-        status = entry["status"]
-        require(status in {"PROVEN", "CONDITIONAL", "UNRESOLVED"}, f"Unknown status for {theorem_id}")
+        string_list(entry, "unresolved_obligations")
+        require("status" not in entry, f"Legacy combined status in {theorem_id}")
+        status = entry["formal_proof_status"]
+        require(status in {"VERIFIED", "UNRESOLVED"}, f"Invalid formal proof status for {theorem_id}")
+        applicability = entry["physical_applicability"]
+        require(applicability in {"NOT_APPLICABLE", "CONDITIONAL", "NOT_ASSESSED"},
+                f"Invalid physical applicability for {theorem_id}")
+        provenance = entry["provenance_independence"]
+        require(provenance in {"NOT_APPLICABLE", "NOT_ASSESSED", "MIXED", "TARGET_DEPENDENT", "UNRESOLVED"},
+                f"Invalid provenance independence for {theorem_id}")
+        if provenance in {"MIXED", "TARGET_DEPENDENT"}:
+            scope = entry.get("provenance_scope")
+            require(isinstance(scope, str) and scope.strip(), f"Missing provenance scope for {theorem_id}")
+        require(entry["empirical_status"] == "NOT_RUN",
+                f"Unsupported empirical status without independent evidence for {theorem_id}")
         if status == "UNRESOLVED":
             require(not names, f"Unresolved {theorem_id} cannot register certified declarations")
         else:
             require(names and refs, f"{theorem_id} needs Lean declarations and Canon locators")
-        require(status != "CONDITIONAL" or assumptions, f"Conditional {theorem_id} needs explicit assumptions")
+        require(applicability != "CONDITIONAL" or assumptions, f"Conditional {theorem_id} needs explicit assumptions")
         require(set(refs) <= sources.keys(), f"Unknown Canon locator for {theorem_id}: {set(refs) - sources.keys()}")
+        require(set(string_list(entry, "research_sources")) <= legacy["sources"].keys(),
+                f"Unknown historical source for {theorem_id}")
         for name in names:
             require(name.startswith("SST.") and name not in declarations,
                     f"Invalid or duplicate Lean theorem {name!r} in {theorem_id}")
@@ -103,6 +134,10 @@ def check_registry(registry, mapping):
     print(f"PASS G0 registry: {len(by_id)} theorem IDs, {len(declarations)} Lean declarations", flush=True)
 
 
+def normalized(data):
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def source_lines(repository, pin, offline):
     repo = re.fullmatch(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", repository)
     commit, path, digest = (pin[key] for key in ("source_commit", "source_path", "sha256_lf"))
@@ -114,7 +149,7 @@ def source_lines(repository, pin, offline):
         return None
     url = f"https://raw.githubusercontent.com/{repo[1]}/{commit}/{quote(path)}"
     with urlopen(url, timeout=30) as response:
-        content = response.read().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        content = normalized(response.read())
     require(hashlib.sha256(content).hexdigest() == digest, f"SHA-256 mismatch for {path} at {commit}")
     return content.decode("utf-8").split("\n")
 
@@ -154,52 +189,214 @@ def check_sources(mapping, inventory, offline):
               flush=True)
 
 
+def source_pins(mapping, workbench):
+    pins = []
+    for name, repository, pin in (
+        ("main_canon", mapping["repository"], mapping),
+        ("research_track", mapping["repository"], mapping["research_track"]),
+        ("workbench_provenance", workbench["repository"], workbench["electron_closure"]),
+    ):
+        pins.append({"id": name, "repository": repository, **{
+            key: pin[key] for key in ("source_commit", "source_path", "sha256_lf")
+        }})
+    return pins
+
+
+def local_hashes():
+    paths = [
+        "lean-toolchain", "lakefile.toml", "lake-manifest.json", "SST.lean", "AXIOMS.md",
+        "THEOREM_REGISTRY.json", "CANON_MAPPING.json", ".github/workflows/certification.yml",
+        "scripts/bootstrap.cmd", "scripts/certify.cmd",
+    ]
+    for base, patterns in (("SST", ("*.lean",)), ("Verification", ("*.lean", "*.py", "*.md")),
+                           ("Integration", ("*.json",))):
+        paths.extend(p.relative_to(ROOT).as_posix() for pattern in patterns for p in (ROOT / base).rglob(pattern))
+    return {path: hashlib.sha256(normalized((ROOT / path).read_bytes())).hexdigest() for path in sorted(paths)}
+
+
+def validate_parity_cases(suite, registry, workbench):
+    require(suite["schema_version"] == 1 and re.fullmatch(r"\d+\.\d+\.\d+", suite["suite_version"]),
+            "Invalid Workbench parity suite version")
+    require(suite["source"] == "electron_closure", "Unknown Workbench parity pin")
+    known_ids = {entry["id"] for entry in registry["theorems"]}
+    locators = set(workbench["electron_closure"]["locators"])
+    ids = set()
+    require(suite["cases"], "Missing Workbench parity cases")
+    for case in suite["cases"]:
+        case_id = case["id"]
+        require(re.fullmatch(r"G8-WB-\d{3}", case_id) and case_id not in ids, "Invalid Workbench case ID")
+        ids.add(case_id)
+        require(case["status"] == "NOT_RUN", f"{case_id} cannot claim a comparison without execution")
+        theorems = set(string_list(case, "theorems"))
+        require(theorems and theorems <= known_ids and case["source_locator"] in locators,
+                f"Missing theorem or source mapping for {case_id}")
+        require(case["inputs"] and case["calculation"].strip() and case["scope"].strip(),
+                f"Missing comparison definition for {case_id}")
+        for quantity in (*case["inputs"].values(), case["expected"]):
+            number = quantity["value"]
+            require(type(number) in (int, float) and math.isfinite(number) and quantity["unit"].strip(),
+                    f"Invalid quantity in {case_id}")
+        atol, rtol = case["absolute_tolerance"], case["relative_tolerance"]
+        require(all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in (atol, rtol))
+                and (atol > 0 or rtol > 0), f"Invalid tolerance for {case_id}")
+
+
 def lake(*args, capture=False):
     return subprocess.run(["lake", *args], cwd=ROOT, check=True, encoding="utf-8",
                           stdout=subprocess.PIPE if capture else None).stdout
 
 
-def certify(args):
-    registry = read_json("THEOREM_REGISTRY.json")
-    mapping = read_json("CANON_MAPPING.json")
-    check_registry(registry, mapping)
-    if args.bootstrap:
-        lake("exe", "cache", "get", *CACHE_MODULES)
-    lake("build")
-    print("PASS G2: Lean build", flush=True)
-    lake("env", "lean", "-DwarningAsError=true", "Verification/AxiomAudit.lean")
-    inventory = json.loads(lake("env", "lean", "-DwarningAsError=true", "--run",
-                                "Verification/ConstantAudit.lean", capture=True))
-    print(f"PASS G1: Lean exported {len(inventory['constants'])} checked inventory entries", flush=True)
-    check_sources(mapping, inventory, args.offline)
+def check_toolchain(config):
+    toolchain = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
+    lean = lake("env", "lean", "--version", capture=True).strip()
+    expected = re.fullmatch(r"leanprover/lean4:v([\w.-]+)", toolchain)
+    observed = re.match(r"Lean \(version ([^, )]+)", lean)
+    require(expected and observed and expected[1] == observed[1], "Installed Lean differs from lean-toolchain")
+    manifest = read_json("lake-manifest.json")
+    locked = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
+    configured = next(p["rev"] for p in config["require"] if p["name"] == "mathlib")
+    mathlib_dir = ROOT / manifest["packagesDir"] / "mathlib"
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=mathlib_dir, check=True,
+                          capture_output=True, encoding="utf-8").stdout.strip()
+    require(re.fullmatch(r"[0-9a-f]{40}", locked) and locked == configured == head,
+            "Mathlib configuration, lock or installed checkout differ")
+    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=mathlib_dir, check=True)
+    return {"toolchain_pin": toolchain, "lean_version": observed[1], "lean_version_output": lean,
+            "mathlib_commit": head}
 
-    graph = read_json("Integration/ElectronMassDependencies.json")
+
+def check_kernel():
+    expected = {"SST", *(".".join(p.relative_to(ROOT).with_suffix("").parts)
+                         for p in (ROOT / "SST").rglob("*.lean"))}
+    print("G2 kernel replay: lake env leanchecker SST --verbose", flush=True)
+    output = lake("env", "leanchecker", "SST", "--verbose", capture=True)
+    modules = re.findall(r"^replaying (\S+)\s*$", output, re.MULTILINE)
+    require(set(modules) == expected and len(modules) == len(expected), "Incomplete SST kernel replay")
+    return sorted(modules)
+
+
+def check_axioms(registry, modules):
+    payload = json.loads(lake("env", "lean", "-DwarningAsError=true",
+                              "Verification/AxiomAudit.lean", capture=True))
+    require(sorted(payload["modules"]) == modules, "Axiom audit and kernel replay module sets differ")
+    expected = {(entry["id"], name) for entry in registry["theorems"] for name in entry.get("declarations", [])}
+    evidence = {}
+    for record in payload["declarations"]:
+        key = (record["theorem_id"], record["name"])
+        axioms = string_list(record, "axioms")
+        require(key in expected and key not in evidence and set(axioms) <= TRUSTED_AXIOMS,
+                f"Invalid axiom evidence for {key}")
+        evidence[key] = sorted(axioms)
+    require(evidence.keys() == expected, "Missing registered theorem axiom evidence")
+    return evidence
+
+
+def dependency_results(graph, contract, mapping, inventory):
     for name, node in graph["nodes"].items():
         if "canon" in node:
             require(node["canon"] in mapping["sources"], f"Unknown Canon locator for dependency graph node {name}")
-    routes = audit(graph)
-    print("PASS G5: declared dependency routes audited")
-    print(json.dumps(routes, indent=2))
-    lake("env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean")
-    print("PASS G6: boundary and regression examples", flush=True)
-    print("NOT_RUN G7/G8/G9: independent review, Workbench numerical parity and physical validation")
+    routes = audit(graph, contract)
+    columns = {record["id"]: record for record in inventory["constants"]}
+    canonical = routes[contract["canonical_route"]]
+    independent = routes[contract["candidate_route"]]
+    for name, constant in contract["lean_constants"].items():
+        has_target = any(name in path for path in canonical["target_paths"])
+        require(has_target == columns[constant]["electronMassAfterReduction"],
+                f"Lean provenance and graph target paths differ at {name}")
+    require(canonical["status"] == "TARGET_DEPENDENT" and independent["status"] == "UNRESOLVED",
+            "G5 route results differ from the v0.1.1 provenance baseline")
+    return {"canonical": canonical, "independent": independent}
+
+
+def run_check(report, name, action):
+    report["checks"][name] = "FAIL"
+    result = action()
+    report["checks"][name] = "PASS"
+    return result
+
+
+def certify(args, report):
+    def metadata():
+        registry = read_json("THEOREM_REGISTRY.json")
+        mapping = read_json("CANON_MAPPING.json")
+        workbench = read_json("Integration/WorkbenchMapping.json")
+        parity = read_json("Integration/WorkbenchParityCases.json")
+        config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
+        check_registry(registry, mapping)
+        validate_parity_cases(parity, registry, workbench)
+        report["project_version"] = config["version"]
+        report["external_source_pins"] = source_pins(mapping, workbench)
+        report["historical_source_manifest"] = "Integration/LegacyTrefoilSources.json"
+        report["local_sha256_lf"] = local_hashes()
+        report["theorems"] = [
+            {**entry, "assumptions": entry.get("assumptions", []),
+             "declarations": [{"name": name, "axioms": None} for name in entry.get("declarations", [])]}
+            for entry in registry["theorems"]
+        ]
+        report["workbench_parity_plan"] = {
+            "suite_version": parity["suite_version"],
+            "case_status": {case["id"]: case["status"] for case in parity["cases"]},
+        }
+        return registry, mapping, config
+
+    registry, mapping, config = run_check(report, "registry", metadata)
+    if args.bootstrap:
+        run_check(report, "cache_bootstrap", lambda: lake("exe", "cache", "get", *CACHE_MODULES))
+    run_check(report, "build", lambda: lake("build"))
+    report["toolchain"] = run_check(report, "toolchain_pins", lambda: check_toolchain(config))
+    report["kernel_modules"] = run_check(report, "kernel_replay", check_kernel)
+    print(f"PASS G2: pinned Lean build and kernel replay of {len(report['kernel_modules'])} modules", flush=True)
+    axioms = run_check(report, "axiom_and_placeholder_audit",
+                       lambda: check_axioms(registry, report["kernel_modules"]))
+    for item in report["theorems"]:
+        for declaration in item["declarations"]:
+            declaration["axioms"] = axioms[(item["id"], declaration["name"])]
+    print(f"PASS G3/G4: audited {len(axioms)} registered declarations", flush=True)
+    inventory = run_check(report, "constant_inventory", lambda: json.loads(lake(
+        "env", "lean", "-DwarningAsError=true", "--run", "Verification/ConstantAudit.lean", capture=True)))
+    report["constant_inventory_count"] = len(inventory["constants"])
+    print(f"PASS G1: Lean exported {len(inventory['constants'])} checked inventory entries", flush=True)
     if args.offline:
-        print("Offline checks passed. Full automated certification requires source verification.")
+        run_check(report, "registry", lambda: check_sources(mapping, inventory, True))
     else:
-        print("SST-Lean v0.1.0 automated certification passed.")
+        run_check(report, "source_content", lambda: check_sources(mapping, inventory, False))
+
+    report["dependency_audit"] = run_check(report, "dependency_audit", lambda: dependency_results(
+        read_json("Integration/ElectronMassDependencies.json"),
+        read_json("Integration/ElectronMassRouteContract.json"), mapping, inventory))
+    print("G5 audit_execution=PASS canonical_mass_route=TARGET_DEPENDENT "
+          "independent_mass_route=UNRESOLVED physical_closure=UNRESOLVED", flush=True)
+    run_check(report, "boundary_examples", lambda: lake(
+        "env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean"))
+    run_check(report, "negative_regressions", lambda: subprocess.run(
+        [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Verification", "-p", "test_certification.py"],
+        cwd=ROOT, check=True))
+    print("PASS G6: Lean boundary examples and certification regressions", flush=True)
+    print("NOT_RUN G7/G8/G9: independent review, Workbench numerical parity and empirical validation", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bootstrap", action="store_true", help="fetch the pinned Mathlib cache before checking")
     parser.add_argument("--offline", action="store_true", help="skip remote source verification with dependencies available")
+    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT, help="path for the JSON certification report")
     args = parser.parse_args()
     if args.bootstrap and args.offline:
         parser.error("--bootstrap fetches Mathlib artifacts and cannot be combined with --offline")
+    report = new_report(args.offline, args.bootstrap)
+    failure = None
     try:
-        certify(args)
-    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Certification failed: {error}\n")
+        certify(args, report)
+    except (OSError, KeyError, TypeError, ValueError, StopIteration, subprocess.CalledProcessError) as error:
+        failure = error
+    try:
+        write_report(args.report, report)
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        parser.exit(1, f"Could not export certification report: {error}\n")
+    print(f"Certification report: {args.report}", flush=True)
+    if failure is not None:
+        parser.exit(1, f"Certification failed: {failure}\n")
+    print(f"Automated execution: {report['execution_status']}", flush=True)
 
 
 if __name__ == "__main__":

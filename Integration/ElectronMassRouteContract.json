@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "target": "measured_electron_mass",
+  "canonical_route": "canonical_reconstructed_mass",
+  "candidate_route": "independent_horn_candidate",
+  "required_inputs": {
+    "canonical_swirl_speed": ["fine_structure_constant", "light_speed"],
+    "canonical_horn_radius": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+    "canonical_horn_density": ["measured_electron_mass", "light_speed", "canonical_swirl_speed", "canonical_horn_radius"],
+    "canonical_reconstructed_mass": ["canonical_horn_density", "canonical_swirl_speed", "canonical_horn_radius", "light_speed"],
+    "independent_horn_candidate": ["candidate_horn_equivalent_density", "candidate_swirl_speed", "candidate_horn_radius", "light_speed"]
+  },
+  "lean_constants": {
+    "canonical_swirl_speed": "swirlSpeed",
+    "canonical_horn_radius": "hornRadius",
+    "canonical_horn_density": "hornDensity"
+  }
+}

@@ -11,8 +11,12 @@ permissions:
 jobs:
   certify:
     name: Certify proofs and provenance
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -26,4 +30,17 @@ jobs:
           build: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
-      - run: python -B Verification/certify.py --bootstrap
+      - name: Run certification on Ubuntu
+        if: runner.os == 'Linux'
+        run: python -B Verification/certify.py --bootstrap --report certification-report.json
+      - name: Run certification on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: scripts\bootstrap.cmd --report certification-report.json
+      - name: Upload certification evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: sst-lean-certification-${{ matrix.os }}
+          path: certification-report.json
+          if-no-files-found: warn

@@ -4,8 +4,14 @@ import SST.Vorticity.Circulation
 import SST.Vorticity.CoreFrequency
 import SST.Vorticity.Kelvin
 import SST.Vorticity.Helicity
+import SST.Vorticity.FilamentLinking
+import SST.Vorticity.ThinTubeHelicity
+import SST.Vorticity.GaussDegree
+import SST.Vorticity.LinkingInvariance
 import SST.SwirlClock.Bounds
 import SST.SwirlClock.WeakSwirl
 import SST.SwirlClock.CircularKinematics
 import SST.ElectronClosure.HornMass
 import SST.ElectronClosure.SwirlEnergyDensity
+import SST.FiniteCore.ContactBarrier
+import SST.ElectronClosure.HollowCoreNoGo

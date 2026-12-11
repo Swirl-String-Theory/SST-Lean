@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "workbench": {
+    "repository": "https://github.com/Swirl-String-Theory/SST-Workbench",
+    "commit": "a55c9144faabb4f85cc67947e48eb7dcdabf5f67",
+    "path_prefix": "09_archive/trefoil_closure/archive/"
+  },
+  "sources": {
+    "legacy_calculation": {"file": "sst_calculation.py", "sha256_lf": "154c455cb34dc87f8ddd5ac99bfee6e62d8d58c6745ba5292fafc9f6064960fb", "locator": "E_K_phys, dE_K_da, stationarity search"},
+    "legacy_stability": {"file": "sst_trefoil_stability.py", "sha256_lf": "8870c1263c4cb04b35bdfd7c5eb8c7d8d1ac0fd0b04a453a7c8b057134cae713", "locator": "E_K_phys at line 216 and dE_K_da at line 226"},
+    "option_b": {"file": "sst_trefoil_optionB_sweep.py", "sha256_lf": "aeecf760a4c332a17c4701f2d6b4475571a8038e5a10b57d3c9f1a0829b644b5", "locator": "E_contact_phys, dE_da, stationary_radius, run_case"},
+    "v93": {"file": "sst_ideal_trefoil_robustness_sweep_v9_3.py", "sha256_lf": "3fd470bd0582236c9edd5e4f31204dab4df16c8677da7eb6496c07f7d655b7c4", "locator": "PREFERRED_FIT_METHOD line 188, coarse_min_self_distance line 623, select_best_row line 1352"},
+    "hollow_horn": {"archive": "sstcore_chie_v8", "member": "sstcore_chiE_local_v8/sst_horn_torus_chiE.py", "sha256": "45253aab9424b7869c7a38b563d746d26995ab065dcb4e863aaf8728787dc74b", "locator": "xi_cavitation, chi_from_xi and mass_xi_components at lines 241–262"}
+  },
+  "archives": {
+    "a054_dd32": {"file": "A054_v0.6.4_PILOT_DD32_20261211T022239Z_93afd0d0.zip", "sha256": "748537f16131362d943be6e82a568e057d93c4ac9a22954743abab8a853e4129", "entries": 87, "sidecar_verified": true},
+    "route_b_bem": {"file": "RouteB_BEM.zip", "sha256": "df4952167157b8e9016bb34126c46bd6296968930173a4f176867428e76d27a3", "entries": 28, "nested_zips_checked": 27},
+    "chi_phase_v15b0": {"file": "sst_chi_phase_package_v15B0.zip", "sha256": "0f7d2607df6a011297303c78cb4e8df7fde0a8d813d83ba832d70070228e76e2", "entries": 21},
+    "sstcore_chie_v8": {"file": "sstcore_chiE_local_v8.zip", "sha256": "b3201033d3c7ba211ee0081f1f6f12dd382db783727b390f7f06961a1d0ebd78", "entries": 164},
+    "chi_phase_patched": {"file": "sst_chi_phase_package_v10B-v16B_patched (2)(1).zip", "sha256": "c0dc077ea175c34978a4445ad60aec135f71b4f7f463ba0b96fc5e0ed2fe3ab7", "entries": 160},
+    "ffs_helicity": {"file": "sst_ffs_research_package_v4_helicity(1).zip", "sha256": "c19974bddbc214ebcef9e8a8b1f119c52b72349b481526a0f415356933a072e0", "entries": 151}
+  },
+  "modern_geometry": {
+    "status": "NOT_RUN",
+    "provider": "A075-v0.2.9 under the A075-v0.2.15.1 canonical frozen basis",
+    "seed": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "framework_version": "1.1.2",
+    "trajectory_generator_version": "0.4.0"
+  }
+}

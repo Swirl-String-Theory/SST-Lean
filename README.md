@@ -1,6 +1,6 @@
 # SST-Lean
 
-Lean 4 library and v0.1.0 Bootstrap & Certification Framework for SST Formal Foundations and the Electron Closure provenance audit.
+Lean 4 library and certification runner for SST formal foundations, the legacy finite-core radius model and Electron Closure provenance.
 The provisional source baseline is SST Canon v0.8.36. The project pins Lean and Mathlib.
 
 ## Formal foundations
@@ -15,12 +15,17 @@ The provisional source baseline is SST Canon v0.8.36. The project pins Lean and 
 - **SST_T008.** Rescaling speed by `a` and radius by `b`, with density divided by `a² b³`, leaves the mass expression invariant. At fixed nonzero `c`, the mass determines the product `ρ_horn v_*² r_c³`. [Lean proof](SST/ElectronClosure/HornMass.lean)
 - **SST_T009.** Kelvin circulation conservation for a smooth closed material loop in an unforced incompressible Euler flow. T002 supplies the conserved value for an initially circular loop. [Lean proof](SST/Vorticity/Kelvin.lean)
 - **SST_T010.** Local balance of kinetic helicity and conservation of total helicity on a fixed Cartesian box with zero net outward helicity flux. [Lean proof](SST/Vorticity/Helicity.lean)
+- **SST_T011.** The mutual helicity of two separated tubes in the thin-core limit is `2 Γ₁ Γ₂ L`, with `L` given by the Gauss linking integral. Any self-helicity limits contribute additively. [Lean proof](SST/Vorticity/ThinTubeHelicity.lean)
+- **SST_T012.** The Gauss integral is the normalized signed area of the Gauss map. Finite regular-fiber and local area data imply equality with the integer degree. [Lean proof](SST/Vorticity/GaussDegree.lean)
+- **SST_T013.** Smooth disjoint deformations preserve the Gauss linking integral and any integer value identified by T012. Kelvin also preserves the two circulation factors in the T011 mutual term. [Lean proof](SST/Vorticity/LinkingInvariance.lean)
+- **SST_T019–T022.** The legacy finite-core radius energy, normalization in `a v / |Γ|`, the contact-free and positive-contact minima, and the tangent-subtracted barrier. [Energy proof](SST/FiniteCore/EnergyFunctional.lean) · [Contact proof](SST/FiniteCore/ContactBarrier.lean)
+- **SST_T025.** Full positive cavity work in the hollow-horn model gives an energy coefficient strictly above `2π` when the kinetic term is nonnegative. [Lean proof](SST/ElectronClosure/HollowCoreNoGo.lean)
 
 The Canon's `rho_horn` is a horn-envelope normalization. Local tube-material density and the effective response coefficient `rho_eff` have distinct physical meanings. The Swirl Clock proofs concern the defined square-root function. The physical clock response and an independent electron-mass closure remain open.
 
 ## Reproduce the checks
 
-With Elan, Git and Python 3 on `PATH`, run the bootstrap from the project root. It fetches the Mathlib cache required by the pinned imports, builds the library and runs the certification gates.
+With Elan, Git and Python 3.11 or newer on `PATH`, run the bootstrap from the project root. It fetches the Mathlib cache required by the pinned imports, builds the library and runs the certification gates, including the Lean kernel replay.
 
 ```cmd
 scripts\bootstrap.cmd
@@ -29,7 +34,7 @@ scripts\certify.cmd
 
 Use `certify.cmd` for subsequent runs. On other platforms, run `python -B Verification/certify.py --bootstrap` for a fresh checkout and omit `--bootstrap` for subsequent runs. The full certification retrieves three pinned public sources. With the dependencies available locally, pass `--offline` to `certify.cmd` or the Python runner to leave remote source verification at `NOT_RUN`.
 
-GitHub Actions uses the same runner. The architecture and validation record describe the scope of each gate. [Workflow](.github/workflows/certification.yml) · [Architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md)
+GitHub Actions uses the same runner on Ubuntu and Windows. The JSON report defaults to `.lake/certification/report.json` and `--report PATH` overrides the destination. G5 reports audit execution separately from the classification of the canonical route, the candidate route and physical closure. [Workflow](.github/workflows/certification.yml) · [Architecture](ARCHITECTURE.md) · [Validation](VALIDATION.md)
 
 ## Canon constant provenance
 
@@ -102,9 +107,30 @@ The boundary condition on a box is zero net outward helicity flux at each time. 
 
 T001 checks `s⁻¹` for vorticity, `m s⁻²` for helicity density, `m² s⁻³` for its flux and `m⁴ s⁻²` for total helicity. Total helicity has the dimension of circulation squared. T009 and T010 both use Euler momentum with the same pressure normalization. T009 integrates along a moving closed loop, while T010 integrates over a fixed volume and includes its boundary flux. [T001 units](SST/Constants/CanonV0836.lean) · [T009 hypotheses](SST/Vorticity/Kelvin.lean)
 
+## Helicity in the thin vortex-tube limit
+
+T011 uses two closed oriented `C¹` centerlines with disjoint compact traces. Each tube is a probability-weighted family of closed strands. Their transverse offsets and longitudinal offset derivatives are scaled by the tube thickness. The velocity from each tube on the other tube is given by the free-space Biot–Savart kernel. The Eulerian realization supplies the equality between the integral against vorticity and the integral against the oriented strand current, with signed strength `Γᵢ`. The finite-thickness helicity identity uses the same kinetic volume integral as T010. [Filament model](SST/Vorticity/FilamentLinking.lean) · [Eulerian realization](SST/Vorticity/ThinTubeHelicity.lean)
+
+The proof obtains a positive separation from compactness and disjointness. It keeps the mixed kernel away from its singularity, derives a uniform bound on the compact sample sets and applies dominated convergence. Each ordered mixed term tends to `Γ₁ Γ₂ L`, where `L` is the normalized Gauss integral with the chosen orientations. Swapping the two tubes leaves the integral unchanged. The integer version takes as input an identification of that integral with a given signed linking integer. [Gauss kernel and convergence](SST/Vorticity/FilamentLinking.lean) · [Classical two-tube formula](https://www.damtp.cam.ac.uk/user/hkm2/PDFs/Moffatt_2014_PNAS_EarlyEdition_1.pdf)
+
+If the two self terms tend to `S₁` and `S₂`, total helicity tends to `S₁ + S₂ + 2 Γ₁ Γ₂ L`. The pure linking formula for the total follows when both self limits vanish. The proof takes these limits as inputs. The pinned Canon's framed-tube `Γ² SL` formula supplies the source for the open self-helicity obligation. [Limit theorems](SST/Vorticity/ThinTubeHelicity.lean) · [Canon locators](CANON_MAPPING.json)
+
+T002 supplies the signed strength `2πrv` for a circular circulation contour with constant signed tangential speed when that circulation is the tube's current strength. T009 preserves the two circulation values on material contours. The linkage term is then constant if the linking value is fixed. T010 preserves smooth helicity for each sufficiently thin Euler realization satisfying its zero-flux condition. Lean passes this equality to any existing helicity limits at the two times. [Circulation and Euler corollaries](SST/Vorticity/ThinTubeHelicity.lean)
+
+T012 uses the Gauss map `(D(t) − C(s))/‖D(t) − C(s)‖` in the parameter order `(s,t)`, matching the sign of the kernel in T011. The closed axes identify opposite edges of the parameter square. Lean differentiates both slices, proves the signed Jacobian identity and divides the integral by the sphere area `4π`. A finite oriented sheet decomposition with local absolute-Jacobian transport and almost-everywhere constancy of the signed regular-fiber count yields the integer degree. For arbitrary disjoint embedded curves, obtaining those data or proving the corresponding general area and degree theorem remains open.
+
+The degree identity supplies the integer in T011. T009 preserves the circulation factors when the degree is fixed. In the other direction, the T010 helicity limit forces equality of the two certified degrees when both nonzero strengths and both self terms agree at the two times. [Gauss map and couplings](SST/Vorticity/GaussDegree.lean)
+
+### Linking invariance for moving loops
+
+T013 takes two closed, consistently oriented cores on fixed label intervals `[0,1]`, jointly `C²` in time and label on open neighborhoods. Their traces are disjoint at every time in an open preconnected time set. On the box between two observation times, the pulled-back sphere area form has zero divergence in its three flux components. The differentiated unit-length condition makes all three derivatives tangent to the sphere, and the mixed second derivatives commute. The two pairs of side fluxes match because the opposite label edges agree, along with their derivatives tangent to the face. Pointwise disjointness and the stated smoothness suffice to apply the divergence theorem and equate the T012 signed area integrals on the two time faces. [T013 proof](SST/Vorticity/LinkingInvariance.lean)
+
+The material version uses the T009 transport hypotheses for the same core parametrizations. Under the unforced incompressible Euler assumptions, Kelvin fixes both circulations and T013 fixes `L`, giving invariance of `2 Γ₁ Γ₂ L`. The two T011 cross terms converge to this initial value when the later tube realization has the transported axes and the corresponding circulation strengths. T012 data at the initial time identify the invariant integer. Data at both endpoints identify equal regular-fiber degrees. The general construction of the T012 data remains open. [Material and thin-tube corollaries](SST/Vorticity/LinkingInvariance.lean)
+
 ## Integration
 
 - [Theorem registry](THEOREM_REGISTRY.json) records assumptions, Canon references and open theorem IDs.
+- [Legacy trefoil recovery](Integration/LegacyTrefoilRecovery.md) records the source audit, the verification lanes and the remaining technical specifications.
 - [Canon mapping](CANON_MAPPING.json) and [Workbench mapping](Integration/WorkbenchMapping.json) pin the checked source files. The Workbench C001 entry is a reference for a future registry import.
 - [Electron-mass dependency graph](Integration/ElectronMassDependencies.json) declares inputs explicitly. The audit reports all declared paths to the measured mass and lists unresolved inputs. `NO_DECLARED_TARGET_PATH` describes the graph under review. Establishing physical independence requires checking the origin of its inputs, including any external calibration such as the source for `alpha`.
 - [Validation record](VALIDATION.md) records the verification gates.

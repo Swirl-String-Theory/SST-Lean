@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "suite_version": "0.1.0",
+  "source": "electron_closure",
+  "comparison": "abs(observed - expected) <= absolute_tolerance + relative_tolerance * abs(expected)",
+  "cases": [
+    {
+      "id": "G8-WB-001",
+      "status": "NOT_RUN",
+      "theorems": ["SST_T002"],
+      "source_locator": "P06",
+      "calculation": "2*pi*r_c*v_star, using the positive circular orientation",
+      "inputs": {"r_c": {"value": 1.40897017e-15, "unit": "m"}, "v_star": {"value": 1.09384563e6, "unit": "m s^-1"}},
+      "expected": {"value": 9.68361918e-9, "unit": "m^2 s^-1"},
+      "relative_tolerance": 1e-6,
+      "absolute_tolerance": 0.0,
+      "scope": "Conditional parity with the rounded canonical benchmark, using pi in the declared positive orientation"
+    },
+    {
+      "id": "G8-WB-002",
+      "status": "NOT_RUN",
+      "theorems": ["SST_T006"],
+      "source_locator": "P08",
+      "calculation": "rho_ref*v_star^2/(2*c^2), using the historical reference only as a numerical fixture",
+      "inputs": {"rho_ref": {"value": 7.0e-7, "unit": "kg m^-3"}, "v_star": {"value": 1.09384563e6, "unit": "m s^-1"}, "c": {"value": 299792458, "unit": "m s^-1"}},
+      "expected": {"value": 4.65949e-12, "unit": "kg m^-3"},
+      "relative_tolerance": 5e-6,
+      "absolute_tolerance": 0.0,
+      "scope": "Unit-conversion parity only. The Workbench source classifies rho_ref as an invalidated historical physical reference"
+    },
+    {
+      "id": "G8-WB-003",
+      "status": "NOT_RUN",
+      "theorems": ["SST_T007"],
+      "source_locator": "P09",
+      "calculation": "m_e*c^2/(2*pi*v_star^2*r_c^3) with the fixed electron-mass input below",
+      "inputs": {"m_e": {"value": 9.1093837139e-31, "unit": "kg"}, "c": {"value": 299792458, "unit": "m s^-1"}, "r_c": {"value": 1.40897017e-15, "unit": "m"}, "v_star": {"value": 1.09384563e6, "unit": "m s^-1"}},
+      "expected": {"value": 3.89344e18, "unit": "kg m^-3"},
+      "relative_tolerance": 5e-6,
+      "absolute_tolerance": 0.0,
+      "scope": "Electron-calibrated horn-envelope normalization parity"
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "theorems": [
     {
       "id": "SST_T001",
-      "status": "PROVEN",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "NOT_APPLICABLE",
+      "provenance_independence": "MIXED",
+      "empirical_status": "NOT_RUN",
+      "provenance_scope": "The inventory includes mathematical, measured, calibrated, open and historical entries.",
       "declarations": [
         "SST.CanonV0836.inventory_complete",
         "SST.CanonV0836.inventory_unique",
@@ -31,7 +35,10 @@
     },
     {
       "id": "SST_T002",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": ["SST.circleUnitTangent_norm", "SST.circulation_circle_of_constant_tangent"],
       "canon": ["circulation_integral", "circulation_quantum", "horn_radius"],
       "scope": "The oriented velocity line integral along one planar circular turn equals 2π r_c v_*",
@@ -45,7 +52,11 @@
     },
     {
       "id": "SST_T003",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "MIXED",
+      "empirical_status": "NOT_RUN",
+      "provenance_scope": "The geometric statements and the electron-calibrated Compton specialization have different input routes.",
       "declarations": [
         "SST.hasDerivAt_circleTrajectory",
         "SST.coreFrequency_eq_speed_div_radius",
@@ -65,7 +76,10 @@
     },
     {
       "id": "SST_T004",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.swirlClock_bounds",
         "SST.swirlClock_bounds_of_abs_le",
@@ -88,7 +102,10 @@
     },
     {
       "id": "SST_T005",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.swirlClock_quadratic_remainder",
         "SST.swirlClock_quadratic_error_bounds",
@@ -106,7 +123,10 @@
     },
     {
       "id": "SST_T006",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.massEquivalentDensity_iff",
         "SST.massEquivalentDensity_iff_energyDensity",
@@ -126,7 +146,11 @@
     },
     {
       "id": "SST_T007",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "TARGET_DEPENDENT",
+      "empirical_status": "NOT_RUN",
+      "provenance_scope": "Applies to the calibrated horn reconstruction whose target paths are audited in G5.",
       "declarations": [
         "SST.hornDensity_iff_mass",
         "SST.hornDensityFormula_iff_massClosure",
@@ -148,7 +172,11 @@
     },
     {
       "id": "SST_T008",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_APPLICABLE",
+      "empirical_status": "NOT_RUN",
+      "provenance_scope": "The identifiability result concerns the mass formula for arbitrary admissible inputs.",
       "declarations": [
         "SST.massFromHorn_scale",
         "SST.hornDensity_iff_rescale",
@@ -169,7 +197,10 @@
     },
     {
       "id": "SST_T009",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.kelvin_hasDerivAt",
         "SST.kelvin_circulation",
@@ -189,7 +220,10 @@
     },
     {
       "id": "SST_T010",
-      "status": "CONDITIONAL",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
       "declarations": [
         "SST.Helicity.local_balance",
         "SST.Helicity.hasDerivAt_total",
@@ -212,6 +246,199 @@
       ],
       "related_theorems": ["SST_T001", "SST_T009"],
       "dimension_check": "SST.CanonV0836.helicity_dimensions"
+    },
+    {
+      "id": "SST_T011",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.separated_of_disjoint",
+        "SST.ThinTube.gaussKernel_eq_triple",
+        "SST.ThinTube.gaussKernel_swap",
+        "SST.ThinTube.inducedVelocity_pairing",
+        "SST.ThinTube.tendsto_interaction",
+        "SST.ThinTube.total_add",
+        "SST.ThinTube.mutualHelicity_eq",
+        "SST.ThinTube.total_eq_self_add_mutual",
+        "SST.ThinTube.tendsto_mutualHelicity",
+        "SST.ThinTube.tendsto_mutualHelicity_of_linkingNumber",
+        "SST.ThinTube.tendsto_totalHelicity",
+        "SST.ThinTube.tendsto_totalHelicity_of_zero_self",
+        "SST.ThinTube.linkageTerm_of_circles",
+        "SST.ThinTube.linkageTerm_of_material_loops",
+        "SST.ThinTube.totalHelicity_limits_eq_of_euler"
+      ],
+      "canon": ["circulation_integral", "kelvin_circulation", "gauss_linking", "kinetic_helicity", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
+      "scope": "Two-tube mutual Gauss-linking limit and additive self-helicity limits for a Biot–Savart realization",
+      "assumptions": [
+        "Closed C¹ oriented strands in Euclidean three-space converge to two separated closed C¹ axes by scaling the transverse offsets and their longitudinal derivatives",
+        "Each tube has a fixed signed circulation and a probability profile supported in the unit ball of transverse labels",
+        "At sufficiently small positive thickness the Eulerian vorticity realizes the strand current in the integration region and the other tube's velocity is given by the free-space Biot–Savart kernel",
+        "The Eulerian fields are smooth enough for the curl and volume integrals used in the decomposition, with a fixed compact integration region for total helicity",
+        "The integer formulation requires an identification of the Gauss integral with the signed topological linking number for the axes",
+        "Total helicity includes any finite self-helicity limits, and the pure mutual formula for total helicity requires both self limits to vanish",
+        "The Kelvin corollary assumes material circulation contours and the same linking value at both times. The Euler limit corollary assumes the T010 hypotheses for all sufficiently thin regularizations"
+      ],
+      "related_theorems": ["SST_T001", "SST_T002", "SST_T009", "SST_T010"],
+      "dimension_check": "SST.CanonV0836.helicity_dimensions"
+    },
+    {
+      "id": "SST_T012",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.gaussMap_mem_unitSphere",
+        "SST.ThinTube.gaussMap_hasDerivAt_fst",
+        "SST.ThinTube.gaussMap_hasDerivAt_snd",
+        "SST.ThinTube.gaussJacobian_eq_derivatives",
+        "SST.ThinTube.gaussJacobian_eq_kernel",
+        "SST.ThinTube.gaussLinking_eq_integral_jacobian",
+        "SST.ThinTube.gaussMap_identifies_edges",
+        "SST.ThinTube.gaussLinking_eq_zero_of_coplanar",
+        "SST.ThinTube.GaussDegreeData.regular_fiber_unique_on_sheet",
+        "SST.ThinTube.GaussDegreeData.finite_regular_fiber",
+        "SST.ThinTube.gaussLinking_eq_degree",
+        "SST.ThinTube.tendsto_mutualHelicity_of_degree",
+        "SST.ThinTube.material_linkageTerm_of_same_degree",
+        "SST.ThinTube.degree_eq_of_euler_limits"
+      ],
+      "scope": "Gauss-map signed Jacobian identity and integrality from finite oriented sheet and change-of-variables data",
+      "canon": ["gauss_linking", "kelvin_circulation", "kinetic_helicity", "thin_tube_flux_linkage"],
+      "assumptions": [
+        "The two closed oriented C¹ centerlines have separated traces for the sphere-valued map and its derivative",
+        "The degree identity uses finite, disjoint, measurable source sheets, bijections onto measurable images, normalized sphere area and the local absolute-Jacobian change-of-variables law",
+        "The signed sheet count is almost everywhere constant relative to a selected regular fiber, which avoids the parameter seams",
+        "The T009 link compares equal degrees, while the T010 link uses fixed nonzero circulation strengths, unchanged self-helicity limits and the existing zero-flux conditions"
+      ],
+      "unresolved_obligations": ["Construct the required area and degree data for general disjoint embedded curves"],
+      "related_theorems": ["SST_T009", "SST_T010", "SST_T011"]
+    },
+    {
+      "id": "SST_T013",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.gaussLinking_eq_of_smooth_deformation",
+        "SST.ThinTube.gaussLinking_eq_of_material_loops",
+        "SST.ThinTube.gaussLinking_eq_initial_degree_of_material_loops",
+        "SST.ThinTube.degree_eq_of_material_loops",
+        "SST.ThinTube.linkageTerm_eq_of_material_deformation",
+        "SST.ThinTube.tendsto_mutualHelicity_of_material_deformation"
+      ],
+      "scope": "Invariance of the real Gauss linking integral and of its certified integer value under smooth disjoint deformation, with material circulation and mutual-helicity corollaries",
+      "canon": ["gauss_linking", "kelvin_circulation", "thin_tube_flux_linkage"],
+      "assumptions": [
+        "The two closed oriented cores use fixed label intervals [0,1] and move jointly C² in time and label on open neighborhoods",
+        "The time set is open and preconnected, and the two traces are disjoint at every time in that set",
+        "The material specialization uses the transport hypotheses in SmoothMaterialLoop",
+        "T012 data at the initial time identify the conserved integer value, and endpoint data identify both regular-fiber degrees",
+        "The mutual term combines Kelvin under unforced incompressible Euler with disjoint transport, and the thin-tube limit uses the T011 PairRealization with the material circulations as current strengths"
+      ],
+      "related_theorems": ["SST_T009", "SST_T011", "SST_T012"]
+    },
+    {
+      "id": "SST_T019",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.radiusEnergy_log_ratio",
+        "SST.FiniteCore.radiusEnergy_dimensions",
+        "SST.FiniteCore.hasDerivAt_radiusEnergy",
+        "SST.FiniteCore.radiusEnergy_normalization",
+        "SST.FiniteCore.radiusEnergyWithContact_normalization"
+      ],
+      "scope": "Legacy prescribed radius energy, its derivative and normalization with free circulation",
+      "canon": ["circulation_quantum", "horn_radius"],
+      "research_sources": ["legacy_calculation", "legacy_stability", "option_b"],
+      "assumptions": ["The log and quadratic terms are inputs to the scalar model", "The radius and reference length are positive for the log-ratio formula", "The normalization uses positive density and speed and nonzero circulation"],
+      "related_theorems": ["SST_T001", "SST_T002"],
+      "dimension_check": "SST.FiniteCore.radiusEnergy_dimensions"
+    },
+    {
+      "id": "SST_T020",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.hasDerivAt_radiusSlope",
+        "SST.FiniteCore.radiusEnergy_strictConvexOn",
+        "SST.FiniteCore.stationaryRadius_pos",
+        "SST.FiniteCore.radiusSlope_eq_zero_at_stationaryRadius",
+        "SST.FiniteCore.stationaryRadius_unique",
+        "SST.FiniteCore.stationaryRadius_global_minimum",
+        "SST.FiniteCore.stationaryRadius_curvature"
+      ],
+      "scope": "Contact-free radius stationary formula and unique global minimum on the positive half-line",
+      "canon": ["circulation_quantum", "horn_radius"],
+      "research_sources": ["legacy_stability", "option_b"],
+      "assumptions": ["Density, length, speed and log coefficient are positive and circulation is nonzero", "The radius alone varies and the contact barrier is omitted", "The global minimum is over all positive radii"],
+      "related_theorems": ["SST_T019"]
+    },
+    {
+      "id": "SST_T021",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.hasDerivAt_contactBarrier",
+        "SST.FiniteCore.hasDerivAt_contactEnergy",
+        "SST.FiniteCore.contactBarrier_convexOn",
+        "SST.FiniteCore.contactSlope_strictMonoOn",
+        "SST.FiniteCore.contactEnergy_strictConvexOn",
+        "SST.FiniteCore.contactEnergy_unique_stationary",
+        "SST.FiniteCore.contactEnergy_unique_minimum"
+      ],
+      "scope": "Legacy contact barrier convexity and unique stationary radius and minimizer in the dimensionless admissible interval",
+      "canon": ["horn_radius"],
+      "research_sources": ["option_b", "v93"],
+      "assumptions": ["The gap parameter D is positive and the radius lies in (0,D/2)", "The exponent p is real with p at least one", "Strict convexity of the total uses a positive logarithmic coefficient and nonnegative strength", "Interior existence uses strictly positive contact strength"],
+      "related_theorems": ["SST_T019", "SST_T020"]
+    },
+    {
+      "id": "SST_T022",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.shiftFree_zero",
+        "SST.FiniteCore.shiftFree_hasDerivAt_zero",
+        "SST.FiniteCore.shiftFree_nonneg",
+        "SST.FiniteCore.shiftFree_contact_nonneg",
+        "SST.FiniteCore.shiftFree_add_preserves_minimum"
+      ],
+      "scope": "Value, first derivative and nonnegativity of the tangent-subtracted barrier",
+      "canon": ["horn_radius"],
+      "research_sources": ["v93"],
+      "assumptions": ["The barrier is differentiable at the anchor for the derivative identity", "Nonnegativity uses convexity on the domain containing anchor and evaluation point", "Choosing the Canon radius as anchor is an external calibration choice"],
+      "related_theorems": ["SST_T021"]
+    },
+    {
+      "id": "SST_T025",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.hollowCore_horn_cavitation_coefficient",
+        "SST.hollowCore_cavitation_normalization",
+        "SST.hollowCore_cavitation_excludes_two_pi"
+      ],
+      "scope": "Conditional exclusion of 2π in the full positive-cavitation accounting for the hollow horn",
+      "canon": ["horn_density", "horn_density_normalization"],
+      "research_sources": ["hollow_horn"],
+      "assumptions": ["The horn limit uses the positive cavity coefficient π²", "The full cavity term is included additively and the normalized kinetic contribution is nonnegative", "The dimensional normalization uses nonzero density, speed and radius"],
+      "related_theorems": ["SST_T007"]
     }
   ]
 }
