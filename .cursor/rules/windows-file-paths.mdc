@@ -1,0 +1,15 @@
+---
+description: Avoid broken Windows chat file links (C:%5C… Unable to resolve resource)
+alwaysApply: true
+---
+
+# Windows file paths in chat
+
+Cursor on Windows breaks clickable links when absolute paths use backslashes (`C:\foo` → `C:%5Cfoo`).
+
+When mentioning files to the user:
+
+- Prefer **workspace-relative** paths: `archive_app/serve.py`
+- If absolute is required, use **forward slashes**: `C:/workspace/projects/ChatGPT-History/file.zip`
+- Never put backslash Windows paths in markdown links or as the only form of a path the user might click
+- For zips/binaries the user should open outside the editor: put them on the Desktop (or another normal folder) and say to open via Explorer, not via a chat link

@@ -1,0 +1,28 @@
+---
+description: Git safety and PR workflow (user-level, all projects)
+alwaysApply: true
+---
+
+# Git safety + PR workflow
+
+Only create commits when the user explicitly asks. If unclear, ask first.
+
+## Safety
+
+- NEVER update the git config unless the user explicitly requests it
+- NEVER run destructive/irreversible git commands (`push --force`, `reset --hard`, etc.) unless the user explicitly requests them
+- NEVER skip hooks (`--no-verify`, `--no-gpg-sign`) unless the user explicitly requests it
+- NEVER force push to main/master — warn if requested
+- Avoid `git commit --amend` unless all amend conditions are met
+- DO NOT push to remote unless explicitly asked
+- Never use interactive git flags (`-i`)
+
+## Committing
+
+**Every commit** (including per-story commits) must follow the Target repo’s `.cursor/rules/git-commits.mdc` when that file exists — read and apply it before running `git commit`. Typical requirements there: omit JIRA key from the message text (hook prepends it), never add `Co-authored-by`, short English subject + optional bullets, verify `git log -1 --format=%B`.
+
+When committing: run `git status`, `git diff`, and `git log` in parallel; draft the message per those rules; stage; commit via HEREDOC; verify with `git status` / `git log -1`.
+
+## Pull requests
+
+Use `gh` for all GitHub-related tasks. When creating a PR: gather status/diff/log in parallel, analyze all commits, push with `-u` if needed, then `gh pr create` with Summary + Test plan.

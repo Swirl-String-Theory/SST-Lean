@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="SST-Lean">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/SST-Lean.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

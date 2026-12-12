@@ -1,0 +1,20 @@
+---
+description: CI/test gate before marking work done; tests before and after plans
+alwaysApply: true
+---
+
+# CI gate and tests
+
+## Before done / ready-for-PR
+
+Run the Target repo's lint/test/CI scripts (from project rules, `package.json`, or CI config). Paste failures; never claim green without output.
+
+## Plans
+
+- Before starting a plan (or story): run available tests (unless changes cannot affect them).
+- Before finishing a plan (or story): ensure tests still pass.
+- Large work: after **each Story**, run the CI/lint/test gate before the story commit and before starting the next story.
+
+## New code
+
+Build tests for almost each created function. Prefer fixing production code over changing tests when a test fails unexpectedly.

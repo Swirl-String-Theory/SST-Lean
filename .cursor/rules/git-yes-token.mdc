@@ -1,0 +1,16 @@
+---
+description: Require literal YES before destructive git actions
+alwaysApply: true
+---
+
+# Git YES-token
+
+Do **not** run irreversible git actions without the user typing the literal token **`YES`** in that turn:
+
+- `git reset --hard`
+- `git push --force` / `--force-with-lease`
+- Branch overwrite or other destructive rewrite of shared/local history
+
+Casual approval (`ok`, `go`, `doe maar`, `lgtm`) is **not** enough.
+
+When asked for a destructive action: short proposal + risk, wait for `YES`, then execute.

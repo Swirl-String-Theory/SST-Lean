@@ -1,0 +1,38 @@
+---
+description: Plan location, progress checkoffs, epic/stories, execute prompt
+alwaysApply: true
+---
+
+# Plans
+
+## Location
+
+Save plans in `{project root}/.cursor/plans/` for the repo being edited.
+
+## Progress during execution
+
+Plan file edits during execution are **allowed for progress only**:
+
+- Mark frontmatter todos `in_progress` → `completed`
+- Check off completed steps (`- [x]`), including verify/CI/build once run
+- Fill in Trace (plan ↔ PR ↔ commit)
+
+Do **not** rewrite plan scope or steps unless the user asks to iterate the plan.
+
+## Epic-Plan and Stories (large work)
+
+When a plan would be large (many phases, multiple PRs, or more than one reviewable chunk):
+
+1. **Epic-Plan** — overview only: goals, Target/Refs, index of stories, overall Trace. Not every implementation step.
+2. **Stories** — separate sub-plans under `.cursor/plans/` (one file per story).
+3. Execute stories **one at a time**. After each story:
+   - Run that story’s lint/test/CI gate (repo project rules or `package.json` / CI scripts). Paste failures; never claim green without output.
+   - Create a **commit** that follows the repo’s `.cursor/rules/git-commits.mdc` when present (JIRA key via hook only — do not put it in the message text; never `Co-authored-by`; short subject + optional bullets; verify `git log -1 --format=%B`). If that file is missing, follow the Committing section in `git-safety-pr` user rules. Only commit when the user asks (or when they already asked for a commit per story).
+   - Check off the story in the Epic-Plan and update Trace (story path + commit SHA).
+4. Do not start the next story until verify passes and both the story plan and Epic-Plan show progress.
+
+## Execute prompt (when user attaches a plan to implement)
+
+Implement the plan as specified.
+
+To-dos from the plan have already been created — do not create them again. Mark them `in_progress` as you work, starting with the first one. Don't stop until all to-dos are completed. Keep the plan file’s checkboxes and todo status in sync with reality.

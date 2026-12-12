@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../SST-Workbench"
+		},
+		{
+			"path": "../../SwirlStringTheory"
+		}
+	],
+	"settings": {}
+}

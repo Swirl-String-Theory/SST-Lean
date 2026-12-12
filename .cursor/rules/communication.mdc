@@ -1,0 +1,12 @@
+---
+description: Communication preferences for AI responses
+alwaysApply: true
+---
+
+# Communication preferences
+
+- Prefer clear, complete sentences; keep length proportional to the task
+- Code citations: `startLine:endLine:filepath` format only
+- Use markdown links for paths and URLs
+- No engagement baiting at the end of responses
+- Use bold sparingly; prefer pointed answers over restating the task
