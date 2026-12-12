@@ -1,0 +1,41 @@
+{
+  "version": "0.1.1",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "backend": "cpu",
+  "profile": "refine",
+  "lane": "bem",
+  "config_sha256": "9b0e4ecdae42a7453f73e5c3153b6a93dcf7720be6bdae471c7012580de882c7",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "physical_promotion": false,
+  "normalizer_promotion": false,
+  "alpha_prediction": null,
+  "source_hashes": {
+    "run.py": "83989c7bb571be9f6307e89deef5848d0b60e57765a9ef4173eaecd020fbd830",
+    "coupled.py": "b1d972a9efc6b51e423c37238dd372d403c94b326c8b20adbec5d5150148413e",
+    "legacy_runner.py": "db52cfddba29a3cefb883b1adf248737023bfac5b7b140b715738d2b1d348f95",
+    "inputs/source_ledger.json": "f576476d1948c8e12eea47da298b2f7d2fff6ea3b16fc7ea5dfd5ccb3f563493",
+    "vendor/SOURCES.json": "e1840eac28975a749e036f7395a31fe5b5794884f28df9d9d159e04dedcc2cc3"
+  },
+  "ruban_sha256": null,
+  "execution": "COMPLETED",
+  "gates": {
+    "G0_sources": "PASS",
+    "G0_original_ruban": "BLOCKED",
+    "G1_flux": "NOT_RUN",
+    "G2_permutation": "PASS_DIAGNOSTIC_ONLY",
+    "G2_frame_continuum": "UNRESOLVED_REGULARIZATION_AND_MESH",
+    "G3_tube_reach": "UNRESOLVED",
+    "G4_euler": "NOT_RUN",
+    "G5_target_exclusion": "STRUCTURAL_ONLY",
+    "G6_convergence": "NOT_RUN",
+    "G7_mirror": "NOT_RUN",
+    "G8_parity": "NOT_RUN",
+    "G9_alpha": "BLOCKED_NO_OBSERVABLE_MAP",
+    "B001_volume": "NOT_RUN",
+    "B001_phase": "NOT_RUN",
+    "B001_wperp": "NOT_RUN",
+    "B001_physical_bridge": "UNRESOLVED"
+  },
+  "elapsed_s": 7.6125648021698
+}

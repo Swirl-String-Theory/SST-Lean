@@ -1,0 +1,42 @@
+{
+  "inputs/ideal.txt": {
+    "archive": "sst-lean (2).zip",
+    "member": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/bem_smoke/ideal.txt",
+    "sha256": "66404ee9356501a2441a29c399c36269f83172107f3b405ce802c4d5963b1dbf"
+  },
+  "inputs/ruban_mirror_x.xyz": {
+    "archive": "sst-lean (2).zip",
+    "member": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/fixtures/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH_mirror_x.xyz",
+    "sha256": "9ba3e1163fd90c9a0f859e1fa9614330031e47638719dab1554897ebe56ef97a"
+  },
+  "inputs/RubanT023GeometryCertificate.json": {
+    "archive": "sst-lean (2).zip",
+    "member": "Integration/RubanT023GeometryCertificate.json",
+    "sha256": "1fb66a32a22f52310f0982855660d5e89b4af9690387a27290b8c222881115c2"
+  },
+  "legacy/routeB_RT_bem_v5_soft_hk_falsifier.py": {
+    "archive": "RouteB_BEM(1).zip",
+    "member": "RouteB_BEM/routeB_RT_bem_v5_soft_hk_package.zip::routeB_RT_bem_v5_soft_hk_falsifier.py",
+    "sha256": "6e960a61321e565f007d4b43ab007087f19047d0c421e13dcfd3fca39cc9e44d"
+  },
+  "legacy/routeB_RT_bem_v13_certified_length_budget.py": {
+    "archive": "RouteB_BEM(1).zip",
+    "member": "RouteB_BEM/routeB_RT_bem_v13_certified_length_budget_package.zip::routeB_RT_bem_v13_certified_length_budget.py",
+    "sha256": "b14b7672592644940428cf122925e678dbe24680a64e118bbb54265bed581ba5"
+  },
+  "legacy/alpha_component_budget_v13.csv": {
+    "archive": "RouteB_BEM(1).zip",
+    "member": "RouteB_BEM/routeB_RT_bem_v13_certified_length_budget_package.zip::demo/alpha_component_budget_v13.csv",
+    "sha256": "2c188df077683af74f550544f75e1cf08a11875e4c062282d756a55d82c6f0ea"
+  },
+  "legacy/BEM_SCALE_ROLE_CONVENTION.md": {
+    "archive": "RouteB_BEM(1).zip",
+    "member": "RouteB_BEM/BEM_v1_to_v19_scale_role_correction_patch_package.zip::BEM_SCALE_ROLE_CONVENTION.md",
+    "sha256": "f3c3bbb5eb3232f0fe7a627682a0d826dcbe6ee76aad7581c8bf485fd5af8e91"
+  },
+  "legacy/bem_scale_roles.py": {
+    "archive": "RouteB_BEM(1).zip",
+    "member": "RouteB_BEM/BEM_v1_to_v19_scale_role_correction_patch_package.zip::bem_scale_roles.py",
+    "sha256": "b33f2b8907d4f2ecf772e430a8b3ba94b816e3437cbf67c451a73a58801e14c8"
+  }
+}

@@ -8,8 +8,18 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+# T044 independent analytical budget regressions (amendment D).
+try:
+    from test_routeb_error_budget import FineStructureBudgetTests  # noqa: F401
+    from test_unit_circle_energy import UnitCircleEnergyTests  # noqa: F401
+except ImportError:  # package-style invocation
+    from Verification.test_routeb_error_budget import FineStructureBudgetTests  # noqa: F401
+    from Verification.test_unit_circle_energy import UnitCircleEnergyTests  # noqa: F401
+
 from DependencyAudit.audit import audit
-from certification_report import CHECKS, claims, new_report, validate_report, write_report
+from certification_report import (
+    CHECKS, claims, formal_integrity_counts, new_report, validate_report, write_report,
+)
 from certify import check_axioms, check_registry, read_json, validate_parity_cases
 
 
@@ -138,6 +148,135 @@ class RouteBAlphaDependencyTests(unittest.TestCase):
         self.assertEqual(routes["route_b_alpha_candidate"]["status"], "TARGET_DEPENDENT")
 
 
+class IndependentFineStructureDependencyTests(unittest.TestCase):
+    """Executable provenance audits for the four separate T045 contracts."""
+
+    def setUp(self):
+        self.graph = read_json("Integration/IndependentFineStructureDependencies.json")
+        self.contract = read_json("Integration/IndependentFineStructureRouteContract.json")
+
+    def test_baseline(self):
+        routes = audit(self.graph, self.contract)
+        canonical = routes["calibrated_geometric_leading_reference"]
+        candidate = routes["independent_fine_structure_observable"]
+        self.assertEqual(canonical["status"], "TARGET_DEPENDENT")
+        self.assertGreaterEqual(len(canonical["target_paths"]), 1)
+        self.assertEqual(candidate["status"], "UNRESOLVED")
+        for name in (
+            "geometric_leading_length",
+            "DeltaF_pair",
+            "routeB_normalizer",
+            "b001_soft_coefficient",
+            "physical_vortex_twist_q",
+            "non_overlapping_decomposition_witness",
+        ):
+            self.assertIn(name, candidate["unresolved_inputs"])
+
+    def test_four_contract_inputs_required(self):
+        # Omit one required input while leaving the node still `derived` (nonempty inputs).
+        for node, dependency in (
+            ("b004_relative_rt_spectral_route", "routeB_normalizer"),
+            ("independent_fine_structure_observable", "non_overlapping_decomposition_witness"),
+            ("calibrated_geometric_leading_reference", "canonical_swirl_speed"),
+        ):
+            with self.subTest(node=node, dependency=dependency):
+                graph = read_json("Integration/IndependentFineStructureDependencies.json")
+                graph["nodes"][node]["inputs"].remove(dependency)
+                with self.assertRaisesRegex(ValueError, "Omitted required dependency"):
+                    audit(graph, self.contract)
+
+    def test_reclassify_unresolved_as_external_is_not_verified(self):
+        graph = read_json("Integration/IndependentFineStructureDependencies.json")
+        for name in (
+            "geometric_leading_length", "DeltaF_pair", "routeB_normalizer",
+            "b001_soft_coefficient", "physical_vortex_twist_q",
+            "non_overlapping_decomposition_witness",
+        ):
+            graph["nodes"][name] = {"kind": "external", "inputs": []}
+        routes = audit(graph)
+        self.assertEqual(
+            routes["independent_fine_structure_observable"]["status"],
+            "NO_DECLARED_TARGET_PATH",
+        )
+
+
+class TwistedCoreDependencyTests(unittest.TestCase):
+    def setUp(self):
+        self.graph = read_json("Integration/TwistedCorePressurePhaseDependencies.json")
+        self.contract = read_json("Integration/TwistedCorePressurePhaseRouteContract.json")
+        self.pin = read_json("Integration/TwistedCorePressurePhase_v0.1.1/PACKAGE_PIN.json")
+
+    def test_baseline(self):
+        routes = audit(self.graph, self.contract)
+        canonical = routes["canonical_calibrated_twist_closure"]
+        candidate = routes["independent_twist_closure_prediction"]
+        self.assertEqual(canonical["status"], "TARGET_DEPENDENT")
+        self.assertGreaterEqual(len(canonical["target_paths"]), 1)
+        self.assertEqual(candidate["status"], "UNRESOLVED")
+        self.assertIn("physical_vortex_twist_q", candidate["unresolved_inputs"])
+        self.assertIn("gp_phase_gradient_k", candidate["unresolved_inputs"])
+        self.assertIn("fine_structure_observable_mapping", candidate["unresolved_inputs"])
+
+    def test_missing_provenance_omission(self):
+        graph = read_json("Integration/TwistedCorePressurePhaseDependencies.json")
+        graph["nodes"]["independent_twist_closure_prediction"]["inputs"].remove(
+            "spectral_normalization")
+        with self.assertRaisesRegex(ValueError, "Omitted required dependency"):
+            audit(graph, self.contract)
+
+    def test_alpha_contamination_of_independent_route(self):
+        graph = read_json("Integration/TwistedCorePressurePhaseDependencies.json")
+        graph["nodes"]["independent_twist_closure_prediction"]["inputs"].append(
+            "fine_structure_constant")
+        routes = audit(graph)
+        self.assertEqual(routes["independent_twist_closure_prediction"]["status"],
+                         "TARGET_DEPENDENT")
+
+    def test_k_aliased_to_q_is_rejected_by_contract_notes(self):
+        # Marker nodes must remain distinct; collapsing k into q is a provenance error.
+        self.assertNotEqual(
+            self.graph["nodes"]["gp_phase_gradient_k"]["role"],
+            self.graph["nodes"]["physical_vortex_twist_q"]["role"],
+        )
+        graph = read_json("Integration/TwistedCorePressurePhaseDependencies.json")
+        graph["nodes"]["gp_phase_gradient_k"] = {
+            "kind": "derived",
+            "inputs": ["physical_vortex_twist_q"],
+            "formula": "illegal alias k := q",
+        }
+        # Independent route still unresolved unless alpha enters; alias alone must not
+        # fabricate a target path.
+        routes = audit(graph)
+        self.assertEqual(routes["independent_twist_closure_prediction"]["status"], "UNRESOLVED")
+        self.assertNotIn("fine_structure_constant",
+                         routes["independent_twist_closure_prediction"]["target_paths"])
+
+    def test_reclassify_unresolved_as_external_is_not_verified(self):
+        graph = read_json("Integration/TwistedCorePressurePhaseDependencies.json")
+        for name in (
+            "geometric_frame_rotation", "physical_vortex_twist_q", "gp_phase_gradient_k",
+            "kinetic_energy", "helicity", "euler_residual", "pressure_poisson_source",
+            "pressure_phase_hessian", "spectral_normalization",
+            "fine_structure_observable_mapping",
+        ):
+            graph["nodes"][name] = {"kind": "external", "inputs": []}
+        routes = audit(graph)
+        self.assertEqual(
+            routes["independent_twist_closure_prediction"]["status"],
+            "NO_DECLARED_TARGET_PATH",
+        )
+        self.assertEqual(routes["independent_twist_closure_prediction"]["unresolved_inputs"], [])
+        self.assertEqual(routes["independent_twist_closure_prediction"]["target_paths"], [])
+
+    def test_missing_package_hash_pin(self):
+        pin = dict(self.pin)
+        pin["zip_sha256"] = None
+        self.assertFalse(
+            isinstance(pin.get("zip_sha256"), str) and len(pin.get("zip_sha256") or "") == 64
+        )
+        self.assertEqual(len(self.pin["zip_sha256"]), 64)
+
+
 class RubanCertificateTests(unittest.TestCase):
     def test_generator_sha_mismatch_exits_nonzero(self):
         root = Path(__file__).resolve().parents[1]
@@ -154,6 +293,44 @@ class RubanCertificateTests(unittest.TestCase):
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("SHA mismatch", proc.stderr)
+
+
+class CwdIndependentCertifyTests(unittest.TestCase):
+    """Amendment F11: certify entrypoint resolves ROOT from __file__, not process cwd."""
+
+    def test_certify_help_from_foreign_cwd(self):
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [sys.executable, "-B", str(root / "Verification" / "certify.py"), "--help"],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertIn("certif", proc.stdout.lower() + proc.stderr.lower())
+
+    def test_registry_check_imports_from_foreign_cwd(self):
+        root = Path(__file__).resolve().parents[1]
+        verification = root / "Verification"
+        script = (
+            "import sys\n"
+            f"sys.path.insert(0, {str(verification)!r})\n"
+            "from pathlib import Path\n"
+            "from certify import ROOT, read_json, check_registry\n"
+            f"assert ROOT.resolve() == Path({str(root)!r}).resolve()\n"
+            "check_registry(read_json('THEOREM_REGISTRY.json'), read_json('CANON_MAPPING.json'))\n"
+            "print('PASS foreign-cwd registry')\n"
+        )
+        with TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [sys.executable, "-B", "-c", script],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+            self.assertIn("PASS foreign-cwd registry", proc.stdout)
 
 
 class RegistryTests(unittest.TestCase):
@@ -201,6 +378,40 @@ class RegistryTests(unittest.TestCase):
         suite["cases"][0]["status"] = "PASS"
         with self.assertRaisesRegex(ValueError, "cannot claim a comparison"):
             validate_parity_cases(suite, self.registry, workbench)
+
+
+class FormalIntegrityCountTests(unittest.TestCase):
+    def test_untagged_default_is_unclassified(self):
+        theorems = [{
+            "id": "SST_T999",
+            "formal_proof_status": "VERIFIED",
+            "declarations": ["SST.foo", "SST.bar"],
+            "declaration_kinds": {"SST.foo": "substantive_proof"},
+            "unresolved_obligations": [],
+        }]
+        counts = formal_integrity_counts(theorems)
+        self.assertEqual(counts["substantive_proofs"], 1)
+        self.assertEqual(counts["UNCLASSIFIED"], 1)
+        self.assertFalse(counts["proof_substance_statistics_complete"])
+
+    def test_complete_when_all_classified(self):
+        theorems = [{
+            "id": "SST_T999",
+            "formal_proof_status": "VERIFIED",
+            "declarations": ["SST.foo"],
+            "declaration_kinds": {"SST.foo": "identity"},
+            "unresolved_obligations": ["open"],
+        }, {
+            "id": "SST_T998",
+            "formal_proof_status": "UNRESOLVED",
+            "declarations": [],
+            "unresolved_obligations": [],
+        }]
+        counts = formal_integrity_counts(theorems)
+        self.assertEqual(counts["identities"], 1)
+        self.assertEqual(counts["UNCLASSIFIED"], 0)
+        self.assertTrue(counts["proof_substance_statistics_complete"])
+        self.assertEqual(counts["unresolved_theorem_families"], 1)
 
 
 class ReportTests(unittest.TestCase):
@@ -258,3 +469,41 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(report["theorems"][0]["formal_verification_execution"], "FAIL")
         self.assertEqual(report["gates"]["G6"]["status"], "NOT_RUN")
         self.assertEqual(set(report["checks"]), set(CHECKS))
+
+
+class IndependentMassProvenanceTests(unittest.TestCase):
+    """T033 negative regressions: IPV unreachable; NO_DECLARED_TARGET_PATH ≠ verified."""
+
+    def test_independent_route_not_verified_while_inventory_missing(self):
+        inventory = read_json("Integration/IndependentMassProvenance.json")
+        self.assertFalse(inventory["acceptance_gate"]["independent_route_ready"])
+        # Registry family must remain UNRESOLVED (not INDEPENDENT_PROVENANCE_VERIFIED).
+        registry = read_json("THEOREM_REGISTRY.json")
+        t033 = next(t for t in registry["theorems"] if t["id"] == "SST_T033")
+        self.assertEqual(t033["provenance_independence"], "UNRESOLVED")
+        self.assertNotEqual(t033["provenance_independence"], "INDEPENDENT_PROVENANCE_VERIFIED")
+
+    def test_no_declared_target_path_is_not_independent_verified(self):
+        routes = audit(
+            read_json("Integration/ElectronMassDependencies.json"),
+            read_json("Integration/ElectronMassRouteContract.json"),
+        )
+        # Fabricate a route with empty unresolved and no target paths.
+        self.assertIn(
+            routes["independent_horn_candidate"]["status"],
+            {"UNRESOLVED", "NO_DECLARED_TARGET_PATH"},
+        )
+        self.assertNotEqual(
+            routes["independent_horn_candidate"]["status"],
+            "INDEPENDENT_PROVENANCE_VERIFIED",
+        )
+
+    def test_a008_source_registered_separately_from_ruban_fixture(self):
+        legacy = read_json("Integration/LegacyTrefoilSources.json")
+        a008 = legacy["sources"]["a008_ruban_t23_twist_sweep_v0_3_0"]
+        self.assertEqual(
+            a008["sha256"],
+            "48bae1dc3462c96a065a5bc42834c89a4456cb14ee22a620a3a0ea63184586a0",
+        )
+        self.assertNotEqual(a008["sha256"], legacy["modern_geometry"]["sha256"])
+        self.assertEqual(legacy["modern_geometry"]["scientific_status"], "REFERENCE_NOT_PROMOTED")

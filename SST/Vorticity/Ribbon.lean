@@ -1,4 +1,6 @@
 import SST.Vorticity.LinkingInvariance
+import Mathlib.Algebra.Field.Periodic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 namespace SST.ThinTube
 
@@ -35,8 +37,8 @@ def Ribbon.pushOff (R : Ribbon) (ε : ℝ) : Core where
 
 def Ribbon.selfLinking (R : Ribbon) (ε : ℝ) : ℝ := gaussLinking R.core (R.pushOff ε)
 
-/-- The Gauss self-integrand uses the centerline twice. Integrability across the
-diagonal is a separate analytical obligation for the writhe integral. -/
+/-- The Gauss self-integral uses the centerline twice. Its absolute integrability
+for regular simple periodic lifts is proved below. -/
 def writhe (C : Core) : ℝ := gaussLinking C C
 
 def Ribbon.twistDensity (R : Ribbon) (s : ℝ) : ℝ :=
@@ -342,6 +344,297 @@ theorem tendsto_integral_ribbonLocalProfile {d : ℝ} (hd : 0 < d) :
   apply (hLimit.mono_left nhdsWithin_le_nhds).congr'
   filter_upwards [self_mem_nhdsWithin] with ε hε
   exact (integral_ribbonLocalProfile (show 0 < ε from hε)).symm
+
+/-- The oriented triple product in the T011 Gauss numerator. -/
+def ribbonTriple (r v w : Space) : ℝ :=
+  r.ofLp ⬝ᵥ (v.ofLp ⨯₃ w.ofLp)
+
+private theorem ribbonTriple_abs_le (r v w : Space) :
+    |ribbonTriple r v w| ≤ ‖r‖ * (‖v‖ * ‖w‖) := by
+  have hNorm (x : Space) : x.ofLp ⬝ᵥ x.ofLp = ‖x‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq, EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+  have hCross : ‖cross v w‖ ≤ ‖v‖ * ‖w‖ := by
+    apply le_of_sq_le_sq _ (by positivity)
+    rw [← hNorm (cross v w)]
+    change (v.ofLp ⨯₃ w.ofLp) ⬝ᵥ (v.ofLp ⨯₃ w.ofLp) ≤ (‖v‖ * ‖w‖) ^ 2
+    rw [cross_dot_cross, hNorm v, hNorm w, dotProduct_comm w.ofLp v.ofLp]
+    nlinarith [sq_nonneg (v.ofLp ⬝ᵥ w.ofLp)]
+  have h := abs_real_inner_le_norm r (cross v w)
+  rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm] at h
+  exact h.trans (mul_le_mul_of_nonneg_left hCross (norm_nonneg _))
+
+private theorem periodic_deriv_eq {f f' : ℝ → Space} (hPeriod : Function.Periodic f 1)
+    (hDeriv : ∀ s, HasDerivAt f (f' s) s) : Function.Periodic f' 1 := by
+  intro s
+  have h := (hDeriv (s + 1)).scomp s ((hasDerivAt_id' s).add_const 1)
+  rw [show (f ∘ fun x => x + 1) = f from funext hPeriod, one_smul] at h
+  exact h.unique (hDeriv s)
+
+private theorem tangent_chord_error (C : Core) {K : NNReal}
+    (hDeriv : ∀ x, HasDerivAt C.position (C.tangent x) x)
+    (hLip : LipschitzWith K C.tangent) (s : ℝ) {u : ℝ} (hu : 0 ≤ u) :
+    ‖(C.position (s + u) - C.position s) - u • C.tangent s‖ ≤ K * u ^ 2 := by
+  let F := fun t : ℝ => C.position (s + t) - t • C.tangent s
+  have hF (t : ℝ) : HasDerivAt F (C.tangent (s + t) - C.tangent s) t := by
+    simpa only [F, Function.comp_def, Pi.sub_def, one_smul] using
+      ((hDeriv (s + t)).scomp t ((hasDerivAt_id' t).const_add s)).sub
+        ((hasDerivAt_id' t).smul_const (C.tangent s))
+  have h := norm_image_sub_le_of_norm_deriv_le_segment' (a := 0) (b := u)
+    (fun t _ => (hF t).hasDerivWithinAt) (C := K * u) (by
+      intro t ht
+      have h := hLip.dist_le_mul (s + t) s
+      rw [dist_eq_norm, Real.dist_eq, add_sub_cancel_left, abs_of_nonneg ht.1] at h
+      exact h.trans (mul_le_mul_of_nonneg_left ht.2.le K.coe_nonneg)) u ⟨hu, le_rfl⟩
+  simpa [F, sub_right_comm, pow_two, mul_assoc] using h
+
+private theorem writheKernel_near_bound (C : Core) {K : NNReal}
+    (hDeriv : ∀ x, HasDerivAt C.position (C.tangent x) x)
+    (hLip : LipschitzWith K C.tangent) {s u m M : ℝ} (hu : 0 ≤ u)
+    (hm : 0 < m) (hLo : m ≤ ‖C.tangent s‖) (hHi : ‖C.tangent s‖ ≤ M)
+    (hSmall : (K : ℝ) * u ≤ m / 2) :
+    ‖coreKernel C C (s, s + u)‖ ≤ M * (K : ℝ) ^ 2 / (4 * Real.pi * (m / 2) ^ 3) := by
+  have hM : 0 ≤ M := (norm_nonneg _).trans hHi
+  rcases hu.eq_or_lt with rfl | hu
+  · simp [coreKernel, gaussKernel_eq_triple]
+    positivity
+  let v := C.tangent s
+  let w := C.tangent (s + u)
+  let p := C.position s - C.position (s + u)
+  have hTaylor : ‖p + u • v‖ ≤ (K : ℝ) * u ^ 2 := by
+    rw [← norm_neg (p + u • v)]
+    have h : -(p + u • v) = (C.position (s + u) - C.position s) - u • v := by
+      dsimp only [p]
+      abel
+    rw [h]
+    exact tangent_chord_error C hDeriv hLip s hu.le
+  have hDiff : ‖w - v‖ ≤ (K : ℝ) * u := by
+    simpa only [dist_eq_norm, Real.norm_eq_abs, add_sub_cancel_left, abs_of_pos hu] using
+      hLip.dist_le_mul (s + u) s
+  have hChord : (m / 2) * u ≤ ‖p‖ := by
+    have hTriangle : ‖u • v‖ ≤ ‖p + u • v‖ + ‖p‖ := by
+      have he : u • v = (p + u • v) - p := by abel
+      nth_rw 1 [he]
+      exact norm_sub_le _ _
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hu] at hTriangle
+    change m ≤ ‖v‖ at hLo
+    nlinarith [mul_le_mul_of_nonneg_left hLo hu.le,
+      mul_le_mul_of_nonneg_right hSmall hu.le]
+  have hCancel : ribbonTriple p v w = ribbonTriple (p + u • v) v (w - v) := by
+    simp only [ribbonTriple, cross_apply, Matrix.vec3_dotProduct]
+    dsimp only [Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.vecHead, Matrix.vecTail]
+    simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    ring
+  have hNum : |ribbonTriple p v w| ≤ (M * (K : ℝ) ^ 2) * u ^ 3 := by
+    rw [hCancel]
+    refine (ribbonTriple_abs_le _ _ _).trans ?_
+    calc
+      _ ≤ ((K : ℝ) * u ^ 2) * (M * ((K : ℝ) * u)) :=
+        mul_le_mul hTaylor (mul_le_mul hHi hDiff (norm_nonneg _) hM) (by positivity)
+          (by positivity)
+      _ = _ := by ring
+  have hDen : 0 < 4 * Real.pi * ((m / 2) * u) ^ 3 := by positivity
+  have hDen' : 0 < 4 * Real.pi * ‖p‖ ^ 3 := hDen.trans_le <|
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hChord 3) (by positivity)
+  simp only [coreKernel, gaussKernel_eq_triple, Real.norm_eq_abs, abs_div]
+  change |ribbonTriple p v w| / |4 * Real.pi * ‖p‖ ^ 3| ≤ _
+  rw [abs_of_pos hDen']
+  calc
+    _ ≤ (M * (K : ℝ) ^ 2 * u ^ 3) / (4 * Real.pi * ((m / 2) * u) ^ 3) :=
+      div_le_div₀ (by positivity) hNum hDen
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hChord 3) (by positivity))
+    _ = _ := by field_simp [Real.pi_ne_zero, hm.ne', hu.ne']
+
+/-- A regular simple ribbon with a periodic differentiable centerline lift and
+Lipschitz tangent has an absolutely integrable writhe kernel. The seam
+corners use the same local bound as the interior diagonal. -/
+theorem Ribbon.integrable_writheKernel_of_periodic_lipschitz (R : Ribbon) {K : NNReal}
+    (hPeriod : Function.Periodic R.core.position 1)
+    (hDeriv : ∀ s, HasDerivAt R.core.position (R.core.tangent s) s)
+    (hLip : LipschitzWith K R.core.tangent) :
+    Integrable (coreKernel R.core R.core) parameterArea := by
+  have hTangentPeriod := periodic_deriv_eq hPeriod hDeriv
+  have hI : IsCompact parameterInterval := isCompact_Icc
+  have hV := R.core.continuous_tangent.norm.continuousOn (s := parameterInterval)
+  obtain ⟨s₀, hs₀, hMin⟩ := hI.exists_isMinOn ⟨0, by simp [parameterInterval]⟩ hV
+  obtain ⟨M, hMax⟩ := hI.bddAbove_image hV
+  let m := ‖R.core.tangent s₀‖
+  have hm : 0 < m := norm_pos_iff.mpr (R.regular _ hs₀)
+  let δ := m / (2 * ((K : ℝ) + 1))
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hKδ : (K : ℝ) * δ ≤ m / 2 := by
+    have hDen : 0 < (K : ℝ) + 1 := by positivity
+    have he : ((K : ℝ) + 1) * δ = m / 2 := by
+      dsimp [δ]
+      field_simp [hDen.ne']
+    linarith
+  let B := M * (K : ℝ) ^ 2 / (4 * Real.pi * (m / 2) ^ 3)
+  have hNear (s : ℝ) (hs : s ∈ parameterInterval) {u : ℝ} (hu : 0 ≤ u) (hud : u ≤ δ) :
+      ‖coreKernel R.core R.core (s, s + u)‖ ≤ B :=
+    writheKernel_near_bound R.core hDeriv hLip hu hm (hMin hs) (hMax ⟨s, hs, rfl⟩)
+      ((mul_le_mul_of_nonneg_left hud K.coe_nonneg).trans hKδ)
+  have hFar : ContinuousOn (coreKernel R.core R.core) (ribbonOffDiagonal δ) :=
+    fun _ hz => (continuousAt_coreKernel (R.ne_of_mem_offDiagonal hδ hz)).continuousWithinAt
+  obtain ⟨F, hF⟩ := (isCompact_ribbonOffDiagonal δ).bddAbove_image hFar.norm
+  have hSorted (s t : ℝ) (hs : s ∈ parameterInterval) (ht : t ∈ parameterInterval) (hst : s ≤ t) :
+      ‖coreKernel R.core R.core (s, t)‖ ≤ max B F := by
+    have hts : 0 ≤ t - s := sub_nonneg.mpr hst
+    by_cases hNearDiag : t - s ≤ δ
+    · have h := hNear s hs hts hNearDiag
+      rw [show s + (t - s) = t by ring] at h
+      exact h.trans (le_max_left _ _)
+    by_cases hNearSeam : 1 - δ < t - s
+    · have hst' : 0 ≤ s + 1 - t := by linarith [hs.1, ht.2]
+      have h := hNear t ht hst' (by linarith : s + 1 - t ≤ δ)
+      rw [show t + (s + 1 - t) = s + 1 by ring] at h
+      have he : coreKernel R.core R.core (t, s + 1) = coreKernel R.core R.core (s, t) := by
+        simp only [coreKernel, hPeriod s, hTangentPeriod s]
+        exact gaussKernel_swap _ _ _ _
+      rw [he] at h
+      exact h.trans (le_max_left _ _)
+    · have hz : (s, t) ∈ ribbonOffDiagonal δ := by
+        refine ⟨⟨hs, ht⟩, ?_⟩
+        change δ ≤ |s - t| ∧ |s - t| ≤ 1 - δ
+        rw [abs_sub_comm, abs_of_nonneg hts]
+        exact ⟨(lt_of_not_ge hNearDiag).le, le_of_not_gt hNearSeam⟩
+      exact (hF ⟨(s, t), hz, rfl⟩).trans (le_max_right _ _)
+  have : IsProbabilityMeasure parameterArea := by unfold parameterArea; infer_instance
+  refine (integrable_const (max B F)).mono (measurable_coreKernel _ _).aestronglyMeasurable ?_
+  filter_upwards [ae_parameterSquare] with z hz
+  apply le_trans _ (le_abs_self (max B F))
+  rcases le_total z.1 z.2 with h | h
+  · exact hSorted z.1 z.2 hz.1 hz.2 h
+  · have he : coreKernel R.core R.core z = coreKernel R.core R.core (z.2, z.1) :=
+      gaussKernel_swap _ _ _ _
+    rw [he]
+    exact hSorted z.2 z.1 hz.2 hz.1 h
+
+/-- For a one-periodic C² centerline lift the Lipschitz-tangent constant
+follows from compactness of the parameter interval. -/
+theorem Ribbon.integrable_writheKernel_of_periodic_contDiff (R : Ribbon)
+    (hPeriod : Function.Periodic R.core.position 1)
+    (hDeriv : ∀ s, HasDerivAt R.core.position (R.core.tangent s) s)
+    (hC : ContDiff ℝ 2 R.core.position) :
+    Integrable (coreKernel R.core R.core) parameterArea := by
+  have hTan : ContDiff ℝ 1 R.core.tangent := by
+    rw [← show deriv R.core.position = R.core.tangent from funext fun s => (hDeriv s).deriv]
+    exact (contDiff_succ_iff_deriv.mp hC).2.2
+  have hD : Differentiable ℝ R.core.tangent := hTan.differentiable (by norm_num)
+  have hP := periodic_deriv_eq (periodic_deriv_eq hPeriod hDeriv)
+    (fun s => (hD s).hasDerivAt)
+  have hNorm : Continuous (fun s => ‖deriv R.core.tangent s‖₊) :=
+    (hTan.continuous_deriv le_rfl).nnnorm
+  have hI : IsCompact parameterInterval := isCompact_Icc
+  obtain ⟨K, hK⟩ := hI.bddAbove_image hNorm.continuousOn
+  have hLip := lipschitzWith_of_nnnorm_deriv_le (C := K) hD (fun s => by
+    obtain ⟨t, ht, he⟩ := hP.exists_mem_Ico₀ zero_lt_one s
+    rw [he]
+    exact hK ⟨t, Ico_subset_Icc_self ht, rfl⟩)
+  exact R.integrable_writheKernel_of_periodic_lipschitz hPeriod hDeriv hLip
+
+/-- T014's two-scale reduction for periodic C² centerlines now
+obtains writhe integrability from the centerline rather than assuming it. -/
+theorem Ribbon.selfLinking_eq_writhe_add_twist_of_periodic_contDiff (R : Ribbon)
+    {a ε₀ : ℝ} (ha : 0 < a) (hε₀ : ε₀ ∈ Ioo 0 a)
+    (hC : ContDiff ℝ 2 R.core.position) (hN : ContDiff ℝ 2 R.normal.position)
+    (hDisjoint : DisjointCoreMotion (fun _ => R.core) R.pushOff (Ioo 0 a))
+    (hPeriod : Function.Periodic R.core.position 1)
+    (hDeriv : ∀ s, HasDerivAt R.core.position (R.core.tangent s) s)
+    (hLocal : ∀ η > 0, ∀ᶠ d : ℝ in 𝓝[>] 0, ∀ᶠ ε : ℝ in 𝓝[>] 0,
+      |(∫ z in (ribbonOffDiagonal d)ᶜ, coreKernel R.core (R.pushOff ε) z ∂parameterArea) -
+        R.twist| ≤ η) :
+    R.selfLinking ε₀ = writhe R.core + R.twist :=
+  R.selfLinking_eq_writhe_add_twist_of_nearDiagonal ha hε₀ hC hN hDisjoint
+    (R.integrable_writheKernel_of_periodic_contDiff hPeriod hDeriv hC) hLocal
+
+/-- Exact expansion for the quadratic displacement and affine tangent polynomials.
+The last triple contains only terms of total degree three. -/
+theorem ribbonTaylor_numerator (v n acc dn : Space) (ε τ : ℝ) :
+    ribbonTriple (-(τ • v + ε • n + ((τ ^ 2 / 2) • acc + (ε * τ) • dn)))
+        v (v + (τ • acc + ε • dn)) =
+      ε ^ 2 * ribbonTriple v n dn - (ε * τ) * ribbonTriple n v acc +
+        ribbonTriple (-((τ ^ 2 / 2) • acc + (ε * τ) • dn)) v (τ • acc + ε • dn) := by
+  simp only [ribbonTriple, cross_apply, Matrix.vec3_dotProduct]
+  dsimp only [Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.vecHead, Matrix.vecTail]
+  simp only [PiLp.neg_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul]
+  ring
+
+/-- Both order-two terms of the local ribbon kernel, with signed label offset
+`τ` and speed `c` at the base label. -/
+def ribbonSignedLocalProfile (ε c b k τ : ℝ) : ℝ :=
+  (ε ^ 2 * b - ε * τ * k) / (4 * Real.pi * (Real.sqrt ((c * τ) ^ 2 + ε ^ 2)) ^ 3)
+
+/-- The mixed width/label term is odd. Over a symmetric band only the twist
+term contributes, with the conversion from labels to arclength given by c. -/
+theorem integral_ribbonSignedLocalProfile {ε c d : ℝ} (hε : 0 < ε) (hc : 0 < c) (b k : ℝ) :
+    (∫ τ in -d..d, ribbonSignedLocalProfile ε c b k τ) =
+      (b / (2 * Real.pi * c)) * ((c * d) / Real.sqrt ((c * d) ^ 2 + ε ^ 2)) := by
+  let g := fun τ : ℝ => (ε * τ * k) / (4 * Real.pi * (Real.sqrt ((c * τ) ^ 2 + ε ^ 2)) ^ 3)
+  have hOdd (τ : ℝ) : g (-τ) = -g τ := by
+    simp only [g, mul_neg, neg_sq, neg_mul, neg_div]
+  have hSym : (∫ τ in -d..d, g τ) = -(∫ τ in -d..d, g τ) := by
+    calc
+      _ = ∫ τ in -d..d, g (-τ) := by rw [intervalIntegral.integral_comp_neg, neg_neg]
+      _ = _ := by simp only [hOdd, intervalIntegral.integral_neg]
+  have hZero : (∫ τ in -d..d, g τ) = 0 := by linarith
+  have hS (τ : ℝ) : Real.sqrt ((c * τ) ^ 2 + ε ^ 2) ≠ 0 :=
+    (Real.sqrt_pos.mpr (by positivity)).ne'
+  have hg : Continuous g := by
+    dsimp only [g]
+    apply Continuous.div
+    · fun_prop
+    · fun_prop
+    · exact fun τ => mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (pow_ne_zero _ (hS τ))
+  have heven : Continuous (fun τ => (b / (4 * Real.pi)) * ribbonLocalProfile ε (c * τ)) := by
+    unfold ribbonLocalProfile
+    apply Continuous.const_mul
+    exact continuous_const.div (by fun_prop) fun τ => pow_ne_zero _ (hS τ)
+  have hSplit (τ : ℝ) : ribbonSignedLocalProfile ε c b k τ =
+      (b / (4 * Real.pi)) * ribbonLocalProfile ε (c * τ) - g τ := by
+    unfold ribbonSignedLocalProfile ribbonLocalProfile
+    dsimp only [g]
+    field_simp [Real.pi_ne_zero, hS τ]
+  have hScale := intervalIntegral.integral_comp_mul_left
+    (a := -d) (b := d) (f := ribbonLocalProfile ε) hc.ne'
+  rw [mul_neg, integral_ribbonLocalProfile hε] at hScale
+  simp only [hSplit, intervalIntegral.integral_sub (heven.intervalIntegrable _ _)
+    (hg.intervalIntegrable _ _), intervalIntegral.integral_const_mul, hZero, sub_zero, hScale]
+  ring
+
+/-- At an admissible base label the complete signed normal form integrates
+to the T014 twist density in the limit of vanishing width. -/
+theorem Ribbon.tendsto_integral_signedLocalProfile (R : Ribbon) {d s : ℝ}
+    (hd : 0 < d) (hs : s ∈ parameterInterval) (k : ℝ) :
+    let c := ‖R.core.tangent s‖
+    let b := ribbonTriple (R.core.tangent s) (R.normal.position s) (R.normal.tangent s)
+    Tendsto (fun ε => ∫ τ in -d..d, ribbonSignedLocalProfile ε c b k τ)
+      (𝓝[>] 0) (𝓝 (R.twistDensity s)) := by
+  dsimp only
+  let c := ‖R.core.tangent s‖
+  let b := ribbonTriple (R.core.tangent s) (R.normal.position s) (R.normal.tangent s)
+  have hc : 0 < c := norm_pos_iff.mpr (R.regular s hs)
+  have hcd : 0 < c * d := mul_pos hc hd
+  have hDensity : R.twistDensity s = b / (2 * Real.pi * c) := by
+    unfold twistDensity
+    dsimp only [b, ribbonTriple, c]
+    simp only [cross_apply, Matrix.vec3_dotProduct]
+    dsimp only [Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.vecHead, Matrix.vecTail]
+    simp only [PiLp.smul_apply, smul_eq_mul]
+    field_simp [Real.pi_ne_zero, hc.ne']
+  have hCont : ContinuousAt (fun ε : ℝ =>
+      (b / (2 * Real.pi * c)) * ((c * d) / Real.sqrt ((c * d) ^ 2 + ε ^ 2))) 0 := by
+    apply ContinuousAt.const_mul
+    apply continuousAt_const.div
+    · fun_prop
+    · simp [Real.sqrt_sq_eq_abs, hc.ne', hd.ne']
+  have hZero : (b / (2 * Real.pi * c)) *
+      ((c * d) / Real.sqrt ((c * d) ^ 2 + (0 : ℝ) ^ 2)) = R.twistDensity s := by
+    rw [hDensity]
+    simp [Real.sqrt_sq_eq_abs, abs_of_pos hcd, hc.ne', hd.ne']
+  have hLimit := hCont.tendsto
+  rw [hZero] at hLimit
+  apply (hLimit.mono_left nhdsWithin_le_nhds).congr'
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  exact (integral_ribbonSignedLocalProfile (show 0 < ε from hε) hc b k).symm
 
 /-- In the planar case all three signed integrals vanish. -/
 theorem Ribbon.selfLinking_eq_writhe_add_twist_of_coplanar (R : Ribbon) {ε height : ℝ}

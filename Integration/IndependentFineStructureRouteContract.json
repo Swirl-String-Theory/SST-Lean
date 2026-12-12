@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "target": "fine_structure_constant",
+  "canonical_route": "calibrated_geometric_leading_reference",
+  "candidate_route": "independent_fine_structure_observable",
+  "required_inputs": {
+    "canonical_swirl_speed": ["fine_structure_constant", "light_speed"],
+    "canonical_horn_radius": [
+      "fine_structure_constant",
+      "reduced_planck_constant",
+      "measured_electron_mass",
+      "light_speed"
+    ],
+    "calibrated_geometric_leading_reference": ["canonical_horn_radius", "canonical_swirl_speed"],
+    "geometric_leading_term_route": ["geometric_leading_length"],
+    "b004_relative_rt_spectral_route": ["DeltaF_pair", "routeB_normalizer"],
+    "b001_finite_cell_route": ["b001_soft_coefficient"],
+    "optional_physical_twist_route": ["physical_vortex_twist_q"],
+    "independent_fine_structure_observable": [
+      "geometric_leading_term_route",
+      "b004_relative_rt_spectral_route",
+      "b001_finite_cell_route",
+      "optional_physical_twist_route",
+      "non_overlapping_decomposition_witness"
+    ]
+  },
+  "lean_constants": {},
+  "notes": [
+    "Four separate T045 contracts are audited as required inputs of the independent candidate.",
+    "Conditional observables must use the B004 contract normalizer with positivity.",
+    "A numerical partition is not an authorized promotion.",
+    "Physical twist q and GP phase-gradient k remain distinct unresolved types.",
+    "NO_DECLARED_TARGET_PATH is not verified independent provenance."
+  ]
+}

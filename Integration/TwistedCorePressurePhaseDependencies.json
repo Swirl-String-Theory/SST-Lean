@@ -1,0 +1,121 @@
+{
+  "target": "fine_structure_constant",
+  "routes": ["canonical_calibrated_twist_closure", "independent_twist_closure_prediction"],
+  "notes": {
+    "NO_DECLARED_TARGET_PATH_meaning": "Does not constitute verified independent provenance",
+    "package": "Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1",
+    "package_pin": "Integration/TwistedCorePressurePhase_v0.1.1/PACKAGE_PIN.json",
+    "k_vs_q": "GP phase gradient k is not physical vortex twist q",
+    "forbidden_independent_inputs": [
+      "fine_structure_constant",
+      "calibrated_horn_radius",
+      "target_dependent_circulation",
+      "model_selection_to_alpha"
+    ]
+  },
+  "nodes": {
+    "fine_structure_constant": {"kind": "external", "inputs": []},
+    "light_speed": {"kind": "external", "inputs": []},
+    "reduced_planck_constant": {"kind": "external", "inputs": []},
+    "measured_electron_mass": {"kind": "external", "inputs": []},
+    "canonical_swirl_speed": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "light_speed"],
+      "canon": "primitive_status",
+      "formula": "alpha * c / 2"
+    },
+    "calibrated_horn_radius": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+      "canon": "horn_radius",
+      "formula": "alpha * hbar / (2 * m_e * c)"
+    },
+    "target_dependent_circulation": {
+      "kind": "derived",
+      "inputs": ["calibrated_horn_radius", "canonical_swirl_speed"],
+      "canon": "circulation_quantum",
+      "formula": "2 * pi * r_c * v_star"
+    },
+    "model_selection_to_alpha": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant"],
+      "formula": "any discrete mode/model choice fitted or selected against alpha"
+    },
+    "geometric_frame_rotation": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "circular-tube normal-frame angle; distinct from physical twist q"
+    },
+    "physical_vortex_twist_q": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "physical affine twist parameter q"
+    },
+    "gp_phase_gradient_k": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "GP longitudinal phase-gradient parameter k; not identified with q"
+    },
+    "kinetic_energy": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "affine kinetic energy E(q)"
+    },
+    "helicity": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "affine helicity H(q)"
+    },
+    "euler_residual": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "Euler residual / divergence-free residual diagnostics"
+    },
+    "pressure_poisson_source": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "Delta p = -rho sum partial_i u_j partial_j u_i"
+    },
+    "pressure_phase_hessian": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "pressure-phase Hessian; physical identification unresolved"
+    },
+    "spectral_normalization": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "Schur / constant-mode spectral normalization"
+    },
+    "fine_structure_observable_mapping": {
+      "kind": "unresolved",
+      "inputs": [],
+      "role": "map from twist-closure observables to alpha; BLOCKED_NO_OBSERVABLE_MAP"
+    },
+    "canonical_calibrated_twist_closure": {
+      "kind": "derived",
+      "inputs": [
+        "target_dependent_circulation",
+        "calibrated_horn_radius",
+        "canonical_swirl_speed",
+        "model_selection_to_alpha"
+      ],
+      "formula": "TARGET_DEPENDENT calibrated geometry/speed/circulation path; not an independent prediction"
+    },
+    "independent_twist_closure_prediction": {
+      "kind": "derived",
+      "inputs": [
+        "geometric_frame_rotation",
+        "physical_vortex_twist_q",
+        "gp_phase_gradient_k",
+        "kinetic_energy",
+        "helicity",
+        "euler_residual",
+        "pressure_poisson_source",
+        "pressure_phase_hessian",
+        "spectral_normalization",
+        "fine_structure_observable_mapping"
+      ],
+      "formula": "Independent twist-closure prediction remains UNRESOLVED; forbids alpha / calibrated r_c / target-dependent Gamma / model-selection-to-alpha"
+    }
+  }
+}

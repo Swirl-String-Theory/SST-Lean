@@ -1,0 +1,17 @@
+{
+  "version":"0.1.1",
+  "status":"EXPLORATORY_NOT_CERTIFIED",
+  "gates":{
+    "G0":{"source":"all hashes match","ruban":"original SHA required; mirror is reference only"},
+    "G1":{"flux_abs_tol":1e-10,"topology":"linking and actual physical framing separately required"},
+    "G2":{"permutation_rtol":1e-8,"scope":"finite regularized matrices only","continuous":"requires frame-null and regularization/mesh limits"},
+    "G3":{"require":"certified regular embedded chart, support-preserving solenoidal discretization and sampled convergence"},
+    "G4":{"require":"converged full-field Euler residual, independent reconstruction, frozen holdout and separate stability gates"},
+    "G5":{"require":"multi-target graph plus checked independent provenance; structural only here"},
+    "G6":{"diagnostic_delta_rel_tol":0.05,"require":"independent space, box, kernel/regularization, strain and core-profile refinement; actual resolved core"},
+    "G7":{"diagnostic_mirror_tol":1e-7,"require":"scalar and pseudoscalar parity and explicit circulation convention"},
+    "G8":{"rtol":1e-6,"atol":1e-9,"require":"native executed reference/device parity; no fallback"},
+    "G9":{"status":"BLOCKED_NO_OBSERVABLE_MAP","require":"independently derived physical coupling; frozen pre-reveal model; independent provenance and error budget"},
+    "B001":{"sphere_diagnostic_relative_tol":0.002,"oscillator_ratio_abs_tol":1e-12,"gp_gradient_inf_tol":1e-5,"physical_bridge":"UNRESOLVED; no direct map k to q"}
+  }
+}

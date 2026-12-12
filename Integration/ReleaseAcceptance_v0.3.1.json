@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.1-rc2",
+  "scientific_status": "EXPLORATORY / NOT CERTIFIED",
+  "checkout": {
+    "git_head": "0b30c36453e6a1137aaba83549934ec48cb3f3d7",
+    "branch": "main",
+    "note": "Working tree contains uncommitted Route B / integrity work; preserved (not discarded).",
+    "baseline_report": ".lake/certification/v0.3.1-rc2-baseline-pre-edit.json",
+    "ruban_fixture_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "workbench_readonly_baseline": "Integration/WorkbenchReadOnlyBaseline_v0.3.1-rc2.json"
+  },
+  "external_packages_readonly": [
+    {
+      "path": "C:/workspace/projects/SST-Workbench/02_libraries/A_knot_libraries/A008_Twisted_Ruban_Seed_Generator/Ruban_T23_TwistSweep_v0.3.0",
+      "role": "A008 Ruban T23 twist sweep v0.3.0",
+      "modification_authorized": false
+    },
+    {
+      "path": "C:/workspace/projects/SST-Workbench/01_research/B_closures/Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.2",
+      "role": "Coupled Twist Closure v0.1.2",
+      "modification_authorized": false
+    }
+  ],
+  "acceptance_status": {
+    "SOFTWARE_CERTIFICATION_PASS": "NOT_RUN",
+    "FORMAL_INTEGRITY_INCOMPLETE": "NOT_RUN",
+    "RELEASE_QUALIFIED": "NOT_RUN",
+    "PHYSICAL_CLOSURE_UNRESOLVED": "UNRESOLVED"
+  },
+  "gates": {
+    "G7": "NOT_RUN",
+    "G8": "NOT_RUN",
+    "G9": "NOT_RUN"
+  },
+  "promotions_forbidden": ["alpha", "N_RT", "Electron_Closure"],
+  "requirements_index": "Integration/FormalIntegrityRemediationLedger.md",
+  "route_b_obligations": "Integration/RouteBProofObligations.md"
+}

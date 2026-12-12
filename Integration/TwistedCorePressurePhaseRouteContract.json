@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "target": "fine_structure_constant",
+  "canonical_route": "canonical_calibrated_twist_closure",
+  "candidate_route": "independent_twist_closure_prediction",
+  "required_inputs": {
+    "canonical_swirl_speed": ["fine_structure_constant", "light_speed"],
+    "calibrated_horn_radius": [
+      "fine_structure_constant",
+      "reduced_planck_constant",
+      "measured_electron_mass",
+      "light_speed"
+    ],
+    "target_dependent_circulation": ["calibrated_horn_radius", "canonical_swirl_speed"],
+    "model_selection_to_alpha": ["fine_structure_constant"],
+    "canonical_calibrated_twist_closure": [
+      "target_dependent_circulation",
+      "calibrated_horn_radius",
+      "canonical_swirl_speed",
+      "model_selection_to_alpha"
+    ],
+    "independent_twist_closure_prediction": [
+      "geometric_frame_rotation",
+      "physical_vortex_twist_q",
+      "gp_phase_gradient_k",
+      "kinetic_energy",
+      "helicity",
+      "euler_residual",
+      "pressure_poisson_source",
+      "pressure_phase_hessian",
+      "spectral_normalization",
+      "fine_structure_observable_mapping"
+    ]
+  },
+  "lean_constants": {},
+  "forbidden_independent_inputs": [
+    "fine_structure_constant",
+    "calibrated_horn_radius",
+    "target_dependent_circulation",
+    "model_selection_to_alpha"
+  ],
+  "notes": [
+    "NO_DECLARED_TARGET_PATH is not verified independent provenance.",
+    "Canonical/calibrated alpha routes stay TARGET_DEPENDENT.",
+    "Independent twist-closure prediction stays UNRESOLVED.",
+    "GP phase gradient k must not be aliased to physical twist q.",
+    "Package G9 remains BLOCKED_NO_OBSERVABLE_MAP in evidence narrative."
+  ]
+}

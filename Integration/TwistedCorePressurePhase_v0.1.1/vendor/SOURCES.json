@@ -1,0 +1,30 @@
+{
+  "vendor/b001/derive_full_gp_field_schur_wperp.py": {
+    "drive_id": "16WPVyuLn6wC1xP-AYDNImMb-3TX-b09P",
+    "sha256": "6a13455118488c1f0b4d75fea49ebfe5a5efb56a734e49fd7a6b5eca0677da9c"
+  },
+  "vendor/b001/derive_sector_pressure_volume_factor.py": {
+    "drive_id": "1bXnXL-tdK-wVKCt9hM46Dii1p2kxN12z",
+    "sha256": "2673c020f21bdc061d5cff31816e7e7a8426b2bb5db7f7ca178a63d7ef9463c1"
+  },
+  "vendor/b001/derive_phase_pressure_exchange_self_duality.py": {
+    "drive_id": "1H4mKOiTeUGXjC_KbjdGulJlzUcMM6ces",
+    "sha256": "48ec03af9ca674b6628dfca558f4ad0a9ab7ba5551b538c77f11aa04f09339af"
+  },
+  "vendor/b007/gate2.py": {
+    "drive_id": "1otbO_1tfQBkqneENi2VFR5DqVfMaO7YY",
+    "sha256": "52d2dc9fd6ac7c06a42c44c25df729fb3072bfe6f9d295b17a83b3fd0f84e851"
+  },
+  "vendor/b007/geometry_proof.py": {
+    "drive_id": "1gEku2cPAbHhz-3cDapJpKIScKHGDdoF0",
+    "sha256": "2c71f025a27b4b56f5b0b7aeb80d647b6c3f7b5e51e2fa9f078674d9d60ab8c6"
+  },
+  "vendor/b007/seed_core_v010.py": {
+    "drive_id": "1h8N9JNMC5vWlhsL90WzwzO1bwQJaG36j",
+    "sha256": "d51c448c22c9e5cda68603e9d5e7aaa18028ebf2f0de84465818133dac25d168"
+  },
+  "vendor/b007/g1_seed.py": {
+    "drive_id": "1h8N9JNMC5vWlhsL90WzwzO1bwQJaG36j",
+    "sha256": "d51c448c22c9e5cda68603e9d5e7aaa18028ebf2f0de84465818133dac25d168"
+  }
+}

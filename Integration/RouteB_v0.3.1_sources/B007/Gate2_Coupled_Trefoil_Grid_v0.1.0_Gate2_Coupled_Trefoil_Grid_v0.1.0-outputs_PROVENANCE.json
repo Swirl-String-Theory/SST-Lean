@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-10-26",
+  "package": "Gate2_Coupled_Trefoil_Grid_v0.1.0",
+  "numeric_stack": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "reference_archive_sha256": "f164f46793d0b6cc7ca6a8710028d13407e1888dad208ef5aabfd57969bdd9f3",
+  "files_sha256": {
+    "source_data/T_2_3_B1600_N512.xyz": "447cc34cecc5d201c8313fd9c2d611abb0a51b511432fdb441edb704061deb69",
+    "source_data/T_3_2_B1600_N512.xyz": "ee56f02555a6f5ca1dbba768ecec3b98fe0d7358ee6920585ec7a8205ac08d1d"
+  },
+  "run_commands": [
+    "python -m pytest -q tests",
+    "python src/euler_coupled.py --seed both --n 32 --steps 3",
+    "python src/euler_coupled.py --seed both --n 48 --steps 3",
+    "python src/euler_coupled.py --seed both --n 64 --steps 3",
+    "python src/assess.py"
+  ],
+  "no_sst_constants": true,
+  "trained_on_results_no_blind_holdout": true
+}

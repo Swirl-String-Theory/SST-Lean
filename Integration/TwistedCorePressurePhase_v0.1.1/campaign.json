@@ -1,0 +1,107 @@
+{
+  "version": "0.1.1",
+  "twists": [
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "a_over_length": 0.008,
+  "box_over_length": 0.5,
+  "bem_floors": [
+    1e-05,
+    0.0001,
+    0.001
+  ],
+  "gp_strains": [
+    0.004,
+    0.002
+  ],
+  "gp_k": [
+    0.0,
+    0.05,
+    0.15
+  ],
+  "profiles": {
+    "smoke": {
+      "grid": [
+        40
+      ],
+      "bem": [
+        [
+          12,
+          6
+        ]
+      ],
+      "volume": [
+        32,
+        64,
+        96
+      ],
+      "gp": [
+        31
+      ]
+    },
+    "refine": {
+      "grid": [
+        48,
+        64,
+        96
+      ],
+      "bem": [
+        [
+          18,
+          8
+        ],
+        [
+          30,
+          12
+        ]
+      ],
+      "volume": [
+        64,
+        96,
+        128
+      ],
+      "gp": [
+        41,
+        61
+      ]
+    },
+    "full": {
+      "grid": [
+        96,
+        128,
+        160
+      ],
+      "bem": [
+        [
+          24,
+          10
+        ],
+        [
+          36,
+          14
+        ],
+        [
+          48,
+          16
+        ]
+      ],
+      "volume": [
+        96,
+        128,
+        192
+      ],
+      "gp": [
+        61,
+        81,
+        101
+      ]
+    }
+  },
+  "policy": "No empirical alpha input. GP k is independent, not identified with q. CPU B001 controls; GPU kernels use FP64 device with no fallback. Field sampling and residual fitting are host-side. No physical promotion."
+}

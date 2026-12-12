@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "purpose": "Route B v0.3.1 Stage 0 source ledger",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "baseline_certification": {
+    "report": ".lake/certification/v0.3.0-baseline-pre-t038.json",
+    "execution_status": "PASS",
+    "project_version": "0.3.0",
+    "kernel_modules": 44,
+    "theorem_families": 44,
+    "g7_g8_g9": "NOT_RUN",
+    "physical_promotion": false
+  },
+  "v031_qualification": {
+    "report": ".lake/certification/v0.3.1-qualify.json",
+    "execution_status": "PASS",
+    "project_version": "0.3.1",
+    "kernel_modules": 53,
+    "theorem_families": 52,
+    "registered_declarations": 471,
+    "g7_g8_g9": "NOT_RUN",
+    "physical_promotion": false,
+    "github_push": false
+  },
+  "workbench_root": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures",
+  "packages": [
+    {
+      "id": "B001_derive_constants",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\B001_derive_constants",
+      "exists": true,
+      "notes": "Conditional 16*pi/3 reduction; oscillator half-energy; w_perp open",
+      "files": [
+        {
+          "rel": "README_Derive_Constants.md",
+          "sha256": "9471f8addf8a66525a8b10353344ce0d744c847cad1d94d541fd3fb89ea04108",
+          "sha256_lf": "85c9e16c5ca8519d5f90bd45796a22c871bdc66a1d46c763d6fffbad777b6b7b",
+          "bytes": 13188
+        },
+        {
+          "rel": "README_MAJOR_REVISION_STATUS.md",
+          "sha256": "dee44f8624160df46b8436f2e2390278812d319020f01c1b81caab41e0f1832f",
+          "sha256_lf": "d35acb6e6c3feeca6b143e89e93e7bd6751648400970a212db10864f10b19415",
+          "bytes": 2922
+        },
+        {
+          "rel": "code/DERIVED_GATE_EVIDENCE_MANIFEST.json",
+          "sha256": "cb1a0e99639ecc46d394e598e895ca4e0981f243906d95ea289c4f4c0a48a26e",
+          "sha256_lf": "9ca3fb3c4bb496b42e327644487374ce79a96fb063374e02ebacde9ac5f229cd",
+          "bytes": 959
+        },
+        {
+          "rel": "FAMILY.yaml",
+          "sha256": "d852676b1e2b17d5838f7a9f1f82eb0c8ea89a6f74a4bad0b0897e0e03702687",
+          "sha256_lf": "7cfefb83c334fa38464282f7d15239d28189004f74fc4a362ba07aa6b3331a64",
+          "bytes": 490
+        }
+      ]
+    },
+    {
+      "id": "B003_horn_bem",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\B003_horn_bem",
+      "exists": true,
+      "notes": "Neumann chi_K diagnostics; not chi_E=2*pi proof",
+      "files": [
+        {
+          "rel": "FAMILY.yaml",
+          "sha256": "96d5983fc23cd013c4b86ac9073efce2101370d1f2430967926d6afcf59564ba",
+          "sha256_lf": "481d94fd33601a740218acb5c9a36373305724318f52d2c4c379ac544408a7e4",
+          "bytes": 680
+        }
+      ]
+    },
+    {
+      "id": "B004_route_b_rt_bem",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\B004_route_b_rt_bem",
+      "exists": true,
+      "notes": "v5-v19; N_RT=M_max*L_cert^2 definitional/conditional; v17 q_-2 gap; v18 FAIL_NOT_ENOUGH_KNOTS vs ML3 diagnostic",
+      "files": [
+        {
+          "rel": "B004-v17/routeB_RT_bem_v17_principal_symbol_heat_kernel.py",
+          "sha256": "5b8f89f5f1e7f06a8e6f4be115654088a7f2fa137d6c33a86ba5513778889ed6",
+          "sha256_lf": "bc514ba71bfaf9feade3ffc329877aeb8ece36bbf06076e6c06a1d81ce961859",
+          "bytes": 16988
+        },
+        {
+          "rel": "B004-v18/README_routeB_RT_bem_v18_multiknot_exponent_test.md",
+          "sha256": "d3e18efa228d6fccc0f66274055d461c9ed2f3912175abc533903abaa413b26b",
+          "sha256_lf": "af02ccb2e7f1a82b9a2158cfd361c295ec978381013946445f5b614e134cb83e",
+          "bytes": 3442
+        },
+        {
+          "rel": "B004-v18/routeB_RT_bem_v18_multiknot_exponent_test.py",
+          "sha256": "eee6811407bf4c70b2f9db6bbbaa177e13c6729d0847721f1957952040ef0f2b",
+          "sha256_lf": "9d6cf49ef420ed6bd79a5828f5b438caf0f080da9f651732600a765f37d9441c",
+          "bytes": 24803
+        }
+      ]
+    },
+    {
+      "id": "B007_",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\B007_",
+      "exists": true,
+      "notes": "Truncated folder name; UNASSIGNED; Gate1 scoped PASS; Gate2 FullField UNRESOLVED",
+      "files": []
+    },
+    {
+      "id": "Ideal_Trefoil_Twist_Closure_v0.1.0",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\Ideal_Trefoil_Twist_Closure_v0.1.0",
+      "exists": true,
+      "notes": "EXPLORATORY; G2/G6 FAIL in refine; G9 BLOCKED",
+      "files": [
+        {
+          "rel": "MANIFEST.sha256",
+          "sha256": "744dbc5763c9380a8a562cef70775b0445ddb60d7afb31077cb95e1f692741a8",
+          "sha256_lf": "744dbc5763c9380a8a562cef70775b0445ddb60d7afb31077cb95e1f692741a8",
+          "bytes": 3279
+        },
+        {
+          "rel": "lean/PROOF_OBLIGATIONS.md",
+          "sha256": "5edf40a92ab5256dfb7c6b11538e160349d52c986af1c3b0cf5fcd09bf594805",
+          "sha256_lf": "5edf40a92ab5256dfb7c6b11538e160349d52c986af1c3b0cf5fcd09bf594805",
+          "bytes": 1546
+        },
+        {
+          "rel": "README.md",
+          "sha256": "8cc314c2021a5bb89e48719c3a092ad0ef31c78689493a659dadec493b776e03",
+          "sha256_lf": "8cc314c2021a5bb89e48719c3a092ad0ef31c78689493a659dadec493b776e03",
+          "bytes": 3386
+        }
+      ],
+      "manifest_sha256": "744dbc5763c9380a8a562cef70775b0445ddb60d7afb31077cb95e1f692741a8",
+      "manifest_sha256_lf": "744dbc5763c9380a8a562cef70775b0445ddb60d7afb31077cb95e1f692741a8"
+    },
+    {
+      "id": "Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1",
+      "path": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1",
+      "exists": true,
+      "notes": "Already staged in SST-Lean Integration/TwistedCorePressurePhase_v0.1.1; EXPLORATORY",
+      "files": [
+        {
+          "rel": "MANIFEST.sha256",
+          "sha256": "50035af4e09ad3f4bc677b8396085067a63707f47fc400c88cebb8d87e3437fa",
+          "sha256_lf": "50035af4e09ad3f4bc677b8396085067a63707f47fc400c88cebb8d87e3437fa",
+          "bytes": 10260
+        }
+      ],
+      "manifest_sha256": "50035af4e09ad3f4bc677b8396085067a63707f47fc400c88cebb8d87e3437fa",
+      "manifest_sha256_lf": "50035af4e09ad3f4bc677b8396085067a63707f47fc400c88cebb8d87e3437fa"
+    }
+  ],
+  "sst_lean_coupled_package_pin": {
+    "schema_version": 1,
+    "package": "Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1",
+    "zip_path_workbench": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1.zip",
+    "zip_sha256": "8aa5e671b22bff20a1876525603ca16780c7bd8cff0b661ac07670c7303522da",
+    "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+    "evidence_classification": {
+      "cpu_numerics": "DIAGNOSTIC_ONLY",
+      "legacy_bem_G2": "FAIL",
+      "regularized_discrete_G2": "PASS_DIAGNOSTIC_ONLY",
+      "original_ruban_in_package_runs": "BLOCKED",
+      "continuous_geometry": "UNRESOLVED",
+      "field_refine": "INCOMPLETE",
+      "gpu_parity": "BLOCKED",
+      "gp_euler_bridge": "UNRESOLVED",
+      "fine_structure_closure": "BLOCKED_NO_OBSERVABLE_MAP"
+    },
+    "ruban_required_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "ruban_fixture": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "theorem_ids": [
+      "SST_T046",
+      "SST_T047",
+      "SST_T048",
+      "SST_T049",
+      "SST_T050",
+      "SST_T051",
+      "SST_T052"
+    ],
+    "phase_b_reserved": [
+      "SST_T038",
+      "SST_T039",
+      "SST_T040",
+      "SST_T041",
+      "SST_T042",
+      "SST_T043",
+      "SST_T044",
+      "SST_T045"
+    ]
+  },
+  "historical_status_preservation": {
+    "FAIL": true,
+    "BLOCKED": true,
+    "INCOMPLETE": true,
+    "NOT_RUN": true,
+    "notes": "Do not rewrite historical campaign statuses when staging compact evidence"
+  }
+}

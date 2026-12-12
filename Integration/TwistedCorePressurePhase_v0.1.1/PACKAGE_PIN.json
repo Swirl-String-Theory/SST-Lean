@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "package": "Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1",
+  "zip_path_workbench": "c:\\workspace\\projects\\SST-Workbench\\01_research\\B_closures\\Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1.zip",
+  "zip_sha256": "8aa5e671b22bff20a1876525603ca16780c7bd8cff0b661ac07670c7303522da",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "evidence_classification": {
+    "cpu_numerics": "DIAGNOSTIC_ONLY",
+    "legacy_bem_G2": "FAIL",
+    "regularized_discrete_G2": "PASS_DIAGNOSTIC_ONLY",
+    "original_ruban_in_package_runs": "BLOCKED",
+    "continuous_geometry": "UNRESOLVED",
+    "field_refine": "INCOMPLETE",
+    "gpu_parity": "BLOCKED",
+    "gp_euler_bridge": "UNRESOLVED",
+    "fine_structure_closure": "BLOCKED_NO_OBSERVABLE_MAP"
+  },
+  "ruban_required_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+  "ruban_fixture": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+  "theorem_ids": [
+    "SST_T046",
+    "SST_T047",
+    "SST_T048",
+    "SST_T049",
+    "SST_T050",
+    "SST_T051",
+    "SST_T052"
+  ],
+  "phase_b_reserved": [
+    "SST_T038",
+    "SST_T039",
+    "SST_T040",
+    "SST_T041",
+    "SST_T042",
+    "SST_T043",
+    "SST_T044",
+    "SST_T045"
+  ]
+}

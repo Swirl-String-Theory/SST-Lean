@@ -1,0 +1,6 @@
+{
+  "G8": "BLOCKED",
+  "scope": "GPU FFT and spectral eigensolver; field generation, residual and B001 are CPU-side",
+  "physical_promotion": false,
+  "comparisons": []
+}

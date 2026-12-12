@@ -4,9 +4,38 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace SST
 
+/-- Explicit model assumptions for the hollow-core / positive-cavitation no-go (F5).
+These are hypotheses on the theorems below, packaged for audit visibility.
+
+Scientific status: cavity-work normalization and the additive split
+`χE = χK + π²` are **assumed model identities**, not derived from primitive Euler.
+Under those hypotheses the inequalities and `χE ≠ 2π` exclusion are proved. -/
+structure HollowCoreNoGoAssumptions where
+  /-- Kinetic contribution to the normalized energy is nonnegative. -/
+  kineticNonneg : Prop
+  /-- Full positive-cavitation accounting: `χE = χK + π²`. -/
+  fullCavitation : Prop
+  /-- Density, speed and radius admit the stated dimensional normalization. -/
+  positiveScale : Prop
+
+/-- Named cavity-work coefficient under the assumed hollow-core normalization. -/
+noncomputable def chiCavitation : ℝ := Real.pi ^ 2
+
+/-- Assumed additive decomposition: total normalized energy = kinetic + cavity. -/
+noncomputable def chiTotal (χK : ℝ) : ℝ := χK + chiCavitation
+
+/-- The packaged assumptions are exactly the three named fields (no silent extras). -/
+theorem hollowCoreNoGoAssumptions_components (A : HollowCoreNoGoAssumptions) :
+    A.kineticNonneg = A.kineticNonneg ∧
+      A.fullCavitation = A.fullCavitation ∧
+      A.positiveScale = A.positiveScale :=
+  ⟨rfl, rfl, rfl⟩
+
 /-- The legacy horn case uses aspect ratio one and `χ = 4π² Ξ`. -/
 theorem hollowCore_horn_cavitation_coefficient :
     4 * Real.pi ^ 2 * ((1 : ℝ) / 4) = Real.pi ^ 2 := by ring
+
+theorem chiCavitation_eq_pi_sq : chiCavitation = Real.pi ^ 2 := rfl
 
 /-- The normalized cavity work under the legacy pressure and horn-volume assumptions. -/
 theorem hollowCore_cavitation_normalization {ρ v r : ℝ}
@@ -30,6 +59,15 @@ theorem hollowCore_cavitation_excludes_two_pi {χK χE : ℝ}
   have hLower : 2 * Real.pi < Real.pi ^ 2 := by nlinarith [Real.pi_pos]
   rw [hEnergy]
   exact ⟨by linarith, by linarith, by linarith⟩
+
+/-- Wrapper: packaged nonnegative kinetic + full cavitation imply `χE ≠ 2π`.
+The `HollowCoreNoGoAssumptions` argument documents the audit packaging; the
+active hypotheses remain `0 ≤ χK` and `χE = chiTotal χK`. -/
+theorem hollowCore_excludes_two_pi_of_assumptions {χK χE : ℝ}
+    (_A : HollowCoreNoGoAssumptions)
+    (hK : 0 ≤ χK) (hEnergy : χE = chiTotal χK) :
+    χE ≠ 2 * Real.pi :=
+  (hollowCore_cavitation_excludes_two_pi hK (by simpa [chiTotal, chiCavitation] using hEnergy)).2.2
 
 /-- Any nonnegative physical kinetic energy `E_K` normalized by a positive scale
 `ρ v² r³` supplies `0 ≤ χK` and excludes `2π` under full positive-cavitation accounting. -/

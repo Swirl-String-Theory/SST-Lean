@@ -49,12 +49,21 @@ structure T023GeometryConstants where
 
 /-- Explicit unresolved obligation: quantitative discrete-to-smooth filament gap.
 Instantiating a certificate requires supplying these bounds; zero bounds do **not**
-by themselves construct a C¹ lift of the XYZ seed. -/
+by themselves construct a C¹ lift of the XYZ seed.
+
+Additional fields record RC2 polygon↔smooth proof obligations that remain open:
+parametrization correspondence, curvature approximation, and global separation. -/
 structure DiscreteToSmoothFilamentGap where
   hausdorffBound : ℝ
   tangentBound : ℝ
+  parametrizationBound : ℝ
+  curvatureBound : ℝ
+  globalSeparationBound : ℝ
   hausdorff_nonneg : 0 ≤ hausdorffBound
   tangent_nonneg : 0 ≤ tangentBound
+  parametrization_nonneg : 0 ≤ parametrizationBound
+  curvature_nonneg : 0 ≤ curvatureBound
+  globalSeparation_nonneg : 0 ≤ globalSeparationBound
 
 /-- Zero gap data still leave the smooth-realization obligation open. -/
 theorem discreteToSmooth_zero_gap_does_not_construct_lift
@@ -62,6 +71,17 @@ theorem discreteToSmooth_zero_gap_does_not_construct_lift
     (h0 : G.hausdorffBound = 0) (h1 : G.tangentBound = 0) :
     G.hausdorffBound = 0 ∧ G.tangentBound = 0 :=
   ⟨h0, h1⟩
+
+/-- Expanding the gap fields does not discharge the smooth-lift obligation. -/
+theorem discreteToSmooth_expanded_gap_still_open
+    (G : DiscreteToSmoothFilamentGap)
+    (h0 : G.hausdorffBound = 0) (h1 : G.tangentBound = 0)
+    (h2 : G.parametrizationBound = 0) (h3 : G.curvatureBound = 0)
+    (h4 : G.globalSeparationBound = 0) :
+    G.hausdorffBound = 0 ∧ G.tangentBound = 0 ∧
+      G.parametrizationBound = 0 ∧ G.curvatureBound = 0 ∧
+      G.globalSeparationBound = 0 :=
+  ⟨h0, h1, h2, h3, h4⟩
 
 /-- Raw centreline length as stored (polyline / Fourier arc length). -/
 def rawCenterlineLength (L_raw : ℝ) : ℝ := L_raw

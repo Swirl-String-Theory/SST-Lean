@@ -257,6 +257,7 @@
         "SST.ThinTube.separated_of_disjoint",
         "SST.ThinTube.gaussKernel_eq_triple",
         "SST.ThinTube.gaussKernel_swap",
+        "SST.ThinTube.measurable_coreKernel",
         "SST.ThinTube.inducedVelocity_pairing",
         "SST.ThinTube.tendsto_interaction",
         "SST.ThinTube.total_add",
@@ -359,20 +360,27 @@
         "SST.ThinTube.Ribbon.selfLinking_eq_writhe_add_twist_of_nearDiagonal",
         "SST.ThinTube.integral_ribbonLocalProfile",
         "SST.ThinTube.tendsto_integral_ribbonLocalProfile",
+        "SST.ThinTube.ribbonTaylor_numerator",
+        "SST.ThinTube.integral_ribbonSignedLocalProfile",
+        "SST.ThinTube.Ribbon.tendsto_integral_signedLocalProfile",
+        "SST.ThinTube.Ribbon.integrable_writheKernel_of_periodic_lipschitz",
+        "SST.ThinTube.Ribbon.integrable_writheKernel_of_periodic_contDiff",
+        "SST.ThinTube.Ribbon.selfLinking_eq_writhe_add_twist_of_periodic_contDiff",
         "SST.ThinTube.Ribbon.selfLinking_eq_writhe_add_twist_of_coplanar"
       ],
-      "scope": "Closed framed ribbons, planar Călugăreanu–White–Fuller identity, convergence of the off-diagonal Gauss integral, and reduction of the general identity to local band estimates",
+      "scope": "Closed framed ribbons, planar Călugăreanu–White–Fuller identity, off-diagonal Gauss convergence, absolute writhe integrability for periodic differentiable lifts with Lipschitz tangent, and the signed local model for the near-diagonal reduction",
       "canon": ["gauss_linking", "thin_tube_flux_linkage", "thin_tube_self_helicity"],
       "assumptions": [
         "The centerline is regular and simple modulo the seam, and the framing is a closed perpendicular unit normal",
         "Width invariance uses C² centerline and normal positions with disjoint centerline and push-off traces through the width interval",
         "T012 integer identification uses explicit degree data on a separated pair of ribbon edges",
         "The planar identity uses a horizontal centerline and frame with horizontal tangents",
-        "The general reduction requires integrability of the Gauss self-integrand and a uniform bound comparing the near-diagonal integral with the twist as width and then the cutoff go to zero"
+        "The signed local normal form uses quadratic displacement and affine tangent Taylor polynomials. Its symmetric-band profile uses positive ribbon width and positive base speed, and its pointwise limit uses a positive fixed half-band width",
+        "Writhe integrability uses a simple regular centerline on the parameter circle with a differentiable one-periodic lift and globally Lipschitz tangent. A C² position lift with its derivative as the tangent provides that Lipschitz bound",
+        "The reduction for these periodic lifts requires a uniform bound comparing the positive-width near-diagonal integral with the twist as width and then the cutoff go to zero"
       ],
       "unresolved_obligations": [
-        "Derive integrability of the self-kernel across the periodic diagonal from smooth regular embedded centerline hypotheses",
-        "Prove the two-scale near-diagonal error bound for the actual ribbon kernel using the signed straight-axis local model, including the seam corners",
+        "At positive ribbon width control the actual-kernel error relative to the signed profile by uniform geometric Taylor and denominator estimates, unwrap the displaced edge across the periodic seam, and justify the two-scale integral bound",
         "Establish a sufficiently small interval of disjoint widths for the general ribbon class or keep disjointness as an explicit geometric input"
       ],
       "related_theorems": ["SST_T011", "SST_T012", "SST_T013"]
@@ -674,21 +682,47 @@
         "SST.FiniteCore.BSFilament.normalizedEnergy_log_remainder",
         "SST.FiniteCore.BSFilament.scaledCutoff_log_remainder",
         "SST.FiniteCore.BSFilament.normalizedEnergy_log_coefficient",
-        "SST.FiniteCore.BSFilament.radiusEnergy_exterior_error"
+        "SST.FiniteCore.BSFilament.radiusEnergy_exterior_error",
+        "SST.FiniteCore.RouteB.unitCircleENorm_log_coefficient",
+        "SST.FiniteCore.RouteB.unitCircle_logCoefficient_eq",
+        "SST.FiniteCore.RouteB.unitCircleENorm_leading_of_pos",
+        "SST.FiniteCore.RouteB.unitCircleENorm_a2_correction",
+        "SST.FiniteCore.RouteB.unitCircle_witness_obligation_recorded",
+        "SST.FiniteCore.RouteB.unitCirclePosition_periodic",
+        "SST.FiniteCore.RouteB.hasDerivAt_unitCirclePosition",
+        "SST.FiniteCore.RouteB.unitCirclePosition_norm",
+        "SST.FiniteCore.RouteB.unitCircleTangent_unit",
+        "SST.FiniteCore.RouteB.unitCircle_inner",
+        "SST.FiniteCore.RouteB.unitCircle_chord",
+        "SST.FiniteCore.RouteB.unitCircleTangent_lipschitz",
+        "SST.FiniteCore.RouteB.unitCircleFilament_chord",
+        "SST.FiniteCore.RouteB.unitCircleFilament_separated",
+        "SST.FiniteCore.RouteB.unitCircle_admissible_window",
+        "SST.FiniteCore.RouteB.unitCircleENorm_exact_of_pos",
+        "SST.FiniteCore.RouteB.unitCircle_exact_integral_obligation_recorded",
+        "SST.FiniteCore.RouteB.unitCircle_normalizedEnergy_log_coefficient"
       ],
-      "scope": "Continuum ordered tangent-dot energy in periodic arclength coordinates with the strict v9.3 chord cutoff, normalized by length and by the physical density and circulation factors. Explicit uniform remainder and right-hand ratio limit for any fixed positive cutoff factor.",
+      "declaration_kinds": {
+        "SST.FiniteCore.RouteB.unitCircle_witness_obligation_recorded": "identity",
+        "SST.FiniteCore.RouteB.unitCircle_logCoefficient_eq": "identity",
+        "SST.FiniteCore.RouteB.unitCircle_exact_integral_obligation_recorded": "identity"
+      },
+      "scope": "Continuum ordered tangent-dot energy in periodic arclength coordinates with the strict v9.3 chord cutoff, normalized by length and by the physical density and circulation factors. Explicit uniform remainder and right-hand ratio limit for any fixed positive cutoff factor. Concrete unit-circle BSFilament witness X=(cos,sin,0) with chord identity, Separated, and T023 Tendsto; exact E_norm integral identity and O(a^4) remainder remain open",
       "canon": ["circulation_integral", "kinetic_helicity", "local_swirl_energy_density"],
       "research_sources": ["v93"],
       "assumptions": [
         "Periodic arclength lift of length L in Euclidean three-space, unit tangent equal to its derivative, globally Lipschitz tangent with constant K",
         "Fixed 0 < h <= L/2 and K h <= 1/2. For every base point and each orientation all chords at arclength offsets h through L/2 have length at least a fixed d > 0",
         "Cutoff uses chord length strictly greater than kappa*a with kappa fixed and positive. The finite estimate assumes 0 < 2*kappa*a <= h. The v9.3 scan uses kappa = 1",
-        "Physical normalization by rho*Gamma^2*L uses positive density and nonzero circulation. The dimensional comparison adds the same quadratic core term and same contact penalty on both sides"
+        "Physical normalization by rho*Gamma^2*L uses positive density and nonzero circulation. The dimensional comparison adds the same quadratic core term and same contact penalty on both sides",
+        "Unit-circle E_norm truncated through a^2 uses the amendment-F formula; O(a^4) and exact integral identity remain open"
       ],
       "unresolved_obligations": [
         "P1 CPU reference A-fits on unit circle / Ruban / Boocher are recorded under Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs; high-resolution mesh-convergence and Gilbert Fourier ladder remain open",
         "T036 pins Ruban geometry estimates; a smooth filament realization discharging Separated remains open",
-        "T035 absolute |R| envelope is available; a hard-cutoff |R'| bound remains open (use T034 minimizer route when only |R| is known)"
+        "T035 absolute |R| envelope is available; a hard-cutoff |R'| bound remains open (use T034 minimizer route when only |R| is known)",
+        "UNRESOLVED_UNIT_CIRCLE_EXACT_INTEGRAL_IDENTITY: prove unitCircleFilament.normalizedEnergy a = unitCircleENorm_exact a for 0<a<2",
+        "PARTIAL_UNIT_CIRCLE_BSFILAMENT_WITNESS_O_A4: explicit O(a^4) remainder matching unitCircleENorm_through_a2"
       ],
       "related_theorems": ["SST_T019", "SST_T020", "SST_T021", "SST_T022", "SST_T034", "SST_T035", "SST_T036"]
     },
@@ -705,6 +739,7 @@
         "SST.FiniteCore.targetFree_dimensionless_stationary",
         "SST.FiniteCore.normalizedEnergy_targetFree_unique",
         "SST.FiniteCore.dimensionlessRadius_targetFree",
+        "SST.FiniteCore.dimensionlessRadius_targetFree_of_BiotSavart",
         "SST.FiniteCore.targetFree_stationaryRadius",
         "SST.FiniteCore.contact_stationary_lt_targetFree",
         "SST.FiniteCore.targetFree_min_Ioc",
@@ -723,7 +758,7 @@
       "assumptions": [
         "T019 cylindrical shell model with fixed density, length, nonzero circulation Γ and positive core speed v, and constant mean-square core speed giving the π/2 quadratic coefficient in y = a v / |Γ|",
         "Contact-free asymptotic specialization with no contact penalty; constant offset B does not affect stationarity",
-        "Option B / continuum exterior log coefficient A = 1/(4π), justified asymptotically by T023",
+        "Option B uses A = 1/(4π). The T023 corollary identifies A with the continuum log limit for a periodic unit-speed filament with Lipschitz tangent, fixed positive cutoff factor and the stated quantitative chord separation",
         "Only the radius coordinate varies; the dimensionless root 1/(2π) uses no measured electron mass or Canon reference radius, while any absolute radius a_* = |Γ|/(2π v) still requires independent provenance for Γ and v"
       ],
       "unresolved_obligations": [
@@ -740,19 +775,32 @@
       "provenance_independence": "NOT_ASSESSED",
       "empirical_status": "NOT_RUN",
       "declarations": [
+        "SST.hollowCoreNoGoAssumptions_components",
         "SST.hollowCore_horn_cavitation_coefficient",
         "SST.hollowCore_cavitation_normalization",
         "SST.hollowCore_cavitation_dimensions",
         "SST.hollowCore_cavitation_excludes_two_pi",
+        "SST.hollowCore_excludes_two_pi_of_assumptions",
         "SST.hollowCore_excludes_two_pi_of_nonneg_kinetic",
         "SST.hollowCore_mass_gt_massFromHorn",
         "SST.hollowCore_mass_gt_calibrated_mass",
-        "SST.hollowCore_mass_scale"
+        "SST.hollowCore_mass_scale",
+        "SST.chiCavitation_eq_pi_sq"
       ],
-      "scope": "Conditional exclusion of 2π in the full positive-cavitation accounting for the hollow horn, linked to T001 dimensions, T006 energy-to-mass conversion, T007 horn-mass closure and T008 rescaling invariance",
+      "declaration_kinds": {
+        "SST.hollowCoreNoGoAssumptions_components": "identity",
+        "SST.chiCavitation_eq_pi_sq": "identity"
+      },
+      "scope": "Conditional exclusion of 2π in the full positive-cavitation accounting for the hollow horn, linked to T001 dimensions, T006 energy-to-mass conversion, T007 horn-mass closure and T008 rescaling invariance. Named chiCavitation/chiTotal; HollowCoreNoGoAssumptions packaging. Cavity normalization and additive split are assumed model identities, not Euler-derived",
       "canon": ["horn_density", "horn_density_normalization"],
       "research_sources": ["hollow_horn"],
-      "assumptions": ["The horn limit uses the positive cavity coefficient π²", "The full cavity term is included additively and the normalized kinetic contribution is nonnegative", "The dimensional normalization uses nonzero density, speed and radius", "The T006/T007/T008 mass comparisons assume positive density and radius and nonzero speed and c"],
+      "assumptions": [
+        "Assumed cavity-work normalization yields chiCavitation = π² (not derived from primitive Euler)",
+        "Assumed additive decomposition chiTotal χK = χK + π²",
+        "The dimensional normalization uses nonzero density, speed and radius",
+        "The T006/T007/T008 mass comparisons assume positive density and radius and nonzero speed and c",
+        "HollowCoreNoGoAssumptions packages kineticNonneg, fullCavitation and positiveScale as explicit named hypotheses"
+      ],
       "related_theorems": ["SST_T001", "SST_T006", "SST_T007", "SST_T008"]
     },
     {
@@ -973,26 +1021,38 @@
       "declarations": [
         "SST.mass_interval_nonempty_of_bounds",
         "SST.reject_missing_input_of_zero_c",
+        "SST.reject_nonpositive_c_of_nonpos",
+        "SST.reject_nonpositive_c_of_neg",
         "SST.reject_unbounded_correction_of_rev",
+        "SST.independent_requires_positive_c",
         "SST.independent_vs_calibrated",
         "SST.independent_needs_Gamma_v",
         "SST.independent_cavitation_excludes_two_pi",
         "SST.independent_of_matched",
         "SST.independentRouteResolved_gives_interval",
+        "SST.independentRouteResolved_gives_interval_pos_c",
         "SST.independent_not_from_normalizer_alone",
-        "SST.independentMass_dimensions"
+        "SST.independentMass_dimensions",
+        "SST.independent_provenance_not_verified_while_unresolved",
+        "SST.no_declared_target_path_ne_independent_verified"
       ],
-      "scope": "Independent mass-scale route via E/c^2 with provenance gates, contrast to calibrated T007, links to T024/T025/T027/T032; no measured electron mass input",
+      "declaration_kinds": {
+        "SST.independentRouteResolved_gives_interval_pos_c": "alias"
+      },
+      "scope": "Independent mass-scale route via E/c^2 with provenance gates, contrast to calibrated T007, links to T024/T025/T027/T032; no measured electron mass input. Interval theorems are separate from provenance; physical SI conversion requires 0 < c. MassProvenanceStatus vocabulary includes reserved INDEPENDENT_PROVENANCE_VERIFIED (unreachable while Γ/v/E missing)",
       "canon": ["horn_density", "horn_density_normalization"],
       "research_sources": ["hollow_horn"],
       "assumptions": [
         "Acceptance criteria fixed before any mass target",
         "Independent route forbids measured electron mass as an input",
-        "Correction terms must carry explicit finite ordered envelopes"
+        "Correction terms must carry explicit finite ordered envelopes",
+        "Physical SI mass interpretation m = E/c^2 requires strictly positive conversion speed 0 < c (zero rejected by reject_missing_input)",
+        "INDEPENDENT_PROVENANCE_VERIFIED is reserved and must not be claimed while inventory inputs remain missing"
       ],
       "unresolved_obligations": [
         "Concrete independent numerical sources for Gamma, v, E",
-        "Empirical closure against electron mass remains G9 NOT_RUN"
+        "Empirical closure against electron mass remains G9 NOT_RUN",
+        "INDEPENDENT_PROVENANCE_VERIFIED remains unreachable for RC2"
       ],
       "related_theorems": ["SST_T001", "SST_T006", "SST_T007", "SST_T008", "SST_T024", "SST_T025", "SST_T027", "SST_T032"]
     },
@@ -1066,23 +1126,47 @@
         "SST.FiniteCore.ruban_certificate_log_remainder",
         "SST.FiniteCore.ruban_certificate_remainder_envelope",
         "SST.FiniteCore.discreteToSmooth_zero_gap_does_not_construct_lift",
+        "SST.FiniteCore.discreteToSmooth_expanded_gap_still_open",
         "SST.FiniteCore.diameterNormalized_eq_physicalLength_inv",
         "SST.FiniteCore.intrinsicNormalizedLength_scale_invariant",
-        "SST.FiniteCore.gilbert_diameter_convention_unit_D"
+        "SST.FiniteCore.gilbert_diameter_convention_unit_D",
+        "SST.FiniteCore.rubanCenterline_x",
+        "SST.FiniteCore.rubanCenterline_y",
+        "SST.FiniteCore.rubanCenterline_z",
+        "SST.FiniteCore.rubanCenterline_periodic",
+        "SST.FiniteCore.ruban_radius_factor_pos",
+        "SST.FiniteCore.rubanSpeedSq_pos",
+        "SST.FiniteCore.slNative_zero",
+        "SST.FiniteCore.slNative_succ",
+        "SST.FiniteCore.slNative_injective",
+        "SST.FiniteCore.slNative_benchmarks",
+        "SST.FiniteCore.ruban_analytic_reach_obligation_recorded",
+        "SST.FiniteCore.ruban_analytic_status_not_promoted",
+        "SST.FiniteCore.analytic_ne_sampled",
+        "SST.FiniteCore.analytic_ne_physical_tube"
       ],
-      "scope": "RubanGeometryCertificate with DiscreteToSmoothFilamentGap obligation; scale roles and diameter-normalized L_cert with scale invariance; Gilbert unit-diameter convention identity; pinned SHA 127de915… seed bundled under Integration/fixtures/ruban_t23/",
+      "declaration_kinds": {
+        "SST.FiniteCore.discreteToSmooth_zero_gap_does_not_construct_lift": "identity",
+        "SST.FiniteCore.discreteToSmooth_expanded_gap_still_open": "identity",
+        "SST.FiniteCore.ruban_analytic_reach_obligation_recorded": "identity",
+        "SST.FiniteCore.ruban_analytic_status_not_promoted": "identity"
+      },
+      "scope": "RubanGeometryCertificate with expanded DiscreteToSmoothFilamentGap obligation fields; analytic A008 T(2,3) centerline X_b with periodicity, positive speed for |b|<1, and native SL_native(m)=m-6 framing labels; scale roles and diameter-normalized L_cert; pinned SHA 127de915… seed; REFERENCE_NOT_PROMOTED",
       "canon": ["circulation_integral", "local_swirl_energy_density"],
-      "research_sources": ["v93"],
+      "research_sources": ["v93", "a008_ruban_t23_twist_sweep_v0_3_0"],
       "assumptions": [
         "Certificate supplies a smooth (or controlled discrete-to-continuum) BSFilament realization with Separated(h,d)",
-        "DiscreteToSmoothFilamentGap tolerances do not by themselves construct a C1 lift",
-        "No alpha-tuned geometry; seed and SHA are frozen archival inputs; Ruban L is not retuned to Gilbert L_cert"
+        "DiscreteToSmoothFilamentGap tolerances (including parametrization/curvature/separation fields) do not by themselves construct a C1 lift",
+        "No alpha-tuned geometry; seed and SHA are frozen archival inputs; Ruban L is not retuned to Gilbert L_cert",
+        "A008 native framing SL_native(m)=m-6 is a topological label convention, not a physical vorticity identification",
+        "Analytic reach candidate ~0.140385 R0 remains an unresolved obligation, not Lean evidence"
       ],
       "unresolved_obligations": [
-        "Discharge DiscreteToSmoothFilamentGap for the Ruban seed",
+        "Discharge DiscreteToSmoothFilamentGap for the Ruban seed (Hausdorff, tangent, parametrization, curvature, global separation)",
+        "Analytic embeddedness, outward torus-normal orthogonality, integrated twist, and reach bounds on 0.150≤b≤0.156",
         "Controls (unknot / figure-eight / mirror) remain documented reference only in this tranche"
       ],
-      "related_theorems": ["SST_T023", "SST_T027", "SST_T034", "SST_T035"]
+      "related_theorems": ["SST_T014", "SST_T015", "SST_T016", "SST_T023", "SST_T027", "SST_T034", "SST_T035"]
     },
     {
       "id": "SST_T037",
@@ -1102,9 +1186,548 @@
       ],
       "unresolved_obligations": [
         "Supply alpha-free geometry/spectral inputs for independent and Route-B candidate routes",
-        "Phase B spectral operator theorems (T038–T045) are out of scope for this family"
+        "Route B T038–T045 supply finite/planar operator algebra; physical alpha identification remains out of scope for this family"
       ],
-      "related_theorems": ["SST_T007", "SST_T024", "SST_T033"]
+      "related_theorems": ["SST_T007", "SST_T024", "SST_T033", "SST_T038", "SST_T039"]
+    },
+    {
+      "id": "SST_T038",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.singleLayerInverse_ne_interiorDtN",
+        "SST.FiniteCore.RouteB.singleLayerInverse_ne_exteriorDtN",
+        "SST.FiniteCore.RouteB.singleLayerInverse_ne_interface",
+        "SST.FiniteCore.RouteB.interiorDtN_ne_exteriorDtN",
+        "SST.FiniteCore.RouteB.planarLaplaceKernel_pos",
+        "SST.FiniteCore.RouteB.planarYukawaKernel_pos",
+        "SST.FiniteCore.RouteB.planarLaplaceKernel_scale",
+        "SST.FiniteCore.RouteB.planar_SLInverse_ne_DtN_at_unit",
+        "SST.FiniteCore.RouteB.planar_halfSpace_SLInverse_eq_interface_multiplier",
+        "SST.FiniteCore.RouteB.planarLaplaceSL_multiplier_pos",
+        "SST.FiniteCore.RouteB.planarYukawaSL_multiplier_pos_of_sq",
+        "SST.FiniteCore.RouteB.bemDiagonal_isSymm",
+        "SST.FiniteCore.RouteB.bemDiagonal_posDef",
+        "SST.FiniteCore.RouteB.spherical_interior_ne_exterior",
+        "SST.FiniteCore.RouteB.sphericalExteriorDtN_pos",
+        "SST.FiniteCore.RouteB.sphericalExteriorDtN_scale",
+        "SST.FiniteCore.RouteB.planarLaplaceSLInverse_mul_SL",
+        "SST.FiniteCore.RouteB.planarYukawaSL_multiplier_at_zero",
+        "SST.FiniteCore.RouteB.planarLaplace_kernel_eq_multiplier",
+        "SST.FiniteCore.RouteB.curved_boundary_kernel_multiplier_obligation_recorded"
+      ],
+      "scope": "Concrete Laplace/Yukawa single-layer kernels and planar Fourier multipliers; tagged distinction of SL, SL inverse, interior/exterior DtN, interface and BEM kinds; finite SPD diagonal BEM witness; spherical DtN eigenvalue asymmetry and scaling; SL-inverse/SL reciprocal identity and kernel-multiplier pairing on the planar model. No continuum PsiDO lift and no N_RT promotion",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Planar kernels and Fourier multipliers are free-space model realizations",
+        "Numerical coincidence of planar half-space SL-inverse and interface multipliers does not identify operator kinds",
+        "Spherical eigenvalues are the classical Laplace harmonic formulas on a sphere of radius R > 0"
+      ],
+      "unresolved_obligations": [
+        "Continuum curved-boundary single-layer / DtN realization beyond planar and spherical model witnesses",
+        "Discrete BEM matrix approximation error relative to continuum operators"
+      ],
+      "related_theorems": ["SST_T026", "SST_T027", "SST_T028", "SST_T039", "SST_T041"]
+    },
+    {
+      "id": "SST_T039",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.genEigenvalue_diag_pos",
+        "SST.FiniteCore.RouteB.genEigenvalue_diag_eq",
+        "SST.FiniteCore.RouteB.relativeRT_diagonal",
+        "SST.FiniteCore.RouteB.logDet_relative_diag",
+        "SST.FiniteCore.RouteB.truncatedSpectralSum_le_full",
+        "SST.FiniteCore.RouteB.truncatedSpectralSum_eq_full_of_large",
+        "SST.FiniteCore.RouteB.relative_permutation_det_covariance",
+        "SST.FiniteCore.RouteB.relative_permutation_similarity",
+        "SST.FiniteCore.RouteB.relative_schurComplement_2x2",
+        "SST.FiniteCore.RouteB.relative_diag_posDef",
+        "SST.FiniteCore.RouteB.relative_diag_genEigenvalues_pos",
+        "SST.FiniteCore.RouteB.finite_relative_not_continuum_psido",
+        "SST.FiniteCore.RouteB.relativeRT_scalar_eq_genEigenvalue",
+        "SST.FiniteCore.RouteB.relativeRT_det",
+        "SST.FiniteCore.RouteB.logDet_relative_general",
+        "SST.FiniteCore.RouteB.relativeRT_det_conj",
+        "SST.FiniteCore.RouteB.relative_continuum_obligation_recorded"
+      ],
+      "scope": "Finite SPD relative R-T operator A^{-1}B with diagonal generalized-eigenvalue positivity, general det/log-det identities beyond pure diagonal models, conjugacy invariance of relative determinants, full-vs-truncated spectral sums, permutation covariance and T048 Schur compatibility. Explicitly not a continuum PsiDO theorem and not an N_RT identification",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Finite matrix model with invertible leading diagonal / invertible diagonal vector as stated",
+        "Spectral sums are discrete mode lists; truncation is by index order"
+      ],
+      "unresolved_obligations": [
+        "Continuum relative R-T / Steklov spectral theory on a knot boundary",
+        "Physical identification of discrete relative spectra with Route-B N_RT"
+      ],
+      "related_theorems": ["SST_T028", "SST_T038", "SST_T040", "SST_T048"]
+    },
+    {
+      "id": "SST_T040",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.pairSubtractedAction_sub",
+        "SST.FiniteCore.RouteB.pairSubtractedAction_of_equal",
+        "SST.FiniteCore.RouteB.pairSubtractedFinitePart_eq",
+        "SST.FiniteCore.RouteB.pair_action_of_vanishing_finite_part",
+        "SST.FiniteCore.RouteB.pair_subtraction_may_cancel_order_minus_two",
+        "SST.FiniteCore.RouteB.pair_subtraction_requires_identification_or_integrated_coeff",
+        "SST.FiniteCore.RouteB.pair_residual_diag_posDef",
+        "SST.FiniteCore.RouteB.pair_subtraction_series_of_summable_remainder",
+        "SST.FiniteCore.RouteB.pair_subtraction_finite_part_summable",
+        "SST.FiniteCore.RouteB.pair_subtraction_continuum_obligation_recorded"
+      ],
+      "scope": "Geometry pair subtraction (cancellation problem 2): finite spectral action, finite-part identity under an explicit common coefficient, integrated-coefficient comparison route, infinite-series summability under common leading coefficient plus summable remainders, and explicit demonstration that order-minus-two coefficients may cancel under pair subtraction. Does not assume the pair-subtracted operator retains order -2",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Mode lists for knot and reference are indexed on a common finite set",
+        "Cross-geometry cancellation requires either boundary identification or vanishing integrated finite part"
+      ],
+      "unresolved_obligations": [
+        "Justified continuum boundary identification between knot and reference geometries",
+        "Retention or cancellation of order -2 for actual BEM pair-subtracted operators beyond the finite model"
+      ],
+      "related_theorems": ["SST_T038", "SST_T039", "SST_T041"]
+    },
+    {
+      "id": "SST_T041",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.log_one_add_gap",
+        "SST.FiniteCore.RouteB.planarRelativeSymbol_remainder",
+        "SST.FiniteCore.RouteB.planarRelativeSymbol_order_minus_two_bound",
+        "SST.FiniteCore.RouteB.planar_order_minus_two_coeff_ne",
+        "SST.FiniteCore.RouteB.planar_symbol_not_pair_subtraction",
+        "SST.FiniteCore.RouteB.planarRelativeSymbol_tendsto_order_minus_two",
+        "SST.FiniteCore.RouteB.planarRelativeSymbol_eq_log_yukawa_over_laplace"
+      ],
+      "scope": "Single-boundary planar Laplace/Yukawa relative symbol q(r)=-1/2 log(1+mu^2/r^2) with order-minus-two remainder 0 <= q + mu^2/(2r^2) <= mu^4/(4r^4) and scaled bound; Tendsto r^2 q(r) -> -mu^2/2; explicit log-ratio connection to T038 planar SL multipliers; nonzero leading coefficient for mu != 0. Explicitly not pair subtraction and not a trefoil BEM spectrum",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Planar free-space relative density model with r > 0",
+        "Cancellation problem 1 is confined to one boundary"
+      ],
+      "unresolved_obligations": [
+        "Kernel-to-multiplier derivation on curved knot boundaries",
+        "Transfer of planar q_{-2} to discrete BEM spectra"
+      ],
+      "related_theorems": ["SST_T038", "SST_T040", "SST_T042"]
+    },
+    {
+      "id": "SST_T042",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.benchmarkDensity_telescoping_term",
+        "SST.FiniteCore.RouteB.sum_log_telescope",
+        "SST.FiniteCore.RouteB.benchmarkAction_eq",
+        "SST.FiniteCore.RouteB.benchmarkDensity_order_minus_two",
+        "SST.FiniteCore.RouteB.routeB_normalizer_not_from_benchmark",
+        "SST.FiniteCore.RouteB.benchmarkAction_not_linear_in_M",
+        "SST.FiniteCore.RouteB.benchmarkAction_div_M_bound",
+        "SST.FiniteCore.RouteB.benchmarkAction_not_const_linear",
+        "SST.FiniteCore.RouteB.benchmarkAction_div_M_tendsto_zero",
+        "SST.FiniteCore.RouteB.historical_diagnostics_distinct",
+        "SST.FiniteCore.RouteB.physicalLength_ne_Lcert"
+      ],
+      "scope": "Abstract diagonal spectral counterexample with r_j=sqrt(j), q_j=-1/2 log(1+1/j), exact F_M=1/2 log(M+1); excludes every constant-coefficient linear law F_M=alpha M; proves F_M/M -> 0; order-minus-two asymptotics do not imply linear mode extensivity or physical M L^2. Distinguishes FAIL_NOT_ENOUGH_KNOTS from five-knot ML3 diagnostic as narrative labels only. routeB_normalizer remains definitional",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Benchmark is an abstract spectral sequence, not a computed trefoil BEM spectrum",
+        "Physical identification of N_RT = M L_cert^2 remains unresolved"
+      ],
+      "unresolved_obligations": [
+        "Physical derivation or refutation of N_RT = M L_cert^2 on knot BEM spectra",
+        "Continuum heat-kernel vs principal-symbol error beyond the abstract counterexample"
+      ],
+      "related_theorems": ["SST_T027", "SST_T028", "SST_T041"]
+    },
+    {
+      "id": "SST_T043",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.affineHarmonicDimension_eq_four",
+        "SST.FiniteCore.RouteB.softSectorCount_eq_affineHarmonicDimension",
+        "SST.FiniteCore.RouteB.sphericalLaplace_nonpos",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_zero_iff",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_nonpos_iff",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_pos_of_ge_two",
+        "SST.FiniteCore.RouteB.softMultiplicity_sum_eq_four",
+        "SST.FiniteCore.RouteB.softMultiplicity_eq_affineHarmonicDimension",
+        "SST.FiniteCore.RouteB.unitBall_volume_integral",
+        "SST.FiniteCore.RouteB.fourSectorPressureWork_eq",
+        "SST.FiniteCore.RouteB.mean_sin_sq_eq_half",
+        "SST.FiniteCore.RouteB.mean_cos_sq_eq_half",
+        "SST.FiniteCore.RouteB.cycle_averaged_equipartition",
+        "SST.FiniteCore.RouteB.admissible_count_le_affine",
+        "SST.FiniteCore.RouteB.softSector_not_automatically_admissible",
+        "SST.FiniteCore.RouteB.unit_amplitude_requires_hypothesis",
+        "SST.FiniteCore.RouteB.finite_cell_bridge_requires_hypothesis",
+        "SST.FiniteCore.RouteB.phase_gradient_not_twist_reuse"
+      ],
+      "declaration_kinds": {
+        "SST.FiniteCore.RouteB.affineHarmonicDimension_eq_four": "identity",
+        "SST.FiniteCore.RouteB.softSectorCount_eq_affineHarmonicDimension": "identity",
+        "SST.FiniteCore.RouteB.sphericalLaplace_nonpos": "substantive_proof",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_zero_iff": "substantive_proof",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_nonpos_iff": "substantive_proof",
+        "SST.FiniteCore.RouteB.b001SurfaceVariation_pos_of_ge_two": "substantive_proof",
+        "SST.FiniteCore.RouteB.softMultiplicity_sum_eq_four": "identity",
+        "SST.FiniteCore.RouteB.softMultiplicity_eq_affineHarmonicDimension": "identity",
+        "SST.FiniteCore.RouteB.unitBall_volume_integral": "substantive_proof",
+        "SST.FiniteCore.RouteB.fourSectorPressureWork_eq": "substantive_proof",
+        "SST.FiniteCore.RouteB.mean_sin_sq_eq_half": "substantive_proof",
+        "SST.FiniteCore.RouteB.mean_cos_sq_eq_half": "substantive_proof",
+        "SST.FiniteCore.RouteB.cycle_averaged_equipartition": "substantive_proof",
+        "SST.FiniteCore.RouteB.admissible_count_le_affine": "substantive_proof",
+        "SST.FiniteCore.RouteB.softSector_not_automatically_admissible": "identity",
+        "SST.FiniteCore.RouteB.unit_amplitude_requires_hypothesis": "identity",
+        "SST.FiniteCore.RouteB.finite_cell_bridge_requires_hypothesis": "identity",
+        "SST.FiniteCore.RouteB.phase_gradient_not_twist_reuse": "alias"
+      },
+      "scope": "Soft-sector / affine harmonic dimension 1+3=4; distinct Laplace spectrum −ℓ(ℓ+1); B001 surface-variation k=(ℓ−1)(ℓ+2) with zero/nonpos/pos lemmas and multiplicity sum 4; unit-ball volume via radial integral; cycle-averaged equipartition via ∫sin²/∫cos²; physical mode admissibility audits. Does not promote soft-sector count to admissible pressure-mode count without certificates",
+
+      "canon": ["local_swirl_energy_density"],
+      "research_sources": ["v93", "twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Four equal angular sectors and unit-ball volume enter only the stated conditional reduction",
+        "Monopole/dipole admissibility require explicit certificates"
+      ],
+      "unresolved_obligations": [
+        "Physical counting of admissible pressure modes on a concrete finite-core geometry",
+        "Promotion of 16*pi/3 beyond the stated conditional reduction is forbidden"
+      ],
+      "related_theorems": ["SST_T051", "SST_T052", "SST_T044", "SST_T045"]
+    },
+    {
+      "id": "SST_T044",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.fineStructureBudget_eq",
+        "SST.FiniteCore.RouteB.fineStructure_denom_pos",
+        "SST.FiniteCore.RouteB.fineStructureBudget_split_M_term",
+        "SST.FiniteCore.RouteB.fineStructureBudget_dF_dM",
+        "SST.FiniteCore.RouteB.fineStructureBudget_antimono_M",
+        "SST.FiniteCore.RouteB.hasDerivAt_fineStructureBudget_C",
+        "SST.FiniteCore.RouteB.hasDerivAt_fineStructureBudget_DeltaF",
+        "SST.FiniteCore.RouteB.hasDerivAt_fineStructureBudget_M",
+        "SST.FiniteCore.RouteB.hasDerivAt_fineStructureBudget_L",
+        "SST.FiniteCore.RouteB.SignedInterval.crossesZero_example",
+        "SST.FiniteCore.RouteB.budgetInterval_contains",
+        "SST.FiniteCore.RouteB.rigorousBudgetInputs_deltaF_slot_contains",
+        "SST.FiniteCore.RouteB.rigorousBudgetInputs_denom_pos",
+        "SST.FiniteCore.RouteB.empirical_not_rigorous",
+        "SST.FiniteCore.RouteB.budget_uses_routeB_normalizer"
+      ],
+      "scope": "Fine-structure error budget F=1/2(C L + DeltaF/(M L^2)) with genuine HasDerivAt theorems in C,L,DeltaF,M, positive denominator bounds, M-sensitivity, signed interval propagation via RigorousBudgetInputs, and separation of rigorous input bounds from empirical refinement diagnostics",
+      "canon": ["local_swirl_energy_density"],
+      "research_sources": ["v93"],
+      "assumptions": [
+        "Denominator uses M≠0 and L≠0 for derivatives; M>0 and L>0 for interval positivity",
+        "Empirical regression spread is diagnostic only"
+      ],
+      "unresolved_obligations": [
+        "Geometry/quadrature/cutoff/model-discrepancy numerical envelopes from production campaigns",
+        "Physical identification of budget F with electromagnetic observables"
+      ],
+      "related_theorems": ["SST_T027", "SST_T042", "SST_T043", "SST_T045"]
+    },
+    {
+      "id": "SST_T045",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "provenance_scope": "Four separate Route-B contracts remain unpromoted; independent alpha identification unresolved; no calibrated alpha inputs; executable T045 dependency audit keeps candidate UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.RouteB.unpromotedGeometric_not_promoted",
+        "SST.FiniteCore.RouteB.unpromotedRelativeRT_not_promoted",
+        "SST.FiniteCore.RouteB.unpromotedB001_not_promoted",
+        "SST.FiniteCore.RouteB.unpromotedTwist_not_promoted",
+        "SST.FiniteCore.RouteB.decomposition_does_not_promote_geometric",
+        "SST.FiniteCore.RouteB.no_automatic_merge",
+        "SST.FiniteCore.RouteB.twist_and_phase_gradient_unresolved",
+        "SST.FiniteCore.RouteB.conditionalObservable_uses_rt_normalizer",
+        "SST.FiniteCore.RouteB.conditionalObservable_eq_budget_of_routeB_normalizer",
+        "SST.FiniteCore.RouteB.conditionalObservable_uses_budget",
+        "SST.FiniteCore.RouteB.conditionalObservable_denom_pos",
+        "SST.FiniteCore.RouteB.b001_soft_coefficient_link",
+        "SST.FiniteCore.RouteB.longRange_obligation_recorded",
+        "SST.FiniteCore.RouteB.contract_provenance_tags_distinct",
+        "SST.FiniteCore.RouteB.unpromoted_provenance_tags"
+      ],
+      "scope": "Independent Fine Structure Closure with four typed dependency contracts (geometric, B004 relative R-T, B001 finite-cell, optional physical twist); conditionalObservable uses rt.normalizer with positivity; twist q and GP phase-gradient k are distinct unresolved types; no automatic merge without non-overlapping decomposition; long-range alpha identification unresolved",
+      "canon": ["primitive_status", "horn_radius", "circulation_quantum"],
+      "research_sources": ["v93", "twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Contracts are constructed unpromoted unless an external certificate says otherwise",
+        "Conditional observable requires 0 < rt.normalizer",
+        "No calibrated alpha inputs or target-driven model selection"
+      ],
+      "unresolved_obligations": [
+        "Long-range interaction theorem identifying the dimensionless candidate with electromagnetic alpha",
+        "Derived non-overlapping energy/observable decomposition authorizing any merged correction"
+      ],
+      "related_theorems": ["SST_T037", "SST_T043", "SST_T044", "SST_T052"]
+    },
+    {
+      "id": "SST_T046",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.affineKineticEnergy_quadratic",
+        "SST.FiniteCore.TwistClosure.affineKineticEnergy_increment",
+        "SST.FiniteCore.TwistClosure.affineKineticEnergyEven_nonneg",
+        "SST.FiniteCore.TwistClosure.affineHelicity_quadratic",
+        "SST.FiniteCore.TwistClosure.affineKineticEnergy_neg",
+        "SST.FiniteCore.TwistClosure.affineHelicity_neg",
+        "SST.FiniteCore.TwistClosure.affineKineticEnergy_quadratic_euclidean",
+        "SST.FiniteCore.TwistClosure.affine_twist_energy_minimizer",
+        "SST.FiniteCore.TwistClosure.affine_twist_energy_strict_convexity"
+      ],
+      "scope": "Finite-dimensional affine twist model: kinetic energy quadratic expansion with nonnegative even part; helicity bilinear quadratic (not universally linear in q); finite-box Euclidean specialization; continuous minimizer and strict convexity. Integer/lattice sector selection ownership migrated to SST_T053",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Velocity and vorticity depend affinely on the twist parameter q in a real inner-product space",
+        "No claim that helicity is universally linear in q"
+      ],
+      "unresolved_obligations": [],
+      "related_theorems": ["SST_T010", "SST_T014", "SST_T015", "SST_T016", "SST_T017", "SST_T018", "SST_T053"]
+    },
+    {
+      "id": "SST_T047",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.circularTubeSection_frame_invariant",
+        "SST.FiniteCore.TwistClosure.spectral_conjugacy_mul",
+        "SST.FiniteCore.TwistClosure.curvature_dot_coords_frame_invariant",
+        "SST.FiniteCore.TwistClosure.tubularJacobian_frame_invariant",
+        "SST.FiniteCore.TwistClosure.frame_connection_plus_twist_invariant",
+        "SST.FiniteCore.TwistClosure.physicalTwist_value_ne_implies_distinct",
+        "SST.FiniteCore.TwistClosure.closure_frame_rotation_issue_recorded"
+      ],
+      "scope": "Circular tube normal-frame angular translation leaves the geometric boundary set unchanged; curvature/normal-coordinate rotation with tubular Jacobian invariance; A+k_tw invariance under matched frame/phase transforms; spectral conjugacy under explicit invertible conjugacy; passive frame distinct from active vorticity; Closure v0.1.2 frame-rotation issue recorded externally",
+      "canon": ["circulation_integral"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Circular cross-section parameterized by orthonormal-plane normals n, b",
+        "Spectral claims require an explicit conjugacy B = U A U^{-1}; tube-set equality alone does not yield eigenvalues",
+        "Frame/phase transforms are passive; nonuniform frame rotations are not discharged by global winding-label translation alone"
+      ],
+      "unresolved_obligations": [
+        "Workbench Closure v0.1.2 twist_sector.py curvature co-rotation correction (external; not patched in RC2)"
+      ],
+      "related_theorems": ["SST_T046", "SST_T049", "SST_T053"]
+    },
+    {
+      "id": "SST_T048",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.schur_fromBlocks_identity",
+        "SST.FiniteCore.TwistClosure.schur_inverse_compression",
+        "SST.FiniteCore.TwistClosure.schur_isUnit_iff",
+        "SST.FiniteCore.TwistClosure.schurComplement_2x2",
+        "SST.FiniteCore.TwistClosure.schur_congruence_covariance",
+        "SST.FiniteCore.TwistClosure.permutation_det_covariance",
+        "SST.FiniteCore.TwistClosure.permutation_reindex_det"
+      ],
+      "scope": "Schur complement LDU identity, inverse-compression, invertibility equivalence, elementary 2x2 identity, congruence and permutation determinant covariance; does not infer Route-B N_RT or q_{-2}",
+      "canon": ["circulation_integral"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Finite matrix model with invertible leading block / Schur complement as stated",
+        "No continuum eigentheory beyond block-matrix algebra"
+      ],
+      "unresolved_obligations": [],
+      "related_theorems": ["SST_T039", "SST_T046", "SST_T047"]
+    },
+    {
+      "id": "SST_T049",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.localFluxNormalized_id",
+        "SST.FiniteCore.TwistClosure.axis_smooth_hasDeriv",
+        "SST.FiniteCore.TwistClosure.tubularChart_not_transfer_reach",
+        "SST.FiniteCore.TwistClosure.axis_smoothness_obligation_recorded",
+        "SST.FiniteCore.TwistClosure.no_new_model_c_recorded"
+      ],
+      "scope": "Local flux normalization and C1 axis differentiability under an independently certified tubular chart hypothesis; off-axis closedness does not imply axis smoothness; no new Model C; does not transfer B007 reach to Gilbert/Ruban",
+      "canon": ["circulation_integral"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Embedded tubular chart certificate is supplied externally",
+        "Axis path ContDiff of order 1"
+      ],
+      "unresolved_obligations": [
+        "Global exterior d omega = 0 for continuum vorticity two-form on a general 3-manifold",
+        "Axis smoothness from off-axis closedness alone",
+        "Transfer of B007 tube-reach certificates to Gilbert or Ruban filament geometries",
+        "Identification of discrete BEM flux with continuum two-form flux without a chart"
+      ],
+      "related_theorems": ["SST_T046", "SST_T047", "SST_T053"]
+    },
+    {
+      "id": "SST_T050",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.pressurePoissonSource_zero",
+        "SST.FiniteCore.TwistClosure.pressurePoissonSource_smul",
+        "SST.FiniteCore.TwistClosure.kinetic_even_under_neg",
+        "SST.FiniteCore.TwistClosure.helicity_even_under_joint_neg",
+        "SST.FiniteCore.TwistClosure.helicity_flip_vorticity"
+      ],
+      "scope": "Algebraic Euler pressure Poisson source homogeneity and kinetic/helicity parity under sign flip; physical pressure-phase Hessian identification remains open",
+      "canon": ["local_swirl_energy_density"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Pressure source recorded in components under explicit gradient hypotheses",
+        "Mirror/chirality statements are algebraic on the fields, not full tubular boundary-value problems"
+      ],
+      "unresolved_obligations": [
+        "Identification of the discrete pressure-phase Hessian with the continuum Euler pressure Poisson operator on a twisted finite-core geometry",
+        "Full mirror action on a tubular domain with boundary conditions"
+      ],
+      "related_theorems": ["SST_T046", "SST_T049"]
+    },
+    {
+      "id": "SST_T051",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.fourSectors_width",
+        "SST.FiniteCore.TwistClosure.oscillator_half_energy",
+        "SST.FiniteCore.TwistClosure.equal_partner_half_energy",
+        "SST.FiniteCore.TwistClosure.unitBall_radial_third"
+      ],
+      "scope": "Conditional four-sector width, oscillator half-energy, and unit-ball radial weight identities; reused by T043; does not promote N_RT/alpha",
+      "canon": ["local_swirl_energy_density"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Four equal angular sectors of width pi/2",
+        "Mode-family equal-partner energy split stated as an algebraic identity only"
+      ],
+      "unresolved_obligations": [
+        "Mode-counting identification mapping B001 discrete sectors onto continuum spherical harmonics without model selection",
+        "Energy identification with Route-B N_RT / alpha (forbidden in this tranche)"
+      ],
+      "related_theorems": ["SST_T037", "SST_T043", "SST_T048", "SST_T050"]
+    },
+    {
+      "id": "SST_T052",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.gpPhaseGradientEnergy_even",
+        "SST.FiniteCore.TwistClosure.gpPhaseGradientEnergy_nonneg",
+        "SST.FiniteCore.TwistClosure.admissiblePhaseGradients_neg",
+        "SST.FiniteCore.TwistClosure.inf_even_objective_on_symmetric",
+        "SST.FiniteCore.TwistClosure.hasDerivAt_gpPhaseGradientEnergy",
+        "SST.FiniteCore.TwistClosure.gpPhaseGradient_hessian",
+        "SST.FiniteCore.TwistClosure.gp_phase_not_twist"
+      ],
+      "scope": "GP longitudinal phase-gradient energy evenness in k, symmetric admissible-set infimum parity, Hessian = w L; k is not physical twist q; no claim w_perp = 1",
+      "canon": ["local_swirl_energy_density"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1"],
+      "assumptions": [
+        "Energy model is (w L / 2) k^2 on a fixed longitudinal interval",
+        "Admissible set for k is centrally symmetric"
+      ],
+      "unresolved_obligations": [
+        "Any default claim that w_perp = 1",
+        "Identification of k with physical vortex twist q",
+        "Promotion into Fine Structure / alpha routes"
+      ],
+      "related_theorems": ["SST_T046", "SST_T047", "SST_T050"]
+    },
+    {
+      "id": "SST_T053",
+      "formal_proof_status": "VERIFIED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.TwistClosure.affineEnergy_completed_square",
+        "SST.FiniteCore.TwistClosure.affineEnergy_strict_convex",
+        "SST.FiniteCore.TwistClosure.general_lattice_unique_minimizer",
+        "SST.FiniteCore.TwistClosure.general_lattice_right_midpoint_degeneracy",
+        "SST.FiniteCore.TwistClosure.integer_lattice_unique_nine",
+        "SST.FiniteCore.TwistClosure.threefold_lattice_unique_nine",
+        "SST.FiniteCore.TwistClosure.affineKineticEnergy_eq_affineEnergy",
+        "SST.FiniteCore.TwistClosure.affineEnergyMinimizer_eq_continuousMinimizer",
+        "SST.FiniteCore.TwistClosure.unique_nine_turn_of_integer_lattice",
+        "SST.FiniteCore.TwistClosure.unique_nine_turn_threefold_criterion",
+        "SST.FiniteCore.TwistClosure.winding_label_correspondence",
+        "SST.FiniteCore.TwistClosure.continuousMinimizer_translate",
+        "SST.FiniteCore.TwistClosure.triple_gear_locking_obligation_recorded",
+        "SST.FiniteCore.TwistClosure.c3_does_not_force_threefold_lattice",
+        "SST.FiniteCore.TwistClosure.integer_twist_nearest_minimizer",
+        "SST.FiniteCore.TwistClosure.integer_twist_half_integer_degeneracy",
+        "SST.FiniteCore.TwistClosure.unique_nine_turn_selection_criterion",
+        "SST.FiniteCore.TwistClosure.uncertainty_interval_integer_selection"
+      ],
+      "declaration_kinds": {
+        "SST.FiniteCore.TwistClosure.unique_nine_turn_of_integer_lattice": "alias",
+        "SST.FiniteCore.TwistClosure.triple_gear_locking_obligation_recorded": "identity",
+        "SST.FiniteCore.TwistClosure.c3_does_not_force_threefold_lattice": "identity"
+      },
+      "scope": "Integer twist sector selection: general lattice q in q0+dZ with unique minimizer when |q*-qn|<d/2; midpoint degeneracy; Z and 3Z specializations (nine uniquely selected on Z when 8.5<q*<9.5 and on 3Z when 7.5<q*<10.5); frame-label covariance m=q+3; Triple Gear UNRESOLVED; no C3=>3Z; no physical claim that nine is selected",
+      "canon": ["circulation_integral", "local_swirl_energy_density"],
+      "research_sources": ["twisted_core_pressure_phase_v0.1.1", "a008_ruban_t23_twist_sweep_v0_3_0"],
+      "assumptions": [
+        "Static affine quadratic energy with B>0; lattice selection is a static functional criterion",
+        "Does not claim Euler dynamics can freely transition between conserved helicity sectors",
+        "Does not assume C3 symmetry forces admissibility on 3Z",
+        "m=q+3 is a global topological label correspondence only"
+      ],
+      "unresolved_obligations": [
+        "Triple Gear mechanical-to-Euler locking bridge",
+        "Physical identification of any single winding number as universally selected"
+      ],
+      "related_theorems": ["SST_T046", "SST_T047", "SST_T049", "SST_T036"]
     }
   ]
 }

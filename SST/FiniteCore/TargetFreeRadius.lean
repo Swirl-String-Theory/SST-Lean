@@ -1,8 +1,9 @@
-import SST.FiniteCore.RadiusReduction
+import SST.FiniteCore.BiotSavartAsymptotics
 
 namespace SST.FiniteCore
 
-open Set
+open Filter Set
+open scoped Topology
 
 noncomputable section
 
@@ -80,6 +81,19 @@ electron-mass or reference-radius input. -/
 theorem dimensionlessRadius_targetFree {Γ v : ℝ} (hΓ : Γ ≠ 0) (hv : 0 < v) :
     dimensionlessRadius Γ v (stationaryRadius Γ optionB_logCoefficient v) = 1 / (2 * Real.pi) := by
   rw [dimensionlessRadius_stationaryRadius hΓ hv, targetFree_dimensionless_stationary]
+
+/-- If the model uses the leading logarithmic coefficient of the cutoff
+Biot–Savart energy, T023 fixes it and thereby fixes the normalized T020 radius. -/
+theorem dimensionlessRadius_targetFree_of_BiotSavart {L : ℝ} {K : NNReal} (G : BSFilament L K)
+    {κ h d A Γ v : ℝ} (hκ : 0 < κ) (hh : 0 < h) (hhL : h ≤ L / 2) (hd : 0 < d)
+    (hK : (K : ℝ) * h ≤ 1 / 2) (hSep : G.Separated h d)
+    (hA : Tendsto (fun a => G.normalizedEnergy (κ * a) / Real.log (L / a)) (𝓝[>] 0) (𝓝 A))
+    (hΓ : Γ ≠ 0) (hv : 0 < v) :
+    dimensionlessRadius Γ v (stationaryRadius Γ A v) = 1 / (2 * Real.pi) := by
+  have hCoeff : A = optionB_logCoefficient :=
+    tendsto_nhds_unique hA (G.normalizedEnergy_log_coefficient hκ hh hhL hd hK hSep)
+  rw [hCoeff]
+  exact dimensionlessRadius_targetFree hΓ hv
 
 /-- Dimensional form of the Option B stationary radius. Obtaining an absolute
 radius still requires independent provenance for `Γ` and `v`. -/

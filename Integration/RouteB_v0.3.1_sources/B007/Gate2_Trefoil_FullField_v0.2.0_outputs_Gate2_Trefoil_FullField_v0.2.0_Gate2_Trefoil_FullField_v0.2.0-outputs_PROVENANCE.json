@@ -1,0 +1,43 @@
+{
+  "project": "Gate2_Trefoil_FullField",
+  "version": "v0.2.0",
+  "created_utc": "2026-10-26T12:43:51.756726+00:00",
+  "state": "G2_UNRESOLVED_NO_EULER_RELATIVE_EQUILIBRIUM",
+  "isovortical_seed": "Analytic q-fixed compact trefoil, fixed dimensionless units R0=1 Gamma0=1",
+  "backend": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.0.2",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "original_packages": [
+    {
+      "name": "Gate1_Trefoil_Independent_v0.2.0_outputs.zip",
+      "sha256": "64ef1e625eb12449b889d4f313950b85c218264f2955e15964b2cac9931e81c5",
+      "bytes": 44300364
+    },
+    {
+      "name": "Gate2_Trefoil_Relative_Equilibrium_v0.1.0_outputs.zip",
+      "sha256": "3a6be7161804c4ddd8d6adab4403dda4bbfe6ffe869703f8355fd1fcf5648ca9",
+      "bytes": 56647
+    }
+  ],
+  "vendored_sources": [
+    {
+      "name": "g1_seed.py",
+      "sha256": "d51c448c22c9e5cda68603e9d5e7aaa18028ebf2f0de84465818133dac25d168"
+    },
+    {
+      "name": "gate2.py",
+      "sha256": "52d2dc9fd6ac7c06a42c44c25df729fb3072bfe6f9d295b17a83b3fd0f84e851"
+    }
+  ],
+  "source_notes": "g1_seed.py and gate2.py are unchanged vendored from Gate2 v0.1.0; all new software in full_field.py, continuation.py, verify_independent.py, assess.py.",
+  "not_closed": [
+    "independent continuum zero residual",
+    "discrete vorticity divergence convergence",
+    "spectral and nonlinear stability",
+    "background filament response"
+  ]
+}

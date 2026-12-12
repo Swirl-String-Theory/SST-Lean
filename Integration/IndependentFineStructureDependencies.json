@@ -1,0 +1,67 @@
+{
+  "target": "fine_structure_constant",
+  "routes": [
+    "calibrated_geometric_leading_reference",
+    "independent_fine_structure_observable"
+  ],
+  "nodes": {
+    "fine_structure_constant": {"kind": "external", "inputs": []},
+    "light_speed": {"kind": "external", "inputs": []},
+    "reduced_planck_constant": {"kind": "external", "inputs": []},
+    "measured_electron_mass": {"kind": "external", "inputs": []},
+    "canonical_swirl_speed": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "light_speed"],
+      "canon": "primitive_status",
+      "formula": "alpha * c / 2"
+    },
+    "canonical_horn_radius": {
+      "kind": "derived",
+      "inputs": ["fine_structure_constant", "reduced_planck_constant", "measured_electron_mass", "light_speed"],
+      "canon": "horn_radius",
+      "formula": "alpha * hbar / (2 * m_e * c)"
+    },
+    "calibrated_geometric_leading_reference": {
+      "kind": "derived",
+      "inputs": ["canonical_horn_radius", "canonical_swirl_speed"],
+      "formula": "alpha-calibrated geometric leading reference; TARGET_DEPENDENT"
+    },
+    "geometric_leading_length": {"kind": "unresolved", "inputs": []},
+    "geometric_leading_term_route": {
+      "kind": "derived",
+      "inputs": ["geometric_leading_length"],
+      "formula": "unpromoted geometric leading-term candidate (contract 1)"
+    },
+    "DeltaF_pair": {"kind": "unresolved", "inputs": []},
+    "routeB_normalizer": {"kind": "unresolved", "inputs": []},
+    "b004_relative_rt_spectral_route": {
+      "kind": "derived",
+      "inputs": ["DeltaF_pair", "routeB_normalizer"],
+      "formula": "unpromoted B004 relative R-T spectral correction using stored normalizer (contract 2)"
+    },
+    "b001_soft_coefficient": {"kind": "unresolved", "inputs": []},
+    "b001_finite_cell_route": {
+      "kind": "derived",
+      "inputs": ["b001_soft_coefficient"],
+      "formula": "unpromoted B001 finite-cell soft-sector wiring (contract 3)"
+    },
+    "physical_vortex_twist_q": {"kind": "unresolved", "inputs": []},
+    "optional_physical_twist_route": {
+      "kind": "derived",
+      "inputs": ["physical_vortex_twist_q"],
+      "formula": "optional physical twist correction; distinct from GP phase-gradient k (contract 4)"
+    },
+    "non_overlapping_decomposition_witness": {"kind": "unresolved", "inputs": []},
+    "independent_fine_structure_observable": {
+      "kind": "derived",
+      "inputs": [
+        "geometric_leading_term_route",
+        "b004_relative_rt_spectral_route",
+        "b001_finite_cell_route",
+        "optional_physical_twist_route",
+        "non_overlapping_decomposition_witness"
+      ],
+      "formula": "merged observable only with explicit non-overlapping decomposition; remains UNRESOLVED"
+    }
+  }
+}

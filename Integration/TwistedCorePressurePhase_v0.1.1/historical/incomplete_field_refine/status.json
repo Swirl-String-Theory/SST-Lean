@@ -1,0 +1,14 @@
+{
+  "version": "0.1.1",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "backend": "cpu",
+  "profile": "refine",
+  "lane": "field",
+  "config_sha256": "9b0e4ecdae42a7453f73e5c3153b6a93dcf7720be6bdae471c7012580de882c7",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "physical_promotion": false,
+  "normalizer_promotion": false,
+  "alpha_prediction": null,
+  "execution": "INCOMPLETE"
+}

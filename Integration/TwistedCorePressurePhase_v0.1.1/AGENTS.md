@@ -1,0 +1,3 @@
+# Rules
+
+Read README, FALSIFIER_SPEC, PROVENANCE, ACCEPTANCE_CRITERIA, VALIDATION and lean/CURSOR_TASK first. Retain all original outputs including FAIL/INCOMPLETE. Create new outputs, do not overwrite. Do not use observed alpha, target radius or mass to select geometry, twist, kernel, cutoff, model or Hessian weights. Distinguish frame and physical twist; distinguish GP phase k from Euler q. No GPU fallback. No status promotion by successful compilation or diagnostic gate. Formal and numerical evidence are separate. No live push or modification of original archives without explicit authorization.

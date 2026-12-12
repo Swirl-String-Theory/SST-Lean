@@ -288,7 +288,7 @@ theorem inducedVelocity_pairing {T U : Tube} {δ ε : ℝ} (P Q : Profile) (Γ :
   apply integral_congr_ae
   exact ae_of_all _ (fun a => real_inner_comm _ _)
 
-private theorem measurable_coreKernel (C D : Core) : Measurable (coreKernel C D) := by
+theorem measurable_coreKernel (C D : Core) : Measurable (coreKernel C D) := by
   let g (z : ℝ × ℝ) := (C.position z.1, C.tangent z.1, D.position z.2)
   have hg : Continuous g := (C.continuous_position.comp continuous_fst).prodMk
     ((C.continuous_tangent.comp continuous_fst).prodMk (D.continuous_position.comp continuous_snd))

@@ -45,6 +45,13 @@ example : 0 ≤ shiftFree (contactBarrier 1 2) (1 / 4) (1 / 3) :=
 example : (0 : ℝ) + Real.pi ^ 2 ≠ 2 * Real.pi :=
   (hollowCore_cavitation_excludes_two_pi le_rfl rfl).2.2
 
+-- T025: named cavity coefficient and packaged-assumption wrapper.
+example : chiCavitation = Real.pi ^ 2 ∧
+    chiTotal (0 : ℝ) ≠ 2 * Real.pi :=
+  ⟨chiCavitation_eq_pi_sq,
+    hollowCore_excludes_two_pi_of_assumptions
+      ⟨True, True, True⟩ le_rfl rfl⟩
+
 -- T024 sensitivity: with zero remainder the continuum shift bound collapses to the target-free root.
 example {y : ℝ} (hy : 0 < y)
     (hStat : deriv (fun z => FiniteCore.normalizedEnergy FiniteCore.optionB_logCoefficient 0 1 z +
@@ -74,6 +81,12 @@ example : FiniteCore.diameterNormalizedCertifiedLength (6 : ℝ) 2 =
 -- T036 Gilbert unit-diameter convention recovers L_cert.
 example : FiniteCore.diameterNormalizedCertifiedLength (16.371637 : ℝ) (1 / 2) = 16.371637 :=
   (FiniteCore.gilbert_diameter_convention_unit_D 16.371637).2
+
+-- T036 / A008: native SL labels and analytic status remain unpromoted.
+example :
+    FiniteCore.slNative 0 = -6 ∧ FiniteCore.slNative 9 = 3 ∧
+      FiniteCore.rubanAnalyticScientificStatus = "REFERENCE_NOT_PROMOTED" :=
+  ⟨FiniteCore.slNative_zero, by decide, FiniteCore.ruban_analytic_status_not_promoted⟩
 
 -- T025 linked to T006/T007: full positive cavitation exceeds the calibrated horn mass.
 example : (1 : ℝ) < massEquivalentDensity
@@ -206,6 +219,11 @@ example : (∫ x in (-4 : ℝ)..4, SST.ThinTube.ribbonLocalProfile 3 x) = 8 / 5 
     rw [show (4 : ℝ) ^ 2 + 3 ^ 2 = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [h]
   norm_num
+
+-- Nonzero signed curvature cancels on the symmetric band.
+example : (∫ τ in (-2 : ℝ)..2, SST.ThinTube.ribbonSignedLocalProfile 3 2 0 7 τ) = 0 := by
+  rw [SST.ThinTube.integral_ribbonSignedLocalProfile (by norm_num) (by norm_num)]
+  simp
 
 section SingleTubeSmoke
 
@@ -399,3 +417,192 @@ example : FiniteCore.matchedEnergy 3 5 0 = (8 : ℝ) := by
 example :
     (massInterval_of_energy 2 8 2).1 ≤ (massInterval_of_energy 2 8 2).2 :=
   mass_interval_nonempty_of_bounds (by norm_num : (2 : ℝ) ≤ 8)
+
+-- T033: physical SI conversion requires strictly positive c.
+example :
+    ({ energyLo := (1 : ℝ), energyHi := 2, c := 3, correctionLo := 0, correctionHi := 0,
+       hasCirculation := true, hasEnergy := true } : IndependentMassInputs).c ≠ 0 :=
+  independent_requires_positive_c
+    (I := { energyLo := 1, energyHi := 2, c := 3, correctionLo := 0, correctionHi := 0,
+            hasCirculation := true, hasEnergy := true })
+    (by norm_num : (0 : ℝ) < 3)
+
+-- T033: zero-c and negative-c routes are rejected; IPV ≠ UNRESOLVED.
+example :
+    reject_missing_input
+      { energyLo := 1, energyHi := 2, c := 0, correctionLo := 0, correctionHi := 0,
+        hasCirculation := true, hasEnergy := true } ∧
+      reject_nonpositive_c
+        { energyLo := 1, energyHi := 2, c := -1, correctionLo := 0, correctionHi := 0,
+          hasCirculation := true, hasEnergy := true } ∧
+      MassProvenanceStatus.unresolved ≠
+        MassProvenanceStatus.independentProvenanceVerified :=
+  ⟨reject_missing_input_of_zero_c _ rfl,
+    reject_nonpositive_c_of_neg (by norm_num),
+    independent_provenance_not_verified_while_unresolved⟩
+
+open FiniteCore.TwistClosure
+open scoped RealInnerProductSpace
+
+-- T046: even kinetic component is nonnegative.
+example : (0 : ℝ) ≤ affineKineticEnergyEven (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) (3 : ℝ) :=
+  affineKineticEnergyEven_nonneg _ _
+
+-- T046: even kinetic component for unit vector at q=2 is nonnegative and equals 2.
+example :
+    affineKineticEnergyEven (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) (2 : ℝ) = (2 : ℝ) := by
+  simp [affineKineticEnergyEven, PiLp.norm_single]
+  norm_num
+
+-- T047: frame rotation leaves the circular section set unchanged (α = 0).
+example (c n b : EuclideanSpace ℝ (Fin 3)) (a : ℝ) :
+    circularTubeSection c (rotatedFrame n b 0).1 (rotatedFrame n b 0).2 a =
+      circularTubeSection c n b a :=
+  circularTubeSection_frame_invariant c n b a 0
+
+-- T047: tubular Jacobian and A+k_tw are frame/phase invariant.
+example :
+    tubularJacobian (rotatedCurvature 1 0 (Real.pi / 2)).1
+        (rotatedCurvature 1 0 (Real.pi / 2)).2
+        (rotatedNormalCoords 1 0 (Real.pi / 2)).1
+        (rotatedNormalCoords 1 0 (Real.pi / 2)).2 =
+      tubularJacobian 1 0 1 0 ∧
+      rotatedFrameConnection 2 3 + rotatedTwistRate 5 3 = (2 : ℝ) + 5 :=
+  ⟨tubularJacobian_frame_invariant 1 0 1 0 (Real.pi / 2),
+    frame_connection_plus_twist_invariant 2 5 3⟩
+
+-- T053: general lattice nine on 3Z; winding label m=q+3; Triple Gear unresolved.
+example :
+    (∀ m : ℤ, m ≠ 3 →
+      affineEnergy 0 (-18) 1 ((9 : ℤ) : ℝ) <
+        affineEnergy 0 (-18) 1 ((0 : ℝ) + (m : ℝ) * 3)) ∧
+      ((9 : ℤ) = (6 : ℤ) + 3 ↔ (9 : ℤ) - 6 = (6 : ℤ) - 3) ∧
+      tripleGearLockingObligation =
+        "UNRESOLVED_TRIPLE_GEAR_MECHANICAL_TO_EULER_LOCKING" := by
+  refine ⟨?_, winding_label_correspondence 6 9, triple_gear_locking_obligation_recorded⟩
+  have hstar : continuousMinimizer (-18 : ℝ) 1 = 9 := by
+    unfold continuousMinimizer; norm_num
+  exact threefold_lattice_unique_nine 0 (-18) 1 (by norm_num) 9 hstar.symm
+    (by norm_num) (by norm_num)
+
+-- T048: elementary 2×2 Schur identity.
+example : (5 : ℝ) - (2 : ℝ) * (4 : ℝ)⁻¹ * (3 : ℝ) = 5 - (2 * 3) / 4 :=
+  schurComplement_2x2 4 3 2 5 (by norm_num)
+
+open FiniteCore.RouteB
+open scoped BigOperators
+
+-- T038: inverse single-layer is not interior DtN; planar SL inverse ≠ one-sided DtN at ξ=1.
+example :
+    BoundaryOperatorKind.singleLayerInverse ≠ BoundaryOperatorKind.interiorDtN ∧
+      planarLaplaceSLInverse_multiplier 1 ≠ planarLaplaceDtN_multiplier 1 :=
+  ⟨singleLayerInverse_ne_interiorDtN, planar_SLInverse_ne_DtN_at_unit⟩
+
+-- T038: spherical interior/exterior DtN eigenvalues differ at ℓ=1 on the unit sphere.
+example : sphericalInteriorDtN_eigenvalue 1 1 ≠ sphericalExteriorDtN_eigenvalue 1 1 :=
+  spherical_interior_ne_exterior (by norm_num)
+
+-- T038: SL inverse × SL multiplier = 1; Yukawa recovers Laplace at μ=0.
+example :
+    planarLaplaceSLInverse_multiplier 1 * planarLaplaceSL_multiplier 1 = 1 ∧
+      planarYukawaSL_multiplier 0 1 = planarLaplaceSL_multiplier 1 :=
+  ⟨planarLaplaceSLInverse_mul_SL 1 (by norm_num), planarYukawaSL_multiplier_at_zero 1⟩
+
+-- T039: positive diagonal pencil has positive generalized eigenvalues; log-det telescopes.
+example :
+    (0 : ℝ) < genEigenvalue_diag 2 6 ∧
+      (∑ _i : Fin 2, Real.log (genEigenvalue_diag ((2 : ℝ)) ((6 : ℝ)))) =
+        (∑ _i : Fin 2, Real.log (6 : ℝ)) - (∑ _i : Fin 2, Real.log (2 : ℝ)) :=
+  ⟨genEigenvalue_diag_pos (by norm_num) (by norm_num),
+    logDet_relative_diag (fun _ : Fin 2 => (2 : ℝ)) (fun _ => (6 : ℝ))
+      (fun _ => by norm_num) (fun _ => by norm_num)⟩
+
+-- T039: truncated nonnegative spectral sum does not exceed the full sum.
+example :
+    truncatedSpectralSum (fun _ : Fin 3 => (1 : ℝ)) 1 ≤
+      fullSpectralSum (fun _ : Fin 3 => (1 : ℝ)) :=
+  truncatedSpectralSum_le_full (fun _ => by norm_num) 1
+
+-- T041: planar order-minus-two remainder is nonnegative at μ=1, r=2.
+example : (0 : ℝ) ≤ planarRelativeSymbol 1 2 + (1 : ℝ) ^ 2 / (2 * 2 ^ 2) :=
+  (planarRelativeSymbol_remainder 1 2 (by norm_num)).1
+
+-- T041: relative symbol equals log(Yukawa/Laplace) multiplier ratio.
+example :
+    planarRelativeSymbol 1 2 =
+      Real.log (planarYukawaSL_multiplier 1 2 / planarLaplaceSL_multiplier 2) :=
+  planarRelativeSymbol_eq_log_yukawa_over_laplace 1 2 (by norm_num)
+
+-- T040: equal knot/reference densities give vanishing pair action.
+example : pairSubtractedAction (fun _ : Fin 3 => (1 : ℝ)) (fun _ => 1) = 0 :=
+  pairSubtractedAction_of_equal _
+
+-- T042: exact telescoping F_M = 1/2 log(M+1) at M=3.
+example : benchmarkAction 3 = (1 / 2) * Real.log (4 : ℝ) := by
+  simpa using benchmarkAction_eq 3
+
+-- T042: F_M is not linear in M; excludes every constant-coefficient linear law.
+example :
+    (¬ ∀ M : ℕ, benchmarkAction M = (M : ℝ) / 2) ∧
+      (¬ ∀ M : ℕ, benchmarkAction M = (1 : ℝ) * (M : ℝ)) :=
+  ⟨benchmarkAction_not_linear_in_M, benchmarkAction_not_const_linear 1⟩
+
+-- T043: affine dimension 4; B001 k(1)=0, k≥2 positive; volume integral; equipartition.
+example :
+    affineHarmonicDimension = 4 ∧
+      b001SurfaceVariationSpectrum 1 = 0 ∧
+      0 < b001SurfaceVariationSpectrum 2 ∧
+      fourSectorPressureWork = (16 : ℝ) / 3 * Real.pi :=
+  ⟨affineHarmonicDimension_eq_four,
+    (b001SurfaceVariation_zero_iff 1).mpr rfl,
+    b001SurfaceVariation_pos_of_ge_two (by decide : (2 : ℕ) ≤ 2),
+    fourSectorPressureWork_eq⟩
+
+example :
+    (4 : ℝ) * Real.pi * (∫ r in (0 : ℝ)..1, r ^ 2) = (4 : ℝ) / 3 * Real.pi :=
+  unitBall_volume_integral
+
+example (k A : ℝ) :
+    k * A ^ 2 * ((∫ t in (0 : ℝ)..(2 * Real.pi), Real.sin t ^ 2) / (2 * Real.pi)) =
+      (1 / 2) * (k * A ^ 2) :=
+  (cycle_averaged_equipartition k A).1
+
+-- T044: signed interval may cross zero; positive-denominator budget contains midpoint.
+example :
+    (⟨(-1 : ℝ), 2, by norm_num⟩ : SignedInterval).crossesZero ∧
+      (budgetInterval 0 1 1 ⟨(-1 : ℝ), 2, by norm_num⟩ (by norm_num) (by norm_num)).contains
+        (fineStructureBudget 0 1 0 1) :=
+  ⟨SignedInterval.crossesZero_example,
+    budgetInterval_contains (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩⟩
+
+-- T045: unpromoted geometric contract; provenance tags distinct;
+-- conditional observable uses rt.normalizer with positivity.
+example :
+    (unpromotedGeometric (1 : ℝ)).promoted = false ∧
+      (("geometric_leading_term" : String) ≠ "B004_relative_RT_spectral") :=
+  ⟨unpromotedGeometric_not_promoted 1, contract_provenance_tags_distinct.1⟩
+
+example :
+    let geom := unpromotedGeometric (2 : ℝ)
+    let rt := unpromotedRelativeRT (4 : ℝ) (3 : ℝ)
+    conditionalObservable geom rt 1 (by norm_num : (0 : ℝ) < 3) =
+      (1 / 2) * (2 + 4 / 3) := by
+  simp [conditionalObservable, unpromotedGeometric, unpromotedRelativeRT]
+
+-- Amendment F: unit-circle E_norm log coefficient matches T023 normalizer 1/(4π).
+example :
+    unitCircleENorm_through_a2 (1 : ℝ) =
+      (1 / (4 * Real.pi)) * Real.log 4 +
+        (1 / (4 * Real.pi)) * (-2 + 3 / 16) := by
+  simpa using unitCircleENorm_log_coefficient 1
+
+-- Unit-circle BSFilament witness: unit speed and chord identity.
+example : ‖unitCircleTangent 0‖ = 1 :=
+  unitCircleTangent_unit 0
+
+example : ‖unitCirclePosition Real.pi - unitCirclePosition 0‖ = 2 := by
+  simpa [Real.sin_pi_div_two] using unitCircle_chord 0 Real.pi
+
+-- T052: GP phase-gradient energy is even in k.
+example : gpPhaseGradientEnergy (2 : ℝ) (3 : ℝ) (-4) = gpPhaseGradientEnergy 2 3 4 :=
+  gpPhaseGradientEnergy_even 2 3 4

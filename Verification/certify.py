@@ -100,8 +100,11 @@ def check_registry(registry, mapping):
         require(applicability in {"NOT_APPLICABLE", "CONDITIONAL", "NOT_ASSESSED"},
                 f"Invalid physical applicability for {theorem_id}")
         provenance = entry["provenance_independence"]
-        require(provenance in {"NOT_APPLICABLE", "NOT_ASSESSED", "MIXED", "TARGET_DEPENDENT", "UNRESOLVED"},
+        require(provenance in {"NOT_APPLICABLE", "NOT_ASSESSED", "MIXED", "TARGET_DEPENDENT",
+                               "UNRESOLVED", "NO_DECLARED_TARGET_PATH",
+                               "INDEPENDENT_PROVENANCE_VERIFIED"},
                 f"Invalid provenance independence for {theorem_id}")
+        # INDEPENDENT_PROVENANCE_VERIFIED is reserved; T033 remains UNRESOLVED until Γ/v/E exist.
         if provenance in {"MIXED", "TARGET_DEPENDENT"}:
             scope = entry.get("provenance_scope")
             require(isinstance(scope, str) and scope.strip(), f"Missing provenance scope for {theorem_id}")
@@ -207,7 +210,7 @@ def local_hashes():
     paths = [
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "SST.lean", "AXIOMS.md",
         "THEOREM_REGISTRY.json", "CANON_MAPPING.json", ".github/workflows/certification.yml",
-        "scripts/bootstrap.cmd", "scripts/certify.cmd",
+        "scripts/bootstrap.cmd", "scripts/certify.cmd", "scripts/certify.sh",
     ]
     for base, patterns in (("SST", ("*.lean",)), ("Verification", ("*.lean", "*.py", "*.md")),
                            ("Integration", ("*.json",))):
@@ -381,6 +384,23 @@ def certify(args, report):
             read_json("Integration/RouteBAlphaDependencies.json"),
             read_json("Integration/RouteBAlphaRouteContract.json"), mapping, inventory,
             check_electron_mass_flags=False, label="G5-routeB"))
+    report["twisted_core_dependency_audit"] = run_check(
+        report, "twisted_core_dependency_audit",
+        lambda: dependency_results(
+            read_json("Integration/TwistedCorePressurePhaseDependencies.json"),
+            read_json("Integration/TwistedCorePressurePhaseRouteContract.json"), mapping, inventory,
+            check_electron_mass_flags=False, label="G5-twist"))
+    report["t045_independent_fs_dependency_audit"] = run_check(
+        report, "t045_independent_fs_dependency_audit",
+        lambda: dependency_results(
+            read_json("Integration/IndependentFineStructureDependencies.json"),
+            read_json("Integration/IndependentFineStructureRouteContract.json"), mapping, inventory,
+            check_electron_mass_flags=False, label="G5-T045"))
+    package_pin = read_json("Integration/TwistedCorePressurePhase_v0.1.1/PACKAGE_PIN.json")
+    require(isinstance(package_pin.get("zip_sha256"), str) and len(package_pin["zip_sha256"]) == 64,
+            "TwistedCore package hash pin missing or malformed")
+    require(package_pin.get("scientific_status") == "EXPLORATORY_NOT_CERTIFIED",
+            "TwistedCore package scientific status must remain exploratory")
     ruban_cert = read_json("Integration/RubanT023GeometryCertificate.json")
     require(ruban_cert.get("seed", {}).get("sha_match") is True,
             "Ruban T023 geometry certificate SHA mismatch")
@@ -390,6 +410,10 @@ def certify(args, report):
           "independent_alpha_route=UNRESOLVED", flush=True)
     print("G5-routeB audit_execution=PASS canonical_route_b_geometry=TARGET_DEPENDENT "
           "independent_route_b_candidate=UNRESOLVED", flush=True)
+    print("G5-twist audit_execution=PASS canonical_twist_route=TARGET_DEPENDENT "
+          "independent_twist_route=UNRESOLVED", flush=True)
+    print("G5-T045 audit_execution=PASS calibrated_geometric_leading=TARGET_DEPENDENT "
+          "independent_fine_structure=UNRESOLVED", flush=True)
     run_check(report, "boundary_examples", lambda: lake(
         "env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean"))
     run_check(report, "negative_regressions", lambda: subprocess.run(

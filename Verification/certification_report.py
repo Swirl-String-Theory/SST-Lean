@@ -15,7 +15,8 @@ AUTOMATED_CHECKS = {
 }
 CHECKS = sorted({name for names in AUTOMATED_CHECKS.values() for name in names}
                 | {"cache_bootstrap", "dependency_audit", "fine_structure_dependency_audit",
-                   "route_b_dependency_audit"})
+                   "route_b_dependency_audit", "twisted_core_dependency_audit",
+                   "t045_independent_fs_dependency_audit"})
 EXTERNAL_GATES = {
     "G7": "Independent review",
     "G8": "Workbench numerical parity",
@@ -48,8 +49,12 @@ def claims(report):
     routes = report.get("dependency_audit", {})
     alpha = report.get("fine_structure_dependency_audit", {})
     route_b = report.get("route_b_dependency_audit", {})
+    twist = report.get("twisted_core_dependency_audit", {})
+    t045 = report.get("t045_independent_fs_dependency_audit", {})
     alpha_exec = checks.get("fine_structure_dependency_audit", "NOT_RUN")
     route_b_exec = checks.get("route_b_dependency_audit", "NOT_RUN")
+    twist_exec = checks.get("twisted_core_dependency_audit", "NOT_RUN")
+    t045_exec = checks.get("t045_independent_fs_dependency_audit", "NOT_RUN")
     gates["G5"] = {
         "audit_execution": checks["dependency_audit"],
         "canonical_mass_route": routes.get("canonical", {}).get("status", "NOT_RUN"),
@@ -60,6 +65,12 @@ def claims(report):
         "route_b_audit_execution": route_b_exec,
         "canonical_route_b_geometry": route_b.get("canonical", {}).get("status", "NOT_RUN"),
         "independent_route_b_candidate": route_b.get("independent", {}).get("status", "NOT_RUN"),
+        "twisted_core_audit_execution": twist_exec,
+        "canonical_twist_route": twist.get("canonical", {}).get("status", "NOT_RUN"),
+        "independent_twist_route": twist.get("independent", {}).get("status", "NOT_RUN"),
+        "t045_audit_execution": t045_exec,
+        "calibrated_geometric_leading": t045.get("canonical", {}).get("status", "NOT_RUN"),
+        "independent_fine_structure": t045.get("independent", {}).get("status", "NOT_RUN"),
         "physical_closure": "UNRESOLVED",
     }
     gates.update({gate: {"status": "NOT_RUN", "description": text}
@@ -108,6 +119,22 @@ def validate_report(report):
             raise ValueError("Invalid G5-routeB claim for the Route-B alpha baseline")
     elif "route_b_dependency_audit" in report:
         raise ValueError("Route results require a completed Route-B dependency audit")
+    if checks.get("twisted_core_dependency_audit") == "PASS":
+        twist = report.get("twisted_core_dependency_audit", {})
+        if (twist.get("canonical", {}).get("status"), twist.get("independent", {}).get("status")) != (
+            "TARGET_DEPENDENT", "UNRESOLVED"
+        ):
+            raise ValueError("Invalid G5-twist claim for the TwistedCore baseline")
+    elif "twisted_core_dependency_audit" in report:
+        raise ValueError("Route results require a completed TwistedCore dependency audit")
+    if checks.get("t045_independent_fs_dependency_audit") == "PASS":
+        t045 = report.get("t045_independent_fs_dependency_audit", {})
+        if (t045.get("canonical", {}).get("status"), t045.get("independent", {}).get("status")) != (
+            "TARGET_DEPENDENT", "UNRESOLVED"
+        ):
+            raise ValueError("Invalid G5-T045 claim for Independent Fine Structure baseline")
+    elif "t045_independent_fs_dependency_audit" in report:
+        raise ValueError("Route results require a completed T045 Independent Fine Structure audit")
     proof_status = gate_status([checks[name] for gate in ("G2", "G3", "G4")
                                 for name in AUTOMATED_CHECKS[gate]])
     for theorem in report["theorems"]:
@@ -121,6 +148,55 @@ def validate_report(report):
             raise ValueError("Completed axiom audit requires authorized declaration dependencies")
 
 
+def _declaration_name(entry):
+    return entry["name"] if isinstance(entry, dict) else entry
+
+
+ALLOWED_DECLARATION_KINDS = frozenset({
+    "substantive_proof", "identity", "alias", "UNCLASSIFIED",
+})
+
+
+def formal_integrity_counts(theorems):
+    """Separate KERNEL_CHECKED / proof / identity / alias / unresolved counts (amendment F / RC2).
+
+    Untagged declarations default to UNCLASSIFIED. Substantive-proof statistics must not be
+    published as complete while any UNCLASSIFIED declarations remain.
+    """
+    verified = [t for t in theorems if t.get("formal_proof_status") == "VERIFIED"]
+    unresolved = [t for t in theorems if t.get("formal_proof_status") == "UNRESOLVED"]
+    decl_names = [_declaration_name(d) for t in verified for d in t.get("declarations", [])]
+    obligations = [o for t in theorems for o in t.get("unresolved_obligations", [])]
+    kinds = {"substantive_proof": 0, "identity": 0, "alias": 0, "UNCLASSIFIED": 0}
+    for theorem in verified:
+        kind_map = theorem.get("declaration_kinds", {})
+        for entry in theorem.get("declarations", []):
+            name = _declaration_name(entry)
+            kind = kind_map.get(name, "UNCLASSIFIED")
+            if kind not in ALLOWED_DECLARATION_KINDS:
+                kind = "UNCLASSIFIED"
+            kinds[kind] += 1
+    unclassified = kinds["UNCLASSIFIED"]
+    substance_complete = unclassified == 0
+    return {
+        "verified_theorem_families": len(verified),
+        "unresolved_theorem_families": len(unresolved),
+        "registered_declarations": len(decl_names),
+        "unresolved_obligation_entries": len(obligations),
+        "substantive_proofs": kinds["substantive_proof"],
+        "identities": kinds["identity"],
+        "aliases": kinds["alias"],
+        "UNCLASSIFIED": unclassified,
+        "proof_substance_statistics_complete": substance_complete,
+        "note": (
+            "KERNEL_CHECKED is recorded per verified family from G2–G4 execution and is "
+            "distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. "
+            "Untagged declarations default to UNCLASSIFIED. "
+            "Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0."
+        ),
+    }
+
+
 def write_report(path, report):
     report["gates"], report["execution_status"] = claims(report)
     checks = report["checks"]
@@ -130,6 +206,14 @@ def write_report(path, report):
         theorem["formal_verification_execution"] = (
             proof_status if theorem["formal_proof_status"] == "VERIFIED" else "NOT_RUN"
         )
+        # Amendment F: KERNEL_CHECKED is separate from empirical / Canon / kind status.
+        if theorem["formal_proof_status"] == "VERIFIED" and proof_status == "PASS":
+            theorem["kernel_checked"] = "KERNEL_CHECKED"
+        elif theorem["formal_proof_status"] == "VERIFIED":
+            theorem["kernel_checked"] = "NOT_KERNEL_CHECKED"
+        else:
+            theorem["kernel_checked"] = "NOT_APPLICABLE"
+    report["formal_integrity_counts"] = formal_integrity_counts(report.get("theorems", []))
     validate_report(report)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
