@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -81,14 +82,35 @@ theorem pair_residual_diag_posDef {n : Type*} [Fintype n] [DecidableEq n]
     (bemDiagonal d).PosDef :=
   bemDiagonal_posDef hd
 
-/-- Infinite-series pair subtraction under a common leading coefficient and a
-summable remainder: if `rKnot j - rRef j` is summable, the series of residuals
-converges (absolute convergence of the difference of remainders). -/
+/-- Subtract two series with the same leading term. Only the two remainders
+must be summable. -/
 theorem pair_subtraction_series_of_summable_remainder
-    (rKnot rRef : ℕ → ℝ)
-    (h : Summable fun j : ℕ => rKnot j - rRef j) :
-    Summable fun j : ℕ => rKnot j - rRef j :=
-  h
+    (qKnot qRef scale rKnot rRef : ℕ → ℝ) (c : ℝ)
+    (hK : ∀ j, qKnot j = c * scale j + rKnot j)
+    (hRef : ∀ j, qRef j = c * scale j + rRef j)
+    (hRK : Summable rKnot) (hRR : Summable rRef) :
+    Summable fun j => qKnot j - qRef j := by
+  have he : (fun j => qKnot j - qRef j) = fun j => rKnot j - rRef j := by
+    funext j
+    rw [hK, hRef]
+    ring
+  rw [he]
+  exact hRK.sub hRR
+
+/-- The harmonic leading term is genuinely nonsummable. A unit correction
+at index zero survives subtraction and gives a summable pair residual. -/
+theorem pair_subtraction_harmonic_witness :
+    let s := fun j : ℕ => (j : ℝ)⁻¹
+    let r := fun j : ℕ => if j = 0 then (1 : ℝ) else 0
+    ¬ Summable s ∧ Summable (fun j => (s j + r j) - s j) ∧ (s 0 + r 0) - s 0 = 1 := by
+  intro s r
+  have hr : Summable r := summable_of_ne_finset_zero (s := {0}) (by
+    intro j hj
+    have hne : j ≠ 0 := by simpa using hj
+    simp [r, hne])
+  refine ⟨Real.not_summable_natCast_inv, ?_, by simp [r]⟩
+  exact pair_subtraction_series_of_summable_remainder (fun j => s j + r j) s s r
+    (fun _ => 0) 1 (by simp) (by simp) hr summable_zero
 
 /-- With a common asymptotic term `c · s j` subtracted on both sides, summability of
 the residual difference is equivalent to summability of the raw difference whenever

@@ -250,6 +250,90 @@ theorem rigorousBudgetInputs_denom_pos
     0 < M * L ^ 2 := by
   exact fineStructure_denom_pos (lt_of_lt_of_le B.M_pos hM) (lt_of_lt_of_le B.L_pos hL)
 
+/-- Multiply a signed interval by a nonnegative one, retaining both possible
+endpoint choices for each boundary. -/
+noncomputable def SignedInterval.mulNonnegative (X Y : SignedInterval)
+    (hY : 0 ≤ Y.lo) : SignedInterval where
+  lo := min (X.lo * Y.lo) (X.lo * Y.hi)
+  hi := max (X.hi * Y.lo) (X.hi * Y.hi)
+  ordered := (min_le_left _ _).trans
+    ((mul_le_mul_of_nonneg_right X.ordered hY).trans (le_max_left _ _))
+
+theorem SignedInterval.mulNonnegative_contains {X Y : SignedInterval} {x y : ℝ}
+    (hY : 0 ≤ Y.lo) (hx : X.contains x) (hy : Y.contains y) :
+    (X.mulNonnegative Y hY).contains (x * y) := by
+  have hy0 := hY.trans hy.1
+  change min (X.lo * Y.lo) (X.lo * Y.hi) ≤ x * y ∧
+    x * y ≤ max (X.hi * Y.lo) (X.hi * Y.hi)
+  constructor
+  · apply le_trans _ (mul_le_mul_of_nonneg_right hx.1 hy0)
+    rcases le_total 0 X.lo with h | h
+    · exact (min_le_left _ _).trans (mul_le_mul_of_nonneg_left hy.1 h)
+    · exact (min_le_right _ _).trans (mul_le_mul_of_nonpos_left hy.2 h)
+  · apply le_trans (mul_le_mul_of_nonneg_right hx.2 hy0)
+    rcases le_total 0 X.hi with h | h
+    · exact (mul_le_mul_of_nonneg_left hy.2 h).trans (le_max_right _ _)
+    · exact (mul_le_mul_of_nonpos_left hy.1 h).trans (le_max_left _ _)
+
+def RigorousBudgetInputs.denominatorInterval (B : RigorousBudgetInputs) : SignedInterval where
+  lo := B.M_lo * B.L_lo ^ 2
+  hi := B.M_hi * B.L_hi ^ 2
+  ordered := mul_le_mul B.M_ordered (pow_le_pow_left₀ B.L_pos.le B.L_ordered 2)
+    (sq_nonneg _) (B.M_pos.le.trans B.M_ordered)
+
+theorem RigorousBudgetInputs.denominatorInterval_contains
+    (B : RigorousBudgetInputs) {L M : ℝ}
+    (hL : B.L_lo ≤ L ∧ L ≤ B.L_hi) (hM : B.M_lo ≤ M ∧ M ≤ B.M_hi) :
+    B.denominatorInterval.contains (M * L ^ 2) := by
+  exact ⟨mul_le_mul hM.1 (pow_le_pow_left₀ B.L_pos.le hL.1 2) (sq_nonneg _) (B.M_pos.le.trans hM.1),
+    mul_le_mul hM.2 (pow_le_pow_left₀ (B.L_pos.le.trans hL.1) hL.2 2) (sq_nonneg _)
+      ((B.M_pos.le.trans hM.1).trans hM.2)⟩
+
+private noncomputable def RigorousBudgetInputs.invDenominator (B : RigorousBudgetInputs) :
+    SignedInterval where
+  lo := 1 / B.denominatorInterval.hi
+  hi := 1 / B.denominatorInterval.lo
+  ordered := one_div_le_one_div_of_le (fineStructure_denom_pos B.M_pos B.L_pos)
+    B.denominatorInterval.ordered
+
+private theorem RigorousBudgetInputs.invDenominator_nonneg (B : RigorousBudgetInputs) :
+    0 ≤ B.invDenominator.lo := by
+  unfold RigorousBudgetInputs.invDenominator RigorousBudgetInputs.denominatorInterval
+  exact (one_div_pos.mpr (fineStructure_denom_pos (B.M_pos.trans_le B.M_ordered)
+    (B.L_pos.trans_le B.L_ordered))).le
+
+/-- Simultaneous interval enclosure for all four independent input bounds.
+The enclosure allows correlation between L in the two terms by overbounding
+each term separately. -/
+noncomputable def rigorousBudgetInterval (B : RigorousBudgetInputs) : SignedInterval :=
+  let C : SignedInterval := ⟨B.C_lo, B.C_hi, B.C_ordered⟩
+  let L : SignedInterval := ⟨B.L_lo, B.L_hi, B.L_ordered⟩
+  let lead := C.mulNonnegative L B.L_pos.le
+  let corr := (rigorousDeltaFInterval B).mulNonnegative B.invDenominator B.invDenominator_nonneg
+  ⟨(lead.lo + corr.lo) / 2, (lead.hi + corr.hi) / 2, by
+    linarith [lead.ordered, corr.ordered]⟩
+
+theorem rigorousBudgetInterval_contains (B : RigorousBudgetInputs) {C L DeltaF M : ℝ}
+    (hC : B.C_lo ≤ C ∧ C ≤ B.C_hi)
+    (hL : B.L_lo ≤ L ∧ L ≤ B.L_hi)
+    (hD : B.DeltaF_lo ≤ DeltaF ∧ DeltaF ≤ B.DeltaF_hi)
+    (hM : B.M_lo ≤ M ∧ M ≤ B.M_hi) :
+    (rigorousBudgetInterval B).contains (fineStructureBudget C L DeltaF M) := by
+  let CI : SignedInterval := ⟨B.C_lo, B.C_hi, B.C_ordered⟩
+  let LI : SignedInterval := ⟨B.L_lo, B.L_hi, B.L_ordered⟩
+  have hLead := SignedInterval.mulNonnegative_contains (X := CI) (Y := LI) B.L_pos.le hC hL
+  have hDen := B.denominatorInterval_contains hL hM
+  have hInv : B.invDenominator.contains (1 / (M * L ^ 2)) :=
+    ⟨one_div_le_one_div_of_le (rigorousBudgetInputs_denom_pos B M L hM.1 hL.1) hDen.2,
+      one_div_le_one_div_of_le (fineStructure_denom_pos B.M_pos B.L_pos) hDen.1⟩
+  have hCorr := SignedInterval.mulNonnegative_contains (X := rigorousDeltaFInterval B)
+    (Y := B.invDenominator) B.invDenominator_nonneg hD hInv
+  have he : DeltaF * (1 / (M * L ^ 2)) = DeltaF / (M * L ^ 2) := by ring
+  rw [he] at hCorr
+  unfold SignedInterval.contains at *
+  unfold rigorousBudgetInterval fineStructureBudget
+  exact ⟨by linarith [hLead.1, hCorr.1], by linarith [hLead.2, hCorr.2]⟩
+
 /-- Empirical refinement diagnostic (explicitly not a rigorous error bound). -/
 structure EmpiricalRefinementDiagnostic where
   regressionSpread : ℝ

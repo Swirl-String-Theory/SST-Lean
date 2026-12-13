@@ -583,11 +583,23 @@ example :
   ⟨unpromotedGeometric_not_promoted 1, contract_provenance_tags_distinct.1⟩
 
 example :
-    let geom := unpromotedGeometric (2 : ℝ)
-    let rt := unpromotedRelativeRT (4 : ℝ) (3 : ℝ)
-    conditionalObservable geom rt 1 (by norm_num : (0 : ℝ) < 3) =
-      (1 / 2) * (2 + 4 / 3) := by
-  simp [conditionalObservable, unpromotedGeometric, unpromotedRelativeRT]
+    let geom := unpromotedGeometric (3 : ℝ)
+    let b001 := unpromotedB001 (5 : ℝ)
+    let rt := unpromotedRelativeRT (14 : ℝ) (7 : ℝ)
+    conditionalObservable geom b001 rt (by norm_num : (0 : ℝ) < 7) = 17 / 2 := by
+  norm_num [conditionalObservable, geometricLeadingContribution, unpromotedGeometric,
+    unpromotedB001, unpromotedRelativeRT]
+
+-- T044 encloses a budget with all four slots uncertain and signed intervals
+-- that cross zero in both the coefficient and the correction.
+example :
+    let B : RigorousBudgetInputs :=
+      ⟨-2, 3, 1, 2, -4, 5, 2, 4, by norm_num, by norm_num,
+        by norm_num, by norm_num, by norm_num, by norm_num⟩
+    (rigorousBudgetInterval B).contains (fineStructureBudget (-1) (3 / 2) (-3) 3) := by
+  intro B
+  exact rigorousBudgetInterval_contains B (by dsimp [B]; norm_num) (by dsimp [B]; norm_num)
+    (by dsimp [B]; norm_num) (by dsimp [B]; norm_num)
 
 -- Amendment F: unit-circle E_norm log coefficient matches T023 normalizer 1/(4π).
 example :
@@ -602,6 +614,11 @@ example : ‖unitCircleTangent 0‖ = 1 :=
 
 example : ‖unitCirclePosition Real.pi - unitCirclePosition 0‖ = 2 := by
   simpa [Real.sin_pi_div_two] using unitCircle_chord 0 Real.pi
+
+example : unitCircleFilament.normalizedEnergy 1 =
+    (Real.log (2 + Real.sqrt 3) - Real.sqrt 3) / (4 * Real.pi) := by
+  rw [unitCircle_normalizedEnergy_eq_exact (by norm_num) (by norm_num)]
+  norm_num [unitCircleENorm_exact]
 
 -- T052: GP phase-gradient energy is even in k.
 example : gpPhaseGradientEnergy (2 : ℝ) (3 : ℝ) (-4) = gpPhaseGradientEnergy 2 3 4 :=

@@ -8,6 +8,8 @@ import SST.Vorticity.EulerEnergy
 import SST.Vorticity.FilamentLinking
 import SST.Vorticity.ThinTubeHelicity
 import SST.Vorticity.GaussDegree
+import SST.Vorticity.HopfCore
+import SST.Vorticity.GaussDegreeWitness
 import SST.Vorticity.LinkingInvariance
 import SST.Vorticity.Ribbon
 import SST.Vorticity.SelfHelicity

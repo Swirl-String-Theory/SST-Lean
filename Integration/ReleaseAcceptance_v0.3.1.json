@@ -1,14 +1,26 @@
 {
-  "schema_version": 1,
-  "release": "v0.3.1-rc2",
+  "schema_version": 2,
+  "release": "v0.3.1-RC4",
+  "previous_release": "v0.3.1-RC3",
   "scientific_status": "EXPLORATORY / NOT CERTIFIED",
+  "RELEASE_QUALIFIED": false,
   "checkout": {
-    "git_head": "0b30c36453e6a1137aaba83549934ec48cb3f3d7",
-    "branch": "main",
-    "note": "Working tree contains uncommitted Route B / integrity work; preserved (not discarded).",
-    "baseline_report": ".lake/certification/v0.3.1-rc2-baseline-pre-edit.json",
-    "ruban_fixture_sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "rc2_commit": "07f50b54",
+    "pre_edit_baseline_report": "v0.3.1-rc2-baseline-pre-edit.json",
+    "rc3_final_report": "rc3-final.json",
+    "rc4_pre_edit_baseline_report": "rc4-baseline-pre-edit.json",
+    "rc4_final_report": "rc4-t012-hopf-final.json",
     "workbench_readonly_baseline": "Integration/WorkbenchReadOnlyBaseline_v0.3.1-rc2.json"
+  },
+  "rc4_scope": {
+    "tranche": "T012 Hopf non-vacuity",
+    "review": "Integration/T012_HopfReview_v0.3.1-rc4.md",
+    "baseline_note": "Integration/RC4BaselinePreEdit.md",
+    "unresolved": [
+      "Full nontrivial Hopf GaussDegreeData",
+      "Unconditional global integral-degree identity gaussLinking = -1"
+    ],
+    "promotions": "None. G7-G9 remain NOT_RUN; no physical promotion."
   },
   "external_packages_readonly": [
     {
@@ -22,18 +34,251 @@
       "modification_authorized": false
     }
   ],
-  "acceptance_status": {
-    "SOFTWARE_CERTIFICATION_PASS": "NOT_RUN",
-    "FORMAL_INTEGRITY_INCOMPLETE": "NOT_RUN",
-    "RELEASE_QUALIFIED": "NOT_RUN",
-    "PHYSICAL_CLOSURE_UNRESOLVED": "UNRESOLVED"
-  },
-  "gates": {
-    "G7": "NOT_RUN",
-    "G8": "NOT_RUN",
-    "G9": "NOT_RUN"
-  },
-  "promotions_forbidden": ["alpha", "N_RT", "Electron_Closure"],
+  "promotions_forbidden": [
+    "alpha",
+    "N_RT",
+    "Electron_Closure"
+  ],
   "requirements_index": "Integration/FormalIntegrityRemediationLedger.md",
-  "route_b_obligations": "Integration/RouteBProofObligations.md"
+  "route_b_obligations": "Integration/RouteBProofObligations.md",
+  "qualification": {
+    "scope": "FORMAL_RELEASE",
+    "required_status": "PASS",
+    "g8_scope": "Numerical parity is tracked separately. RC3 and RC4 make no Workbench-wide parity claim.",
+    "requirements": {
+      "F1": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F10": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F11": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F12": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F13": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F14": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F15": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F2": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F3": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F4": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F5": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F6": {
+        "required": true,
+        "source": "remediation_ledger",
+        "closure_evidence": "Certified correspondence between the pinned Ruban polygon and the smooth embedded filament, with error bounds and positive reach."
+      },
+      "F7": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F8": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "F9": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "P0-HISTORICAL-REPLAY": {
+        "required": false,
+        "source": "historical_replay",
+        "closure_evidence": "The retained reports identify the old failure stage. The mandatory RC3 replay establishes reproducibility of the current source."
+      },
+      "P2-ALL-PYTHON": {
+        "required": true,
+        "source": "python_logs",
+        "closure_evidence": "Passing Windows and Linux Python suites with matching test counts."
+      },
+      "P2-BASELINE-HASHES": {
+        "required": true,
+        "source": "workbench",
+        "closure_evidence": "Matching before and after read-only snapshots and all 310 pinned Workbench files."
+      },
+      "P2-CERTIFIED-SOURCE": {
+        "required": true,
+        "source": "certificate",
+        "closure_evidence": "Every certificate source digest matches the archived source, including the CI workflow and this policy."
+      },
+      "P2-EMPIRICAL": {
+        "required": false,
+        "source": "empirical",
+        "closure_evidence": "G9 applies to empirical claims. This qualification covers the formal release scope and leaves scientific status exploratory."
+      },
+      "P2-PINNED-TOOLS": {
+        "required": true,
+        "source": "certificate",
+        "closure_evidence": "A passing certificate with the pinned tools, full build and kernel replay."
+      },
+      "P2-RELEASE-REVIEW": {
+        "required": true,
+        "source": "independent_review",
+        "closure_evidence": "PASS from an independent reviewer for every registered family, bound to the exact source archive and certificate."
+      },
+      "P2-SEPARATE-ARCHIVES": {
+        "required": true,
+        "source": "archive_verification",
+        "closure_evidence": "Three separate verified archives, manifests, sidecars and shared index."
+      },
+      "RB-A008-F": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Regular frame and geometrically certified linking for the native convention."
+      },
+      "RB-A008-R": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Embeddedness and a positive reach bound over the pinned B0 interval."
+      },
+      "RB-A008-X": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Certified vertex correspondence and polygon-to-smooth position, tangent and curvature error bounds."
+      },
+      "RB-T025-H": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T033-P": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Traceable independent circulation, speed and energy inputs with uncertainty and no measured-electron-mass dependency."
+      },
+      "RB-T038-K": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Curved boundary kernel, operator and multiplier realisation with the domain and norm specified."
+      },
+      "RB-T039-L": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "Continuous relative spectrum and convergence of the discrete relative determinant."
+      },
+      "RB-T040-S": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T041-T": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T042-N": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T043-K": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T044-D": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T045-C": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T047-F": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-T049-A": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "A smooth tube chart across the axis and a continuous flux identification."
+      },
+      "RB-T053-G": {
+        "required": true,
+        "source": "route_b_obligations",
+        "closure_evidence": "A proved mechanical-to-Euler locking bridge with its physical hypotheses stated."
+      },
+      "RB-T053-L": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-UC-1": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-UC-2": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RB-UC-3": {
+        "required": true,
+        "source": "route_b_obligations"
+      },
+      "RC2-A008": {
+        "required": true,
+        "source": "remediation_ledger",
+        "closure_evidence": "Geometric linking of the disjoint push-off and agreement with the native m-6 framing label."
+      },
+      "RC2-T038-42": {
+        "required": true,
+        "source": "remediation_ledger",
+        "closure_evidence": "Curved spectral realisation, principal-symbol cancellation, summable remainder and certified transfer to BEM."
+      },
+      "RC2-T043": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "RC2-T044": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "RC2-T045": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "RC2-T047": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "RC2-T049": {
+        "required": true,
+        "source": "remediation_ledger",
+        "closure_evidence": "Global closedness, regularity and flux for the curved manifold."
+      },
+      "RC2-T053": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "RC2-WB": {
+        "required": true,
+        "source": "remediation_ledger"
+      },
+      "T035-GENERAL-HARD-CUTOFF": {
+        "required": true,
+        "source": "remediation_ledger",
+        "closure_evidence": "Control of the moving cutoff and a uniform remainder derivative bound around the stationary radius."
+      }
+    }
+  }
 }

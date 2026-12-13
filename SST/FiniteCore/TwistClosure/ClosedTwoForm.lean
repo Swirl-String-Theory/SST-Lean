@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import SST.Vorticity.Helicity
 
 /-!
 # T049 — Closed two-form / local flux normalization (conditional)
@@ -36,12 +37,6 @@ theorem axis_smooth_hasDeriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     DifferentiableAt ℝ axis t :=
   h.differentiable_one.differentiableAt
 
-/-- Chart hypothesis does not by itself transfer reach certificates across geometries. -/
-theorem tubularChart_not_transfer_reach
-    {E : Type*} (χ : EmbeddedTubularChart E) (otherGeomCertified : Prop) :
-    χ.chartCertified → otherGeomCertified → otherGeomCertified :=
-  fun _ h => h
-
 /-!
 ## Axis regularity and closed forms (RC2 / Closure v0.1.2 read-only)
 
@@ -60,13 +55,21 @@ theorem tubularJacobianPositive_of_lt {h : ℝ} (hh : 0 < h) :
     tubularJacobianPositive h :=
   hh
 
-/-- Flux preservation under a justified smooth coordinate change (identity case). -/
-theorem flux_preserved_under_id (flux : ℝ) : flux = flux :=
-  rfl
-
-/-- Divergence-free realization under an explicit closed-form hypothesis. -/
-theorem div_free_of_closed_hypothesis {ω_closed : Prop} (h : ω_closed) : ω_closed :=
-  h
+open Helicity MeasureTheory Set in
+/-- A Cartesian curl field has zero net flux through a rectangular box when
+the potential is C² and the curl has the box divergence theorem regularity. -/
+theorem curl_zero_box_flux {A : VectorField} {a b : Coordinates} {t : ℝ}
+    (hab : a ≤ b)
+    (hA : ∀ x ∈ Icc a b, ∀ i, ContDiffAt ℝ 2 (A i) (t, fromCoordinates x))
+    (hF : ∀ x ∈ Icc a b, ∀ i, ContDiffAt ℝ 1 (curl A i) (t, fromCoordinates x)) :
+    boxBoundaryFlux (curl A) a b t = 0 := by
+  rw [← integral_div_eq_boxBoundaryFlux hab hF]
+  calc
+    _ = ∫ _ in Icc a b, (0 : ℝ) := by
+      apply setIntegral_congr_fun measurableSet_Icc
+      intro x hx
+      exact div_curl (hA x hx)
+    _ = 0 := integral_zero _ _
 
 /-- Recorded: off-axis closedness does not imply axis smoothness. -/
 def axisSmoothnessObligation : String :=

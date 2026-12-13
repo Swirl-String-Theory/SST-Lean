@@ -110,6 +110,101 @@ theorem general_lattice_right_midpoint_degeneracy (E0 A B q0 d : ℝ) (hB : 0 < 
   push_cast
   ring
 
+/-- The strict nearest-cell inequality is necessary as well as sufficient. -/
+theorem general_lattice_unique_minimizer_iff (E0 A B q0 d : ℝ)
+    (hB : 0 < B) (hd : 0 < d) (n : ℤ) :
+    (∀ m : ℤ, m ≠ n → affineEnergy E0 A B (q0 + (n : ℝ) * d) <
+      affineEnergy E0 A B (q0 + (m : ℝ) * d)) ↔
+      |continuousMinimizer A B - (q0 + (n : ℝ) * d)| < d / 2 := by
+  let q := continuousMinimizer A B
+  let x := q0 + (n : ℝ) * d
+  constructor
+  · intro hn
+    have hgap (m : ℤ) (hm : m ≠ n) :
+        0 < B * ((q0 + (m : ℝ) * d - q) ^ 2 - (x - q) ^ 2) := by
+      have h := hn m hm
+      rw [affineEnergy_completed_square E0 A B (q0 + (n : ℝ) * d) hB,
+        affineEnergy_completed_square E0 A B (q0 + (m : ℝ) * d) hB] at h
+      change affineEnergy E0 A B q + B * (x - q) ^ 2 <
+        affineEnergy E0 A B q + B * (q0 + (m : ℝ) * d - q) ^ 2 at h
+      linarith
+    have hR := hgap (n + 1) (by omega)
+    have hL := hgap (n - 1) (by omega)
+    have hR' : 0 < B * d * (d - 2 * (q - x)) := by
+      convert hR using 1
+      dsimp only [x]
+      push_cast
+      ring
+    have hL' : 0 < B * d * (d + 2 * (q - x)) := by
+      convert hL using 1
+      dsimp only [x]
+      push_cast
+      ring
+    exact abs_lt.mpr ⟨by linarith [(mul_pos_iff_of_pos_left (mul_pos hB hd)).mp hL'],
+      by linarith [(mul_pos_iff_of_pos_left (mul_pos hB hd)).mp hR']⟩
+  · exact general_lattice_unique_minimizer E0 A B q0 d hB hd n q rfl
+
+/-- At the right midpoint, precisely the two adjacent lattice points minimize
+the energy. This characterizes all global minimizers over the integer labels. -/
+theorem general_lattice_midpoint_minimizers_iff (E0 A B q0 d : ℝ)
+    (hB : 0 < B) (hd : 0 < d) (n : ℤ)
+    (hmid : continuousMinimizer A B = q0 + (n : ℝ) * d + d / 2) (m : ℤ) :
+    (∀ j : ℤ, affineEnergy E0 A B (q0 + (m : ℝ) * d) ≤
+      affineEnergy E0 A B (q0 + (j : ℝ) * d)) ↔ m = n ∨ m = n + 1 := by
+  let energy (j : ℤ) := affineEnergy E0 A B (q0 + (j : ℝ) * d)
+  have hEq : energy n = energy (n + 1) :=
+    general_lattice_right_midpoint_degeneracy E0 A B q0 d hB n _ rfl hmid
+  have hStrict (j : ℤ) (hj : j ≠ n) (hj' : j ≠ n + 1) : energy n < energy j := by
+    let x := q0 + (n : ℝ) * d
+    let y := q0 + (j : ℝ) * d
+    have habs : d / 2 < |y - (x + d / 2)| := by
+      rcases (show j ≤ n - 1 ∨ n + 2 ≤ j by omega) with h | h
+      · have hc : (j : ℝ) ≤ (n : ℝ) - 1 := by exact_mod_cast h
+        have hy : y ≤ x - d := by dsimp [x, y]; nlinarith
+        rw [abs_of_nonpos (by linarith : y - (x + d / 2) ≤ 0)]
+        linarith
+      · have hc : (n : ℝ) + 2 ≤ (j : ℝ) := by exact_mod_cast h
+        have hy : x + 2 * d ≤ y := by dsimp [x, y]; nlinarith
+        rw [abs_of_nonneg (by linarith : 0 ≤ y - (x + d / 2))]
+        linarith
+    have hsq : (x - (x + d / 2)) ^ 2 < (y - (x + d / 2)) ^ 2 := by
+      apply sq_lt_sq.mpr
+      rw [show x - (x + d / 2) = -(d / 2) by ring, abs_neg, abs_of_pos (half_pos hd)]
+      exact habs
+    dsimp only [energy]
+    rw [affineEnergy_completed_square E0 A B (q0 + (n : ℝ) * d) hB,
+      affineEnergy_completed_square E0 A B (q0 + (j : ℝ) * d) hB]
+    have h := mul_lt_mul_of_pos_left hsq hB
+    rw [← hmid] at h
+    exact add_lt_add_right h _
+  have hMin (j : ℤ) : energy n ≤ energy j := by
+    by_cases h : j = n
+    · rw [h]
+    by_cases h' : j = n + 1
+    · rw [h', ← hEq]
+    exact (hStrict j h h').le
+  change (∀ j, energy m ≤ energy j) ↔ _
+  constructor
+  · intro hm
+    by_contra! h
+    exact (not_lt_of_ge (hm n)) (hStrict m h.1 h.2)
+  · rintro (rfl | rfl)
+    · exact hMin
+    · rw [← hEq]
+      exact hMin
+
+/-- Any certified interval for q* lying inside a single open Voronoi cell
+selects the corresponding label on the general affine lattice. -/
+theorem general_lattice_interval_selection (E0 A B q0 d lo hi : ℝ)
+    (hB : 0 < B) (hd : 0 < d) (n : ℤ)
+    (hlo : lo ≤ continuousMinimizer A B) (hhi : continuousMinimizer A B ≤ hi)
+    (hleft : q0 + (n : ℝ) * d - d / 2 < lo)
+    (hright : hi < q0 + (n : ℝ) * d + d / 2) :
+    ∀ m : ℤ, m ≠ n → affineEnergy E0 A B (q0 + (n : ℝ) * d) <
+      affineEnergy E0 A B (q0 + (m : ℝ) * d) :=
+  (general_lattice_unique_minimizer_iff E0 A B q0 d hB hd n).mpr
+    (abs_lt.mpr ⟨by linarith, by linarith⟩)
+
 /-- Integer lattice specialization: `q ∈ ℤ` is `q0=0`, `d=1`.
 Nine is uniquely selected when `8.5 < q* < 9.5`. -/
 theorem integer_lattice_unique_nine (E0 A B : ℝ) (hB : 0 < B)
@@ -198,6 +293,26 @@ theorem continuousMinimizer_translate (A B δ : ℝ) (hB : B ≠ 0) :
   unfold continuousMinimizer
   field_simp [hB]
   ring
+
+/-- Shifting every label by δ and transforming the coefficients leaves the
+energy at corresponding labels exactly equal. -/
+theorem affineEnergy_translate (E0 A B δ q : ℝ) :
+    affineEnergy (E0 - A * δ + B * δ ^ 2) (A - 2 * B * δ) B (q + δ) =
+      affineEnergy E0 A B q := by
+  unfold affineEnergy
+  ring
+
+theorem affineLattice_translate (q0 d δ x : ℝ) :
+    (∃ n : ℤ, x = q0 + (n : ℝ) * d) ↔
+      (∃ n : ℤ, x + δ = (q0 + δ) + (n : ℝ) * d) := by
+  constructor <;> rintro ⟨n, hn⟩ <;> exact ⟨n, by linarith⟩
+
+theorem affineLattice_ranking_translate (E0 A B q0 d δ : ℝ) (n m : ℤ) :
+    affineEnergy (E0 - A * δ + B * δ ^ 2) (A - 2 * B * δ) B ((q0 + δ) + (n : ℝ) * d) ≤
+      affineEnergy (E0 - A * δ + B * δ ^ 2) (A - 2 * B * δ) B ((q0 + δ) + (m : ℝ) * d) ↔
+    affineEnergy E0 A B (q0 + (n : ℝ) * d) ≤ affineEnergy E0 A B (q0 + (m : ℝ) * d) := by
+  have h (j : ℤ) : (q0 + δ) + (j : ℝ) * d = (q0 + (j : ℝ) * d) + δ := by ring
+  rw [h n, h m, affineEnergy_translate, affineEnergy_translate]
 
 /-- Triple Gear mechanical→Euler locking bridge remains unresolved. -/
 def tripleGearLockingObligation : String :=

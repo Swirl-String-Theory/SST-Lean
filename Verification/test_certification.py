@@ -8,19 +8,38 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-# T044 independent analytical budget regressions (amendment D).
-try:
-    from test_routeb_error_budget import FineStructureBudgetTests  # noqa: F401
-    from test_unit_circle_energy import UnitCircleEnergyTests  # noqa: F401
-except ImportError:  # package-style invocation
-    from Verification.test_routeb_error_budget import FineStructureBudgetTests  # noqa: F401
-    from Verification.test_unit_circle_energy import UnitCircleEnergyTests  # noqa: F401
-
 from DependencyAudit.audit import audit
 from certification_report import (
     CHECKS, claims, formal_integrity_counts, new_report, validate_report, write_report,
 )
-from certify import check_axioms, check_registry, read_json, validate_parity_cases
+from certify import check_axioms, check_environment_coverage, check_registry, read_json, validate_parity_cases
+
+
+class EnvironmentCoverageTests(unittest.TestCase):
+    def test_new_public_theorem_requires_named_exclusion(self):
+        record = {"name": "SST.helper", "module": "SST"}
+        payload = {"public_theorems": [record], "unsafe_declarations": []}
+        exceptions = {"schema_version": 1, "exclusions": {}}
+        report = {}
+        with self.assertRaisesRegex(ValueError, "Reverse theorem coverage failed"):
+            check_environment_coverage(payload, set(), exceptions, report)
+        self.assertEqual(report["environment_coverage"]["unregistered_public_theorems"], [record])
+
+    def test_exclusion_is_exact_and_stale_entries_fail(self):
+        record = {"name": "SST.helper", "module": "SST"}
+        payload = {"public_theorems": [record], "unsafe_declarations": []}
+        exceptions = {"schema_version": 1, "exclusions": {
+            "SST.helper": {"module": "SST", "kind": "support", "reason": "Helper for a registered proof"},
+        }}
+        check_environment_coverage(payload, set(), exceptions, {})
+        with self.assertRaisesRegex(ValueError, "Reverse theorem coverage failed"):
+            check_environment_coverage(payload, {"SST.helper"}, exceptions, {})
+
+    def test_environment_unsafe_definition_rejected(self):
+        payload = {"public_theorems": [],
+                   "unsafe_declarations": [{"name": "SST.unsafeHelper", "module": "SST"}]}
+        with self.assertRaisesRegex(ValueError, "Unsafe declarations"):
+            check_environment_coverage(payload, set(), {"schema_version": 1, "exclusions": {}}, {})
 
 
 class DependencyTests(unittest.TestCase):
@@ -365,12 +384,12 @@ class RegistryTests(unittest.TestCase):
         ]}
         with patch("certify.lake", return_value=json.dumps(payload)):
             with self.assertRaisesRegex(ValueError, "Invalid axiom evidence"):
-                check_axioms(self.registry, ["SST"])
+                check_axioms(self.registry, ["SST"], {})
 
     def test_missing_axiom_evidence(self):
         with patch("certify.lake", return_value='{"modules":["SST"],"declarations":[]}'):
             with self.assertRaisesRegex(ValueError, "Missing registered theorem axiom evidence"):
-                check_axioms(self.registry, ["SST"])
+                check_axioms(self.registry, ["SST"], {})
 
     def test_unexecuted_parity_case(self):
         suite = read_json("Integration/WorkbenchParityCases.json")

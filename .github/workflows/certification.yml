@@ -30,6 +30,8 @@ jobs:
           build: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - name: Install numerical verification dependency
+        run: python -m pip install numpy==2.5.3
       - name: Run certification on Ubuntu
         if: runner.os == 'Linux'
         run: python -B Verification/certify.py --bootstrap --report certification-report.json

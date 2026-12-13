@@ -131,6 +131,23 @@ theorem gaussMap_identifies_edges (C D : Core) :
   · intro s
     simp only [gaussMap, gaussDifference, D.closed]
 
+/-- The Gauss Jacobian vanishes at every point of the parameter square for a pair lying in one
+horizontal plane with horizontal tangents. -/
+theorem gaussJacobian_eq_zero_of_coplanar_pointwise {C D : Core} {height : ℝ}
+    (hC : ∀ s ∈ parameterInterval, C.position s 2 = height ∧ C.tangent s 2 = 0)
+    (hD : ∀ t ∈ parameterInterval, D.position t 2 = height ∧ D.tangent t 2 = 0)
+    {z : Parameters} (hz : z ∈ parameterSquare) : gaussJacobian C D z = 0 := by
+  have hc := hC z.1 hz.1
+  have hd := hD z.2 hz.2
+  have hDiff : ((C.position z.1 - D.position z.2).ofLp) 2 = 0 := by
+    rw [PiLp.sub_apply, hc.1, hd.1, sub_self]
+  have hv : (C.tangent z.1).ofLp 2 = 0 := hc.2
+  have hw : (D.tangent z.2).ofLp 2 = 0 := hd.2
+  rw [gaussJacobian_eq_kernel, gaussKernel_eq_triple]
+  simp only [cross_apply, Matrix.vec3_dotProduct]
+  dsimp only [Matrix.cons_val]
+  simp [hDiff, hv, hw]
+
 /-- A coplanar pair with tangent vectors in the same horizontal plane has zero Gauss integral. -/
 theorem gaussLinking_eq_zero_of_coplanar {C D : Core} {height : ℝ}
     (hC : ∀ s ∈ parameterInterval, C.position s 2 = height ∧ C.tangent s 2 = 0)
@@ -138,16 +155,7 @@ theorem gaussLinking_eq_zero_of_coplanar {C D : Core} {height : ℝ}
     gaussLinking C D = 0 := by
   have hZero : (fun z => gaussJacobian C D z) =ᵐ[parameterArea] fun _ => 0 := by
     filter_upwards [ae_parameterSquare] with z hz
-    have hc := hC z.1 hz.1
-    have hd := hD z.2 hz.2
-    have hDiff : ((C.position z.1 - D.position z.2).ofLp) 2 = 0 := by
-      rw [PiLp.sub_apply, hc.1, hd.1, sub_self]
-    have hv : (C.tangent z.1).ofLp 2 = 0 := hc.2
-    have hw : (D.tangent z.2).ofLp 2 = 0 := hd.2
-    rw [gaussJacobian_eq_kernel, gaussKernel_eq_triple]
-    simp only [cross_apply, Matrix.vec3_dotProduct]
-    dsimp only [Matrix.cons_val]
-    simp [hDiff, hv, hw]
+    exact gaussJacobian_eq_zero_of_coplanar_pointwise hC hD hz
   rw [gaussLinking_eq_integral_jacobian, integral_congr_ae hZero, integral_zero, zero_div]
 
 private theorem gaussJacobian_integrable {C D : Core} {δ : ℝ} (h : Separated C D δ) :

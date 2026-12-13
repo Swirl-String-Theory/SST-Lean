@@ -1,0 +1,1980 @@
+{
+  "schema_version": 1,
+  "exclusions": {
+    "SST.CanonV0836.Constant.boltzmann.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.circulationQuantum.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.classicalElectronRadius.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.comptonEnergy.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.comptonFrequency.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.comptonWavelength.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.coulombForceAtHorn.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.effectiveDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.electronMass.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.electronMassToCharge.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.elementaryCharge.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.fineStructure.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.fluxQuantum.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.geometricGate.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.gravitation.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.gravitationalFineStructure.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.gravitationalTension.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.hornDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.hornRadius.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.internalSwirlClock.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.legacyPressure.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.lightSpeed.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.lineInertia.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.massEquivalentDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.ofNat_ctorIdx": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.pi.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.planck.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.planckLength.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.planckTime.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.qedField.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.reducedPlanck.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.referenceDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.rotationalMicroinertia.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.rydberg.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.softCoreCoupling.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.springEnergy.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.springFrequency.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.springStiffness.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.substrateDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.swirlEnergyDensity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.swirlGravitation.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.swirlSpeed.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.swirlSpeedRatio.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.swirlTension.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.turnoverTime.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.vacuumImpedance.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.vacuumPermeability.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.vacuumPermittivity.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Constant.vamMicroinertia.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.absentFromDeclaredRoute.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.cancelsInReducedForm.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.direct.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.externalTarget.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.inherited.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.invalidatedHistoricalLineage.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.ofNat_ctorIdx": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.ElectronMassUse.unfixedInput.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Entry.mk.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Entry.mk.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Entry.mk.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.brecOn.eq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.div.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.div.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.div.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.mul.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.mul.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.mul.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.pow.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.pow.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.pow.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.ref.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.ref.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.ref.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.scalar.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.scalar.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.scalar.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sqrt.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sqrt.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sqrt.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sub.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sub.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Formula.sub.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.canonCalibrated.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.canonDefinition.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.conditionalModel.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.conventionalDefinition.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.exactSI.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.externalMeasurement.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.historicalCalculation.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.legacyBenchmark.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.legacyInvalidated.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.mathematical.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Origin.physicallyUnfixed.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Source.mk.inj": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Source.mk.injEq": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.Source.mk.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.SourceDocument.mainCanon.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.CanonV0836.SourceDocument.researchTrack.sizeOf_spec": {
+      "module": "SST.Constants.CanonV0836",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.EulerEnergy.div_components_eq_trace": {
+      "module": "SST.Vorticity.EulerEnergy",
+      "kind": "support",
+      "reason": "Coordinate translation used in the T017 Euler transport and local energy proofs."
+    },
+    "SST.FiniteCore.AdmissibleRemainderDerivative.deriv_bound": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.AdmissibleRemainderDerivative.has_deriv": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.AdmissibleRemainderDerivative.lo_lt_hi": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.AdmissibleRemainderDerivative.pos_lo": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.BSFilament.mk.inj": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.BSFilament.mk.injEq": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.BSFilament.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.BSFilament.periodic": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.BSFilament.regular": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.BSFilament.unit": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.BSFilament.velocity": {
+      "module": "SST.FiniteCore.BiotSavartAsymptotics",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.curvature_nonneg": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.globalSeparation_nonneg": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.hausdorff_nonneg": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.mk.inj": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.mk.injEq": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.parametrization_nonneg": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.DiscreteToSmoothFilamentGap.tangent_nonneg": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.GlobalRemainderDerivative.deriv_bound": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.GlobalRemainderDerivative.has_deriv": {
+      "module": "SST.FiniteCore.ContinuumRemainder",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.B001FiniteCellContract.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.B001FiniteCellContract.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.B001FiniteCellContract.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.bemMatrix.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.exteriorDtN.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.interface.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.interiorDtN.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.ofNat_ctorIdx": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.singleLayer.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.BoundaryOperatorKind.singleLayerInverse.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.BoundaryOperators",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.EmpiricalRefinementDiagnostic.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.EmpiricalRefinementDiagnostic.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.EmpiricalRefinementDiagnostic.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingTermContract.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingTermContract.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingTermContract.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingValue.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingValue.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLeadingValue.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLength.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLength.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.GeometricLength.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.IndependentFineStructureContracts.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.IndependentFineStructureContracts.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.IndependentFineStructureContracts.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.first": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.second": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.NonOverlappingDecomposition.third": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.PhysicalObservableValue.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.PhysicalObservableValue.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.PhysicalObservableValue.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.PhysicalTwistContract.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.PhysicalTwistContract.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.PhysicalTwistContract.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTNormalizer.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTNormalizer.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTNormalizer.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTSpectralContract.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTSpectralContract.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RelativeRTSpectralContract.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.C_ordered": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.DeltaF_ordered": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.L_ordered": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.L_pos": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.M_ordered": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.M_pos": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.RigorousBudgetInputs.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.mk.congr_simp": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.mulNonnegative.congr_simp": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SignedInterval.ordered": {
+      "module": "SST.FiniteCore.RouteB.FineStructureErrorBudget",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RouteB.SoftSectorCoeffValue.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SoftSectorCoeffValue.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SoftSectorCoeffValue.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SpectralCorrectionValue.mk.inj": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SpectralCorrectionValue.mk.injEq": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.SpectralCorrectionValue.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RouteB.IndependentFineStructureClosure",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RouteB.b001SurfaceVariation_eq": {
+      "module": "SST.FiniteCore.RouteB.SoftSectorCoefficient",
+      "kind": "support",
+      "reason": "Spectral coefficient rewrite used in the T043 model calculation."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.length_match": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.lipschitz_match": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.mk.inj": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.mk.injEq": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryCertificate.separated": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.analyticCurve.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.embeddedFiniteCoreTube.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.framedDiagnosticRibbon.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.ofNat_ctorIdx": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.sampledPolygon.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanGeometryObjectKind.smoothInterpolant.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanSeedProvenance.mk.inj": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanSeedProvenance.mk.injEq": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanSeedProvenance.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.T023GeometryConstants.cutoff_pos": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.T023GeometryConstants.far_pos": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.T023GeometryConstants.length_pos": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.T023GeometryConstants.lipschitz_window": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.T023GeometryConstants.mk.inj": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.T023GeometryConstants.mk.injEq": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.T023GeometryConstants.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.T023GeometryConstants.window_le_half": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.T023GeometryConstants.window_pos": {
+      "module": "SST.FiniteCore.RubanGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.TwistClosure.EmbeddedTubularChart.mk.inj": {
+      "module": "SST.FiniteCore.TwistClosure.ClosedTwoForm",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.EmbeddedTubularChart.mk.injEq": {
+      "module": "SST.FiniteCore.TwistClosure.ClosedTwoForm",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.EmbeddedTubularChart.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.TwistClosure.ClosedTwoForm",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.EmbeddedTubularChart.radius_pos": {
+      "module": "SST.FiniteCore.TwistClosure.ClosedTwoForm",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.TwistClosure.FrameAngle.mk.inj": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.FrameAngle.mk.injEq": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.FrameAngle.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.GPPhaseGradientParam.mk.inj": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.GPPhaseGradientParam.mk.injEq": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.GPPhaseGradientParam.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwist.mk.inj": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwist.mk.injEq": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwist.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.TwistClosure.CircularTubeFrame",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwistParam.mk.inj": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwistParam.mk.injEq": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.PhysicalTwistParam.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.TwistClosure.GPPhaseGradient",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.TwistClosure.tubularJacobianPositive_of_lt": {
+      "module": "SST.FiniteCore.TwistClosure.ClosedTwoForm",
+      "kind": "support",
+      "reason": "Unfolds the positivity predicate for the T049 chart interface."
+    },
+    "SST.FiniteCore.slNative_add": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "support",
+      "reason": "Unfolds the A008 native label convention within T036."
+    },
+    "SST.FiniteCore.slNative_ref_eq_neg_six": {
+      "module": "SST.FiniteCore.RubanAnalytic",
+      "kind": "support",
+      "reason": "Alias for the registered T036 slNative_zero."
+    },
+    "SST.Helicity.boxFace_translate": {
+      "module": "SST.Vorticity.Helicity",
+      "kind": "support",
+      "reason": "Face-translation rewrite for the T010 periodic boundary cancellation."
+    },
+    "SST.Helicity.div_mul": {
+      "module": "SST.Vorticity.Helicity",
+      "kind": "support",
+      "reason": "Product-rule identity for local Euler conservation calculations."
+    },
+    "SST.Helicity.integral_div_eq_boxBoundaryFlux": {
+      "module": "SST.Vorticity.Helicity",
+      "kind": "support",
+      "reason": "Shared Cartesian divergence-theorem helper consumed by the T010, T017 and T049 conclusions."
+    },
+    "SST.Helicity.integral_time_derivative": {
+      "module": "SST.Vorticity.Helicity",
+      "kind": "support",
+      "reason": "Differentiation-under-integral helper shared by T010 and T017."
+    },
+    "SST.Helicity.spaceDirection_decomposition": {
+      "module": "SST.Vorticity.Helicity",
+      "kind": "support",
+      "reason": "Coordinate-direction rewrite in the T010 Cartesian formalization."
+    },
+    "SST.HollowCoreNoGoAssumptions.mk.inj": {
+      "module": "SST.ElectronClosure.HollowCoreNoGo",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.HollowCoreNoGoAssumptions.mk.injEq": {
+      "module": "SST.ElectronClosure.HollowCoreNoGo",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.HollowCoreNoGoAssumptions.mk.sizeOf_spec": {
+      "module": "SST.ElectronClosure.HollowCoreNoGo",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.IncompressibleEulerOn.divergence_free": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.IncompressibleEulerOn.domain_open": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.IncompressibleEulerOn.momentum": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.IncompressibleEulerOn.pressure_smooth": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.IncompressibleEulerOn.velocity_smooth": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.IndependentMassInputs.mk.inj": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.IndependentMassInputs.mk.injEq": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.IndependentMassInputs.mk.sizeOf_spec": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MassProvenanceStatus.independentProvenanceVerified.sizeOf_spec": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MassProvenanceStatus.noDeclaredTargetPath.sizeOf_spec": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MassProvenanceStatus.ofNat_ctorIdx": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MassProvenanceStatus.targetDependent.sizeOf_spec": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MassProvenanceStatus.unresolved.sizeOf_spec": {
+      "module": "SST.ElectronClosure.IndependentMassScale",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MechanicalDimension.mk.inj": {
+      "module": "SST.Dimensions.Mechanical",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MechanicalDimension.mk.injEq": {
+      "module": "SST.Dimensions.Mechanical",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.MechanicalDimension.mk.sizeOf_spec": {
+      "module": "SST.Dimensions.Mechanical",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.SIDimension.mk.inj": {
+      "module": "SST.Dimensions.SI",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.SIDimension.mk.injEq": {
+      "module": "SST.Dimensions.SI",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.SIDimension.mk.sizeOf_spec": {
+      "module": "SST.Dimensions.SI",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.SmoothMaterialLoop.closed": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.SmoothMaterialLoop.in_domain": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.SmoothMaterialLoop.interval_subset": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.SmoothMaterialLoop.labels_open": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.SmoothMaterialLoop.moves_with": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.SmoothMaterialLoop.smooth": {
+      "module": "SST.Vorticity.Kelvin",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.CoherentRibbon.axis": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.CoherentRibbon.transport": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Core.closed": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Core.continuous_position": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Core.continuous_tangent": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Core.hasDerivAt": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Core.mk.congr_simp": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Core.mk.inj": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Core.mk.injEq": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Core.mk.sizeOf_spec": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.GaussDegreeData.area_supported": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.area_total": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.bijective": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.change_area": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.count_constant": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.image_measurable": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.mk.inj": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.GaussDegreeData.mk.injEq": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.GaussDegreeData.mk.sizeOf_spec": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.GaussDegreeData.regularValue_on_sphere": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.regular_fiber": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.signed_jacobian": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.source_coverage": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.source_disjoint": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.source_inside": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.source_measurable": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.GaussDegreeData.unit_sign": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Hopf.cos_two_pi_one_sub": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.gaussDifference_hopf": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfCTangent_apply_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfCTangent_apply_two": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfCTangent_apply_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfC_add_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfC_apply_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfC_apply_two": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfC_apply_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfC_hasDerivAt": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDTangent_apply_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDTangent_apply_two": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDTangent_apply_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfD_add_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfD_apply_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfD_apply_two": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfD_apply_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfD_hasDerivAt": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_apply_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_apply_two": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_apply_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_ne_zero": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_norm_ge_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_norm_reflect_s": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_norm_reflect_t": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_reflect_s": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDiff_reflect_t": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfDist_ge_one": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfP_nonneg": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfShift_gaussMap": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopfShift_jacobian": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_apply": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_eq": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_eq_yMinus_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_eq_yPlus_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_reflect_s": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_gaussMap_reflect_t": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_jacobian_of_cos": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.hopf_triple": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.mem_hopfShiftFiberMinus": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.mem_hopfShiftFiberPlus": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.norm_sq_eq3": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.sin_two_pi_eq_zero_iff_of_Ico": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.sin_two_pi_mul_eq_zero_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.sin_two_pi_one_sub": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.sin_two_pi_shift_eq_zero_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.unit_eq_yMinus_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.unit_eq_yPlus_iff": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.yMinus_mem_sphere": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Hopf.yPlus_mem_sphere": {
+      "module": "SST.Vorticity.HopfCore",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.PairRealization.current_left": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.current_right": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.induced_left": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.induced_right": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.measurable_left": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.measurable_right": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.smooth_left": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.PairRealization.smooth_right": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Profile.ae_mem_sampleSet": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Support property of the transverse and longitudinal parameter measure used in T011 and T015."
+    },
+    "SST.ThinTube.Profile.mk.inj": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Profile.mk.injEq": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Profile.mk.sizeOf_spec": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Profile.probability": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Profile.supported": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Ribbon.mk.inj": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Ribbon.mk.injEq": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Ribbon.mk.sizeOf_spec": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Ribbon.orthogonal": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Ribbon.regular": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Ribbon.simple": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Ribbon.unit": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.SelfRealization.absolute_integrable": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.SelfRealization.current": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.SelfRealization.induced": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.SelfRealization.measurable": {
+      "module": "SST.Vorticity.SelfHelicity",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Separated.symm": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Swaps the two curves in the separation predicate used by T011."
+    },
+    "SST.ThinTube.Tube.closed_offset": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.continuous_offset": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.continuous_offsetTangent": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.hasDerivAt_offset": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.mk.inj": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Tube.mk.injEq": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Tube.mk.sizeOf_spec": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.ThinTube.Tube.offset_bound": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.strand_closed": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Closed-loop coercion property for T011 and T015 sample strands."
+    },
+    "SST.ThinTube.Tube.strand_hasDerivAt": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Derivative property of the strand adapter used in T011 and T015."
+    },
+    "SST.ThinTube.Witness.circleCore_coplanar": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circleCore_position": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circleCore_tangent": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circlePosition_apply_two": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circlePosition_apply_zero": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circlePosition_contDiff": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.circleTangent_apply_two": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.Witness.northPole_mem_sphere": {
+      "module": "SST.Vorticity.GaussDegreeWitness",
+      "kind": "support",
+      "reason": "RC4 T012 Hopf/witness helper, coordinate identity, or lemma used by registered SST_T012 declarations; not counted as a substantive proof."
+    },
+    "SST.ThinTube.ae_parameterSquare": {
+      "module": "SST.Vorticity.GaussDegree",
+      "kind": "support",
+      "reason": "Support property of the product parameter measure used by T012 and T014."
+    },
+    "SST.ThinTube.continuousAt_biotSavartKernel": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Continuity away from collision used in T011 dominated convergence."
+    },
+    "SST.ThinTube.continuousAt_coreKernel": {
+      "module": "SST.Vorticity.Ribbon",
+      "kind": "support",
+      "reason": "Continuity away from collision used in the T014 compact truncation."
+    },
+    "SST.ThinTube.continuousAt_vorticity": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "support",
+      "reason": "Continuity of the curl under the field smoothness used in T011."
+    },
+    "SST.ThinTube.instIsProbabilityMeasureRealParameterMeasure": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Probability normalization instance for the unit label measure."
+    },
+    "SST.ThinTube.instIsProbabilityMeasureSampleSamples": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Product probability instance for profile samples."
+    },
+    "SST.ThinTube.integrable_pairing": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "support",
+      "reason": "Auxiliary compact-region integrability in the T011 helicity addition proof."
+    },
+    "SST.ThinTube.interactionKernel_integrable": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Auxiliary separated product integrability for Fubini in T011."
+    },
+    "SST.ThinTube.interaction_swap": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Ordered-pair symmetry used in the T011 mutual weight."
+    },
+    "SST.ThinTube.interaction_zero": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Zero-width kernel integral identification used in the T011 limit."
+    },
+    "SST.ThinTube.measurable_biotSavartKernel": {
+      "module": "SST.Vorticity.FilamentLinking",
+      "kind": "support",
+      "reason": "Kernel measurability used by the registered T011 measurable_coreKernel."
+    },
+    "SST.ThinTube.total_eq_mixed": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "support",
+      "reason": "Diagonal specialization of the helicity pairing used by the T011 and T015 conclusions."
+    },
+    "SST.ThinTube.vorticity_add": {
+      "module": "SST.Vorticity.ThinTubeHelicity",
+      "kind": "support",
+      "reason": "Curl-linearity helper under the regularity used by T011 and T016."
+    }
+  }
+}

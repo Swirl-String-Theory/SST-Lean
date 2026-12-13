@@ -17,8 +17,8 @@ Do **not** treat them as disposable local-only directories. Agents and humans sh
 
 ## What belongs here
 
-- Named review packs such as `v0.3.1-RC2-t001-t053.zip` (+ `.sha256`)
-- Older report-only or milestone zips that are still useful as provenance
+- Named review packs such as `v0.3.1-RC3-t001-t053.zip` (+ `.sha256`)
+- Older report-only or milestone zips (including RC2) kept as provenance
 - Short notes that explain what a pack contains
 
 ## What does **not** belong here
@@ -29,8 +29,20 @@ Do **not** treat them as disposable local-only directories. Agents and humans sh
 
 ## Slim review packs
 
-When building a share zip for independent review, prefer the exporter:
+Current independent-review share pack:
 
-`python -B Verification/export_rc2_review_archive.py`
+```text
+python -B Verification/export_rc3_review_archive.py
+```
 
-That pack includes source + a slim `.lake` (certification/config/logs) and excludes `.lake/packages` and `.lake/build`.
+Output: `v0.3.1-RC3-t001-t053.zip` (+ `.sha256`).
+
+Contents: visible source + `.github` + slim `.lake` (certification/config/logs). Excludes `.lake/packages`, `.lake/build`, and other `.*` folders (`.cursor`, `.idea`, `.archive`, …).
+
+Historical RC2 exporter (kept for provenance): `Verification/export_rc2_review_archive.py`.
+
+## RC4 packaging (v0.3.1-RC4, T012 Hopf)
+
+- `claude-artifacts-rc4-t012/` keeps the unmodified Claude source evidence (`HopfCore.lean`, `GaussDegreeWitness.lean`, `hopf_gauss_map_check.py`) and its README. These files are not `KERNEL_CHECKED`. The integrated modules live under `SST/Vorticity/`.
+- After a passing `rc4-t012-hopf-final.json`, `python -B Verification/export_rc4.py --out-dir <new dir>` writes `SST-Lean_v0.3.1-RC4_{SOURCE,CERTIFICATION_EVIDENCE,NUMERICAL_EVIDENCE}.zip`, `EXPORT_INDEX.json` and `RC4_ACCEPTANCE.json`. It refuses an existing output directory and never rewrites RC3 packs. The SOURCE archive includes the Claude artifact folder.
+- RC3 packs and `export_rc3*.py` stay as frozen provenance.

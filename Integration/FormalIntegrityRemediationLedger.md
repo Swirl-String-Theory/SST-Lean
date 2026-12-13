@@ -58,66 +58,68 @@ Verify the exact normalization against T023.
 
 ---
 
-## Tracking columns (to be filled during Stage 4)
+## Current cumulative acceptance
 
-| ID | Finding | Status | Evidence | Notes |
-|---|---|---|---|---|
-| F1 | Registry/certify sync through T052 | ADDRESSED | Stage 3 certify: 52 families T001–T052 | Keep sync at each release |
-| F2 | Unit-circle BSFilament witness | OPEN | `unitCircleBSFilamentWitnessObligation` | Explicit unresolved O(a⁴) witness |
-| F3 | Circle Biot–Savart / E_norm vs T023 | ADDRESSED | `SST/FiniteCore/RouteB/UnitCircleAsymptotics.lean`; T023 decls | Formula + log coeff vs T023; O(a⁴) open |
-| F4 | Aliases vs defs vs substantive theorems | ADDRESSED | `declaration_kinds` on T023/T025/T033/T036/T043 + `formal_integrity_counts` | Untagged still default to substantive_proof |
-| F5 | Explicit HollowCoreNoGo assumptions | ADDRESSED | `HollowCoreNoGoAssumptions` + `hollowCoreNoGoAssumptions_components` | Physical discharge of assumptions remains conditional |
-| F6 | Ruban polygon→smooth filament | OPEN | T036 `DiscreteToSmoothFilamentGap` | Obligation preserved (P0; no silent discharge) |
-| F7 | T033 intervals ≠ provenance; positive c | ADDRESSED | `independent_requires_positive_c`, `…_pos_c`; registry assumption `0 < c` | Provenance inventory still UNRESOLVED |
-| F8 | T011–T016 non-vacuity review | ADDRESSED | [T011_T016_NonVacuityReview.md](T011_T016_NonVacuityReview.md) | No vacuous `True := trivial`; open obligations stay open |
-| F9 | Bidirectional registry + unsafe audit | PARTIAL | G3/G4 axiom audit | Bidirectional Lean↔registry scan TBD |
-| F10 | KERNEL_CHECKED distinct status fields | ADDRESSED | `kernel_checked` in certification report | Separate from empirical/Canon/kind |
-| F11 | CWD-independent certify | ADDRESSED | `Verification/certify.py` ROOT via `__file__`; `CwdIndependentCertifyTests` | lake cwd forced to ROOT |
-| F12 | Clean evidence bundles | ADDRESSED | RouteB_v0.3.1_sources + `formal-integrity-v0.3.1.json` + `v0.3.1-qualify.json` | Follow-up patch re-binds via integrity certify |
-| F13 | Windows + Linux entrypoints | ADDRESSED | `scripts/certify.cmd`, `scripts/certify.sh` | |
-| F14 | CI workflow inclusion | ADDRESSED | `.github/workflows/certification.yml` | ubuntu + windows matrix |
-| F15 | Separate proof/identity/alias/unresolved counts | ADDRESSED | `formal_integrity_counts` in report | |
+The RC3 exporter evaluates every requirement ID below from the final source certificate, local review and archived execution evidence. Historical RC2 reports remain in the certification evidence archive. The generated JSON ledger is the authoritative per-run acceptance record.
 
----
+The RC4 exporter (`Verification/export_rc4.py`) evaluates the same requirement IDs and statuses. The rows below are the RC3 record. RC4 changes none of their statuses. RC4 T012 progress is recorded separately in the next section and does not add qualification requirement IDs.
 
-## RC2 cumulative acceptance (stable requirement IDs)
-
-Checkout HEAD at RC2 start: `0b30c36453e6a1137aaba83549934ec48cb3f3d7` (working tree dirty;
-uncommitted Route-B work preserved). Ruban fixture SHA verified
-`127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89`.
-Workbench A008 v0.3.0 and Closure v0.1.2 are **read-only**; baseline hashes in
-[`WorkbenchReadOnlyBaseline_v0.3.1-rc2.json`](WorkbenchReadOnlyBaseline_v0.3.1-rc2.json).
-
-Machine matrix: [`ReleaseAcceptance_v0.3.1.json`](ReleaseAcceptance_v0.3.1.json).
-Route B obligations: [`RouteBProofObligations.md`](RouteBProofObligations.md).
-
-| ID | Original requirement | Families / files | Implementation | Assumptions | Evidence | Status | Blocker | Acceptance |
-|---|---|---|---|---|---|---|---|---|
-| F1 | Registry/certify sync through T052+ | T001–T053, `THEOREM_REGISTRY.json` | Pending T053 registration | — | baseline report | PARTIAL | T053 not yet registered | Registry + certify cover T001–T053 |
-| F2 | Concrete unit-circle BSFilament | T023, `UnitCircleFilament.lean` | Concrete X=(cos,sin,0); chord; Separated; Tendsto | Separated+Lipschitz | — | PARTIAL | Exact integral + O(a⁴) open | Concrete BSFilament + T023 apply |
-| F3 | Exact + asymptotic E_norm | T023 | Truncation defs; exact chord form missing | 0<a<2 | — | PARTIAL | Exact integral identity open | Exact identity + asymptotic + remainder |
-| F4 | Kind classification | all | Partial `declaration_kinds`; default was substantive | — | certify report | FAIL | Default substantive_proof | UNCLASSIFIED default; no inflated stats |
-| F5 | HollowCore assumptions | T025 | `HollowCoreNoGoAssumptions` | cavity/additive assumed | Lean | PARTIAL | Not Euler-derived | Conditional scope accurate in registry |
-| F6 | Ruban polygon↔smooth | T036 | Gap structure | — | fixture SHA | UNRESOLVED | C¹ lift / reach | Meaningful links; REFERENCE_NOT_PROMOTED |
-| F7 | T033 intervals ≠ provenance; 0<c | T033 | positive-c theorems | 0<c | Lean | PARTIAL | No INDEPENDENT_PROVENANCE_VERIFIED | Enums + negative regressions |
-| F8 | Full T011–T016 review | T011–T016 | Skim review only | — | `T011_T016_NonVacuityReview.md` | PARTIAL | Structure witnesses | Statement+proof review + witnesses |
-| F9 | Bidirectional + unsafe | certify | Forward axiom audit only | trusted axioms | — | PARTIAL | Reverse/unsafe missing | Both directions + unsafe PASS |
-| F10 | KERNEL_CHECKED separate | certify | Present | — | report | PASS | — | Distinct from empirical/Canon/kind |
-| F11 | CWD-independent certify | `certify.py` | ROOT via `__file__` | — | unit tests | PASS | — | Foreign-cwd tests PASS |
-| F12 | Three clean archives | scripts | Not yet for RC2 | — | — | NOT_RUN | Export pending | SOURCE/CERT/NUMERICAL + manifests |
-| F13 | Win+Linux entrypoints | scripts | Present | — | — | PASS | — | Both entrypoints |
-| F14 | CI workflow in export | `.github/workflows` | Present in repo | — | — | PARTIAL | Must be in SOURCE zip | Workflow in SOURCE archive |
-| F15 | Separate counts | certify | Present but inflated | — | — | PARTIAL | UNCLASSIFIED fix | Counts exclude unclassified inflation |
-| RC2-T043 | B001 spectrum + volume + equipartition | T043 | Wrong −ℓ(ℓ+1); ring volume | bridges explicit | SoftSectorCoefficient.lean | PASS | Math restore | Lemmas as specified |
-| RC2-T044 | HasDerivAt + full intervals | T044 | Algebraic rewrite only | M,L>0 | FineStructureErrorBudget.lean | PASS | Math restore | Four HasDerivAt + RigorousBudgetInputs |
-| RC2-T045 | Typed contracts + normalizer | T045 | rt.normalizer ignored | denom>0 | IndependentFineStructureClosure.lean + Integration/IndependentFineStructure*.json | PASS | Math restore | Four executable contracts |
-| RC2-T038-42 | Strengthen operators/spectral | T038–T042 | Finite/planar | — | — | PARTIAL | Continuum open | Stated Tendsto/series/linear-law |
-| RC2-T053 | General lattice twist selection | T053 | Under T046 today | B>0; no C3 force | — | UNRESOLVED | Register T053 | General lattice + specializations |
-| RC2-A008 | Native framing SL=m−6; read-only | T036 | External evidence | A008 orientation | Workbench | NOT_RUN | Lean analytic TBD | Document + optional Lean; no WB edits |
-| RC2-T047 | Frame curvature + connection cov. | T047 | Section set only | differentiable χ | Closure audit | UNRESOLVED | — | k1/k2/A/k_tw identities |
-| RC2-T049 | Axis regularity closed forms | T049 | Local flux only | regularity hyps | — | UNRESOLVED | Diff-geom infra | Restricted results or obligations |
-| RC2-WB | Workbench packages unchanged | external | Hash baseline recorded | — | `WorkbenchReadOnlyBaseline…` | PASS | — | End-of-tranche hash match |
+| ID | Requirement | RC3 scope | Evidence or open condition |
+|---|---|---|---|
+| F1 | T001–T053 registry and environment | PASS | See the final RC3 kernel/coverage report |
+| F2 | Unit-circle BSFilament witness and T023 application | PASS | Explicit fixture and log-coefficient limit |
+| F3 | Exact circle integral, logarithmic slope and quartic remainder | PASS | Lean and independent numerical quadrature are separate |
+| F4 | Explicit declaration kinds | PASS | Unreviewed declarations remain UNCLASSIFIED |
+| F5 | Explicit hollow-core assumptions | PASS | Conditional model scope; Euler realisation remains open |
+| F6 | Ruban polygon to smooth geometry | PARTIAL | Proved derivative and conditional edge error; numerical vertex match. Certified match, reach and embedding open |
+| F7 | T033 interval and provenance separation | PASS | No independent mass provenance claim |
+| F8 | Declaration-level T011–T016 proof review | PASS | Local review with witness limits; G7 is separate |
+| F9 | Bidirectional coverage and environment unsafe scan | PASS | Named exclusions checked by module against the Lean inventory |
+| F10 | KERNEL_CHECKED separate from proof scope | PASS | Separate report fields |
+| F11 | CWD-independent certification | PASS | Python regressions |
+| F12 | Three clean archives and verified manifests | PASS | Generated index and verifier |
+| F13 | Windows and Linux certification entry points | PASS | Full Windows certificate and Linux Python regressions; hosted jobs not run |
+| F14 | CI workflow in SOURCE archive | PASS | Checked against the certificate hash |
+| F15 | Separate declaration-kind statistics | PASS | Statistics explicitly retain UNCLASSIFIED |
+| T035-GENERAL-HARD-CUTOFF | General continuum derivative estimate at the moving hard cutoff | UNRESOLVED | Circle slope is proved; general continuum derivative estimate remains open |
+| RC2-T043 | B001 spectrum, volume, equipartition | PASS | RC2 proofs preserved |
+| RC2-T044 | Four derivatives and complete interval propagation | PASS | All four uncertain inputs are included |
+| RC2-T045 | Typed contracts, decomposition and separate provenance | PASS | Conditional observable; no physical promotion |
+| RC2-T038-42 | Finite and planar operators and spectral laws | PARTIAL | T040 common-leading cancellation proved; curved continuum realisation open |
+| RC2-T053 | Affine-lattice twist selection and covariance | PASS | Physical Triple Gear bridge remains open separately |
+| RC2-A008 | Native winding convention and read-only A008 | PARTIAL | Label convention proved; geometric linking and reach open |
+| RC2-T047 | Differentiable frame connection covariance | PASS | Actual vector-field derivative |
+| RC2-T049 | Restricted Cartesian flux and global closedness | PARTIAL | Curl divergence and closed-box flux proved; global axis and manifold obligations open |
+| RC2-WB | Workbench trees unchanged | PASS | Before/after SHA-256 snapshots and 310 pinned files |
 
 Statuses use PASS / FAIL / PARTIAL / BLOCKED / UNRESOLVED / NOT_RUN accurately.
 Documentation alone never yields PASS.
+
+---
+
+## RC4 T012 Hopf non-vacuity progress (v0.3.1-RC4)
+
+This section records progress under F8 and the Amendment F requirement for
+"Concrete witnesses or explicit unresolved witness obligations". F8 keeps its
+RC3 status and scope: the local declaration-level review of T011–T016, with G7
+separate. RC4 adds a T012 witness review. It does **not** close the general
+T012 degree construction, and it does not count the obligations below as
+proved. The rows are informational and are not qualification requirement IDs.
+[RC4 Hopf review](T012_HopfReview_v0.3.1-rc4.md) · [RC4 baseline](RC4BaselinePreEdit.md)
+
+| RC4 item | Scope | Status | Evidence or open condition |
+|---|---|---|---|
+| RC4-T012-WITNESS | Degree-zero abstract `GaussDegreeData` inhabitant | PROVED_LOCAL | `GaussDegreeWitness.lean`. Dirac area, `n = 0`. Not a spherical-area witness |
+| RC4-T012-HOPF-EXACT | Hopf cores, separation, exact Jacobian, critical set, ±e₀ fibers, signed/unsigned counts, noninjectivity | PROVED_LOCAL | `HopfCore.lean`. Fold singularity type NOT_PROVED |
+| RC4-T012-COND-DEGREE | Degree −1 and `gaussLinking = −1` given `GaussDegreeData` | PROVED_LOCAL | Conditional reduction. Existence of data not asserted |
+| RC4-T012-FULL-DATA | Full nontrivial Hopf `GaussDegreeData` | UNRESOLVED | Spherical area, sheets, change of area, a.e. count constancy |
+| RC4-T012-GLOBAL-DEGREE | Unconditional global integral-degree identity | UNRESOLVED | Numerical ≈ −1 only (resolution-limited) |
+| RC4-T012-NUMERICS | Independent Hopf numerical regressions | PASS | `Verification/test_hopf_gauss_map.py`, 9 tests, local run (`rc4-hopf-python.log`) |
+| RC4-T012-KERNEL | Kernel replay and axiom audit of the frozen RC4 source | NOT_RUN | Pre-edit baseline replay hit an out-of-memory panic. Final `rc4-t012-hopf-final.json` pending |
+
+`PROVED_LOCAL` means a Lean statement that compiles in the RC4 tree and has
+passed this local review. It becomes `KERNEL_CHECKED` only after the final RC4
+certificate passes. All RC3 blockers remain in force for RC4, including F6,
+the RB/RC2 `PARTIAL` and `UNRESOLVED` rows, T035-GENERAL-HARD-CUTOFF and the
+pending G7 review. `RELEASE_QUALIFIED` stays `false`.
 

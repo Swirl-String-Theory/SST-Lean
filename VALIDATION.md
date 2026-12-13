@@ -1,5 +1,68 @@
 # SST-Lean validation
 
+## v0.3.1-RC4 T012 Hopf non-vacuity
+
+Scientific status remains EXPLORATORY / NOT CERTIFIED. `RELEASE_QUALIFIED`
+remains `false`. No G7–G9 promotion. No Workbench edits. No push.
+
+| RC4 field | Status | Observation |
+|---|---|---|
+| Pre-edit baseline certification | FAIL (kernel OOM) then recoverable | First pre-edit attempt OOMed on leanchecker; build/G0/pins passed. [RC4 baseline](Integration/RC4BaselinePreEdit.md) |
+| `HopfCore.lean`, `GaussDegreeWitness.lean` | KERNEL_CHECKED (with SST) | Compiled, imported via `SST.lean`, included in 58-module kernel replay |
+| Registry / exclusions | UPDATED | SST_T012 has 61 declarations (32 substantive, 22 identity, 7 conditional reductions) and retained/extended unresolved global degree obligations. Helpers excluded as `support` |
+| Hopf numerical regressions | PASS | 9 tests OK (`.lake/certification/rc4-hopf-python.log`). Resolution-limited evidence only; not a global degree proof |
+| Full Python suite | PASS | Windows and Linux (WSL): 110 tests OK each |
+| Final certify (online) | PASS | `.lake/certification/rc4-t012-hopf-final.json`: G0–G6 automated PASS; kernel 58 modules; 633 registered / 1028 public / 395 exclusions / 0 unregistered / 0 unsafe; G7–G9 NOT_RUN |
+| Workbench before snapshot | PASS | `.lake/certification/rc4-workbench-before.json` |
+| G7 independent review | NOT_RUN | [RC4 Hopf review packet](Integration/T012_HopfReview_v0.3.1-rc4.md) |
+| G8 / G9 | NOT_RUN | |
+
+The local review statuses are as follows. Proved: the degree-zero inhabitant
+(abstract Dirac area, not spherical area), the Hopf cores, positive separation,
+the exact Jacobian, the critical-set characterization, the ±e₀ regular fibers,
+the signed and unsigned counts, noninjectivity, and conditional degree −1
+given `GaussDegreeData`. Not proved: the fold singularity type. Unresolved:
+full nontrivial Hopf `GaussDegreeData` and the unconditional global
+integral-degree identity.
+[Non-vacuity summary](Integration/T011_T016_NonVacuityReview.md) ·
+[Remediation ledger](Integration/FormalIntegrityRemediationLedger.md)
+
+## v0.3.1-RC3 qualification policy and export verification
+
+The version 2 policy fixes all 53 requirement IDs and the evidence source for
+each. Its 51 mandatory requirements need `PASS`. The unresolved historical
+RC2 cause and G9 are recorded outside the formal qualification decision. G8 is
+tracked separately. The candidate has 14 mandatory blockers, including the
+pending G7 review, and its verified release flag is `false`.
+[Qualification policy](Integration/ReleaseAcceptance_v0.3.1.json) ·
+[G7 evidence format](Verification/IndependentReview.md)
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/rc3-final.json`
+passed on an isolated copy of the archived RC3 source with the qualification
+changes applied. Windows Lean replayed 56 modules and audited 586 registered
+declarations. The 75 Python regressions passed on Windows and Ubuntu 24.04,
+including 11 RC3 export regressions. The new exporter produced and verified all
+three archives with the ledger digest in the index. The verifier also accepted
+the intact frozen version 1 export and rejected temporary copies with either
+the index flag or the loose ledger flag changed. Automated G7–G9 were
+`NOT_RUN`. Full Linux Lean and hosted CI were `NOT_RUN`.
+
+## v0.3.1-RC3 bounded mathematical and certification remediation
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/rc3-final.json` passed on Windows using the unchanged Lean and Mathlib pins. The kernel replayed **56 modules**. The report binds **137 normalized source files**, including the CI workflow, and has SHA-256 `7b6140bf7cc5a2314536c68fa41a8efe1569384ac6b3e25c98d64b5310822333`. The environment contained **923 public theorems**, with **586 registered declarations** across 53 families and 337 named, justified exclusions. The guard found zero unknown public theorems, stale exclusions, module mismatches or unsafe declarations. The Lean boundary checks and all **64 distinct Python tests** passed on Windows. The same 64 Python tests passed on Ubuntu 24.04 under WSL. Full Linux Lean/hosted CI was not executed in this tranche.
+
+T040 proves common-leading cancellation from the two separately summable remainders and checks a nonsummable harmonic leading witness. T044 preserves its four coordinate derivatives and encloses all simultaneous uncertainties with signed coefficient and correction intervals. T045 now computes `C·L/2 + ΔF/(2·N_RT)` from separate B001, geometric and B004 inputs. The finite decomposition derives its sum from disjoint index sets. The four provenance branches execute separately and all remain `UNRESOLVED`.
+
+The T023 circle proof includes the exact hard-cutoff integral, its local logarithmic slope and the explicit quartic error. Six Cartesian quadrature cases agreed with the closed form, with maximum absolute error approximately `4.26e-12`. T036 ties the analytic speed formula to the derivative and proves a conditional sampled-edge bound. The diagnostic matches 2048 pinned Ruban vertices to analytic parameters with maximum coordinate-vector error approximately `6.42e-15` in binary64. Certified geometric correspondence, embedding and reach remain open. T047 derives the connection law from differentiable orthonormal fields. T049 proves restricted Cartesian divergence and closed-box flux for curl fields. T053 proves the strict lattice criterion in both directions, the exact midpoint tie, general interval selection and translation covariance. The T011–T016 local review enumerates all 77 registered declarations. [RC3 review](Integration/T011_T016_ProofReview_v0.3.1-rc3.md) · [Scope and obligations](Integration/RouteBProofObligations.md)
+
+The original Ruban fixture matched its pinned SHA-256. All 310 Workbench-pinned files and the complete read-only inventory, including 28 preexisting Python cache files, matched before and after the tranche. The exact cause of the pre-edit RC2 kernel replay failure remains undetermined because its stderr was not persisted. [RC2 evidence comparison](Integration/RC3BaselineInvestigation.md)
+
+The RC3 acceptance ledger keeps `RELEASE_QUALIFIED=false`. Of the 586 registered declarations, 447 remain explicitly `UNCLASSIFIED`. G7–G9 were `NOT_RUN` in the automated certificate. The SOURCE, CERTIFICATION_EVIDENCE and NUMERICAL_EVIDENCE archives carry individual manifests and are bound by the shared export index. [Acceptance policy](Integration/ReleaseAcceptance_v0.3.1.json)
+
+## T023 exact unit-circle Biot–Savart energy
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/t023-unit-circle-exact-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. Lean replayed 56 modules and audited 570 declarations in 53 families. The boundary examples, including exact normalized energy at chord cutoff 1, and all 56 certification regressions passed. The new T023 theorem `unitCircle_normalizedEnergy_eq_exact` proves that the strict cutoff (0<a<2) reduces each oriented unit-circle row to the integral starting at `2 arcsin(a/2)` and obtains the closed form by exact antidifferentiation. The explicit O(a⁴) bound for the quadratic truncation and the general T035 derivative bound remain open. G7–G9 were `NOT_RUN`. [Unit-circle proof](SST/FiniteCore/RouteB/UnitCircleFilament.lean) · [Registered scope](THEOREM_REGISTRY.json)
+
 ## Route B v0.3.1 formal-integrity follow-up (post Stage 5 audit)
 
 On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/formal-integrity-followup-v0.3.1.json` exited with status 0 on Windows for library version `0.3.1`. Necessary follow-ups from the Stage 4 integrity gap audit: T033 positive-`c` theorems + registry assumption; T025 `HollowCoreNoGoAssumptions`; `declaration_kinds` on T023/T025/T033/T036/T043; [T011_T016_NonVacuityReview.md](Integration/T011_T016_NonVacuityReview.md); foreign-cwd certify tests; ledger F4/F5/F7/F8/F11/F12 updated. Kernel replayed **53** modules; axiom audit **474** declarations in **52** families; `formal_integrity_counts` reports 465 substantive / 5 identity / 4 alias / 1 unresolved family / 62 obligation entries. G5 audits `audit_execution=PASS` with independent/candidate routes `UNRESOLVED`. All **40** G6 certification regressions passed. F2 (unit-circle BSFilament witness) and F6 (Ruban discrete→smooth) remain OPEN. G7–G9 `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. **No GitHub push.** Scientific status remains EXPLORATORY / NOT CERTIFIED. Report: [.lake/certification/formal-integrity-followup-v0.3.1.json](.lake/certification/formal-integrity-followup-v0.3.1.json).

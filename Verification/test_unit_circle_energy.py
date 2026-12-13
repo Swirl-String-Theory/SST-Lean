@@ -1,6 +1,6 @@
 """Analytical/numerical regressions for the unit-circle E_norm formulas (RC2 P1).
 
-Exact closed-form candidate (definition, not a Lean integral identity yet):
+Exact closed form:
 
     E_exact(a) = [log((2 + sqrt(4 - a^2))/a) - sqrt(4 - a^2)] / (4*pi)
                  for 0 < a < 2
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 import unittest
+from unit_circle_quadrature import comparison
 
 
 def e_exact(a: float) -> float:
@@ -35,6 +36,10 @@ def chord(theta: float) -> float:
 
 
 class UnitCircleEnergyTests(unittest.TestCase):
+    def test_independent_cartesian_quadrature(self) -> None:
+        result = comparison()
+        self.assertEqual(result["status"], "PASS", result["cases"])
+
     def test_chord_identity_samples(self) -> None:
         for theta in (0.0, 0.1, math.pi / 2, math.pi, -0.3):
             # Chord of unit circle between angles 0 and theta.

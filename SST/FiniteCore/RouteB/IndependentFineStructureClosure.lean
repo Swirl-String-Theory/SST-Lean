@@ -9,7 +9,7 @@ import SST.FiniteCore.TwistClosure.GPPhaseGradient
 # T045 — Independent Fine Structure Closure (RC2 / amendment E)
 
 Four **separate** typed dependency contracts. Corrections are not merged without an
-explicit non-overlapping decomposition witness. The conditional observable uses the
+explicit disjoint decomposition of a common indexed collection of contributions. The conditional observable uses the
 B004 contract's stored normalizer (with positivity), not a free ignored `M`.
 
 Physical twist `q` and GP phase gradient `k` remain distinct unresolved types —
@@ -26,12 +26,20 @@ open SST.FiniteCore.TwistClosure
 structure SoftSectorCoeffValue where
   value : ℝ
 
-/-- Geometric leading-term carrier. -/
+/-- Geometric length supplied by the geometry contract. -/
+structure GeometricLength where
+  value : ℝ
+
+/-- The geometric leading contribution C·L/2, in observable units. -/
 structure GeometricLeadingValue where
   value : ℝ
 
 /-- Spectral correction carrier (B004 ΔF slot). -/
 structure SpectralCorrectionValue where
+  value : ℝ
+
+/-- B004 normalizer with its own semantic type. -/
+structure RelativeRTNormalizer where
   value : ℝ
 
 /-- Physical observable candidate carrier (unpromoted by default). -/
@@ -42,7 +50,7 @@ structure PhysicalObservableValue where
 
 /-- Contract 1: geometric leading-term candidate. -/
 structure GeometricLeadingTermContract where
-  candidate : GeometricLeadingValue
+  length : GeometricLength
   provenance : String
   promoted : Bool
 
@@ -51,7 +59,7 @@ structure RelativeRTSpectralContract where
   deltaF : SpectralCorrectionValue
   /-- Stored Route-B normalizer `M·L²` (or equal diagnostic). Must be used by
   conditional observables; ignored-normalizer wiring is forbidden. -/
-  normalizer : ℝ
+  normalizer : RelativeRTNormalizer
   provenance : String
   promoted : Bool
 
@@ -74,10 +82,23 @@ structure IndependentFineStructureContracts where
   b001 : B001FiniteCellContract
   twist : PhysicalTwistContract
 
-/-- Combining corrections requires an explicit non-overlapping decomposition witness.
-A numerical partition alone does not authorize promotion. -/
-structure NonOverlappingDecomposition (E1 E2 E3 E4 Etot : ℝ) : Prop where
-  partition : E1 + E2 + E3 + E4 = Etot
+/-- The branches partition a common collection of indexed contributions.
+Disjointness is about indices and prevents counting a contribution twice. -/
+structure NonOverlappingDecomposition (ι : Type*) [DecidableEq ι] where
+  geometric : Finset ι
+  b004 : Finset ι
+  b001 : Finset ι
+  twist : Finset ι
+  first : Disjoint geometric b004
+  second : Disjoint (geometric ∪ b004) b001
+  third : Disjoint (geometric ∪ b004 ∪ b001) twist
+
+theorem NonOverlappingDecomposition.sum_union {ι : Type*} [DecidableEq ι]
+    (D : NonOverlappingDecomposition ι) (energy : ι → ℝ) :
+    (∑ i ∈ D.geometric ∪ D.b004 ∪ D.b001 ∪ D.twist, energy i) =
+      (∑ i ∈ D.geometric, energy i) + (∑ i ∈ D.b004, energy i) +
+        (∑ i ∈ D.b001, energy i) + (∑ i ∈ D.twist, energy i) := by
+  rw [Finset.sum_union D.third, Finset.sum_union D.second, Finset.sum_union D.first]
 
 /-! ## Fresh unpromoted constructors -/
 
@@ -85,7 +106,7 @@ def unpromotedGeometric (candidate : ℝ) : GeometricLeadingTermContract :=
   ⟨⟨candidate⟩, "geometric_leading_term", false⟩
 
 def unpromotedRelativeRT (deltaF normalizer : ℝ) : RelativeRTSpectralContract :=
-  ⟨⟨deltaF⟩, normalizer, "B004_relative_RT_spectral", false⟩
+  ⟨⟨deltaF⟩, ⟨normalizer⟩, "B004_relative_RT_spectral", false⟩
 
 def unpromotedB001 (soft : ℝ) : B001FiniteCellContract :=
   ⟨⟨soft⟩, "B001_finite_cell_BEM_NLS", false⟩
@@ -109,13 +130,6 @@ theorem unpromotedTwist_not_promoted (t : ℝ) :
     (unpromotedTwist t).promoted = false :=
   rfl
 
-/-- A numerical partition witness does not flip geometric promotion. -/
-theorem decomposition_does_not_promote_geometric
-    (c E2 E3 E4 Etot : ℝ)
-    (_h : NonOverlappingDecomposition c E2 E3 E4 Etot) :
-    (unpromotedGeometric c).promoted = false :=
-  unpromotedGeometric_not_promoted c
-
 /-- Without a derived authorization, contracts remain separately unpromoted.
 This is not a hypothesis echo of an arbitrary `P → False`. -/
 theorem no_automatic_merge (c : ℝ) :
@@ -137,52 +151,52 @@ theorem twist_and_phase_gradient_unresolved
     ¬ k.value = q.value :=
   gp_phase_not_twist k q h
 
-/-! ## Conditional observable — uses `rt.normalizer` -/
+/-! ## Conditional observable -/
 
-/-- Assemble a budget using the B004 contract normalizer. Requires strictly
-positive normalizer (denominator positivity). -/
-noncomputable def conditionalObservable
-    (geom : GeometricLeadingTermContract)
-    (rt : RelativeRTSpectralContract)
-    (L : ℝ)
-    (_hN : 0 < rt.normalizer) : ℝ :=
-  (1 / 2) * (geom.candidate.value * L + rt.deltaF.value / rt.normalizer)
+/-- The B001 coefficient and the geometric length contribute once to C·L/2. -/
+noncomputable def geometricLeadingContribution (C : SoftSectorCoeffValue)
+    (L : GeometricLength) : GeometricLeadingValue :=
+  ⟨C.value * L.value / 2⟩
+
+/-- Assemble the conditional two-term budget. The optional twist remains
+separate. Positive N_RT is required to form the B004 term. -/
+noncomputable def conditionalObservable (geom : GeometricLeadingTermContract)
+    (b001 : B001FiniteCellContract) (rt : RelativeRTSpectralContract)
+    (_hN : 0 < rt.normalizer.value) : ℝ :=
+  (geometricLeadingContribution b001.softCoefficient geom.length).value +
+    rt.deltaF.value / (2 * rt.normalizer.value)
 
 theorem conditionalObservable_uses_rt_normalizer
     (geom : GeometricLeadingTermContract)
-    (rt : RelativeRTSpectralContract)
-    (L : ℝ) (hN : 0 < rt.normalizer) :
-    conditionalObservable geom rt L hN =
-      (1 / 2) * (geom.candidate.value * L + rt.deltaF.value / rt.normalizer) :=
+    (b001 : B001FiniteCellContract) (rt : RelativeRTSpectralContract)
+    (hN : 0 < rt.normalizer.value) :
+    conditionalObservable geom b001 rt hN =
+      b001.softCoefficient.value * geom.length.value / 2 +
+        rt.deltaF.value / (2 * rt.normalizer.value) :=
   rfl
 
-/-- When the contract normalizer equals `routeB_normalizer M L`, the conditional
-observable coincides with the T044 budget. -/
+/-- When B004's normalizer agrees with the T044 normalization, the two
+expressions give the same conditional budget. -/
 theorem conditionalObservable_eq_budget_of_routeB_normalizer
     (geom : GeometricLeadingTermContract)
-    (rt : RelativeRTSpectralContract)
-    (L M : ℝ) (hN : 0 < rt.normalizer)
-    (hEq : rt.normalizer = SST.FiniteCore.routeB_normalizer M L) :
-    conditionalObservable geom rt L hN =
-      fineStructureBudget geom.candidate.value L rt.deltaF.value M := by
-  simp [conditionalObservable, fineStructureBudget, hEq, SST.FiniteCore.routeB_normalizer]
+    (b001 : B001FiniteCellContract) (rt : RelativeRTSpectralContract)
+    (M : ℝ) (hN : 0 < rt.normalizer.value)
+    (hEq : rt.normalizer.value = SST.FiniteCore.routeB_normalizer M geom.length.value) :
+    conditionalObservable geom b001 rt hN =
+      fineStructureBudget b001.softCoefficient.value geom.length.value rt.deltaF.value M := by
+  simp only [conditionalObservable, geometricLeadingContribution, fineStructureBudget, hEq,
+    SST.FiniteCore.routeB_normalizer]
+  ring
 
-/-- Compatibility name retained for older smoke references: budget form under an
-explicit normalizer equality hypothesis. -/
+/-- Compatibility alias for the T044 budget relation. -/
 theorem conditionalObservable_uses_budget
     (geom : GeometricLeadingTermContract)
-    (rt : RelativeRTSpectralContract)
-    (L M : ℝ) (hN : 0 < rt.normalizer)
-    (hEq : rt.normalizer = SST.FiniteCore.routeB_normalizer M L) :
-    conditionalObservable geom rt L hN =
-      fineStructureBudget geom.candidate.value L rt.deltaF.value M :=
-  conditionalObservable_eq_budget_of_routeB_normalizer geom rt L M hN hEq
-
-/-- Denominator positivity is required before forming the conditional observable. -/
-theorem conditionalObservable_denom_pos
-    (rt : RelativeRTSpectralContract) (hN : 0 < rt.normalizer) :
-    0 < rt.normalizer :=
-  hN
+    (b001 : B001FiniteCellContract) (rt : RelativeRTSpectralContract)
+    (M : ℝ) (hN : 0 < rt.normalizer.value)
+    (hEq : rt.normalizer.value = SST.FiniteCore.routeB_normalizer M geom.length.value) :
+    conditionalObservable geom b001 rt hN =
+      fineStructureBudget b001.softCoefficient.value geom.length.value rt.deltaF.value M :=
+  conditionalObservable_eq_budget_of_routeB_normalizer geom b001 rt M hN hEq
 
 /-- Soft-sector coefficient from T043 is available to B001 contract wiring but is
 not auto-promoted. -/

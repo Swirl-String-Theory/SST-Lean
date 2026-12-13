@@ -13,7 +13,7 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 from DependencyAudit.audit import audit
-from certification_report import TRUSTED_AXIOMS, new_report, write_report
+from certification_report import ALLOWED_DECLARATION_KINDS, TRUSTED_AXIOMS, new_report, write_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +22,8 @@ CACHE_MODULES = (
     "Mathlib.Data.Int.Basic",
     "Mathlib.Analysis.Real.Sqrt",
     "Mathlib.Analysis.Asymptotics.Defs",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
     "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
     "Mathlib.Analysis.InnerProductSpace.Basic",
     "Mathlib.Analysis.InnerProductSpace.Calculus",
@@ -122,6 +124,10 @@ def check_registry(registry, mapping):
             require(name.startswith("SST.") and name not in declarations,
                     f"Invalid or duplicate Lean theorem {name!r} in {theorem_id}")
             declarations.add(name)
+        kinds = entry.get("declaration_kinds", {})
+        require(isinstance(kinds, dict) and kinds.keys() == set(names) and
+                all(kind in ALLOWED_DECLARATION_KINDS for kind in kinds.values()),
+                f"Expected an explicit supported kind for each declaration in {theorem_id}")
         if "inventory" in entry:
             path = PurePosixPath(entry["inventory"])
             require(path.parts and path.parts[0] == "SST" and ".." not in path.parts
@@ -211,8 +217,9 @@ def local_hashes():
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "SST.lean", "AXIOMS.md",
         "THEOREM_REGISTRY.json", "CANON_MAPPING.json", ".github/workflows/certification.yml",
         "scripts/bootstrap.cmd", "scripts/certify.cmd", "scripts/certify.sh",
+        "Integration/FormalIntegrityRemediationLedger.md", "Integration/RouteBProofObligations.md",
     ]
-    for base, patterns in (("SST", ("*.lean",)), ("Verification", ("*.lean", "*.py", "*.md")),
+    for base, patterns in (("SST", ("*.lean",)), ("Verification", ("*.lean", "*.py", "*.md", "*.json")),
                            ("Integration", ("*.json",))):
         paths.extend(p.relative_to(ROOT).as_posix() for pattern in patterns for p in (ROOT / base).rglob(pattern))
     return {path: hashlib.sha256(normalized((ROOT / path).read_bytes())).hexdigest() for path in sorted(paths)}
@@ -279,7 +286,38 @@ def check_kernel():
     return sorted(modules)
 
 
-def check_axioms(registry, modules):
+def check_environment_coverage(payload, registered, exclusions, report):
+    """Compare Lean's public theorem inventory with registration and exact exclusions."""
+    inventory = {entry["name"]: entry["module"] for entry in payload["public_theorems"]}
+    require(len(inventory) == len(payload["public_theorems"]), "Duplicate public Lean theorem")
+    require(exclusions["schema_version"] == 1, "Invalid theorem exclusion manifest")
+    approved = exclusions["exclusions"]
+    for name, entry in approved.items():
+        require(isinstance(entry["reason"], str) and entry["reason"].strip() and
+                entry["kind"] in {"generated", "support"}, f"Invalid theorem exclusion for {name}")
+    extra = inventory.keys() - registered
+    missing = [{"name": name, "module": inventory[name]} for name in sorted(extra - approved.keys())]
+    stale = sorted(approved.keys() - extra)
+    wrong_module = sorted(name for name in extra & approved.keys()
+                          if approved[name]["module"] != inventory[name])
+    report["environment_coverage"] = {
+        "public_theorem_count": len(inventory),
+        "registered_public_count": len(inventory.keys() & registered),
+        "explicit_exclusion_count": len(extra & approved.keys()),
+        "excluded_public_theorems": [
+            {"name": name, **approved[name]} for name in sorted(extra & approved.keys())
+        ],
+        "unregistered_public_theorems": missing,
+        "stale_exclusions": stale,
+        "wrong_module_exclusions": wrong_module,
+        "unsafe_declarations": payload["unsafe_declarations"],
+    }
+    require(not missing and not stale and not wrong_module,
+            "Reverse theorem coverage failed; inspect environment_coverage in the report")
+    require(not payload["unsafe_declarations"], "Unsafe declarations in the imported SST environment")
+
+
+def check_axioms(registry, modules, report):
     payload = json.loads(lake("env", "lean", "-DwarningAsError=true",
                               "Verification/AxiomAudit.lean", capture=True))
     require(sorted(payload["modules"]) == modules, "Axiom audit and kernel replay module sets differ")
@@ -292,6 +330,8 @@ def check_axioms(registry, modules):
                 f"Invalid axiom evidence for {key}")
         evidence[key] = sorted(axioms)
     require(evidence.keys() == expected, "Missing registered theorem axiom evidence")
+    check_environment_coverage(payload, {name for _, name in expected},
+                               read_json("Verification/PublicTheoremExclusions.json"), report)
     return evidence
 
 
@@ -313,6 +353,21 @@ def dependency_results(graph, contract, mapping, inventory, *, check_electron_ma
     require(canonical["status"] == expected_canonical and independent["status"] == expected_independent,
             f"{label} route results differ from the expected provenance baseline")
     return {"canonical": canonical, "independent": independent}
+
+
+def t045_dependency_results(mapping, inventory):
+    graph = read_json("Integration/IndependentFineStructureDependencies.json")
+    contract = read_json("Integration/IndependentFineStructureRouteContract.json")
+    result = dependency_results(graph, contract, mapping, inventory, label="G5-T045")
+    names = {
+        "geometric": "geometric_leading_term_route",
+        "b004_spectral": "b004_relative_rt_spectral_route",
+        "b001_finite_cell": "b001_finite_cell_route",
+        "optional_twist": "optional_physical_twist_route",
+    }
+    checked = audit({**graph, "routes": list(names.values())})
+    result["branches"] = {name: checked[route] for name, route in names.items()}
+    return result
 
 
 def run_check(report, name, action):
@@ -337,7 +392,8 @@ def certify(args, report):
         report["local_sha256_lf"] = local_hashes()
         report["theorems"] = [
             {**entry, "assumptions": entry.get("assumptions", []),
-             "declarations": [{"name": name, "axioms": None} for name in entry.get("declarations", [])]}
+             "declarations": [{"name": name, "axioms": None, "kind": entry["declaration_kinds"][name]}
+                              for name in entry.get("declarations", [])]}
             for entry in registry["theorems"]
         ]
         report["workbench_parity_plan"] = {
@@ -354,7 +410,7 @@ def certify(args, report):
     report["kernel_modules"] = run_check(report, "kernel_replay", check_kernel)
     print(f"PASS G2: pinned Lean build and kernel replay of {len(report['kernel_modules'])} modules", flush=True)
     axioms = run_check(report, "axiom_and_placeholder_audit",
-                       lambda: check_axioms(registry, report["kernel_modules"]))
+                       lambda: check_axioms(registry, report["kernel_modules"], report))
     for item in report["theorems"]:
         for declaration in item["declarations"]:
             declaration["axioms"] = axioms[(item["id"], declaration["name"])]
@@ -392,18 +448,19 @@ def certify(args, report):
             check_electron_mass_flags=False, label="G5-twist"))
     report["t045_independent_fs_dependency_audit"] = run_check(
         report, "t045_independent_fs_dependency_audit",
-        lambda: dependency_results(
-            read_json("Integration/IndependentFineStructureDependencies.json"),
-            read_json("Integration/IndependentFineStructureRouteContract.json"), mapping, inventory,
-            check_electron_mass_flags=False, label="G5-T045"))
+        lambda: t045_dependency_results(mapping, inventory))
     package_pin = read_json("Integration/TwistedCorePressurePhase_v0.1.1/PACKAGE_PIN.json")
     require(isinstance(package_pin.get("zip_sha256"), str) and len(package_pin["zip_sha256"]) == 64,
             "TwistedCore package hash pin missing or malformed")
     require(package_pin.get("scientific_status") == "EXPLORATORY_NOT_CERTIFIED",
             "TwistedCore package scientific status must remain exploratory")
     ruban_cert = read_json("Integration/RubanT023GeometryCertificate.json")
-    require(ruban_cert.get("seed", {}).get("sha_match") is True,
+    seed = ruban_cert["seed"]
+    seed_path = ROOT / seed["path_bundled"]
+    seed_digest = hashlib.sha256(seed_path.read_bytes()).hexdigest()
+    require(seed_digest == seed["expected_sha256"] == seed["sha256"],
             "Ruban T023 geometry certificate SHA mismatch")
+    report["ruban_bundled_fixture_sha256"] = seed_digest
     print("G5 audit_execution=PASS canonical_mass_route=TARGET_DEPENDENT "
           "independent_mass_route=UNRESOLVED physical_closure=UNRESOLVED", flush=True)
     print("G5-alpha audit_execution=PASS canonical_alpha_route=TARGET_DEPENDENT "
@@ -417,7 +474,7 @@ def certify(args, report):
     run_check(report, "boundary_examples", lambda: lake(
         "env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean"))
     run_check(report, "negative_regressions", lambda: subprocess.run(
-        [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Verification", "-p", "test_certification.py"],
+        [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Verification", "-p", "test_*.py"],
         cwd=ROOT, check=True))
     print("PASS G6: Lean boundary examples and certification regressions", flush=True)
     print("NOT_RUN G7/G8/G9: independent review, Workbench numerical parity and empirical validation", flush=True)

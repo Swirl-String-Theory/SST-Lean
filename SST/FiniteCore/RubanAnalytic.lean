@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.Real.Basic
 import SST.FiniteCore.BiotSavartAsymptotics
 
@@ -83,6 +84,70 @@ theorem rubanCenterline_periodic (R0 b : ℝ) :
 /-- Speed squared of the analytic curve (A008 formula). -/
 noncomputable def rubanSpeedSq (b t : ℝ) : ℝ :=
   4 * (1 + b * Real.cos (3 * t)) ^ 2 + 9 * b ^ 2
+
+/-- Velocity in the angular parametrization, before arclength reparametrization. -/
+noncomputable def rubanVelocity (R0 b t : ℝ) : EulerSpace3 :=
+  let r := 1 + b * Real.cos (3 * t)
+  let dr := b * (-Real.sin (3 * t) * 3)
+  (R0 * (dr * Real.cos (2 * t) + r * (-Real.sin (2 * t) * 2))) • e0 +
+    (R0 * (dr * Real.sin (2 * t) + r * (Real.cos (2 * t) * 2))) • e1 +
+    (R0 * (b * (Real.cos (3 * t) * 3))) • e2
+
+theorem hasDerivAt_rubanCenterline (R0 b t : ℝ) :
+    HasDerivAt (rubanCenterline R0 b) (rubanVelocity R0 b t) t := by
+  have hArg (k : ℝ) : HasDerivAt (fun x : ℝ => k * x) k t := by
+    simpa using (hasDerivAt_id' t).const_mul k
+  have hCos (k : ℝ) :
+      HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-Real.sin (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_cos (k * t)).comp t (hArg k)
+  have hSin (k : ℝ) :
+      HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_sin (k * t)).comp t (hArg k)
+  have hr := ((hCos 3).const_mul b).const_add 1
+  have hx := ((hr.mul (hCos 2)).const_mul R0).smul_const e0
+  have hy := ((hr.mul (hSin 2)).const_mul R0).smul_const e1
+  have hz := (((hSin 3).const_mul b).const_mul R0).smul_const e2
+  have h := (hx.add hy).add hz
+  have hf : rubanCenterline R0 b =
+      (fun x => (R0 * ((1 + b * Real.cos (3 * x)) * Real.cos (2 * x))) • e0) +
+      (fun x => (R0 * ((1 + b * Real.cos (3 * x)) * Real.sin (2 * x))) • e1) +
+      (fun x => (R0 * (b * Real.sin (3 * x))) • e2) := by
+    funext x
+    simp only [rubanCenterline, Pi.add_apply]
+    simp only [mul_assoc]
+  rw [hf]
+  exact h
+
+theorem rubanCenterline_deriv_norm_sq (R0 b t : ℝ) :
+    ‖deriv (rubanCenterline R0 b) t‖ ^ 2 = R0 ^ 2 * rubanSpeedSq b t := by
+  rw [(hasDerivAt_rubanCenterline R0 b t).deriv, EuclideanSpace.norm_sq_eq]
+  simp [rubanVelocity, rubanSpeedSq, Fin.sum_univ_three, PiLp.add_apply, PiLp.smul_apply, e0, e1, e2]
+  linear_combination
+    (R0 ^ 2 * ((-3 * b * Real.sin (3 * t)) ^ 2 + 4 * (1 + b * Real.cos (3 * t)) ^ 2)) *
+      (Real.sin_sq_add_cos_sq (2 * t)) +
+    (R0 ^ 2 * 9 * b ^ 2) * (Real.sin_sq_add_cos_sq (3 * t))
+
+/-- A matched parameter supplies a common witness for a point on a sampled
+edge and its analytic counterpart. Endpoint errors and analytic arc variation
+give the enclosure for the interpolating segment. -/
+theorem ruban_sampled_edge_error (R0 b s t x u δ ε : ℝ) (P Q : EulerSpace3)
+    (hu : 0 ≤ u) (hu' : u ≤ 1)
+    (hP : ‖P - rubanCenterline R0 b s‖ ≤ δ)
+    (hQ : ‖Q - rubanCenterline R0 b t‖ ≤ δ)
+    (hs : ‖rubanCenterline R0 b s - rubanCenterline R0 b x‖ ≤ ε)
+    (ht : ‖rubanCenterline R0 b t - rubanCenterline R0 b x‖ ≤ ε) :
+    ‖(1 - u) • P + u • Q - rubanCenterline R0 b x‖ ≤ δ + ε := by
+  let X := rubanCenterline R0 b x
+  have hPX : ‖P - X‖ ≤ δ + ε :=
+    (norm_sub_le_norm_sub_add_norm_sub _ (rubanCenterline R0 b s) _).trans (add_le_add hP hs)
+  have hQX : ‖Q - X‖ ≤ δ + ε :=
+    (norm_sub_le_norm_sub_add_norm_sub _ (rubanCenterline R0 b t) _).trans (add_le_add hQ ht)
+  change ‖(1 - u) • P + u • Q - X‖ ≤ _
+  rw [show (1 - u) • P + u • Q - X = (1 - u) • (P - X) + u • (Q - X) by module]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr hu'), Real.norm_of_nonneg hu]
+  nlinarith [mul_le_mul_of_nonneg_left hPX (sub_nonneg.mpr hu'),
+    mul_le_mul_of_nonneg_left hQX hu]
 
 /-- For `|b| < 1` the planar radius factor stays positive. -/
 theorem ruban_radius_factor_pos {b t : ℝ} (hb : |b| < 1) :

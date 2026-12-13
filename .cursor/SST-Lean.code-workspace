@@ -8,6 +8,9 @@
 		},
 		{
 			"path": "../../SwirlStringTheory"
+		},
+		{
+			"path": "../../NavierStokesAndEuler"
 		}
 	],
 	"settings": {}

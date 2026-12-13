@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Matrix.Basic
@@ -174,6 +176,42 @@ theorem frame_connection_plus_twist_invariant (A k_tw χ' : ℝ) :
     rotatedFrameConnection A χ' + rotatedTwistRate k_tw χ' = A + k_tw := by
   unfold rotatedFrameConnection rotatedTwistRate
   ring
+
+/-- The connection of differentiable orthonormal normal fields transforms by
+the derivative of the actual rotation angle. -/
+theorem frame_connection_of_rotated_fields
+    (N B : ℝ → EuclideanSpace ℝ (Fin 3)) (χ : ℝ → ℝ)
+    {t χ' : ℝ} {N' B' : EuclideanSpace ℝ (Fin 3)}
+    (hN : HasDerivAt N N' t) (hB : HasDerivAt B B' t) (hχ : HasDerivAt χ χ' t)
+    (hn : ∀ s, inner ℝ (N s) (N s) = 1) (hb : ∀ s, inner ℝ (B s) (B s) = 1)
+    (hnb : ∀ s, inner ℝ (N s) (B s) = 0) :
+    inner ℝ (deriv (fun s => (rotatedFrame (N s) (B s) (χ s)).1) t)
+      ((rotatedFrame (N t) (B t) (χ t)).2) = inner ℝ N' (B t) + χ' := by
+  have hnn := (hN.inner ℝ hN).deriv
+  have hbb := (hB.inner ℝ hB).deriv
+  have hcross := (hN.inner ℝ hB).deriv
+  rw [show (fun s => inner ℝ (N s) (N s)) = fun _ => 1 from funext hn, deriv_const] at hnn
+  rw [show (fun s => inner ℝ (B s) (B s)) = fun _ => 1 from funext hb, deriv_const] at hbb
+  rw [show (fun s => inner ℝ (N s) (B s)) = fun _ => 0 from funext hnb, deriv_const] at hcross
+  have hnn' : inner ℝ N' (N t) = 0 := by
+    rw [← real_inner_comm (N t) N'] at hnn
+    linarith
+  have hbb' : inner ℝ B' (B t) = 0 := by
+    rw [← real_inner_comm (B t) B'] at hbb
+    linarith
+  have hbn' : inner ℝ B' (N t) = -inner ℝ N' (B t) := by
+    rw [← real_inner_comm (N t) B'] at hcross
+    linarith
+  have hbn : inner ℝ (B t) (N t) = 0 := (real_inner_comm _ _).trans (hnb t)
+  have hD := ((hχ.cos).smul hN).add ((hχ.sin).smul hB)
+  change inner ℝ (deriv (fun s => Real.cos (χ s) • N s + Real.sin (χ s) • B s) t)
+    (-(Real.sin (χ t)) • N t + Real.cos (χ t) • B t) = _
+  have hd : deriv (fun s => Real.cos (χ s) • N s + Real.sin (χ s) • B s) t = _ :=
+    hD.deriv
+  rw [hd]
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    hnn', hbb', hbn', hn t, hb t, hnb t, hbn, mul_zero, mul_one, add_zero, zero_add]
+  linear_combination (inner ℝ N' (B t) + χ') * Real.sin_sq_add_cos_sq (χ t)
 
 /-- Marker types distinguish passive frame angle from physical twist. -/
 theorem physicalTwist_value_ne_implies_distinct (q α : ℝ) (hne : q ≠ α) :

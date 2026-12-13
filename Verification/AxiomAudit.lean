@@ -28,10 +28,15 @@ run_cmd do
   let env ← getEnv
   let modules ← projectModules
   let mut audited : Std.HashMap Name (Array Name) := {}
+  let mut publicTheorems := #[]
+  let mut unsafeDeclarations := #[]
   for moduleName in modules do
     let some index := env.getModuleIdx? moduleName
       | throwError "Project module {moduleName} is missing from the SST import graph"
     for info in env.header.moduleData[index.toNat]!.constants do
+      if info.isUnsafe then
+        unsafeDeclarations := unsafeDeclarations.push (Json.mkObj [
+          ("name", toJson info.name.toString), ("module", toJson moduleName.toString)])
       if let .axiomInfo _ := info then
         throwError "Project axiom {info.name} in {moduleName}"
       let axioms ← collectAxioms info.name
@@ -40,6 +45,10 @@ run_cmd do
         throwError "{info.name} depends on disallowed axioms {forbidden.toList}"
       if let .thmInfo _ := info then
         audited := audited.insert info.name axioms
+        unless isPrivateName info.name || info.name.isInternalDetail do
+          publicTheorems := publicTheorems.push (Json.mkObj [
+            ("name", toJson info.name.toString), ("module", toJson moduleName.toString),
+            ("projection", toJson (env.isProjectionFn info.name))])
 
   let mut declarations := #[]
   for entry in registry.theorems do
@@ -53,4 +62,6 @@ run_cmd do
         ("axioms", toJson (axioms.map Name.toString))])
   liftIO <| IO.println (Json.mkObj [
     ("modules", toJson (modules.map Name.toString)),
+    ("public_theorems", toJson publicTheorems),
+    ("unsafe_declarations", toJson unsafeDeclarations),
     ("declarations", toJson declarations)]).compress

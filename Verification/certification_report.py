@@ -153,7 +153,7 @@ def _declaration_name(entry):
 
 
 ALLOWED_DECLARATION_KINDS = frozenset({
-    "substantive_proof", "identity", "alias", "UNCLASSIFIED",
+    "substantive_proof", "conditional_reduction", "identity", "alias", "metadata", "UNCLASSIFIED",
 })
 
 
@@ -167,7 +167,7 @@ def formal_integrity_counts(theorems):
     unresolved = [t for t in theorems if t.get("formal_proof_status") == "UNRESOLVED"]
     decl_names = [_declaration_name(d) for t in verified for d in t.get("declarations", [])]
     obligations = [o for t in theorems for o in t.get("unresolved_obligations", [])]
-    kinds = {"substantive_proof": 0, "identity": 0, "alias": 0, "UNCLASSIFIED": 0}
+    kinds = dict.fromkeys(ALLOWED_DECLARATION_KINDS, 0)
     for theorem in verified:
         kind_map = theorem.get("declaration_kinds", {})
         for entry in theorem.get("declarations", []):
@@ -184,8 +184,10 @@ def formal_integrity_counts(theorems):
         "registered_declarations": len(decl_names),
         "unresolved_obligation_entries": len(obligations),
         "substantive_proofs": kinds["substantive_proof"],
+        "conditional_reductions": kinds["conditional_reduction"],
         "identities": kinds["identity"],
         "aliases": kinds["alias"],
+        "metadata_statements": kinds["metadata"],
         "UNCLASSIFIED": unclassified,
         "proof_substance_statistics_complete": substance_complete,
         "note": (

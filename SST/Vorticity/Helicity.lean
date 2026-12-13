@@ -181,7 +181,7 @@ private theorem div_cross {u v : VectorField} {q : SpaceTime}
     partial_sub, partial_mul, Pi.add_apply, Pi.sub_apply, Pi.mul_apply]
   ring
 
-private theorem div_curl {u : VectorField} {q : SpaceTime}
+theorem div_curl {u : VectorField} {q : SpaceTime}
     (hu : ∀ i, ContDiffAt ℝ 2 (u i) q) : div (curl u) q = 0 := by
   have hd (i j : Fin 3) : DifferentiableAt ℝ (spacePartial i (u j)) q :=
     (partial_smooth (hu j) _).differentiableAt one_ne_zero
