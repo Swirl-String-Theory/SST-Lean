@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Program Files\\Python313\\python.exe",
+    "-E",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Verification",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 0,
+  "log_sha256": "88afcf38645d7f7d1a014c0d4c291ebe001d993181bf9ce9406d5cdf2c249f47",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9",
+  "review_sha256": "807d1a480521b38351a7404280d9a6545073ccbcd4bc96061f900a84cd8a8f63",
+  "seconds": 10.895,
+  "status": "PASS",
+  "tests": 135,
+  "working_directory": "C:\\Users\\oscar\\AppData\\Local\\Temp\\sst-release-python-fll63ei9\\extracted"
+}

@@ -1,0 +1,24 @@
+{
+  "release": "v0.3.1-RC6.3.1",
+  "scope": "Ruban Story 1 Equal-Arclength Ribbon Completion",
+  "parent": "v0.3.1-RC6.3",
+  "parent_source_sha256": "2fcda319c367247a49c9b3d2399647951e00b0fa5773c48a3c8bad85fea75e11",
+  "parent_overlay": {
+    "files": [
+      "SST/FiniteCore/RubanFraming.lean",
+      "SST/FiniteCore/RubanFrameOrthonormal.lean",
+      "SST/FiniteCore/RubanTwistedRibbon.lean",
+      "SST/FiniteCore/RubanSelfLinkingIncrement.lean",
+      "Integration/RC6.3.1_Story1.json",
+      "ROADMAP.md",
+      "Integration/RELEASE_PACKAGING_STANDARD.md",
+      "Verification/rc63_twist_meridian_sl_numerical.py",
+      "Verification/release_pipeline.py",
+      "Verification/release_publish.py",
+      "Verification/test_release_packaging.py"
+    ],
+    "registry_ids": [
+      "SST_T036"
+    ]
+  }
+}

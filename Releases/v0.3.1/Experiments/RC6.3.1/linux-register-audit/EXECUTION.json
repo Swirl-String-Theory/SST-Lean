@@ -1,0 +1,54 @@
+{
+  "architecture": "x86_64",
+  "cache": "REUSED_PINNED_PACKAGES",
+  "candidate_release": "v0.3.1-RC6.3.1",
+  "certificate_sha256": "06291963d560bde202e3b113db46e7e1ca0028f868c1826a24fdd422921c348a",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "/home/mr/.local/share/sst-lean-rc631/venv/bin/python3",
+    "-E",
+    "-B",
+    "Verification/certify.py",
+    "--bootstrap",
+    "--report",
+    "/mnt/c/workspace/projects/SST-Lean/.lake/release-runs/rc631-linux/CERTIFICATE.json",
+    "--evidence-dir",
+    "/mnt/c/workspace/projects/SST-Lean/.lake/release-runs/rc631-linux"
+  ],
+  "dependency_commits": {
+    "Cli": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af",
+    "LeanSearchClient": "ba67e212be1197b84c1f1f6299488a10a3002713",
+    "Qq": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+    "aesop": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+    "batteries": "d54dddc581e08be364c278052863524bff7a99a9",
+    "importGraph": "d8823026ac7ef130c253089d95685f9877b95323",
+    "mathlib": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "plausible": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+    "proofwidgets": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f"
+  },
+  "ended_utc": "2026-12-14T21:16:17+00:00",
+  "exit_code": 1,
+  "host_os": "Linux",
+  "lake": "Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)",
+  "log_sha256": "bf269e007e40a556abac6036cca3cf0e70b35e4d05a1fb54f48418543a15107e",
+  "os_version": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "peak_rss_kib": 6271700,
+  "python": "3.12.3",
+  "python_dependencies": {
+    "numpy": "2.5.3"
+  },
+  "schema_version": 1,
+  "seconds": 155.121,
+  "source_archive_sha256": "0b7a35bb8f696165f712ca1d95f342b2fde664aeea95a29c586eefc48fed8d02",
+  "source_sha256_after": "f88d0aab461685a01c276ddcb7f2650fde9d30297ba38aa69eac2ee4dfe161a4",
+  "source_sha256_before": "f88d0aab461685a01c276ddcb7f2650fde9d30297ba38aa69eac2ee4dfe161a4",
+  "started_utc": "2026-12-14T21:13:42+00:00",
+  "toolchain": {
+    "lean_version": "4.34.0-rc2",
+    "lean_version_output": "Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib_commit": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "toolchain_pin": "leanprover/lean4:v4.34.0-rc2"
+  },
+  "working_directory": "/tmp/sst-release-kernel-7tnk6rz5/source"
+}

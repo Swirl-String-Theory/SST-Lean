@@ -23,6 +23,37 @@ INDEX = "EXPORT_INDEX.json"
 SUMS = "SHA256SUMS.txt"
 DOCS = ("CHANGELOG.md", "REPRODUCE.md", "REVIEW.md")
 SCIENCE = "EXPLORATORY_NOT_CERTIFIED"
+STORY1_LEDGER = "Integration/RC6.3.1_Story1.json"
+STORY1_SCRIPT = "Verification/rc63_twist_meridian_sl_numerical.py"
+
+
+def numerical_programs(files):
+    programs = {"hopf": "Verification/hopf_integral_numerical.py",
+                "ruban": "Verification/ruban_self_linking_numerical.py"}
+    if STORY1_LEDGER in files:
+        programs["ruban_story1"] = STORY1_SCRIPT
+    return programs
+
+
+def story1_evidence(source, certificates):
+    ledger = parse(source[STORY1_LEDGER])
+    required = {name for endpoints in ledger["proof_endpoints"].values() for name in endpoints}
+    hosts = {}
+    for host, certificate in certificates.items():
+        endpoints = {d["name"]: d["axioms"] for family in certificate["theorems"]
+                     if family["id"] == ledger["family"] and family["kernel_checked"] == "KERNEL_CHECKED"
+                     for d in family["declarations"] if d["name"] in required}
+        if endpoints.keys() != required:
+            raise ValueError(f"{host} certificate is missing a kernel-checked Story 1 endpoint")
+        hosts[host] = endpoints
+    return {"status": "ACCEPTED", "ledger_sha256": sha(source[STORY1_LEDGER]),
+            "endpoint_axioms": hosts, "numerical_suite": "ruban_story1"}
+
+
+def verify_story1(source, certificates, acceptance):
+    expected = story1_evidence(source, certificates) if STORY1_LEDGER in source else None
+    if acceptance.get("RUBAN_STORY_1") != expected:
+        raise ValueError("Ruban Story 1 acceptance differs from the frozen proof evidence")
 
 
 def in_temp(files):
@@ -31,6 +62,10 @@ def in_temp(files):
 
 
 def check_cpu_result(name, result):
+    if name == "ruban_story1":
+        from rc63_twist_meridian_sl_numerical import validate_report
+        validate_report(result)
+        return
     if name == "hopf":
         expected = {"outer_boundary": 0.0, "jacobian_integral": -4 * math.pi,
                     "orientation_reversed_jacobian_integral": 4 * math.pi, "limit": 4 * math.pi}
@@ -54,8 +89,8 @@ def build_numerical(path, release, files, source_sha, series):
     with TemporaryDirectory(prefix="sst-release-numerical-") as temp:
         source = Path(temp) / "source"
         extract_files(files, source)
-        for key, script in (("hopf", "hopf_integral_numerical"), ("ruban", "ruban_self_linking_numerical")):
-            command = [sys.executable, "-E", "-B", f"Verification/{script}.py"]
+        for key, script in numerical_programs(files).items():
+            command = [sys.executable, "-E", "-B", script]
             started = time.monotonic()
             execution = subprocess.run(command, cwd=source, capture_output=True, check=False)
             if execution.returncode:
@@ -65,7 +100,11 @@ def build_numerical(path, release, files, source_sha, series):
             if execution.stderr:
                 assets[f"cpu/{key}.stderr.log"] = member(execution.stderr, "numerical", release)
             runs[key] = {"exit_code": execution.returncode, "command": command, "working_directory": str(source),
-                         "seconds": round(time.monotonic() - started, 3), "sha256": sha(execution.stdout)}
+                         "seconds": round(time.monotonic() - started, 3), "sha256": sha(execution.stdout),
+                         "source_sha256": sha(files[script])}
+            if key == "ruban_story1":
+                ledger = parse(files[STORY1_LEDGER])
+                runs[key]["model_sources_sha256"] = {name: sha(files[name]) for name in ledger["model_sources"]}
     report = {"release": release, "source_sha256": source_sha, "status": "PASS", "backend": "reference CPU binary64",
               "machine": platform.machine(), "os": platform.platform(), "python": platform.python_version(),
               "numpy": pin_numpy(), "thresholds": {"hopf_absolute": 1e-8, "ruban_resolved_absolute": 1e-4},
@@ -167,6 +206,10 @@ def make_docs(receipt, files):
                    "packaging, fresh certification and isolated source and reviewer regressions.\n")
     else:
         change += f"Release class: {receipt['kind']}. Frozen mathematical SHA-256: {metadata['mathematical_sha256']}.\n"
+    if STORY1_LEDGER in files:
+        change += ("\nThe equal-arclength Ruban ribbon now realizes the native twist plus the winding and "
+                   "the Gauss self-linking value m − 6. ACCEPTANCE.json records Story 1 and the "
+                   "certified endpoints. The numerical archive contains the full CPU diagnostics.\n")
     reproduction = ("# Reproduce the release\n\nExtract SOURCE into a clean directory. Install the toolchain named in "
                     "lean-toolchain and use Python 3.12 or newer with requirements-release.txt. Execute "
                     "python -B Verification/certify.py --bootstrap --report <out>/CERTIFICATE.json "
@@ -237,20 +280,30 @@ def verify_review(files, manifest):
         raise ValueError("REVIEW differs from its frozen SOURCE")
     certificates = verify_runs(files, binding, source, acceptance)
     verify_acceptance(acceptance, manifest["release"], certificates.values(), binding["scope"])
-    verify_numerical(files, binding)
+    verify_numerical(files, binding, source)
+    verify_story1(source, certificates, acceptance)
     return source
 
 
-def verify_numerical(payload, binding):
+def verify_numerical(payload, binding, source):
     numerical = parse(payload["NUMERICAL_STATUS.json"])
+    programs = numerical_programs(source)
     if (numerical["source_sha256"] != binding["source_sha256"] or numerical["release"] != binding["release"]
             or numerical["status"] != "PASS" or numerical["intel_arc"] != "NOT_RUN"
             or numerical["cuda"] != "NOT_RUN" or numerical["physical_validation"] != "NOT_RUN"
-            or numerical["runs"].keys() != {"hopf", "ruban"}):
+            or numerical["runs"].keys() != programs.keys()):
         raise ValueError("Numerical evidence flags or source binding differ")
     for name, run in numerical["runs"].items():
         if run["exit_code"] != 0 or run["sha256"] != sha(payload[f"cpu/{name}.json"]):
             raise ValueError("Numerical result differs from the execution record")
+        script = programs[name]
+        if ("source_sha256" in run or STORY1_LEDGER in source) and run.get("source_sha256") != sha(source[script]):
+            raise ValueError("Numerical runner hash differs from the frozen SOURCE")
+        if name == "ruban_story1":
+            ledger = parse(source[STORY1_LEDGER])
+            if (run["command"][-1] != script or run["seconds"] <= 0
+                    or run["model_sources_sha256"] != {p: sha(source[p]) for p in ledger["model_sources"]}):
+                raise ValueError("Ruban diagnostics are not bound to the executed command and model")
         check_cpu_result(name, parse(payload[f"cpu/{name}.json"]))
 
 
@@ -270,7 +323,8 @@ def validate_components(parts, release):
         raise ValueError("Only a certification revision can refer to an earlier SOURCE identity")
     certificates = verify_runs(cert, binding, source, acceptance)
     verify_acceptance(acceptance, release, certificates.values(), binding["scope"])
-    verify_numerical(numeric, binding)
+    verify_numerical(numeric, binding, source)
+    verify_story1(source, certificates, acceptance)
     for label in ("source", "review"):
         info = parse(cert[f"isolation/{label}.json"])
         log = cert[f"isolation/{label}.log"]
@@ -482,6 +536,8 @@ def assemble(stage, receipt, source_zip, source, evidence_dirs, series):
                   "PLATFORM_CERTIFICATION": platforms, "gates": report["gates"], "issued_utc": utc_now(),
                   "PYTHON_TESTS": {"source": source_isolation["tests"], "review": review_isolation["tests"]},
                   "offline_reconstruction": "NOT_RUN"}
+    if STORY1_LEDGER in source:
+        acceptance["RUBAN_STORY_1"] = story1_evidence(source, reports)
     acceptance_bytes = json_bytes(acceptance)
     cert_assets[ACCEPTANCE] = core_review[ACCEPTANCE] = member(acceptance_bytes, "acceptance", release)
     for label, info, log in (("source", source_isolation, source_log), ("review", review_isolation, review_log)):

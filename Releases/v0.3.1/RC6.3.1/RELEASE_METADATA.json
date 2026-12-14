@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "0008d6b1e5182f404a3f2b8df5c68ef5e6bfc0c42077de83e659b349261fdb9f",
+  "git": {
+    "commit": "c8460a6db5e78ef8eda793fd90c2754b31b096e3",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "2895e7db47817101e6bb5213ecf35ad6ebe8d5efbf7846504f1dc0e93710ee8e",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "v0.3.1-RC6.3",
+  "package_version": "0.3.1-RC6.3.1",
+  "parent": "v0.3.1-RC6.3",
+  "registry_sha256": "e9bfdcaa583f3ba0835f2bdad5ef99f831a54556cf00376f5f58eb5b541b84dc",
+  "release": "v0.3.1-RC6.3.1",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Ruban Story 1 Equal-Arclength Ribbon Completion"
+}

@@ -1,0 +1,114 @@
+PASS G0 registry: 53 theorem IDs, 1067 Lean declarations
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 2989 file(s)
+✔ [886/949] Built SST.Dimensions.Mechanical (1.3s)
+✔ [1104/1160] Built SST.Dimensions.SI (348ms)
+✔ [2317/2421] Built SST.Constants.CanonV0836 (2.5s)
+✔ [2994/3020] Built SST.ElectronClosure.HornMass (5.6s)
+✔ [2996/3021] Built SST.SwirlClock.Bounds (910ms)
+✔ [2997/3021] Built SST.Vorticity.Circulation (7.7s)
+✔ [2999/3022] Built SST.SwirlClock.WeakSwirl (1.1s)
+✔ [3000/3022] Built Mathlib.MeasureTheory.Integral.Layercake (1.8s)
+✔ [3001/3024] Built SST.Vorticity.Kelvin (2.2s)
+✔ [3003/3024] Built SST.Vorticity.CoreFrequency (1.1s)
+✔ [3005/3043] Built Mathlib.Algebra.Order.Field.Pointwise (421ms)
+✔ [3006/3051] Built Mathlib.Analysis.Normed.Module.Ball.RadialEquiv (1.3s)
+✔ [3007/3051] Built SST.Vorticity.Helicity (2.6s)
+✔ [3008/3051] Built SST.SwirlClock.CircularKinematics (1.2s)
+✔ [3009/3051] Built Mathlib.Tactic.MoveAdd (691ms)
+✔ [3011/3051] Built SST.ElectronClosure.SwirlEnergyDensity (1.1s)
+✔ [3013/3052] Built SST.FiniteCore.EnergyFunctional (1.7s)
+✔ [3014/3063] Built SST.Vorticity.FilamentLinking (2.8s)
+✔ [3016/3063] Built SST.Vorticity.EulerEnergy (1.8s)
+✔ [3017/3063] Built Mathlib.Analysis.Calculus.Deriv.Polynomial (1.3s)
+✔ [3019/3063] Built SST.FiniteCore.ContactBarrier (1.9s)
+✔ [3020/3063] Built Mathlib.Analysis.SpecialFunctions.PolynomialExp (729ms)
+✔ [3021/3063] Built SST.Vorticity.ThinTubeHelicity (1.7s)
+✔ [3022/3064] Built SST.FiniteCore.RouteB.BoundaryOperators (1.1s)
+✔ [3023/3064] Built SST.FiniteCore.TwistClosure.SchurComplement (983ms)
+✔ [3025/3067] Built Mathlib.Analysis.SpecialFunctions.SmoothTransition (1.1s)
+✔ [3026/3067] Built SST.FiniteCore.ExteriorHarmonic (1.7s)
+✔ [3027/3067] Built SST.FiniteCore.RouteB.PrincipalSymbolMinusTwo (1.4s)
+✔ [3030/3085] Built SST.Vorticity.GaussDegree (1.9s)
+✔ [3033/3085] Built SST.FiniteCore.RouteB.RelativeRTOperator (1.1s)
+✔ [3034/3085] Built SST.FiniteCore.MadelungDecomposition (1.2s)
+✔ [3035/3085] Built SST.FiniteCore.BEMScaleCovariance (1.2s)
+✔ [3036/3085] Built SST.Vorticity.GaussDegreeWitness (1.4s)
+✔ [3037/3085] Built SST.Vorticity.LinkingInvariance (2.4s)
+✔ [3038/3085] Built Mathlib.Analysis.Complex.ExponentialBounds (1.3s)
+✔ [3039/3085] Built SST.FiniteCore.TwistClosure.GPPhaseGradient (1.1s)
+✔ [3040/3085] Built SST.Vorticity.HopfCore (2.8s)
+✔ [3041/3085] Built SST.FiniteCore.TwistClosure.CircularTubeFrame (1.8s)
+✔ [3042/3085] Built SST.FiniteCore.TwistClosure.AffineTwistEnergy (2.9s)
+✔ [3043/3085] Built SST.FiniteCore.TwistClosure.ClosedTwoForm (1.1s)
+✔ [3044/3085] Built SST.FiniteCore.TwistClosure.EulerPressureChirality (1.0s)
+✔ [3045/3085] Built SST.ElectronClosure.HollowCoreNoGo (1.2s)
+✔ [3047/3085] Built SST.FiniteCore.TwistClosure.B001SphericalReduction (1.2s)
+✔ [3048/3085] Built Mathlib.MeasureTheory.Constructions.HaarToSphere (2.1s)
+✔ [3049/3085] Built SST.FiniteCore.RadialGP (1.2s)
+✔ [3050/3085] Built SST.FiniteCore.SteklovNormalization (1.2s)
+✔ [3051/3085] Built SST.FiniteCore.RouteB.FineStructureErrorBudget (2.1s)
+✔ [3052/3085] Built SST.FiniteCore.RouteB.HeatKernelNormalizer (1.9s)
+✔ [3053/3085] Built SST.Vorticity.Ribbon (2.7s)
+✔ [3054/3085] Built SST.FiniteCore.TwistClosure.IntegerTwistSector (3.7s)
+✔ [3055/3085] Built SST.Vorticity.HopfIntegral (4.6s)
+✔ [3056/3085] Built SST.FiniteCore.RouteB.SoftSectorCoefficient (1.5s)
+✔ [3057/3085] Built SST.FiniteCore.RouteB.PairSubtraction (1.1s)
+✔ [3058/3085] Built SST.FiniteCore.MatchedEnergy (1.1s)
+✔ [3059/3085] Built Mathlib.Analysis.SpecialFunctions.Pow.Integral (1.2s)
+✔ [3060/3085] Built SST.FiniteCore.RouteB.IndependentFineStructureClosure (1.3s)
+✔ [3061/3085] Built SST.FiniteCore.RubanMeridionalTools (1.0s)
+✔ [3062/3085] Built SST.Vorticity.SelfHelicity (3.5s)
+✔ [3063/3085] Built SST.Vorticity.VortexLinkHelicity (1.4s)
+✔ [3064/3085] Built SST.Vorticity.HelicityEnergyBounds (2.0s)
+✔ [3065/3085] Built SST.FiniteCore.RadiusReduction (1.4s)
+✔ [3066/3085] Built SST.FiniteCore.BiotSavartAsymptotics (2.3s)
+✔ [3067/3085] Built SST.FiniteCore.RouteB.UnitCircleFilament (2.5s)
+✔ [3068/3085] Built SST.FiniteCore.RubanAnalytic (2.6s)
+✔ [3069/3085] Built SST.FiniteCore.TargetFreeRadius (1.8s)
+✔ [3070/3085] Built SST.FiniteCore.RouteB.UnitCircleAsymptotics (3.1s)
+✔ [3071/3085] Built SST.FiniteCore.RubanLinking (2.8s)
+✔ [3072/3085] Built SST.FiniteCore.RubanAcceleration (1.9s)
+✔ [3073/3085] Built SST.FiniteCore.ContinuumRemainder (1.3s)
+✔ [3074/3085] Built SST.ElectronClosure.IndependentMassScale (1.3s)
+✔ [3075/3085] Built SST.FiniteCore.RubanFraming (3.6s)
+✔ [3076/3085] Built SST.FiniteCore.RubanGeometry (1.4s)
+✔ [3077/3085] Built SST.FiniteCore.RubanFrameOrthonormal (1.7s)
+✔ [3078/3085] Built SST.FiniteCore.RubanTwistIncrement (1.6s)
+✔ [3079/3085] Built SST.FiniteCore.RubanNormalSeparation (4.1s)
+✔ [3080/3085] Built SST.FiniteCore.RubanTwistedRibbon (4.6s)
+✔ [3081/3085] Built SST.FiniteCore.RubanMeridionalFlatten (5.7s)
+✔ [3082/3085] Built SST.FiniteCore.RubanMeridionalLinking (4.9s)
+✔ [3083/3085] Built SST.FiniteCore.RubanSelfLinkingIncrement (2.5s)
+✔ [3084/3085] Built SST (1.1s)
+Build completed successfully (3085 jobs).
+G2 kernel replay: lake env leanchecker SST --verbose
+PASS G2: pinned Lean build and kernel replay of 70 modules
+Certification report: /mnt/c/workspace/projects/SST-Lean/.lake/release-runs/rc631-linux/CERTIFICATE.json
+Certification failed: Reverse theorem coverage failed; inspect environment_coverage in the report
+Command exited with non-zero status 1
+	Command being timed: "/home/mr/.local/share/sst-lean-rc631/venv/bin/python3 -E -B Verification/certify.py --bootstrap --report /mnt/c/workspace/projects/SST-Lean/.lake/release-runs/rc631-linux/CERTIFICATE.json --evidence-dir /mnt/c/workspace/projects/SST-Lean/.lake/release-runs/rc631-linux"
+	User time (seconds): 324.99
+	System time (seconds): 64.66
+	Percent of CPU this job got: 251%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:34.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6271700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 13693
+	Minor (reclaiming a frame) page faults: 10384174
+	Voluntary context switches: 643755
+	Involuntary context switches: 1850
+	Swaps: 0
+	File system inputs: 8321176
+	File system outputs: 419632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -304,6 +304,18 @@
       "release": "v0.3.1-RC6.3",
       "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
       "scope": "Exact Twisted Ribbon Closure (SL(m)=m-6)"
+    },
+    "v0.3.1-RC6.3.1": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "f08df2ed5886ae3454176bcfb405e4f4f1d8a8ea2d21fe4c97e183715760ad45",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.3",
+      "registered_declarations": 1069,
+      "release": "v0.3.1-RC6.3.1",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Ruban Story 1 Equal-Arclength Ribbon Completion"
     }
   },
   "schema_version": 1

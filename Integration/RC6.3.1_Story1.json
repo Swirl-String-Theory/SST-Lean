@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC6 Ruban Geometry Campaign Story 1",
+  "scope": "Actual Ruban ribbons with angular and equal-arclength winding",
+  "proof_endpoints": {
+    "S1_geometry": [
+      "SST.FiniteCore.rubanTwistedRibbonArclength_geometry",
+      "SST.FiniteCore.rubanNormal_all_nearest_point"
+    ],
+    "S1_twist": [
+      "SST.FiniteCore.rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate",
+      "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_native_add_winding",
+      "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_angular",
+      "SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding"
+    ],
+    "S1_meridian": [
+      "SST.FiniteCore.rubanMeridian_linking_eq_one"
+    ],
+    "S1_gauss": [
+      "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_angular",
+      "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six",
+      "SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six"
+    ]
+  },
+  "model_sources": [
+    "SST/FiniteCore/RubanFraming.lean",
+    "SST/FiniteCore/RubanFrameOrthonormal.lean",
+    "SST/FiniteCore/RubanTwistedRibbon.lean",
+    "SST/FiniteCore/RubanSelfLinkingIncrement.lean",
+    "SST/FiniteCore/RubanAnalytic.lean",
+    "SST/FiniteCore/RubanNormalSeparation.lean",
+    "SST/Vorticity/Ribbon.lean"
+  ],
+  "assumptions": [
+    "R0 > 0",
+    "0 < b < 1",
+    "m is any integer",
+    "Gauss linking requires 0 < epsilon < rubanSafeRadius R0 b."
+  ],
+  "open": [
+    "General T014 hLocal remainder estimate",
+    "Full tubular chart",
+    "Candidate quantitative reach bound"
+  ],
+  "acceptance_record": "ACCEPTANCE.json#RUBAN_STORY_1"
+}

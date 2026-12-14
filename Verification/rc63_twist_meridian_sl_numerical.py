@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import math
-from typing import Iterable
 
 import numpy as np
 
@@ -60,7 +59,6 @@ def twist_density_samples(R0: float, b: float, m: int, n: int) -> np.ndarray:
     """Ribbon-label samples on s in [0,1); T · (N × Nt) / (2π)."""
     s = np.linspace(0.0, 1.0, n, endpoint=False)
     t = 2 * np.pi * s
-    dt = 2 * np.pi  # d/ds = 2π d/dt via periodicCore
     # finite-difference normal tangent in s
     h = 1.0 / n
     Np = twisted_normal(R0, b, m, 2 * np.pi * ((s + h) % 1.0))
@@ -221,12 +219,160 @@ def run_suite(R0: float = 1.0, b: float = 0.154, n: int = 1024) -> dict:
     }
 
 
+def phase_samples(R0: float, b: float, eps: float, n: int, integrate_link: bool) -> dict:
+    """Independent CPU quadrature with analytic derivatives of the normal frame."""
+    period = 2 * math.pi
+    h = period / n
+    t = h * np.arange(n)
+    C, Ct = centerline(R0, b, t), velocity(R0, b, t)
+    speed = np.linalg.norm(Ct, axis=1)
+    midpoint_speed = np.linalg.norm(velocity(R0, b, t + h / 2), axis=1)
+    increments = h * (speed + 4 * midpoint_speed + np.roll(speed, -1)) / 6
+    lengths = np.concatenate(([0.0], np.cumsum(increments)))
+    phase_arc, rate_arc = period * lengths[:-1] / lengths[-1], period * speed / lengths[-1]
+
+    c2, s2, c3, s3 = np.cos(2 * t), np.sin(2 * t), np.cos(3 * t), np.sin(3 * t)
+    radial = np.column_stack((c2, s2, np.zeros_like(t)))
+    azimuthal = np.column_stack((-s2, c2, np.zeros_like(t)))
+    r, rp, rpp = R0 * (1 + b * c3), -3 * R0 * b * s3, -9 * R0 * b * c3
+    acceleration = (rpp - 4 * r)[:, None] * radial + (4 * rp)[:, None] * azimuthal
+    acceleration[:, 2] = -9 * R0 * b * s3
+    T = Ct / speed[:, None]
+    Tt = (acceleration - np.einsum("ij,ij->i", acceleration, T)[:, None] * T) / speed[:, None]
+    N = torus_normal(t)
+    Nt = -3 * s3[:, None] * radial + 2 * c3[:, None] * azimuthal
+    Nt[:, 2] = 3 * c3
+    B = np.cross(T, N)
+    Bt = np.cross(Tt, N) + np.cross(T, Nt)
+    native = np.einsum("ij,ij->i", T, np.cross(N, Nt))
+    rows = {}
+    for m in range(-12, 13):
+        densities, links = {}, {}
+        for label, phase, rate in (
+            ("arc", m * phase_arc, m * rate_arc),
+            ("angular", m * t, np.full(n, float(m))),
+        ):
+            c, s = np.cos(phase)[:, None], np.sin(phase)[:, None]
+            normal = c * N + s * B
+            normal_rate = c * Nt + s * Bt + rate[:, None] * (-s * N + c * B)
+            # d/ds contributes 2π, which cancels the 1/(2π) in Ribbon.twistDensity.
+            densities[label] = np.einsum("ij,ij->i", T, np.cross(normal, normal_rate))
+            if integrate_link:
+                links[label] = gauss_link(C, Ct, C + eps * normal, Ct + eps * normal_rate)
+        delta = densities["arc"] - densities["angular"]
+        rows[m] = {
+            "twist_angular": float(densities["angular"].mean()),
+            "twist_arc": float(densities["arc"].mean()),
+            "max_abs_local_density_difference": float(np.max(np.abs(delta))),
+            "rms_local_density_difference": float(np.sqrt(np.mean(delta**2))),
+            "max_abs_local_density_rate_residual": float(np.max(np.abs(delta - m * (rate_arc - 1)))),
+            "max_abs_arc_native_rate_residual": float(np.max(np.abs(densities["arc"] - native - m * rate_arc))),
+            **{f"gauss_{key}": result for key, result in links.items()},
+        }
+    return {"native_twist": float(native.mean()), "windings": rows}
+
+
+PHASE_TOLERANCES = {
+    "twist": 1e-8, "density_rate": 1e-8, "density_rms_refinement": 1e-6,
+    "gauss_refined_exact": 1e-4, "gauss_refined_agreement": 1e-4,
+    "gauss_grid_change": 2e-2, "nonzero_local_difference": 1e-3,
+}
+
+
+def phase_gates(rows: list[dict]) -> dict[str, bool]:
+    tol = PHASE_TOLERANCES
+    return {
+        "arc_twist_and_refinement": all(
+            max(r["twist_increment_error"], r["twist_grid_change"],
+                abs(r["twist_angular"] - r["twist_arc"])) < tol["twist"] for r in rows),
+        "local_density_rates_and_refinement": all(
+            max(r["max_abs_local_density_rate_residual"], r["max_abs_arc_native_rate_residual"])
+            < tol["density_rate"] and r["density_rms_grid_change"] < tol["density_rms_refinement"]
+            and (r["m"] == 0 or r["max_abs_local_density_difference"] > tol["nonzero_local_difference"])
+            for r in rows),
+        "arc_gauss_exact_and_refinement": all(
+            max(abs(r["gauss_arc"] - (r["m"] - 6)), abs(r["gauss_angular"] - (r["m"] - 6)))
+            < tol["gauss_refined_exact"]
+            and abs(r["gauss_arc"] - r["gauss_angular"]) < tol["gauss_refined_agreement"]
+            and r["gauss_grid_change"] < tol["gauss_grid_change"] for r in rows),
+    }
+
+
+def phase_comparison(R0: float, b: float, n: int) -> dict:
+    eps = 0.6 * safe_radius(R0, b)
+    coarse = phase_samples(R0, b, eps, n, True)
+    refined = phase_samples(R0, b, eps, 2 * n, True)
+    density_check = phase_samples(R0, b, eps, 4 * n, False)
+    rows = []
+    for m, fine in refined["windings"].items():
+        previous = coarse["windings"][m]
+        rows.append({"m": m, **fine,
+                     "twist_increment_error": max(abs(fine[f"twist_{key}"] - refined["native_twist"] - m)
+                                                  for key in ("arc", "angular")),
+                     "twist_grid_change": max(abs(fine[f"twist_{key}"] - previous[f"twist_{key}"])
+                                              for key in ("arc", "angular")),
+                     "gauss_grid_change": max(abs(fine[f"gauss_{key}"] - previous[f"gauss_{key}"])
+                                              for key in ("arc", "angular")),
+                     "gauss_coarse_angular": previous["gauss_angular"],
+                     "gauss_coarse_arc": previous["gauss_arc"],
+                     "density_rms_grid_change": abs(fine["rms_local_density_difference"] -
+                                                    density_check["windings"][m]["rms_local_density_difference"])})
+    return {"width": eps, "gauss_resolutions": [n, 2 * n], "density_resolutions": [n, 2 * n, 4 * n],
+            "tolerances": PHASE_TOLERANCES, "native_twist": refined["native_twist"],
+            "windings": rows, "gates": phase_gates(rows),
+            "method": "Grid doubling for the periodic Gauss sum. Composite midpoint Simpson cumulative arclength. "
+                      "Analytic frame derivatives for the pointwise connection check."}
+
+
+def validate_report(report: dict) -> None:
+    """Verify coverage and the archived CPU gate outcomes."""
+    comparison = report["phase_comparison"]
+    rows = comparison["windings"]
+    n = report["sample_count_linking"]
+    widths = [factor * safe_radius(1.0, 0.154) for factor in (0.35, 0.6, 0.85)]
+    legacy_sl = report["self_linking_m_minus12_to_12"]
+    legacy_twist = report["twist_increments_m_minus12_to_12"]
+    meridians = report["meridian_linking"]
+    if (report["backend"] != "reference CPU binary64" or (report["R0"], report["b"], n) != (1.0, 0.154, 1024)
+            or report["legacy_tolerance"] != 0.05 or report["legacy_twist_samples"] != 4096
+            or comparison["tolerances"] != PHASE_TOLERANCES or comparison["width"] != widths[1]
+            or comparison["gauss_resolutions"] != [n, 2 * n] or comparison["density_resolutions"] != [n, 2 * n, 4 * n]
+            or [row["m"] for row in rows] != list(range(-12, 13))
+            or [row["m"] for row in legacy_twist] != list(range(-12, 13))
+            or [(row["eps"], row["m"]) for row in legacy_sl] != [(w, m) for w in widths for m in range(-12, 13)]
+            or [row["eps"] for row in meridians] != widths):
+        raise ValueError("Ruban Story 1 diagnostic inputs or winding coverage differ from the reference")
+    for row in rows:
+        if (row["gauss_grid_change"] != max(abs(row[f"gauss_{key}"] - row[f"gauss_coarse_{key}"])
+                                           for key in ("arc", "angular"))
+                or row["twist_increment_error"] != max(abs(row[f"twist_{key}"] - comparison["native_twist"] - row["m"])
+                                                       for key in ("arc", "angular"))):
+            raise ValueError("Ruban Story 1 reported differences disagree with the samples")
+    new_gates = phase_gates(rows)
+    old_gates = {
+        "twist_increment_near_m": all(abs(row["Tw_m"] - report["native_twist_Tw0"] - row["m"]) < 0.05
+                                      for row in legacy_twist),
+        "meridian_near_plus_one": all(abs(row["Lk_C_M"] - 1) < 0.05 for row in meridians),
+        "inner_near_zero": abs(report["inner_circle_linking"]) < 0.05,
+        "outer_near_plus_one": abs(report["outer_circle_linking"] - 1) < 0.05,
+        "SL_near_m_minus_6": all(abs(row["SL"] - (row["m"] - 6)) < 0.05 for row in legacy_sl),
+        "scale_control_stable": abs(report["outer_circle_uniform_scale_2"] - report["outer_circle_linking"]) < 0.05,
+        "orientation_flips_sign": report["outer_circle_reversed_orientation"] * report["outer_circle_linking"] < 0,
+    }
+    if comparison["gates"] != new_gates or report["gates"] != old_gates | new_gates or not all(report["gates"].values()):
+        raise ValueError("Ruban Story 1 numerical gates did not all pass")
+
+
 def main() -> None:
     report = run_suite()
+    comparison = phase_comparison(report["R0"], report["b"], report["sample_count_linking"])
+    report["phase_comparison"] = comparison
+    report["legacy_tolerance"] = 0.05
+    report["legacy_twist_samples"] = 4096
+    report["backend"] = "reference CPU binary64"
+    report["gates"].update(comparison["gates"])
     print(json.dumps(report, indent=2, allow_nan=False))
-    failed = [k for k, v in report["gates"].items() if not v]
-    if failed:
-        raise SystemExit(f"numerical gate failures: {failed}")
+    validate_report(report)
 
 
 if __name__ == "__main__":

@@ -84,7 +84,11 @@ class ReleasePackagingTests(unittest.TestCase):
     def test_release_sequence(self):
         check_version_sequence("v0.3.1-RC6.2", "v0.3.1-RC6.1")
         check_version_sequence("v0.3.1-RC6.2-cert2", "v0.3.1-RC6.2-r1")
-        for version, parent in (("RC6.1", "RC6.2"), ("RC6.3-r1", "RC6.2"), ("RC6.2-r1", "RC6.2-r2")):
+        self.assertEqual(version_parts("v0.3.1-RC6.3.1")[-1], "mathematical")
+        check_version_sequence("v0.3.1-RC6.3.1", "v0.3.1-RC6.3")
+        check_version_sequence("v0.3.1-RC6.4", "v0.3.1-RC6.3.1")
+        for version, parent in (("RC6.1", "RC6.2"), ("RC6.3-r1", "RC6.2"), ("RC6.2-r1", "RC6.2-r2"),
+                                ("RC6.3", "RC6.3.1"), ("RC6.3-r1", "RC6.3.1")):
             with self.subTest(version=version, parent=parent), self.assertRaises(ValueError):
                 check_version_sequence("v0.3.1-" + version, "v0.3.1-" + parent)
 

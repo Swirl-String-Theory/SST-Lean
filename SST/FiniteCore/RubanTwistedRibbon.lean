@@ -598,12 +598,13 @@ theorem rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate
   have hχ := (rubanArclengthWindingPhase_contDiff m hb0.le hb1).differentiable (by simp)
   have hHat : deriv (rubanArclengthPhaseHat b m) s =
       deriv (rubanArclengthWindingPhase b m) ((2 * Real.pi) * s) * (2 * Real.pi) := by
+    change deriv (rubanArclengthWindingPhase b m ∘ fun x => (2 * Real.pi) * x) s = _
     simpa only [smul_eq_mul, mul_comm] using (((hχ _).hasDerivAt).scomp s hLin).deriv
   rw [rubanArclength_density_eq m hR0 hb0 hb1, ← rubanNative_density_eq hR0 hb0 hb1 hb,
     rubanTwistedRibbon_twistDensity_eq 0 hR0 hb0 hb1, hHat]
   push_cast
   field_simp [Real.pi_ne_zero]
-  <;> ring
+  ring
 
 /-- The actual equal-arclength Ribbon adds exactly `m` to the native twist. -/
 theorem rubanTwistedRibbonArclength_twist_eq_native_add_winding
@@ -679,14 +680,14 @@ theorem rubanLinkingIncrementRouteStatus_recorded :
     rubanLinkingIncrementRouteStatus =
       "CLOSED_Lk_C_Ym__eq__Lk_C_Y0__plus__m_Lk_C_M" := rfl
 
-/-- RC6.3 story status: Ribbon instance packaged; twist adapter closed (angular);
-Gauss self-linking `SL(m)=m-6` closed in `RubanSelfLinkingIncrement` (S1.6). Not ACCEPTED. -/
+/-- Story 1 has actual angular and equal-arclength ribbon endpoints. The release
+acceptance record checks certification and the archived CPU diagnostics. -/
 def rubanRC63StoryStatus : String :=
-  "S1_6_CLOSED_TWIST_ADAPTER_AND_SL_EQ_WINDING_SUB_SIX_ANGULAR_NOT_ACCEPTED"
+  "S1_6_CLOSED_ANGULAR_AND_ARCLENGTH_TWIST_AND_GAUSS_SELF_LINKING"
 
 theorem rubanRC63StoryStatus_recorded :
     rubanRC63StoryStatus =
-      "S1_6_CLOSED_TWIST_ADAPTER_AND_SL_EQ_WINDING_SUB_SIX_ANGULAR_NOT_ACCEPTED" := rfl
+      "S1_6_CLOSED_ANGULAR_AND_ARCLENGTH_TWIST_AND_GAUSS_SELF_LINKING" := rfl
 
 /-- Connection-integral increment remains registered independently of the adapter. -/
 theorem rubanTwistedRibbon_connection_increment_eq (m : ℤ) :

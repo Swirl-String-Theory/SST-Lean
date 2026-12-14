@@ -1,5 +1,50 @@
 # SST-Lean validation
 
+## v0.3.1-RC6.3.1 · Equal-arclength Ruban ribbon
+
+Story 1 is **ACCEPTED** as a mathematical revision. The source is the
+published RC6.3 snapshot with an explicit Ruban overlay. Only T036 changed
+in the release registry. T039 and the historical RC6.3 archives were
+verified unchanged.
+
+The actual equal-arclength `ThinTube.Ribbon` has the native pointwise
+twist density plus its own label phase derivative divided by `2π`.
+`rubanTwistedRibbonArclength_twist_eq_native_add_winding` integrates
+this rate using the ribbon parameter measure and gives `Tw_native + m`.
+`rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six` applies
+the existing normal-circle path homotopy to give `m − 6`. The two
+integrated twist values and the two Gauss self-linking values agree for
+the angular and equal-arclength conventions. Gauss linking uses
+`0 < ε < rubanSafeRadius R0 b`, with `R0 > 0`, `0 < b < 1` and
+`m : ℤ`. The general T014 `hLocal` remainder, full tubular chart and
+quantitative reach obligations remain open.
+[Story 1 proof ledger](Integration/RC6.3.1_Story1.json)
+
+Native Windows and Linux via WSL2 both certified SOURCE SHA-256
+`32c490021fddd3396abf8c962214a6ad1048389553b5207b2166f7cd04bd9899`
+with exit code 0. Both replayed 70 modules, audited 1,069 declarations in
+53 theorem families, and checked ten Story 1 endpoints. These endpoints
+used only `Classical.choice`, `Quot.sound` and `propext`. The Windows
+run took 542.288 seconds and WSL2 took 155.560 seconds. The final SOURCE
+and REVIEW each passed 135 isolated Python regressions on both platforms.
+All five archives passed integrity and source-binding checks. The rejected
+preflight and superseded Windows log remain under
+`Releases/v0.3.1/Experiments/RC6.3.1/`.
+
+All ten CPU diagnostic gates passed for the archived execution, including
+the seven original gates. Across all 25 windings, the largest difference
+between phase conventions was `7.11e-15` for integrated twist and
+`1.94e-13` for Gauss linking. Grid doubling changed the Gauss values
+by at most `3.79e-7`. The largest sampled local density difference was
+about `1.7564`. The numerical archive records the command, runtime,
+tolerances, sample resolutions, hashes and per-winding data.
+
+G7–G9, GPU parity, EulerBridge rerun and upstream Comparator are
+`NOT_RUN`. Scientific status is `EXPLORATORY_NOT_CERTIFIED` and
+`RELEASE_QUALIFIED` is `false`.
+[Acceptance](Releases/v0.3.1/RC6.3.1/ACCEPTANCE.json) ·
+[Export index](Releases/v0.3.1/RC6.3.1/EXPORT_INDEX.json)
+
 ## v0.3.1-RC6.3 · Angular twisted ribbon SL(m)=m-6 (campaign worktree)
 
 On 2026-12-14 the campaign worktree `campaign/rc6-ruban-from-rc62` closed

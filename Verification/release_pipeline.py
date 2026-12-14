@@ -16,11 +16,11 @@ from certify import ROOT, local_hashes, normalized
 from export_rc3 import json_bytes, parse, sha, test_log_count
 from export_rc4 import source_entries
 import export_rc6_1_review_archive as legacy
-from release_archive import (METADATA, canonical_hash, extract_files, fingerprint, mathematical_path,
+from release_archive import (METADATA, canonical_hash, check_names, extract_files, fingerprint, mathematical_path,
                              source_members, verify_artifact, write_artifact)
 
 
-VERSION = re.compile(r"(v\d+\.\d+\.\d+)-(RC[1-9]\d*(?:\.[1-9]\d*)?)(?:-(r|cert)([1-9]\d*))?\Z")
+VERSION = re.compile(r"(v\d+\.\d+\.\d+)-(RC[1-9]\d*(?:\.[1-9]\d*){0,2})(?:-(r|cert)([1-9]\d*))?\Z")
 LOCK_FILES = ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "requirements-release.txt",
               "EulerBridge/lean-toolchain", "EulerBridge/lakefile.toml", "EulerBridge/lake-manifest.json")
 PACKAGING_FILES = (
@@ -128,6 +128,31 @@ def history_source(series, parent):
     raise ValueError(f"Authoritative parent source is unavailable: {parent}")
 
 
+def parent_overlay(old, archive, spec, spec_path):
+    if sha(archive.read_bytes()) != spec["parent_source_sha256"]:
+        raise ValueError("Parent SOURCE archive differs from the candidate pin")
+    selected = spec["parent_overlay"]
+    paths = [*selected["files"], spec_path.relative_to(ROOT).as_posix()]
+    check_names(paths)
+    if {"THEOREM_REGISTRY.json", METADATA, *LOCK_FILES}.intersection(paths):
+        raise ValueError("A parent overlay must retain the pinned locks and select registry families explicitly")
+    files = old.copy()
+    for name in paths:
+        path = (ROOT / name).resolve()
+        if not path.is_relative_to(ROOT.resolve()):
+            raise ValueError(f"Overlay path escapes the checkout: {name}")
+        files[name] = path.read_bytes()
+    registry = parse(old["THEOREM_REGISTRY.json"])
+    live = {row["id"]: row for row in parse((ROOT / "THEOREM_REGISTRY.json").read_bytes())["theorems"]}
+    selected_ids = set(selected["registry_ids"])
+    if not selected_ids <= live.keys() & {row["id"] for row in registry["theorems"]}:
+        raise ValueError("A parent overlay can replace only existing registry families")
+    registry["theorems"] = [live[row["id"]] if row["id"] in selected_ids else row
+                            for row in registry["theorems"]]
+    files["THEOREM_REGISTRY.json"] = json_bytes(registry)
+    return files, set(old) - {*paths, "THEOREM_REGISTRY.json", METADATA}
+
+
 def prepare(version, series, out, scope=None, parent=None):
     series_id, _, base, kind = version_parts(version)
     spec_path = ROOT / "Integration/ReleaseCandidates" / f"{version_parts(version)[1]}.json"
@@ -149,6 +174,11 @@ def prepare(version, series, out, scope=None, parent=None):
         if origin != base and version_parts(origin)[2] != base:
             raise ValueError("Certification-only revision must reuse its base release SOURCE bytes")
         check_source(files)
+    elif "parent_overlay" in spec:
+        if parent != spec["parent"]:
+            raise ValueError("A parent overlay must use its recorded parent")
+        files, inherited = parent_overlay(old, parent_archive, spec, spec_path)
+        origin = parent
     elif "baseline_archive" in spec:
         origin_path = ROOT / spec["baseline_archive"]
         if sha(origin_path.read_bytes()) != spec["baseline_archive_sha256"]:

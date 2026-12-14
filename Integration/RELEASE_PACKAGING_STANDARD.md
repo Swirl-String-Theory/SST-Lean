@@ -10,6 +10,10 @@ Use the original historical artifacts for old proofs, logs and locators.
 Use a new major RC for a research tranche and a dotted increment for a substantive
 mathematical change. Use `-r1`, `-r2`, etc. for packaging-only changes and
 `-cert2`, `-cert3`, etc. for additional runs against byte-identical SOURCE archives.
+A bounded mathematical follow-up can use a third component such as `RC6.3.1`,
+ordered between `RC6.3` and `RC6.4`. Its candidate specification can pin the
+published parent SOURCE and allowlist the files and registry families to overlay.
+Everything outside the overlay is inherited from the verified parent archive.
 Exact Lean bytes from the default and optional bridge projects determine the
 mathematical fingerprint. The registry and dependency locks have separate fingerprints.
 An aborted task allocates no accepted version. Scheduled tasks read the current pointer,
