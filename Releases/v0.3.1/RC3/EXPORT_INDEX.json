@@ -1,0 +1,25 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "e974972a1640dfea402de3a6df21cabdb00c3ac57f8235f76b6091ad19ee25cf",
+      "members": 14,
+      "sha256": "d128438969060eea46d4f44afae6587b7a94ee5c3ca0da23259764f6602fc146"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "b8591e6e8a1374a45d7ff1e108f5072961049a4f722b172ee578b1f4e3d923ee",
+      "members": 6,
+      "sha256": "f3f1ed640751a7b7aa0f5448ac0a198d39ba42d126fe26b511af97f8a3366d8d"
+    },
+    "SOURCE": {
+      "file": "SST-Lean_v0.3.1-RC3_SOURCE.zip",
+      "manifest_sha256": "0911d0515f1c11500dd6de636665f638add77ec048f06871db8e260d0371c4b1",
+      "members": 166,
+      "sha256": "0a974483a8666bb698fdf57c16bd69b623005e5b32b01fd2b9c68ae90706d9f9"
+    }
+  },
+  "release": "SST-Lean_v0.3.1-RC3",
+  "schema_version": 1
+}

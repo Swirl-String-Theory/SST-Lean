@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SST-Lean RELEASE_METADATA",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release",
+    "scope",
+    "parent",
+    "kind",
+    "package_version",
+    "origin",
+    "git",
+    "mathematical_sha256",
+    "registry_sha256",
+    "dependency_lock_sha256",
+    "scientific_status",
+    "offline_reconstruction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "release": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "parent": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "mathematical",
+        "packaging",
+        "certification"
+      ]
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "git": {
+      "type": "object",
+      "required": [
+        "commit",
+        "dirty",
+        "role"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "mathematical_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dependency_lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scientific_status": {
+      "type": "string"
+    },
+    "offline_reconstruction": {
+      "type": "string"
+    }
+  }
+}

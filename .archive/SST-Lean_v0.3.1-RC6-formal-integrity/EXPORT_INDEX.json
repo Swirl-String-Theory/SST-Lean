@@ -1,0 +1,27 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "acceptance_sha256": "b5796f9d618b446d01b9fedbb32405af824e77d9cbe7913bffbbd40cc0ebcc0f",
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "ffd5aa79b45e6025622784d4bac81ff5826968f201d467aae8300c3e49be56e1",
+      "members": 23,
+      "sha256": "c9882335e4da88f6b7daa66ea4ccb84f12040a75a5542a10c6fc047aea1c6a41"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "de8389faca45a42b99ff1799a6c05ad7cc8557cb67c7e798e37575af35852e97",
+      "members": 2,
+      "sha256": "144d7d31b67602bbfe7ae96f8cbc2b6f761f77c6836d2d9aa4e3fa769f648aa3"
+    },
+    "SOURCE": {
+      "file": "SST-Lean_v0.3.1-RC6_SOURCE.zip",
+      "manifest_sha256": "337fc659d4d0755b69924d097cd9f7f602cfffef6f172eb4629fbcaa1791da4a",
+      "members": 203,
+      "sha256": "133efb21231b317cb43530b5b15e1958ebfb16164ddf3ace8b0d0793afffa7a3"
+    }
+  },
+  "rc5_hopf_numerical_sha256": "abf81032096640dcdfc92b2e77719bdc556c45ab96655d3786c0773a25311787",
+  "release": "SST-Lean_v0.3.1-RC6",
+  "schema_version": 1
+}

@@ -1,0 +1,6 @@
+import SSTEulerBridge
+
+#print axioms SSTEulerBridge.cauchyTransport_of_materialLaw
+#print axioms SSTEulerBridge.cauchyTransport_euler
+#print axioms SSTEulerBridge.sstCurl_eq_vectorCurl
+#print axioms SSTEulerBridge.cauchyTransport_sstCurl

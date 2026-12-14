@@ -7,3 +7,11 @@
 - Preserve source pins and historical provenance. A Canon revision needs its own commit, path, LF-normalized SHA-256 and reviewed locators. Update the inventory and the registry links together when the source changes.
 - Apply the correct physical names and provenance to `rho_sub`, `rho_eff`, `rho_horn` and legacy `rho_ref`. Preserve the measured electron mass as an input in calibrated routes that use it.
 - Run `python -B Verification/certify.py` or `scripts\certify.cmd` after changes. Record the observed results in `VALIDATION.md` and report unexecuted gates as `NOT_RUN`.
+
+## Scheduled releases
+
+Follow [Release Packaging Standard](Integration/RELEASE_PACKAGING_STANDARD.md).
+Read the current accepted snapshot and validate its fingerprints before selecting the next
+authorized proof obligation. Keep unsuccessful attempts separate and preserve the accepted
+snapshot when a run fails. Use the exporter to allocate and publish a release under its
+series lock.

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SST-Lean SOURCE_MANIFEST",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release",
+    "kind",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "release": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "SOURCE"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "bytes",
+          "sha256",
+          "role",
+          "required",
+          "origin",
+          "provenance",
+          "sha256_lf"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "const": "source"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256_lf": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

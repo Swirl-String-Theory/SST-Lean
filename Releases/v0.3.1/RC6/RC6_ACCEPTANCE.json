@@ -1,0 +1,471 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "blockers": [
+    "F6",
+    "P2-RELEASE-REVIEW",
+    "RB-A008-F",
+    "RB-A008-R",
+    "RB-A008-X",
+    "RB-T033-P",
+    "RB-T038-K",
+    "RB-T039-L",
+    "RB-T049-A",
+    "RB-T053-G",
+    "RC2-A008",
+    "RC2-T038-42",
+    "RC2-T049",
+    "RC6-G7",
+    "RC6-T012-E",
+    "T035-GENERAL-HARD-CUTOFF"
+  ],
+  "certificate_sha256": {
+    "linux": "4da7a7b4bff150cae633c83e4970f5be2d57f1203e0444790531461b96a304cd",
+    "windows": "f021045e45a114c703ee5784a06df7ca005e08122816481049f38ba238152141"
+  },
+  "gates": {
+    "linux": {
+      "G0": {
+        "status": "PASS"
+      },
+      "G1": {
+        "status": "PASS"
+      },
+      "G2": {
+        "status": "PASS"
+      },
+      "G3": {
+        "status": "PASS"
+      },
+      "G4": {
+        "status": "PASS"
+      },
+      "G5": {
+        "audit_execution": "PASS",
+        "calibrated_geometric_leading": "TARGET_DEPENDENT",
+        "canonical_alpha_route": "TARGET_DEPENDENT",
+        "canonical_mass_route": "TARGET_DEPENDENT",
+        "canonical_route_b_geometry": "TARGET_DEPENDENT",
+        "canonical_twist_route": "TARGET_DEPENDENT",
+        "fine_structure_audit_execution": "PASS",
+        "independent_alpha_route": "UNRESOLVED",
+        "independent_fine_structure": "UNRESOLVED",
+        "independent_mass_route": "UNRESOLVED",
+        "independent_route_b_candidate": "UNRESOLVED",
+        "independent_twist_route": "UNRESOLVED",
+        "physical_closure": "UNRESOLVED",
+        "route_b_audit_execution": "PASS",
+        "t045_audit_execution": "PASS",
+        "twisted_core_audit_execution": "PASS"
+      },
+      "G6": {
+        "status": "PASS"
+      },
+      "G7": {
+        "description": "Independent review",
+        "status": "NOT_RUN"
+      },
+      "G8": {
+        "description": "Workbench numerical parity",
+        "status": "NOT_RUN"
+      },
+      "G9": {
+        "description": "Empirical validation",
+        "status": "NOT_RUN"
+      }
+    },
+    "windows": {
+      "G0": {
+        "status": "PASS"
+      },
+      "G1": {
+        "status": "PASS"
+      },
+      "G2": {
+        "status": "PASS"
+      },
+      "G3": {
+        "status": "PASS"
+      },
+      "G4": {
+        "status": "PASS"
+      },
+      "G5": {
+        "audit_execution": "PASS",
+        "calibrated_geometric_leading": "TARGET_DEPENDENT",
+        "canonical_alpha_route": "TARGET_DEPENDENT",
+        "canonical_mass_route": "TARGET_DEPENDENT",
+        "canonical_route_b_geometry": "TARGET_DEPENDENT",
+        "canonical_twist_route": "TARGET_DEPENDENT",
+        "fine_structure_audit_execution": "PASS",
+        "independent_alpha_route": "UNRESOLVED",
+        "independent_fine_structure": "UNRESOLVED",
+        "independent_mass_route": "UNRESOLVED",
+        "independent_route_b_candidate": "UNRESOLVED",
+        "independent_twist_route": "UNRESOLVED",
+        "physical_closure": "UNRESOLVED",
+        "route_b_audit_execution": "PASS",
+        "t045_audit_execution": "PASS",
+        "twisted_core_audit_execution": "PASS"
+      },
+      "G6": {
+        "status": "PASS"
+      },
+      "G7": {
+        "description": "Independent review",
+        "status": "NOT_RUN"
+      },
+      "G8": {
+        "description": "Workbench numerical parity",
+        "status": "NOT_RUN"
+      },
+      "G9": {
+        "description": "Empirical validation",
+        "status": "NOT_RUN"
+      }
+    }
+  },
+  "release": "SST-Lean_v0.3.1-RC6",
+  "requirements": {
+    "F1": {
+      "evidence": "See the final RC3 kernel/coverage report",
+      "requirement": "T001–T053 registry and environment",
+      "status": "PASS"
+    },
+    "F10": {
+      "evidence": "Separate report fields",
+      "requirement": "KERNEL_CHECKED separate from proof scope",
+      "status": "PASS"
+    },
+    "F11": {
+      "evidence": "Python regressions",
+      "requirement": "CWD-independent certification",
+      "status": "PASS"
+    },
+    "F12": {
+      "evidence": "Generated index and verifier",
+      "requirement": "Three clean archives and verified manifests",
+      "status": "PASS"
+    },
+    "F13": {
+      "evidence": "Full Windows certificate and Linux Python regressions; hosted jobs not run",
+      "requirement": "Windows and Linux certification entry points",
+      "status": "PASS"
+    },
+    "F14": {
+      "evidence": "Checked against the certificate hash",
+      "requirement": "CI workflow in SOURCE archive",
+      "status": "PASS"
+    },
+    "F15": {
+      "evidence": "Statistics explicitly retain UNCLASSIFIED",
+      "requirement": "Separate declaration-kind statistics",
+      "status": "PASS"
+    },
+    "F2": {
+      "evidence": "Explicit fixture and log-coefficient limit",
+      "requirement": "Unit-circle BSFilament witness and T023 application",
+      "status": "PASS"
+    },
+    "F3": {
+      "evidence": "Lean and independent numerical quadrature are separate",
+      "requirement": "Exact circle integral, logarithmic slope and quartic remainder",
+      "status": "PASS"
+    },
+    "F4": {
+      "evidence": "Unreviewed declarations remain UNCLASSIFIED",
+      "requirement": "Explicit declaration kinds",
+      "status": "PASS"
+    },
+    "F5": {
+      "evidence": "Conditional model scope; Euler realisation remains open",
+      "requirement": "Explicit hollow-core assumptions",
+      "status": "PASS"
+    },
+    "F6": {
+      "evidence": "Proved derivative and conditional edge error; numerical vertex match. Certified match, reach and embedding open",
+      "requirement": "Ruban polygon to smooth geometry",
+      "status": "PARTIAL"
+    },
+    "F7": {
+      "evidence": "No independent mass provenance claim",
+      "requirement": "T033 interval and provenance separation",
+      "status": "PASS"
+    },
+    "F8": {
+      "evidence": "Local review with witness limits; G7 is separate",
+      "requirement": "Declaration-level T011–T016 proof review",
+      "status": "PASS"
+    },
+    "F9": {
+      "evidence": "Named exclusions checked by module against the Lean inventory",
+      "requirement": "Bidirectional coverage and environment unsafe scan",
+      "status": "PASS"
+    },
+    "P0-HISTORICAL-REPLAY": {
+      "evidence": "RC2 pre-edit kernel replay: FAIL, RC2 later replay: PASS; cause undetermined, see RC3BaselineInvestigation.md. RC4 pre-edit kernel replay: FAIL, RC3 final replay: PASS; see RC4BaselinePreEdit.md.",
+      "requirement": "P0-HISTORICAL-REPLAY",
+      "status": "PARTIAL"
+    },
+    "P2-ALL-PYTHON": {
+      "evidence": "Matched passing RC6 Windows and WSL regression logs.",
+      "requirement": "P2-ALL-PYTHON",
+      "status": "PASS"
+    },
+    "P2-BASELINE-HASHES": {
+      "evidence": "Frozen before and current read-only Workbench inventories match.",
+      "requirement": "P2-BASELINE-HASHES",
+      "status": "PASS"
+    },
+    "P2-CERTIFIED-SOURCE": {
+      "evidence": "All standard source digests match both RC6 certificates.",
+      "requirement": "P2-CERTIFIED-SOURCE",
+      "status": "PASS"
+    },
+    "P2-EMPIRICAL": {
+      "evidence": "Independent empirical validation applies to physical claims",
+      "requirement": "P2-EMPIRICAL",
+      "status": "NOT_RUN"
+    },
+    "P2-PINNED-TOOLS": {
+      "evidence": "Complete Windows and Linux certification with pinned Lean and Mathlib.",
+      "requirement": "P2-PINNED-TOOLS",
+      "status": "PASS"
+    },
+    "P2-RELEASE-REVIEW": {
+      "evidence": "G7 independent review pending",
+      "requirement": "P2-RELEASE-REVIEW",
+      "status": "NOT_RUN"
+    },
+    "P2-SEPARATE-ARCHIVES": {
+      "evidence": "Independently hashed source, certification and numerical archives.",
+      "requirement": "P2-SEPARATE-ARCHIVES",
+      "status": "PASS"
+    },
+    "RB-A008-F": {
+      "evidence": "Lean `slNative` + injectivity PASS; Tw/Wr numerical remain Workbench evidence",
+      "family": "T036",
+      "requirement": "Native A008 framing SL=m−6; Tw/Wr/SL benchmarks as numerical evidence",
+      "status": "PARTIAL"
+    },
+    "RB-A008-R": {
+      "evidence": "Candidate only; not Lean evidence",
+      "family": "T036",
+      "requirement": "Analytic reach candidate ~0.140385 R0 on B0∈[0.150,0.156]",
+      "status": "UNRESOLVED"
+    },
+    "RB-A008-X": {
+      "evidence": "Exact derivative/speed and conditional edge error proved. Vertex match is numerical. Reach and embedding are open.",
+      "family": "T036",
+      "requirement": "Analytic centerline and sampled geometry",
+      "status": "PARTIAL"
+    },
+    "RB-T025-H": {
+      "evidence": "Named `chiCavitation`/`chiTotal`; not Euler-derived",
+      "family": "T025",
+      "requirement": "Assumed cavity normalization vs proved χE≠2π under hyps",
+      "status": "PASS"
+    },
+    "RB-T033-P": {
+      "evidence": "Lean enums + rejects PASS; Γ/v/E still missing",
+      "family": "T033",
+      "requirement": "Provenance vocabulary + non-positive `c` rejection; IPV unreachable",
+      "status": "PARTIAL"
+    },
+    "RB-T038-K": {
+      "evidence": "Planar SL↔multiplier + Yukawa@0 PASS; curved kernel→multiplier UNRESOLVED",
+      "family": "T038",
+      "requirement": "Separate kernels, multipliers, realizations; curved kernel→multiplier open",
+      "status": "PARTIAL"
+    },
+    "RB-T039-L": {
+      "evidence": "General det/log-det + conjugacy det PASS; continuum R–T UNRESOLVED",
+      "family": "T039",
+      "requirement": "Log-det / perm covariance beyond diagonal where Mathlib allows",
+      "status": "PARTIAL"
+    },
+    "RB-T040-S": {
+      "evidence": "Separate summable remainders and nonsummable harmonic leading witness. Curved spectral realisation remains open.",
+      "family": "T040",
+      "requirement": "Common-leading infinite-series cancellation",
+      "status": "PASS"
+    },
+    "RB-T041-T": {
+      "evidence": "Tendsto r²q→-μ²/2 + log(Yukawa/Laplace) PASS; curved transfer UNRESOLVED",
+      "family": "T041",
+      "requirement": "Explicit Tendsto; connect relative symbol to T038 multipliers",
+      "status": "PASS"
+    },
+    "RB-T042-N": {
+      "evidence": "not_const_linear + F_M/M→0 PASS; curved-boundary normalizer UNRESOLVED",
+      "family": "T042",
+      "requirement": "Exclude all constant-coeff linear laws; F_M/M → 0; curved normalizer open",
+      "status": "PASS"
+    },
+    "RB-T043-K": {
+      "evidence": "Restored in RC2 SoftSectorCoefficient",
+      "family": "T043",
+      "requirement": "B001 k=(ℓ−1)(ℓ+2); volume integrals; ∫sin²/cos² equipartition",
+      "status": "PASS"
+    },
+    "RB-T044-D": {
+      "evidence": "Signed C and ΔF, uncertain L and M with strictly positive lower bounds.",
+      "family": "T044",
+      "requirement": "Four derivatives and simultaneous interval propagation",
+      "status": "PASS"
+    },
+    "RB-T045-C": {
+      "evidence": "Geometry supplies L, B001 supplies C, B004 supplies ΔF and N_RT. Indexed disjointness justifies sum decomposition.",
+      "family": "T045",
+      "requirement": "Typed contracts and four executable branch audits",
+      "status": "PASS"
+    },
+    "RB-T047-F": {
+      "evidence": "The connection shift is derived by differentiating orthonormal vector fields.",
+      "family": "T047",
+      "requirement": "Frame curvature, Jacobian and connection covariance",
+      "status": "PASS"
+    },
+    "RB-T049-A": {
+      "evidence": "Cartesian curl divergence and zero closed-box flux verified. Global closedness and axis regularity are open.",
+      "family": "T049",
+      "requirement": "Restricted divergence and flux",
+      "status": "PARTIAL"
+    },
+    "RB-T053-G": {
+      "evidence": "No α fitting",
+      "family": "T053",
+      "requirement": "Triple Gear mechanical→Euler locking bridge",
+      "status": "UNRESOLVED"
+    },
+    "RB-T053-L": {
+      "evidence": "Necessary and sufficient strict selection, exactly two midpoint minimizers, interval selection and full translation covariance.",
+      "family": "T053",
+      "requirement": "General affine-lattice selection",
+      "status": "PASS"
+    },
+    "RB-UC-1": {
+      "evidence": "UnitCircleFilament.lean",
+      "family": "T023",
+      "requirement": "Concrete unit-circle BSFilament X=(cos,sin,0) + T023 apply",
+      "status": "PASS"
+    },
+    "RB-UC-2": {
+      "evidence": "Lean: `unitCircle_normalizedEnergy_eq_exact`",
+      "family": "T023",
+      "requirement": "Exact chord-cutoff E_norm identity 0<a<2",
+      "status": "PASS"
+    },
+    "RB-UC-3": {
+      "evidence": "Exact integral, local logarithmic slope and explicit O(a⁴) bound. Cartesian quadrature is separate numerical evidence.",
+      "family": "T023",
+      "requirement": "Unit-circle expansion through a²",
+      "status": "PASS"
+    },
+    "RC2-A008": {
+      "evidence": "Label convention proved; geometric linking and reach open",
+      "requirement": "Native winding convention and read-only A008",
+      "status": "PARTIAL"
+    },
+    "RC2-T038-42": {
+      "evidence": "T040 common-leading cancellation proved; curved continuum realisation open",
+      "requirement": "Finite and planar operators and spectral laws",
+      "status": "PARTIAL"
+    },
+    "RC2-T043": {
+      "evidence": "RC2 proofs preserved",
+      "requirement": "B001 spectrum, volume, equipartition",
+      "status": "PASS"
+    },
+    "RC2-T044": {
+      "evidence": "All four uncertain inputs are included",
+      "requirement": "Four derivatives and complete interval propagation",
+      "status": "PASS"
+    },
+    "RC2-T045": {
+      "evidence": "Conditional observable; no physical promotion",
+      "requirement": "Typed contracts, decomposition and separate provenance",
+      "status": "PASS"
+    },
+    "RC2-T047": {
+      "evidence": "Actual vector-field derivative",
+      "requirement": "Differentiable frame connection covariance",
+      "status": "PASS"
+    },
+    "RC2-T049": {
+      "evidence": "Curl divergence and closed-box flux proved; global axis and manifold obligations open",
+      "requirement": "Restricted Cartesian flux and global closedness",
+      "status": "PARTIAL"
+    },
+    "RC2-T053": {
+      "evidence": "Physical Triple Gear bridge remains open separately",
+      "requirement": "Affine-lattice twist selection and covariance",
+      "status": "PASS"
+    },
+    "RC2-WB": {
+      "evidence": "Before/after SHA-256 snapshots and 310 pinned files",
+      "requirement": "Workbench trees unchanged",
+      "status": "PASS"
+    },
+    "RC6-BASELINE": {
+      "evidence": "rc5-linux-fresh-baseline.json",
+      "requirement": "RC6-BASELINE",
+      "status": "PASS"
+    },
+    "RC6-CLASSIFICATION": {
+      "evidence": "Integration/FormalIntegrityClassification_v0.3.1-rc6.md",
+      "requirement": "RC6-CLASSIFICATION",
+      "status": "PASS"
+    },
+    "RC6-EULER-BRIDGE": {
+      "evidence": "Research/EulerReuse/EULER_REUSE_AUDIT.md",
+      "requirement": "RC6-EULER-BRIDGE",
+      "status": "PASS"
+    },
+    "RC6-G7": {
+      "evidence": "Independent review of the exact source and certificate.",
+      "requirement": "RC6-G7",
+      "status": "NOT_RUN"
+    },
+    "RC6-G8": {
+      "evidence": "Independent Workbench-wide numerical parity; kernel execution and Hopf quadrature provide separate evidence.",
+      "requirement": "RC6-G8",
+      "status": "NOT_RUN"
+    },
+    "RC6-G9": {
+      "evidence": "Independent empirical validation for physical claims.",
+      "requirement": "RC6-G9",
+      "status": "NOT_RUN"
+    },
+    "RC6-GAUSS-PLAN": {
+      "evidence": "Research/EulerReuse/GAUSS_HOMOTOPY_PROOF_PLAN.md",
+      "requirement": "RC6-GAUSS-PLAN",
+      "status": "PASS"
+    },
+    "RC6-LINUX": {
+      "evidence": "rc6-linux.json",
+      "requirement": "RC6-LINUX",
+      "status": "PASS"
+    },
+    "RC6-T012-A-D": {
+      "evidence": "Integration/T012_SubObligations_v0.3.1-rc6.md",
+      "requirement": "RC6-T012-A-D",
+      "status": "PASS"
+    },
+    "RC6-T012-E": {
+      "evidence": "Integration/T012_SubObligations_v0.3.1-rc6.md",
+      "requirement": "RC6-T012-E",
+      "status": "UNRESOLVED"
+    },
+    "T035-GENERAL-HARD-CUTOFF": {
+      "evidence": "Circle slope is proved; general continuum derivative estimate remains open",
+      "requirement": "General continuum derivative estimate at the moving hard cutoff",
+      "status": "UNRESOLVED"
+    }
+  },
+  "scientific_status": "EXPLORATORY / NOT CERTIFIED",
+  "tests": {
+    "linux": 123,
+    "windows": 123
+  },
+  "workbench_before_after_sha256": "fab91045cb4b12a1e01ba720f2c44179d93783b6cf8f7b84349e0e23d2ad9727"
+}

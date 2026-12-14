@@ -1,0 +1,36 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "certificate_sha256": "79370c306cbbdae1a22754fecf89d57d8cea20d296bcc044139d93d51d24cac6",
+  "historical_certification": "PASS",
+  "kind": "historical",
+  "limitations": [
+    "Original monolithic review ZIP with source, embedded certificate and isolated regression receipt."
+  ],
+  "original_artifacts": {
+    "v0.3.1-RC6.1-t001-t053-remediation.acceptance.json": {
+      "bytes": 2201,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.acceptance.json",
+      "sha256": "149df832be2e45c070a17d9b782ac7404c6c0493f3bd084a9d6f20a899c4f2bc"
+    },
+    "v0.3.1-RC6.1-t001-t053-remediation.archive-python.log": {
+      "bytes": 232,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.archive-python.log",
+      "sha256": "72475d21e04b5bb349a4a3fbdc86f9a6533daed6160bd989018f986ba1dbc7b9"
+    },
+    "v0.3.1-RC6.1-t001-t053-remediation.zip": {
+      "bytes": 1371023,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.zip",
+      "sha256": "27e4562fb751d39516cc5e592960613df8662a7d24b32322a9f0f79899b9a348"
+    },
+    "v0.3.1-RC6.1-t001-t053-remediation.zip.sha256": {
+      "bytes": 106,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.zip.sha256",
+      "sha256": "47193c7ea964cd9cbbbc421589f51184e5061d04dd811248ca672a1e3244a239"
+    }
+  },
+  "registered_declarations": 675,
+  "release": "v0.3.1-RC6.1-remediation",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Exact native Ruban self-linking and export remediation",
+  "source_binding": "PASS"
+}

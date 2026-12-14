@@ -8,7 +8,7 @@ Do not mark complete because an interface or docstring exists.
 
 | ID | Obligation | Family | Status | Notes |
 |---|---|---|---|---|
-| RB-T038-K | Separate kernels, multipliers, realizations; curved kernel→multiplier open | T038 | PARTIAL | Planar SL↔multiplier + Yukawa@0 PASS; curved kernel→multiplier UNRESOLVED |
+| RB-T038-K | Separate kernels, multipliers, realizations; curved kernel→multiplier open | T038 | PARTIAL | Planar SL↔multiplier, Yukawa at zero screening, and exact constant-density spherical Laplace trace with polar cap error are proved. Higher spherical modes and general curved operators remain open. |
 | RB-T039-L | Log-det / perm covariance beyond diagonal where Mathlib allows | T039 | PARTIAL | General det/log-det + conjugacy det PASS; continuum R–T UNRESOLVED |
 | RB-T040-S | Common-leading infinite-series cancellation | T040 | PASS | Separate summable remainders and nonsummable harmonic leading witness. Curved spectral realisation remains open. |
 | RB-T041-T | Explicit Tendsto; connect relative symbol to T038 multipliers | T041 | PASS | Tendsto r²q→-μ²/2 + log(Yukawa/Laplace) PASS; curved transfer UNRESOLVED |

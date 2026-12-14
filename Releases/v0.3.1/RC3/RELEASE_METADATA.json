@@ -1,0 +1,56 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "certificate_sha256": "7b6140bf7cc5a2314536c68fa41a8efe1569384ac6b3e25c98d64b5310822333",
+  "historical_certification": "PASS",
+  "kind": "historical",
+  "limitations": [
+    "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+  ],
+  "original_artifacts": {
+    "EXPORT_INDEX.json": {
+      "bytes": 972,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\EXPORT_INDEX.json",
+      "sha256": "1eaa5081f90fee7d76fb04b56d254a16cd4f941370a3e89f79e6349f49de5e19"
+    },
+    "RC3_ACCEPTANCE.json": {
+      "bytes": 13299,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\RC3_ACCEPTANCE.json",
+      "sha256": "bd7ffa44fa87f0945e44ddd6df8677216f169da6379b3760da674250a60f9d1b"
+    },
+    "SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip": {
+      "bytes": 160628,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip",
+      "sha256": "d128438969060eea46d4f44afae6587b7a94ee5c3ca0da23259764f6602fc146"
+    },
+    "SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip.sha256": {
+      "bytes": 114,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip.sha256",
+      "sha256": "76ceb2645dfe965d80b6fd4811e2d9edaccf636b9faaa244a1aeb6cb1aa3baa8"
+    },
+    "SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip": {
+      "bytes": 70033,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip",
+      "sha256": "f3f1ed640751a7b7aa0f5448ac0a198d39ba42d126fe26b511af97f8a3366d8d"
+    },
+    "SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip.sha256": {
+      "bytes": 110,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip.sha256",
+      "sha256": "566ba1230bf3bc9fe337a97194097f3bd764b62a901b69f52753e6a0cbbb1b51"
+    },
+    "SST-Lean_v0.3.1-RC3_SOURCE.zip": {
+      "bytes": 504235,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_SOURCE.zip",
+      "sha256": "0a974483a8666bb698fdf57c16bd69b623005e5b32b01fd2b9c68ae90706d9f9"
+    },
+    "SST-Lean_v0.3.1-RC3_SOURCE.zip.sha256": {
+      "bytes": 98,
+      "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_SOURCE.zip.sha256",
+      "sha256": "82bfd3bbe28945c0f6660c34d54060128a17ab29d63aeb361ba12471622cdf7d"
+    }
+  },
+  "registered_declarations": 586,
+  "release": "v0.3.1-RC3",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Formal integrity remediation",
+  "source_binding": "PASS"
+}

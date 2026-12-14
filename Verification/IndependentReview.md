@@ -1,6 +1,6 @@
 # G7 independent review packet
 
-Status: `NOT_RUN`. This packet covers SST_T001–SST_T053 in v0.3.1-RC3 and the RC4 T012 Hopf additions in v0.3.1-RC4. Check the source archive against the certification report and use the exact registered declarations and hypotheses. No independent review verdict has been entered.
+Status: `NOT_RUN`. This packet covers SST_T001–SST_T053 and the T012 additions in RC4 and RC5. Check the source archive against the certification report and use the exact registered declarations and hypotheses.
 
 An independent reviewer checks out the source revision under review, records its commit, installs the workflow's NumPy test dependency, runs `python -B Verification/certify.py --bootstrap --report review-certification.json` and keeps the resulting JSON. The reviewer matches the report's local file digests and external source pins to the reviewed artifacts. A successful automated report supplies the input evidence for G7.
 
@@ -36,6 +36,7 @@ Review the exact Lean statement of each registered declaration, its explicit hyp
 - **T044–T045.** Check all four interval slots, positivity at the interval lower endpoints, the typed C and L product, use of ΔF and N_RT, and the index-level disjointness. Compare the four separate provenance outcomes.
 - **T046–T053.** Check affine twist, the derivative of the rotated normal frame, restricted Cartesian curl and box flux, and the necessary and sufficient nearest-lattice criterion, exactly-two midpoint tie and translated ranking. The Triple Gear physical locking bridge remains open.
 - **T011–T016 local review.** Reassess the declaration-level notes and the limits of existing witnesses. [RC3 review record](../Integration/T011_T016_ProofReview_v0.3.1-rc3.md)
+- **T012 RC5 Hopf integral.** Review the actual chart derivatives, the sign in rectangular Green, the outer and inner boundary orientations, the uniform error bounds and the unconditional exact values. Keep the general spherical degree obligations open. [RC5 Hopf integral review record](../Integration/T012_HopfIntegralReview_v0.3.1-rc5.md)
 - **T012 RC4 Hopf non-vacuity (v0.3.1-RC4).** Review the 47 RC4 T012 declarations: the extracted coplanar Jacobian lemma, the degree-zero Dirac-area inhabitant, and the exact Hopf Jacobian, critical set, ±e₀ fibers, signed counts, noninjectivity and conditional degree −1. Confirm the limits. The inhabitant is not a spherical-area witness. No fold singularity type is claimed. Full nontrivial Hopf `GaussDegreeData` and the unconditional `gaussLinking = −1` remain `UNRESOLVED`. The 9 Hopf numerical regressions are resolution-limited evidence. [RC4 Hopf review record](../Integration/T012_HopfReview_v0.3.1-rc4.md)
 
 For each family record the reviewed declaration names, the matched locators, the reviewed hypotheses, a verdict and any unresolved findings. Record the reviewer, date, revision and attached certification-report SHA-256. Enter a G7 verdict only after the independent reviewer has supplied that record for all listed families through T053. A local rehearsal or inspection of the earlier ZIP leaves G7 at `NOT_RUN`.

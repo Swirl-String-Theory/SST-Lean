@@ -1,0 +1,17 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "WORKING_BASELINE_ACCEPTED": true,
+  "certification_status": "PASS",
+  "dependency_lock_sha256": "b053b1b33ee5a5fce54bbf6242effa81e5a5fc1b600c852129434080d8a8f837",
+  "directory": "RC6.2",
+  "export_index_sha256": "bea907e7028d778da5c0be0b5a528287f8d5c35c59dc18c0bc424a9cb72695a4",
+  "kind": "mathematical",
+  "mathematical_sha256": "19102d2116f311a6680dc3928a3a04f92b62e813d04c14508fd350776867725c",
+  "parent": "v0.3.1-RC6.1",
+  "registered_declarations": 675,
+  "release": "v0.3.1-RC6.2",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Exact Native Ruban Self-Linking & Reproducible Packaging",
+  "source_sha256": "e60845b19f4e7e36a462f140da10938eabe34d511267b089a72c123033dd4b33"
+}

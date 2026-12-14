@@ -29,20 +29,28 @@ Do **not** treat them as disposable local-only directories. Agents and humans sh
 
 ## Slim review packs
 
-Current independent-review share pack:
+Current independent-review share pack (post-RC6 working tree):
 
 ```text
-python -B Verification/export_rc3_review_archive.py
+python -B Verification/export_rc6_1_review_archive.py
 ```
 
-Output: `v0.3.1-RC3-t001-t053.zip` (+ `.sha256`).
+Output: `v0.3.1-RC6.1-t001-t053-remediation.zip` and its SHA-256, acceptance and isolated regression-log sidecars. The ZIP contains `REVIEW_MANIFEST.json`. The exporter requires a passing online report at `.lake/certification/rc6-1-review.json` or at `--report`.
 
-Contents: visible source + `.github` + slim `.lake` (certification/config/logs). Excludes `.lake/packages`, `.lake/build`, and other `.*` folders (`.cursor`, `.idea`, `.archive`, …).
+The **RC6.1** review ZIP includes the certified source, the workflow, pinned optional EulerBridge, and four historical Claude fixtures required by the RC4 regressions. The acceptance record binds the current certificate and the passing regression run from a clean ZIP extraction. The frozen RC6 formal-integrity and initial RC6.1 review artifacts retain their own paths.
 
-Historical RC2 exporter (kept for provenance): `Verification/export_rc2_review_archive.py`.
+Historical slim exporters (kept for provenance): `export_rc3_review_archive.py`, `export_rc2_review_archive.py`.
 
 ## RC4 packaging (v0.3.1-RC4, T012 Hopf)
 
 - `claude-artifacts-rc4-t012/` keeps the unmodified Claude source evidence (`HopfCore.lean`, `GaussDegreeWitness.lean`, `hopf_gauss_map_check.py`) and its README. These files are not `KERNEL_CHECKED`. The integrated modules live under `SST/Vorticity/`.
 - After a passing `rc4-t012-hopf-final.json`, `python -B Verification/export_rc4.py --out-dir <new dir>` writes `SST-Lean_v0.3.1-RC4_{SOURCE,CERTIFICATION_EVIDENCE,NUMERICAL_EVIDENCE}.zip`, `EXPORT_INDEX.json` and `RC4_ACCEPTANCE.json`. It refuses an existing output directory and never rewrites RC3 packs. The SOURCE archive includes the Claude artifact folder.
 - RC3 packs and `export_rc3*.py` stay as frozen provenance.
+
+## Unified packaging from RC6.2
+
+The [release packaging standard](../Integration/RELEASE_PACKAGING_STANDARD.md)
+covers the current exporter and its Windows and Linux launchers. Accepted
+distributions live under `Releases/<series>/<candidate>/`. The release history
+indexes the original archives and records their original format and availability.
+The historical commands and locations above remain valid for their snapshots.

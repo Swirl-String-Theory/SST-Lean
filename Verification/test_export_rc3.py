@@ -44,6 +44,7 @@ class RC3ExportTests(unittest.TestCase):
             for name in (REMEDIATION, ROUTE_B):
                 self.documents[name] = re.sub(rb" \| (PARTIAL|UNRESOLVED) \|", b" | PASS |", self.documents[name])
         cert = new_report(False, False)
+        cert["schema_version"] = 1  # Historical RC3 certificate layout.
         for check in cert["checks"].keys() - {"cache_bootstrap"}:
             cert["checks"][check] = "PASS"
         routes = {"canonical": {"status": "TARGET_DEPENDENT"}, "independent": {"status": "UNRESOLVED"}}

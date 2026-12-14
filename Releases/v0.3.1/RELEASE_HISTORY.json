@@ -1,0 +1,298 @@
+{
+  "releases": {
+    "v0.3.1-RC3": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "7b6140bf7cc5a2314536c68fa41a8efe1569384ac6b3e25c98d64b5310822333",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+      ],
+      "original_artifacts": {
+        "EXPORT_INDEX.json": {
+          "bytes": 972,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\EXPORT_INDEX.json",
+          "sha256": "1eaa5081f90fee7d76fb04b56d254a16cd4f941370a3e89f79e6349f49de5e19"
+        },
+        "RC3_ACCEPTANCE.json": {
+          "bytes": 13299,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\RC3_ACCEPTANCE.json",
+          "sha256": "bd7ffa44fa87f0945e44ddd6df8677216f169da6379b3760da674250a60f9d1b"
+        },
+        "SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip": {
+          "bytes": 160628,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip",
+          "sha256": "d128438969060eea46d4f44afae6587b7a94ee5c3ca0da23259764f6602fc146"
+        },
+        "SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip.sha256": {
+          "bytes": 114,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_CERTIFICATION_EVIDENCE.zip.sha256",
+          "sha256": "76ceb2645dfe965d80b6fd4811e2d9edaccf636b9faaa244a1aeb6cb1aa3baa8"
+        },
+        "SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip": {
+          "bytes": 70033,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip",
+          "sha256": "f3f1ed640751a7b7aa0f5448ac0a198d39ba42d126fe26b511af97f8a3366d8d"
+        },
+        "SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip.sha256": {
+          "bytes": 110,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_NUMERICAL_EVIDENCE.zip.sha256",
+          "sha256": "566ba1230bf3bc9fe337a97194097f3bd764b62a901b69f52753e6a0cbbb1b51"
+        },
+        "SST-Lean_v0.3.1-RC3_SOURCE.zip": {
+          "bytes": 504235,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_SOURCE.zip",
+          "sha256": "0a974483a8666bb698fdf57c16bd69b623005e5b32b01fd2b9c68ae90706d9f9"
+        },
+        "SST-Lean_v0.3.1-RC3_SOURCE.zip.sha256": {
+          "bytes": 98,
+          "origin": "C:\\Users\\oscar\\Desktop\\SST-Lean_v0.3.1-RC3_dist\\SST-Lean_v0.3.1-RC3_SOURCE.zip.sha256",
+          "sha256": "82bfd3bbe28945c0f6660c34d54060128a17ab29d63aeb361ba12471622cdf7d"
+        }
+      },
+      "registered_declarations": 586,
+      "release": "v0.3.1-RC3",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Formal integrity remediation",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC4": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "0bc227ca273943d712f0755a08db5cd875cfe3164daee030cbb6a350c765a59b",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+      ],
+      "original_artifacts": {
+        "EXPORT_INDEX.json": {
+          "bytes": 1063,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/EXPORT_INDEX.json",
+          "sha256": "56d3a75a6cad08de4cfd5114175c46573ee97e133287cd58545b61d71e1af22f"
+        },
+        "RC4_ACCEPTANCE.json": {
+          "bytes": 17765,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/RC4_ACCEPTANCE.json",
+          "sha256": "86e51220affc82f2c05845a2d80d8b6456e60514f89314e120f795ca26d9c2ab"
+        },
+        "SST-Lean_v0.3.1-RC4_CERTIFICATION_EVIDENCE.zip": {
+          "bytes": 271353,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_CERTIFICATION_EVIDENCE.zip",
+          "sha256": "39e63b2512fd943f974208fa9f9ccd6ef685a580c234987dc0280c5ab8d8682e"
+        },
+        "SST-Lean_v0.3.1-RC4_CERTIFICATION_EVIDENCE.zip.sha256": {
+          "bytes": 114,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_CERTIFICATION_EVIDENCE.zip.sha256",
+          "sha256": "f0f152215fea9622118dac8204e417d9e161ec914542c36a76cfa89fc0509581"
+        },
+        "SST-Lean_v0.3.1-RC4_NUMERICAL_EVIDENCE.zip": {
+          "bytes": 70689,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_NUMERICAL_EVIDENCE.zip",
+          "sha256": "b53c604d020c0f9cffe0e794a6630337f22cda6c854ea1e38dd5b24269801408"
+        },
+        "SST-Lean_v0.3.1-RC4_NUMERICAL_EVIDENCE.zip.sha256": {
+          "bytes": 110,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_NUMERICAL_EVIDENCE.zip.sha256",
+          "sha256": "457fa72a919c9f9784b6e45718ee6c09559305205dae409c68f5dcfcdadaf3fe"
+        },
+        "SST-Lean_v0.3.1-RC4_SOURCE.zip": {
+          "bytes": 558771,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_SOURCE.zip",
+          "sha256": "405db4e5c5c5bea7649c97f9dcc524693b656641d6be8ae64681b2a0560515e1"
+        },
+        "SST-Lean_v0.3.1-RC4_SOURCE.zip.sha256": {
+          "bytes": 98,
+          "origin": ".archive/SST-Lean_v0.3.1-RC4-t012-hopf/SST-Lean_v0.3.1-RC4_SOURCE.zip.sha256",
+          "sha256": "f0b2331cae432fee83962436acead11a36c919dae4302b9c841226b416874c2c"
+        }
+      },
+      "registered_declarations": 633,
+      "release": "v0.3.1-RC4",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Exact Hopf geometry and regular fibers",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC5": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "e8726459e6345b85f77e4f324d16f130d3b71d344cb81707fc46668374f1b7ca",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+      ],
+      "original_artifacts": {
+        "EXPORT_INDEX.json": {
+          "bytes": 1335,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/EXPORT_INDEX.json",
+          "sha256": "5353378a484154ed7e296a8349bae13fef08aa8d512b29d0bd902e23597dbb17"
+        },
+        "SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip": {
+          "bytes": 171150,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip",
+          "sha256": "4452a90986c7945eb5dd802c6ad1a335fba381b4cd09ad95e4d4652d00d82e25"
+        },
+        "SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip.sha256": {
+          "bytes": 114,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip.sha256",
+          "sha256": "84dda490604ce98410ea2e9024c9c77316b4b97f102ea35b72c333ab1f9c4dd9"
+        },
+        "SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip": {
+          "bytes": 892,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip",
+          "sha256": "8f9920aa33286c7a21fbbe98c9920401a0dee791d53d4bc3d0e499393c32f4f3"
+        },
+        "SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip.sha256": {
+          "bytes": 110,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip.sha256",
+          "sha256": "3fe6a1af1e67114c6792ea7b3024c360633f0abc89af2bd9287db1930cf23bd1"
+        },
+        "SST-Lean_v0.3.1-RC5_SOURCE.zip": {
+          "bytes": 580876,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_SOURCE.zip",
+          "sha256": "486fc31faef4ca3eea3b7646df28dbc1101555b3f6b53f0983947390e40b33ed"
+        },
+        "SST-Lean_v0.3.1-RC5_SOURCE.zip.sha256": {
+          "bytes": 98,
+          "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_SOURCE.zip.sha256",
+          "sha256": "9924eef8376e0397df122274c233cb5aa02ec1bf2793143de657a0e98eabcc68"
+        }
+      },
+      "registered_declarations": 662,
+      "release": "v0.3.1-RC5",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Unconditional Hopf integral",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC6": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "4da7a7b4bff150cae633c83e4970f5be2d57f1203e0444790531461b96a304cd",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+      ],
+      "original_artifacts": {
+        "EXPORT_INDEX.json": {
+          "bytes": 1162,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/EXPORT_INDEX.json",
+          "sha256": "160df07ad05e8f6180c6d497bf29de3b14e96d5537d7944c300c258151d90de3"
+        },
+        "RC6_ACCEPTANCE.json": {
+          "bytes": 16381,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/RC6_ACCEPTANCE.json",
+          "sha256": "b5796f9d618b446d01b9fedbb32405af824e77d9cbe7913bffbbd40cc0ebcc0f"
+        },
+        "SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip": {
+          "bytes": 322660,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip",
+          "sha256": "c9882335e4da88f6b7daa66ea4ccb84f12040a75a5542a10c6fc047aea1c6a41"
+        },
+        "SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip.sha256": {
+          "bytes": 114,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip.sha256",
+          "sha256": "81d08b1b259e50349114ac09206fd6cee566788f178db71a56b432786bf96451"
+        },
+        "SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip": {
+          "bytes": 892,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip",
+          "sha256": "144d7d31b67602bbfe7ae96f8cbc2b6f761f77c6836d2d9aa4e3fa769f648aa3"
+        },
+        "SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip.sha256": {
+          "bytes": 110,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip.sha256",
+          "sha256": "9cd0f60f7c837e1c944b9f3f0aa352934b58023025637d46ff5dee7168f28914"
+        },
+        "SST-Lean_v0.3.1-RC6_SOURCE.zip": {
+          "bytes": 1284983,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_SOURCE.zip",
+          "sha256": "133efb21231b317cb43530b5b15e1958ebfb16164ddf3ace8b0d0793afffa7a3"
+        },
+        "SST-Lean_v0.3.1-RC6_SOURCE.zip.sha256": {
+          "bytes": 98,
+          "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_SOURCE.zip.sha256",
+          "sha256": "a7ffbbfe0c92d820284ec6583e53756927c4437db5c2967d6a61c24bc0fc55a9"
+        }
+      },
+      "registered_declarations": 664,
+      "release": "v0.3.1-RC6",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Formal integrity and EulerBridge",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC6.1": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "95daca73e0784540da5e1e036421dcbbd7cd63790a4c88167cf6411b17be445b",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original monolithic review ZIP. Isolated regressions lack the following required fixtures: .archive/claude-artifacts-rc4-t012/GaussDegreeWitness.lean, .archive/claude-artifacts-rc4-t012/HopfCore.lean, .archive/claude-artifacts-rc4-t012/README.md, .archive/claude-artifacts-rc4-t012/hopf_gauss_map_check.py"
+      ],
+      "original_artifacts": {
+        "v0.3.1-RC6.1-t001-t053.zip": {
+          "bytes": 4002584,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053.zip",
+          "sha256": "87a2410a6b1eafb40e16d2988ed46f4a036e13b698b0c1e7e463c260cfed1260"
+        },
+        "v0.3.1-RC6.1-t001-t053.zip.sha256": {
+          "bytes": 93,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053.zip.sha256",
+          "sha256": "16eed02fb94885c1eb4b20403485d18b50e91203e38c4a8e91dc387dac9b2b5c"
+        }
+      },
+      "registered_declarations": 669,
+      "release": "v0.3.1-RC6.1",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Ruban embedding, native frame and width invariance",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC6.1-remediation": {
+      "RELEASE_QUALIFIED": false,
+      "certificate_sha256": "79370c306cbbdae1a22754fecf89d57d8cea20d296bcc044139d93d51d24cac6",
+      "historical_certification": "PASS",
+      "kind": "historical",
+      "limitations": [
+        "Original monolithic review ZIP with source, embedded certificate and isolated regression receipt."
+      ],
+      "original_artifacts": {
+        "v0.3.1-RC6.1-t001-t053-remediation.acceptance.json": {
+          "bytes": 2201,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.acceptance.json",
+          "sha256": "149df832be2e45c070a17d9b782ac7404c6c0493f3bd084a9d6f20a899c4f2bc"
+        },
+        "v0.3.1-RC6.1-t001-t053-remediation.archive-python.log": {
+          "bytes": 232,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.archive-python.log",
+          "sha256": "72475d21e04b5bb349a4a3fbdc86f9a6533daed6160bd989018f986ba1dbc7b9"
+        },
+        "v0.3.1-RC6.1-t001-t053-remediation.zip": {
+          "bytes": 1371023,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.zip",
+          "sha256": "27e4562fb751d39516cc5e592960613df8662a7d24b32322a9f0f79899b9a348"
+        },
+        "v0.3.1-RC6.1-t001-t053-remediation.zip.sha256": {
+          "bytes": 106,
+          "origin": ".archive/v0.3.1-RC6.1-t001-t053-remediation.zip.sha256",
+          "sha256": "47193c7ea964cd9cbbbc421589f51184e5061d04dd811248ca672a1e3244a239"
+        }
+      },
+      "registered_declarations": 675,
+      "release": "v0.3.1-RC6.1-remediation",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Exact native Ruban self-linking and export remediation",
+      "source_binding": "PASS"
+    },
+    "v0.3.1-RC6.2": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "bea907e7028d778da5c0be0b5a528287f8d5c35c59dc18c0bc424a9cb72695a4",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.1",
+      "registered_declarations": 675,
+      "release": "v0.3.1-RC6.2",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Exact Native Ruban Self-Linking & Reproducible Packaging"
+    }
+  },
+  "schema_version": 1
+}

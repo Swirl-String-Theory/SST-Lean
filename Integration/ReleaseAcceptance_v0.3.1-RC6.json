@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.1-RC6",
+  "historical_baseline": {
+    "release": "v0.3.1-RC5",
+    "theorem_families": 53,
+    "registered_declarations": 662,
+    "source_sha256": "486fc31faef4ca3eea3b7646df28dbc1101555b3f6b53f0983947390e40b33ed",
+    "certificate_sha256": "e8726459e6345b85f77e4f324d16f130d3b71d344cb81707fc46668374f1b7ca"
+  },
+  "scientific_status": "EXPLORATORY / NOT CERTIFIED",
+  "RELEASE_QUALIFIED": false,
+  "inherited_requirements": "Integration/ReleaseAcceptance_v0.3.1.json",
+  "requirements": {
+    "RC6-BASELINE": {"required": true, "closure_evidence": "Fresh complete WSL certification bound to the exact RC5 certificate source inventory."},
+    "RC6-T012-A-D": {"required": true, "closure_evidence": "Conserved sub-obligation scope and kernel-checked Hopf integral and consistency corollary."},
+    "RC6-T012-E": {"required": true, "closure_evidence": "Canonical normalized sphere measure, measurable sheets, change of area and global signed degree, including a nonzero Hopf inhabitant."},
+    "RC6-CLASSIFICATION": {"required": true, "closure_evidence": "Explicit kind for each registered declaration and a declaration review report."},
+    "RC6-LINUX": {"required": true, "closure_evidence": "Pinned Linux cache, build, complete kernel, axiom, reverse inventory, unsafe audit and Python regressions on the exported sources."},
+    "RC6-EULER-BRIDGE": {"required": true, "closure_evidence": "Read-only upstream provenance and optional bridge build, kernel replay and axiom probe."},
+    "RC6-GAUSS-PLAN": {"required": true, "closure_evidence": "Existing pointwise flux and integrated linking proof mapped to the remaining Euler adapter."},
+    "RC6-G7": {"required": true, "closure_evidence": "Independent review of the exact source and certificate."},
+    "RC6-G8": {"required": false, "closure_evidence": "Independent Workbench-wide numerical parity; kernel execution and Hopf quadrature provide separate evidence."},
+    "RC6-G9": {"required": false, "closure_evidence": "Independent empirical validation for physical claims."}
+  }
+}

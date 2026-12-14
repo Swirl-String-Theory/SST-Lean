@@ -14,7 +14,7 @@
 
 ## Certification
 
-`THEOREM_REGISTRY.json` assigns stable IDs to statement families and records declarations, assumptions, scope and source locators. The registry tracks `formal_proof_status`, `physical_applicability`, `provenance_independence` and `empirical_status` separately. For example, a family can be `VERIFIED` with `CONDITIONAL` physical applicability and `NOT_RUN` empirical evidence. The report adds the formal verification execution outcome for the current run.
+`THEOREM_REGISTRY.json` assigns stable IDs to statement families and records declarations, assumptions, scope and source locators. Registry schema 3 uses `PROOF_DECLARED` for the inventory and tracks physical applicability, provenance independence and empirical evidence independently. Certificate schema 2 derives `KERNEL_CHECKED` from the observed G2–G4 checks. A kernel-checked family can have `CONDITIONAL` physical applicability and `NOT_RUN` empirical evidence. The report reader accepts the archived schema 1 spelling `VERIFIED`.
 
 `CANON_MAPPING.json` supplies the source locator IDs and document pins. The existing Workbench mapping and electron-mass dependency graph live under `Integration/`. See the provenance rules for updating any of these records. [Provenance](PROVENANCE.md)
 

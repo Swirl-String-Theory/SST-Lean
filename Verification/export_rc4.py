@@ -87,8 +87,8 @@ def source_hashes(entries):
     return {name: sha(normalized(data)) for name, data in sorted(entries.items())}
 
 
-def archive(out, kind, entries):
-    path = out / f"{VERSION}_{kind}.zip"
+def archive(out, kind, entries, *, version=VERSION):
+    path = out / f"{version}_{kind}.zip"
     manifest = {name: {"sha256": sha(data), "bytes": len(data)} for name, data in sorted(entries.items())}
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for name, data in entries.items():

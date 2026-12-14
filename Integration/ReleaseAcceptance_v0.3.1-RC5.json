@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.1-RC5",
+  "baseline": "v0.3.1-RC4",
+  "baseline_commit": "52ef2da1",
+  "scope": "T012 concrete Hopf Gauss integral",
+  "review": "Integration/T012_HopfIntegralReview_v0.3.1-rc5.md",
+  "RELEASE_QUALIFIED": false,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "independent_review": "NOT_RUN",
+  "remaining_obligations": [
+    "Canonical sphere surface-area measure for nontrivial GaussDegreeData",
+    "Measurable nontrivial Hopf sheets, area formula and global signed-count constancy",
+    "General regular-value degree and Gauss integrality",
+    "The open formal release requirements retained in the RC4 qualification policy"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SST-Lean EXPORT_INDEX",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release",
+    "scope",
+    "parent",
+    "git",
+    "mathematical_sha256",
+    "source_sha256",
+    "registry_sha256",
+    "dependency_lock_sha256",
+    "certificate_sha256",
+    "numerical_sha256",
+    "archives",
+    "declarations",
+    "proof_classification",
+    "open_proof_obligations",
+    "certification_status",
+    "scientific_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "release": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "parent": {
+      "type": "string"
+    },
+    "git": {
+      "type": "object"
+    },
+    "mathematical_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dependency_lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "certificate_sha256": {
+      "type": "object"
+    },
+    "numerical_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "archives": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "file",
+          "sha256",
+          "bytes",
+          "members",
+          "manifest_sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "members": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "declarations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "proof_classification": {
+      "type": "object"
+    },
+    "open_proof_obligations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "certification_status": {
+      "type": "string"
+    },
+    "scientific_status": {
+      "type": "string"
+    }
+  }
+}

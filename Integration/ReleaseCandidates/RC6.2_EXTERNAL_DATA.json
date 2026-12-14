@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "verified_original_archives": [
+    {
+      "id": "a054_dd32",
+      "file": "A054_v0.6.4_PILOT_DD32_20261211T022239Z_93afd0d0.zip",
+      "bytes": 3335437,
+      "sha256": "748537f16131362d943be6e82a568e057d93c4ac9a22954743abab8a853e4129",
+      "description": "A054 DD32 pilot, including reference run inputs and parity outputs",
+      "source_location": "original supplied download, A054_v0.6.4_PILOT_DD32_20261211T022239Z_93afd0d0.zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"A054_v0.6.4_PILOT_DD32_20261211T022239Z_93afd0d0.zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "route_b_bem",
+      "file": "RouteB_BEM.zip",
+      "bytes": 1745678,
+      "sha256": "df4952167157b8e9016bb34126c46bd6296968930173a4f176867428e76d27a3",
+      "description": "Historical Horn BEM and Route B versioned research inputs",
+      "source_location": "original supplied download, RouteB_BEM.zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"RouteB_BEM.zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "chi_phase_v15b0",
+      "file": "sst_chi_phase_package_v15B0.zip",
+      "bytes": 252385,
+      "sha256": "0f7d2607df6a011297303c78cb4e8df7fde0a8d813d83ba832d70070228e76e2",
+      "description": "Chi-phase single-modulus numerical reduction and source",
+      "source_location": "original supplied download, sst_chi_phase_package_v15B0.zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"sst_chi_phase_package_v15B0.zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "sstcore_chie_v8",
+      "file": "sstcore_chiE_local_v8.zip",
+      "bytes": 4370915,
+      "sha256": "b3201033d3c7ba211ee0081f1f6f12dd382db783727b390f7f06961a1d0ebd78",
+      "description": "Hollow horn core model and numerical source",
+      "source_location": "original supplied download, sstcore_chiE_local_v8.zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"sstcore_chiE_local_v8.zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "chi_phase_patched",
+      "file": "sst_chi_phase_package_v10B-v16B_patched (2)(1).zip",
+      "bytes": 1083437,
+      "sha256": "c0dc077ea175c34978a4445ad60aec135f71b4f7f463ba0b96fc5e0ed2fe3ab7",
+      "description": "Patched chi-phase packages v10B through v16B",
+      "source_location": "original supplied download, sst_chi_phase_package_v10B-v16B_patched (2)(1).zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"sst_chi_phase_package_v10B-v16B_patched (2)(1).zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "ffs_helicity",
+      "file": "sst_ffs_research_package_v4_helicity(1).zip",
+      "bytes": 8831396,
+      "sha256": "c19974bddbc214ebcef9e8a8b1f119c52b72349b481526a0f415356933a072e0",
+      "description": "Helicity and fine-structure research package",
+      "source_location": "original supplied download, sst_ffs_research_package_v4_helicity(1).zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"sst_ffs_research_package_v4_helicity(1).zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    },
+    {
+      "id": "twisted_core_pressure_phase_v0.1.1",
+      "file": "Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1.zip",
+      "bytes": 1336324,
+      "sha256": "8aa5e671b22bff20a1876525603ca16780c7bd8cff0b661ac07670c7303522da",
+      "description": "Historical Coupled Twist Closure v0.1.1 numerical reference",
+      "source_location": "original supplied download, Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1.zip",
+      "reconstruction_command": null,
+      "acquisition": "Obtain the original package from the release owner and verify its exact-byte SHA-256.",
+      "inspection_command": "python -m zipfile -l \"Coupled_Twisted_Core_Pressure_Phase_Closure_v0.1.1.zip\"",
+      "dependencies_and_inputs": "See the original package manifest and Integration/LegacyTrefoilSources.json. The default Lean or CPU regression build uses no files from this archive.",
+      "associated_evidence": "Integration/LegacyTrefoilSources.json",
+      "full_dataset_reconstruction": "UNAVAILABLE"
+    }
+  ],
+  "read_only_workbench_baseline": "Integration/WorkbenchReadOnlyBaseline_v0.3.1-rc2.json",
+  "reference_seed": {
+    "status": "P1_CPU_REFERENCE",
+    "provider": "A075-v0.2.9 under the A075-v0.2.15.1 canonical frozen basis",
+    "seed": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "framework_version": "1.1.2",
+    "trajectory_generator_version": "0.4.0",
+    "p1_campaign": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json",
+    "scientific_status": "REFERENCE_NOT_PROMOTED"
+  },
+  "ruban_a008": {
+    "workbench_path": "02_libraries/A_knot_libraries/A008_Twisted_Ruban_Seed_Generator/Ruban_T23_TwistSweep_v0.3.0/generate_seed.py",
+    "sha256": "48bae1dc3462c96a065a5bc42834c89a4456cb14ee22a620a3a0ea63184586a0",
+    "readme_sha256": "58a026e4a6d00237f0fd86281848f9f205763ab5a44c9b71e0513608a049f3ca",
+    "locator": "Analytic T(2,3) X_b(t); native outward torus-normal framing SL_native(m)=m-6; immutable read-only Workbench source for SST-Lean RC2",
+    "scientific_status": "REFERENCE_NOT_PROMOTED",
+    "note": "Separate from the discrete Ruban XYZ fixture SHA 127de915…; coordinate sampling equivalence is not raw-file hash equivalence"
+  }
+}

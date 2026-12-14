@@ -1,0 +1,51 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "certificate_sha256": "e8726459e6345b85f77e4f324d16f130d3b71d344cb81707fc46668374f1b7ca",
+  "historical_certification": "PASS",
+  "kind": "historical",
+  "limitations": [
+    "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+  ],
+  "original_artifacts": {
+    "EXPORT_INDEX.json": {
+      "bytes": 1335,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/EXPORT_INDEX.json",
+      "sha256": "5353378a484154ed7e296a8349bae13fef08aa8d512b29d0bd902e23597dbb17"
+    },
+    "SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip": {
+      "bytes": 171150,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip",
+      "sha256": "4452a90986c7945eb5dd802c6ad1a335fba381b4cd09ad95e4d4652d00d82e25"
+    },
+    "SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip.sha256": {
+      "bytes": 114,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_CERTIFICATION_EVIDENCE.zip.sha256",
+      "sha256": "84dda490604ce98410ea2e9024c9c77316b4b97f102ea35b72c333ab1f9c4dd9"
+    },
+    "SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip": {
+      "bytes": 892,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip",
+      "sha256": "8f9920aa33286c7a21fbbe98c9920401a0dee791d53d4bc3d0e499393c32f4f3"
+    },
+    "SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip.sha256": {
+      "bytes": 110,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_NUMERICAL_EVIDENCE.zip.sha256",
+      "sha256": "3fe6a1af1e67114c6792ea7b3024c360633f0abc89af2bd9287db1930cf23bd1"
+    },
+    "SST-Lean_v0.3.1-RC5_SOURCE.zip": {
+      "bytes": 580876,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_SOURCE.zip",
+      "sha256": "486fc31faef4ca3eea3b7646df28dbc1101555b3f6b53f0983947390e40b33ed"
+    },
+    "SST-Lean_v0.3.1-RC5_SOURCE.zip.sha256": {
+      "bytes": 98,
+      "origin": ".archive/SST-Lean_v0.3.1-RC5-t012-hopf-integral/SST-Lean_v0.3.1-RC5_SOURCE.zip.sha256",
+      "sha256": "9924eef8376e0397df122274c233cb5aa02ec1bf2793143de657a0e98eabcc68"
+    }
+  },
+  "registered_declarations": 662,
+  "release": "v0.3.1-RC5",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Unconditional Hopf integral",
+  "source_binding": "PASS"
+}

@@ -1,0 +1,56 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "certificate_sha256": "4da7a7b4bff150cae633c83e4970f5be2d57f1203e0444790531461b96a304cd",
+  "historical_certification": "PASS",
+  "kind": "historical",
+  "limitations": [
+    "Original split export. A unified REVIEW and COMPLETE archive were not issued for this release."
+  ],
+  "original_artifacts": {
+    "EXPORT_INDEX.json": {
+      "bytes": 1162,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/EXPORT_INDEX.json",
+      "sha256": "160df07ad05e8f6180c6d497bf29de3b14e96d5537d7944c300c258151d90de3"
+    },
+    "RC6_ACCEPTANCE.json": {
+      "bytes": 16381,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/RC6_ACCEPTANCE.json",
+      "sha256": "b5796f9d618b446d01b9fedbb32405af824e77d9cbe7913bffbbd40cc0ebcc0f"
+    },
+    "SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip": {
+      "bytes": 322660,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip",
+      "sha256": "c9882335e4da88f6b7daa66ea4ccb84f12040a75a5542a10c6fc047aea1c6a41"
+    },
+    "SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip.sha256": {
+      "bytes": 114,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_CERTIFICATION_EVIDENCE.zip.sha256",
+      "sha256": "81d08b1b259e50349114ac09206fd6cee566788f178db71a56b432786bf96451"
+    },
+    "SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip": {
+      "bytes": 892,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip",
+      "sha256": "144d7d31b67602bbfe7ae96f8cbc2b6f761f77c6836d2d9aa4e3fa769f648aa3"
+    },
+    "SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip.sha256": {
+      "bytes": 110,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_NUMERICAL_EVIDENCE.zip.sha256",
+      "sha256": "9cd0f60f7c837e1c944b9f3f0aa352934b58023025637d46ff5dee7168f28914"
+    },
+    "SST-Lean_v0.3.1-RC6_SOURCE.zip": {
+      "bytes": 1284983,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_SOURCE.zip",
+      "sha256": "133efb21231b317cb43530b5b15e1958ebfb16164ddf3ace8b0d0793afffa7a3"
+    },
+    "SST-Lean_v0.3.1-RC6_SOURCE.zip.sha256": {
+      "bytes": 98,
+      "origin": ".archive/SST-Lean_v0.3.1-RC6-formal-integrity/SST-Lean_v0.3.1-RC6_SOURCE.zip.sha256",
+      "sha256": "a7ffbbfe0c92d820284ec6583e53756927c4437db5c2967d6a61c24bc0fc55a9"
+    }
+  },
+  "registered_declarations": 664,
+  "release": "v0.3.1-RC6",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Formal integrity and EulerBridge",
+  "source_binding": "PASS"
+}

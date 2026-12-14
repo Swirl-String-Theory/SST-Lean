@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "scope": "RC6 read-only Euler reuse audit and optional Cauchy bridge. Existing core SST declarations and unfulfilled hypotheses are retained.",
+  "dependency_map": "EULER_DEPENDENCY_MAP.json",
+  "obligations": [
+    {
+      "id": "T036_FLOW",
+      "sst_ids": [
+        "SST_T009",
+        "SST_T013",
+        "SST_T036",
+        "SST_T049"
+      ],
+      "status": "REUSED_WITH_EXPLICIT_INPUTS",
+      "candidate_groups": [
+        "flow",
+        "jacobian"
+      ],
+      "reused": "Finite-time particle flow with continuous two-sided inverse, plus the stronger constructed smooth label flow.",
+      "needed": "For a concrete SST trajectory, supply a compatible SmoothTimeField with bounded spatial jets and joint regularity. Derive and package the actual material-loop contract and a time-slice homeomorphism using the upstream inverse.",
+      "boundary": "Joint continuity and uniform bounded Lipschitz data yield a flow. Continuity of bounded actual spatial jets is required for the smooth label construction."
+    },
+    {
+      "id": "T036_CAUCHY",
+      "sst_ids": [
+        "SST_T036",
+        "SST_T049"
+      ],
+      "status": "OPTIONAL_KERNEL_CHECKED",
+      "candidate_groups": [
+        "cauchy",
+        "curl",
+        "jacobian"
+      ],
+      "reused": "The material curl RHS, temporal curl differentiation, forward label derivative, fundamental linear evolution and zero-solution uniqueness.",
+      "needed": "Supply a finite-horizon SmoothTimeField and the compatible jointly smooth Euler solution. Application to a concrete Ruban velocity and vorticity remains open.",
+      "boundary": "Retain continuity on the included compact interval and interior derivative hypotheses. The all-time EulerExistenceAndSmoothnessR3 interface cannot be inferred from a finite-horizon evolution.",
+      "implemented": [
+        "SSTEulerBridge.cauchyTransport_of_materialLaw",
+        "SSTEulerBridge.cauchyTransport_euler",
+        "SSTEulerBridge.sstCurl_eq_vectorCurl",
+        "SSTEulerBridge.cauchyTransport_sstCurl"
+      ]
+    },
+    {
+      "id": "T036_SUPPORT_AND_EMBEDDING",
+      "sst_ids": [
+        "SST_T036",
+        "SST_T049"
+      ],
+      "status": "CONDITIONAL_REUSE",
+      "candidate_groups": [
+        "support",
+        "jacobian",
+        "volume"
+      ],
+      "reused": "Compact support inclusion under a complete flow, uniform compact support on a fixed closed horizon, differentiable inverse, determinant one and Haar volume preservation under the trace hypothesis.",
+      "needed": "Use the Cauchy identity and invertible label derivative for nonzero-set equality, then transport closure under the time-slice homeomorphism. Compose an independently certified input embedding with the time-slice map.",
+      "boundary": "Trace zero, finite dimension and the Borel Haar hypotheses belong to the volume statements. No stable trefoil conclusion."
+    },
+    {
+      "id": "T036_INITIAL_GEOMETRY",
+      "sst_ids": [
+        "SST_T036"
+      ],
+      "status": "OPEN_GEOMETRY",
+      "candidate_groups": [],
+      "reused": "SST has periodicity, the actual centerline derivative and its norm, analytic sampled-edge interpolation control, and rubanCenterline_injOn_period on [0,2π). No upstream result identifies the frozen A008 polygon with the smooth analytic curve.",
+      "needed": "Descend the regular centerline to the circle and prove its embedding. Identify the pinned polygon using a nonvacuous correspondence and quantified Hausdorff, tangent, parametrization, curvature and global-separation bounds. Derive positive reach and a compatible regular framing over the full pinned range.",
+      "boundary": "A transported embedding theorem takes a valid initial embedding as input."
+    },
+    {
+      "id": "T049_GLOBAL_AXIS_AND_FLUX",
+      "sst_ids": [
+        "SST_T049"
+      ],
+      "status": "OPEN_GEOMETRY",
+      "candidate_groups": [
+        "jacobian",
+        "volume",
+        "curl"
+      ],
+      "reused": "Whole-space Cartesian transport and volume behavior.",
+      "needed": "Construct an embedded disk-bundle chart through the axis with a positive reach domain and compatible inverse. Prove smooth Cartesian extension, closedness of the continuum vorticity form, and pullback equality to the discrete flux with convergence/error bounds.",
+      "boundary": "Cartesian volume preservation does not supply the axis chart or the discrete BEM-to-continuum flux equivalence."
+    },
+    {
+      "id": "T050_MATERIAL_GRADIENT",
+      "sst_ids": [
+        "SST_T050"
+      ],
+      "status": "ADAPTER_REQUIRED",
+      "candidate_groups": [
+        "curl",
+        "pressure"
+      ],
+      "reused": "Material curl chain rule and the conditional operator Riccati remainder and norm bound.",
+      "needed": "Differentiate the actual smooth momentum equation in space, commute time and space derivatives and identify the Hessian of normalized pressure and the quadratic A squared term as continuous linear maps.",
+      "boundary": "The upstream pressure norm lemma takes hGradientPDE as an explicit hypothesis."
+    },
+    {
+      "id": "T050_SCALAR_RICCATI",
+      "sst_ids": [
+        "SST_T050"
+      ],
+      "status": "DERIVATION_READY",
+      "candidate_groups": [
+        "cauchy",
+        "pressure",
+        "stretching"
+      ],
+      "reused": "Time differentiation of operator application and FV03-A scalar and norm machinery.",
+      "needed": "Use the product rule to obtain omega double dot = -H omega, then differentiate the unit direction and derive w double dot + D_p w = 0 and sigma dot = -sigma squared - D_p. Use invertible Cauchy transport on nonzero paths and handle zero paths separately.",
+      "boundary": "These proposed conclusions are stated along a smooth path with the actual gradient and vorticity laws."
+    },
+    {
+      "id": "T050_CONDITIONAL_STRETCHING_CAP",
+      "sst_ids": [
+        "SST_T050"
+      ],
+      "status": "DERIVATION_READY",
+      "candidate_groups": [
+        "stretching",
+        "pressure"
+      ],
+      "reused": "FV03-A material identity and bound under a cap on integrated stretching.",
+      "needed": "Prove the scalar comparison from D_p >= -K and K >= 0. Integrate the cap from a common initial bound and provide the primitive and initial-data hypotheses of FV03-A.",
+      "boundary": "A uniform physical Hessian estimate is open. It controls one term in D_p. The direction derivative needs a bound as well for this comparison route."
+    },
+    {
+      "id": "T050_DISCRETE_HESSIAN",
+      "sst_ids": [
+        "SST_T050"
+      ],
+      "status": "OPEN_PHYSICAL_INTERFACE",
+      "candidate_groups": [
+        "pressure"
+      ],
+      "reused": "The continuum normalized-pressure operator convention and projected scalar identity as implementation targets.",
+      "needed": "Identify the finite-core discrete pressure-phase Hessian with the continuum Euler operator under explicit boundary conditions and verify its transformation under reflection.",
+      "boundary": "The FV03-A/B chain supplies no BEM operator identity or fitted normalization."
+    },
+    {
+      "id": "FINITE_LIFESPAN_TRANSFER",
+      "sst_ids": [
+        "SST_T050"
+      ],
+      "status": "ADAPTER_REQUIRED",
+      "candidate_groups": [
+        "stretching",
+        "coverage",
+        "support",
+        "bkm"
+      ],
+      "reused": "Right-inverse coverage and Eulerian pointwise transfer, the ordinary curl supremum and BKM divergence on a finite maximal interval.",
+      "needed": "For every shorter genuine ordinary evolution, identify the transported curl with the literal vorticityNormPath and integrate the resulting common bound. Quantify all constants uniformly up to the half-open maximal endpoint.",
+      "boundary": "Finite horizon compactness, compatibility under restriction, regularity and right-inverse coverage are required. No smooth solution at a singular endpoint is assumed."
+    },
+    {
+      "id": "T026_PERIOD_SECTOR",
+      "sst_ids": [
+        "SST_T002",
+        "SST_T026",
+        "SST_T038"
+      ],
+      "status": "ADAPTER_REQUIRED",
+      "candidate_groups": [
+        "potential",
+        "vortex",
+        "exterior"
+      ],
+      "reused": "Curl-gradient, div-gradient, Bernoulli and the smooth curl-free punctured-plane field with nonzero circulation and no global scalar potential.",
+      "needed": "Adapt the planar orientation and line-integral convention for a period regression. Connect the local/global potential distinction to T026 cohomology periods and the Horn-BEM harmonic contract.",
+      "boundary": "Nonzero periods on the planar model cannot instantiate a basis on a three-dimensional knot exterior."
+    },
+    {
+      "id": "T038_CURVED_OPERATORS",
+      "sst_ids": [
+        "SST_T026",
+        "SST_T038"
+      ],
+      "status": "OPEN_ANALYSIS",
+      "candidate_groups": [
+        "exterior"
+      ],
+      "reused": "An upstream Helmholtz-Hodge reconstruction interface and SST planar kernel, multiplier and conditional Green identities.",
+      "needed": "Construct the actual knot-exterior harmonic basis, curved single-layer and DtN operators and the discrete approximation error.",
+      "boundary": "The Hodge reconstruction is an input contract. Neither this audit nor a successful Lean build certifies the concrete Horn-BEM exterior."
+    },
+    {
+      "id": "PASSIVE_CLOCK_TRANSFER",
+      "sst_ids": [
+        "SST_T004",
+        "SST_T005"
+      ],
+      "status": "CONDITIONAL_REUSE",
+      "candidate_groups": [
+        "clock"
+      ],
+      "reused": "Endpoint correspondence, monotone integrated clock inverse and preservation of a previously divergent extended limsup.",
+      "needed": "Supply a positive continuous clock rate on the correct time domain and prove its endpoint map agrees with the SST clock convention.",
+      "boundary": "The correspondence is passive and does not change the Euler vorticity dynamics."
+    },
+    {
+      "id": "T036_VOLUME",
+      "sst_ids": [
+        "SST_T009",
+        "SST_T036",
+        "SST_T049"
+      ],
+      "status": "AVAILABLE_UPSTREAM_ADAPTER_OPEN",
+      "candidate_groups": [
+        "jacobian",
+        "volume"
+      ],
+      "reused": "Determinant evolution, det DX = 1 for trace-zero spatial Jacobian, and Haar volume preservation.",
+      "needed": "Translate SST divergence to trace in the same finite-dimensional field and pass the compatibility hypotheses for Borel Haar measure and the time-slice inverse.",
+      "boundary": "Preserving volume along a pre-existing smooth solution does not imply stability or existence beyond that solution horizon."
+    },
+    {
+      "id": "T013_LINK_AND_KNOT",
+      "sst_ids": [
+        "SST_T009",
+        "SST_T011",
+        "SST_T012",
+        "SST_T013",
+        "SST_T036",
+        "SST_T049"
+      ],
+      "status": "TOPOLOGY_REDUCTION_READY",
+      "candidate_groups": [
+        "flow",
+        "jacobian"
+      ],
+      "reused": "SST gaussLinking_eq_of_smooth_deformation and time-slice injectivity upstream.",
+      "needed": "Construct both advected loops, obtain joint C² on the required parameter products, prove disjointness and the material law. For knot type, provide the ambient isotopy and its continuous inverse.",
+      "boundary": "Use of the direct Gauss flux identity requires no GaussDegreeData. Ambient knot isotopy is a separate endpoint."
+    },
+    {
+      "id": "T049_FINITE_CORE",
+      "sst_ids": [
+        "SST_T036",
+        "SST_T049",
+        "SST_T052"
+      ],
+      "status": "OPEN_REALIZATION",
+      "candidate_groups": [
+        "curl",
+        "volume",
+        "support"
+      ],
+      "reused": "Cauchy transport and the Cartesian div-curl identity control a compatible smooth realization once supplied.",
+      "needed": "Construct smooth compactly supported axis-compatible vorticity with prescribed cross-sectional flux and boundary matching. Identify its compatible velocity, initial tube and Euler initial data; derive rather than posit any physical twist/phase relation.",
+      "boundary": "Nominal radius and local scalar flux normalization are insufficient for a global embedded tube."
+    }
+  ]
+}

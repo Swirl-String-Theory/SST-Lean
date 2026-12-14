@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "b053b1b33ee5a5fce54bbf6242effa81e5a5fc1b600c852129434080d8a8f837",
+  "git": {
+    "commit": "52ef2da18f47e4eb83fd570abc38cb78f0da3f57",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "19102d2116f311a6680dc3928a3a04f92b62e813d04c14508fd350776867725c",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "v0.3.1-RC6.1-remediation",
+  "package_version": "0.3.1-RC6.2",
+  "parent": "v0.3.1-RC6.1",
+  "registry_sha256": "f82d94a0c5af52c6b86afdf7f175b4b2ded59bc5c1c592ee14fde8f745637942",
+  "release": "v0.3.1-RC6.2",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Exact Native Ruban Self-Linking & Reproducible Packaging"
+}

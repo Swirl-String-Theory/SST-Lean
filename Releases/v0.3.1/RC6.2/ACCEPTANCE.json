@@ -1,0 +1,82 @@
+{
+  "ARCHIVE_INTEGRITY": "PASS",
+  "AXIOM_AUDIT": "PASS",
+  "EULERBRIDGE_VERIFICATION": "NOT_RUN",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
+  "LEAN_BUILD": "PASS",
+  "NUMERICAL_VALIDATION": "PASS",
+  "PLATFORM_CERTIFICATION": {
+    "Darwin": "NOT_RUN",
+    "Linux": "PASS",
+    "Windows": "PASS"
+  },
+  "PYTHON_TESTS": {
+    "review": 135,
+    "source": 135
+  },
+  "REGISTRY_AUDIT": "PASS",
+  "RELEASE_QUALIFIED": false,
+  "SCIENTIFIC_VALIDATION": "NOT_RUN",
+  "SOURCE_INTEGRITY": "PASS",
+  "UPSTREAM_COMPARATOR": "NOT_RUN",
+  "WORKING_BASELINE_ACCEPTED": true,
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "issued_utc": "2026-12-14T15:48:21+00:00",
+  "offline_reconstruction": "NOT_RUN",
+  "release": "v0.3.1-RC6.2",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Exact Native Ruban Self-Linking & Reproducible Packaging",
+  "source_archive_sha256": "08883be42fdc52a39e02a8b814ee36a5a10e405415121b945c1ec5cfa76d1c9a",
+  "source_sha256": "e60845b19f4e7e36a462f140da10938eabe34d511267b089a72c123033dd4b33"
+}

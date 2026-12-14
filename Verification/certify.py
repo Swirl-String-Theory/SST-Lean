@@ -75,10 +75,41 @@ def string_list(record, key):
     return values
 
 
+def check_t012_obligations(entry):
+    expected = {
+        "T012-A": ("CONDITIONAL_CONCLUSION", "NOT_REQUIRED"),
+        "T012-B": ("CONCRETE_WITNESS", "CONSTRUCTED"),
+        "T012-C": ("CONCRETE_GEOMETRY", "CONSTRUCTED"),
+        "T012-D": ("UNCONDITIONAL_CONCLUSION", "CONSTRUCTED"),
+        "T012-E": ("UNRESOLVED", "OPEN"),
+    }
+    groups = entry.get("sub_obligations", [])
+    require(len(groups) == len(expected) and {group["id"] for group in groups} == expected.keys(),
+            "Expected exactly T012-A through T012-E")
+    assigned = []
+    for group in groups:
+        ident = group["id"]
+        require((group["mathematical_status"], group["witness_status"]) == expected[ident]
+                and group["scope"].strip(), f"Invalid mathematical scope for {ident}")
+        require((group["physical_applicability"], group["provenance_independence"], group["empirical_status"])
+                == ("NOT_APPLICABLE", "NOT_APPLICABLE", "NOT_RUN"), f"Invalid scientific claims for {ident}")
+        names = string_list(group, "declarations")
+        require(bool(names) == (ident != "T012-E"), f"Invalid declaration inventory for {ident}")
+        assigned.extend(names)
+        if ident == "T012-D":
+            exact_integrals = {"SST.ThinTube.Hopf." + name for name in (
+                "hopfShift_linking_eq_neg_one", "hopf_linking_eq_neg_one", "hopfReversed_linking_eq_one")}
+            require(set(string_list(group, "conclusions")) == exact_integrals <= set(names),
+                    "T012-D must retain the unconditional exact Hopf endpoints")
+    require(len(assigned) == len(set(assigned)) and set(assigned) == set(entry["declarations"]),
+            "T012 sub-obligations must partition the declaration inventory")
+
+
 def check_registry(registry, mapping):
-    for name, document, version in (("THEOREM_REGISTRY.json", registry, 2), ("CANON_MAPPING.json", mapping, 1)):
-        require(type(document["schema_version"]) is int and document["schema_version"] == version,
-                f"Unsupported schema version in {name}")
+    schema = registry["schema_version"]
+    require(type(schema) is int and schema in {2, 3}, "Unsupported theorem registry schema")
+    require(type(mapping["schema_version"]) is int and mapping["schema_version"] == 1,
+            "Unsupported Canon mapping schema")
     sources = mapping["sources"]
     require(isinstance(sources, dict) and sources, "Expected nonempty Canon source locators")
     entries = registry["theorems"]
@@ -97,7 +128,8 @@ def check_registry(registry, mapping):
         string_list(entry, "unresolved_obligations")
         require("status" not in entry, f"Legacy combined status in {theorem_id}")
         status = entry["formal_proof_status"]
-        require(status in {"VERIFIED", "UNRESOLVED"}, f"Invalid formal proof status for {theorem_id}")
+        declared = "PROOF_DECLARED" if schema == 3 else "VERIFIED"
+        require(status in {declared, "UNRESOLVED"}, f"Invalid formal proof status for {theorem_id}")
         applicability = entry["physical_applicability"]
         require(applicability in {"NOT_APPLICABLE", "CONDITIONAL", "NOT_ASSESSED"},
                 f"Invalid physical applicability for {theorem_id}")
@@ -128,6 +160,8 @@ def check_registry(registry, mapping):
         require(isinstance(kinds, dict) and kinds.keys() == set(names) and
                 all(kind in ALLOWED_DECLARATION_KINDS for kind in kinds.values()),
                 f"Expected an explicit supported kind for each declaration in {theorem_id}")
+        if schema >= 3 and theorem_id == "SST_T012":
+            check_t012_obligations(entry)
         if "inventory" in entry:
             path = PurePosixPath(entry["inventory"])
             require(path.parts and path.parts[0] == "SST" and ".." not in path.parts
@@ -219,6 +253,8 @@ def local_hashes():
         "scripts/bootstrap.cmd", "scripts/certify.cmd", "scripts/certify.sh",
         "Integration/FormalIntegrityRemediationLedger.md", "Integration/RouteBProofObligations.md",
     ]
+    paths.extend(name for name in ("RELEASE_METADATA.json", "requirements-release.txt")
+                 if (ROOT / name).is_file())
     for base, patterns in (("SST", ("*.lean",)), ("Verification", ("*.lean", "*.py", "*.md", "*.json")),
                            ("Integration", ("*.json",))):
         paths.extend(p.relative_to(ROOT).as_posix() for pattern in patterns for p in (ROOT / base).rglob(pattern))
@@ -276,11 +312,13 @@ def check_toolchain(config):
             "mathlib_commit": head}
 
 
-def check_kernel():
+def check_kernel(evidence_dir=None):
     expected = {"SST", *(".".join(p.relative_to(ROOT).with_suffix("").parts)
                          for p in (ROOT / "SST").rglob("*.lean"))}
     print("G2 kernel replay: lake env leanchecker SST --verbose", flush=True)
     output = lake("env", "leanchecker", "SST", "--verbose", capture=True)
+    if evidence_dir is not None:
+        (evidence_dir / "kernel-replay.log").write_text(output, encoding="utf-8", newline="\n")
     modules = re.findall(r"^replaying (\S+)\s*$", output, re.MULTILINE)
     require(set(modules) == expected and len(modules) == len(expected), "Incomplete SST kernel replay")
     return sorted(modules)
@@ -317,9 +355,11 @@ def check_environment_coverage(payload, registered, exclusions, report):
     require(not payload["unsafe_declarations"], "Unsafe declarations in the imported SST environment")
 
 
-def check_axioms(registry, modules, report):
-    payload = json.loads(lake("env", "lean", "-DwarningAsError=true",
-                              "Verification/AxiomAudit.lean", capture=True))
+def check_axioms(registry, modules, report, evidence_dir=None):
+    output = lake("env", "lean", "-DwarningAsError=true", "Verification/AxiomAudit.lean", capture=True)
+    if evidence_dir is not None:
+        (evidence_dir / "axiom-audit.json").write_text(output, encoding="utf-8", newline="\n")
+    payload = json.loads(output)
     require(sorted(payload["modules"]) == modules, "Axiom audit and kernel replay module sets differ")
     expected = {(entry["id"], name) for entry in registry["theorems"] for name in entry.get("declarations", [])}
     evidence = {}
@@ -378,6 +418,8 @@ def run_check(report, name, action):
 
 
 def certify(args, report):
+    evidence_dir = getattr(args, "evidence_dir", None)
+
     def metadata():
         registry = read_json("THEOREM_REGISTRY.json")
         mapping = read_json("CANON_MAPPING.json")
@@ -387,11 +429,17 @@ def certify(args, report):
         check_registry(registry, mapping)
         validate_parity_cases(parity, registry, workbench)
         report["project_version"] = config["version"]
+        if (ROOT / "RELEASE_METADATA.json").is_file():
+            identity = read_json("RELEASE_METADATA.json")
+            require(identity["package_version"] == config["version"], "Release metadata and Lake version differ")
+            report["release_identity"] = identity["release"]
         report["external_source_pins"] = source_pins(mapping, workbench)
         report["historical_source_manifest"] = "Integration/LegacyTrefoilSources.json"
         report["local_sha256_lf"] = local_hashes()
         report["theorems"] = [
             {**entry, "assumptions": entry.get("assumptions", []),
+             "formal_proof_status": ("PROOF_DECLARED" if entry["formal_proof_status"] == "VERIFIED"
+                                     else entry["formal_proof_status"]),
              "declarations": [{"name": name, "axioms": None, "kind": entry["declaration_kinds"][name]}
                               for name in entry.get("declarations", [])]}
             for entry in registry["theorems"]
@@ -407,10 +455,10 @@ def certify(args, report):
         run_check(report, "cache_bootstrap", lambda: lake("exe", "cache", "get", *CACHE_MODULES))
     run_check(report, "build", lambda: lake("build"))
     report["toolchain"] = run_check(report, "toolchain_pins", lambda: check_toolchain(config))
-    report["kernel_modules"] = run_check(report, "kernel_replay", check_kernel)
+    report["kernel_modules"] = run_check(report, "kernel_replay", lambda: check_kernel(evidence_dir))
     print(f"PASS G2: pinned Lean build and kernel replay of {len(report['kernel_modules'])} modules", flush=True)
     axioms = run_check(report, "axiom_and_placeholder_audit",
-                       lambda: check_axioms(registry, report["kernel_modules"], report))
+                       lambda: check_axioms(registry, report["kernel_modules"], report, evidence_dir))
     for item in report["theorems"]:
         for declaration in item["declarations"]:
             declaration["axioms"] = axioms[(item["id"], declaration["name"])]
@@ -485,9 +533,12 @@ def main():
     parser.add_argument("--bootstrap", action="store_true", help="fetch the pinned Mathlib cache before checking")
     parser.add_argument("--offline", action="store_true", help="skip remote source verification with dependencies available")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT, help="path for the JSON certification report")
+    parser.add_argument("--evidence-dir", type=Path, help="save raw kernel and Lean environment evidence here")
     args = parser.parse_args()
     if args.bootstrap and args.offline:
         parser.error("--bootstrap fetches Mathlib artifacts and cannot be combined with --offline")
+    if args.evidence_dir is not None:
+        args.evidence_dir.mkdir(parents=True, exist_ok=True)
     report = new_report(args.offline, args.bootstrap)
     failure = None
     try:

@@ -1,0 +1,3 @@
+# Keep the release launchers usable in their native shells.
+scripts/export_release.sh text eol=lf
+scripts/export_release.cmd text eol=crlf

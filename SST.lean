@@ -9,6 +9,7 @@ import SST.Vorticity.FilamentLinking
 import SST.Vorticity.ThinTubeHelicity
 import SST.Vorticity.GaussDegree
 import SST.Vorticity.HopfCore
+import SST.Vorticity.HopfIntegral
 import SST.Vorticity.GaussDegreeWitness
 import SST.Vorticity.LinkingInvariance
 import SST.Vorticity.Ribbon
@@ -27,6 +28,7 @@ import SST.FiniteCore.TargetFreeRadius
 import SST.FiniteCore.ContinuumRemainder
 import SST.FiniteCore.RubanGeometry
 import SST.FiniteCore.RubanAnalytic
+import SST.FiniteCore.RubanLinking
 import SST.FiniteCore.ExteriorHarmonic
 import SST.FiniteCore.BEMScaleCovariance
 import SST.FiniteCore.SteklovNormalization

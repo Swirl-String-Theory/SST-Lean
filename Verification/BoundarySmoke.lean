@@ -2,6 +2,11 @@ import SST
 
 open SST
 
+-- T012: the exact Hopf integral and its sign under reversal have no degree-data inputs.
+open SST.ThinTube SST.ThinTube.Hopf in
+example : gaussLinking hopfCoreC hopfCoreD = -1 ∧ gaussLinking hopfReversedC hopfCoreD = 1 :=
+  ⟨hopf_linking_eq_neg_one, hopfReversed_linking_eq_one⟩
+
 -- Rest and both signed endpoints of the clock domain.
 example : swirlClock 0 5 = 1 ∧ swirlClock 5 5 = 0 ∧ swirlClock (-5) 5 = 0 :=
   ⟨swirlClock_rest 5, swirlClock_atC (by norm_num), swirlClock_atNegC (by norm_num)⟩

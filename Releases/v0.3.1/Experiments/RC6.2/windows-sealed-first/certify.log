@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 559, in <module>
+    main()
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 545, in main
+    certify(args, report)
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 453, in certify
+    registry, mapping, config = run_check(report, "registry", metadata)
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 415, in run_check
+    result = action()
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 424, in metadata
+    registry = read_json("THEOREM_REGISTRY.json")
+  File "C:\Users\oscar\AppData\Local\Temp\sst-release-kernel-wz__vq5b\source\Verification\certify.py", line 67, in read_json
+    return json.loads((ROOT / path).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+  File "C:\Program Files\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+  File "C:\Program Files\Python313\Lib\pathlib\_abc.py", line 633, in read_text
+    return f.read()
+  File "<frozen codecs>", line 325, in decode
+object address  : 0000016B3D7AD180
+object refcount : 3
+object type     : 00007FFB8DBED6C0
+object type name: MemoryError
+object repr     : MemoryError()
+lost sys.stderr

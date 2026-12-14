@@ -1,0 +1,26 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "certificate_sha256": "95daca73e0784540da5e1e036421dcbbd7cd63790a4c88167cf6411b17be445b",
+  "historical_certification": "PASS",
+  "kind": "historical",
+  "limitations": [
+    "Original monolithic review ZIP. Isolated regressions lack the following required fixtures: .archive/claude-artifacts-rc4-t012/GaussDegreeWitness.lean, .archive/claude-artifacts-rc4-t012/HopfCore.lean, .archive/claude-artifacts-rc4-t012/README.md, .archive/claude-artifacts-rc4-t012/hopf_gauss_map_check.py"
+  ],
+  "original_artifacts": {
+    "v0.3.1-RC6.1-t001-t053.zip": {
+      "bytes": 4002584,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053.zip",
+      "sha256": "87a2410a6b1eafb40e16d2988ed46f4a036e13b698b0c1e7e463c260cfed1260"
+    },
+    "v0.3.1-RC6.1-t001-t053.zip.sha256": {
+      "bytes": 93,
+      "origin": ".archive/v0.3.1-RC6.1-t001-t053.zip.sha256",
+      "sha256": "16eed02fb94885c1eb4b20403485d18b50e91203e38c4a8e91dc387dac9b2b5c"
+    }
+  },
+  "registered_declarations": 669,
+  "release": "v0.3.1-RC6.1",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Ruban embedding, native frame and width invariance",
+  "source_binding": "PASS"
+}

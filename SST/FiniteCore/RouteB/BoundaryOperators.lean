@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -22,6 +24,7 @@ No continuum ΨDO calculus and no Route-B `N_RT` promotion.
 namespace SST.FiniteCore.RouteB
 
 open Matrix Real
+open scoped Interval
 
 /-- Tagged boundary-operator classes. Distinct constructors prevent silent
 identification of `singleLayerInverse` with either one-sided DtN. -/
@@ -61,6 +64,57 @@ noncomputable def laplaceKernel3D (r : ℝ) : ℝ := (4 * Real.pi * r)⁻¹
 
 /-- 3D Yukawa fundamental solution `e^{-μ r}/(4π r)`. -/
 noncomputable def yukawaKernel3D (μ r : ℝ) : ℝ := Real.exp (-μ * r) / (4 * Real.pi * r)
+
+private noncomputable def spherePolarPoint (R u φ : ℝ) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 ![R * Real.sin (2 * u) * Real.cos φ,
+    R * Real.sin (2 * u) * Real.sin φ, R * Real.cos (2 * u)]
+
+/-- Constant-density spherical Laplace single-layer trace at the north pole,
+with the polar cap of half-angle `a` excluded. Here `u` is half the polar angle,
+so the surface weight is `2 R² sin(2u)`. A fixed azimuth `φ` represents the
+latitude profile, with azimuthal mass `2π`. -/
+noncomputable def sphericalLaplaceConstantTrace (R a φ : ℝ) : ℝ :=
+  (2 * Real.pi) * ∫ u in a..(Real.pi / 2),
+    (2 * R ^ 2 * Real.sin (2 * u)) *
+      laplaceKernel3D ‖spherePolarPoint R 0 0 - spherePolarPoint R u φ‖
+
+/-- Exact constant-mode spherical single-layer integral, including the full
+trace `R` at zero cutoff and the explicit omitted-cap contribution `R sin a`. -/
+theorem sphericalLaplaceConstantTrace_eq {R a : ℝ} (hR : 0 < R) (ha : 0 ≤ a)
+    (haπ : a ≤ Real.pi / 2) (φ : ℝ) :
+    sphericalLaplaceConstantTrace R a φ = R * (1 - Real.sin a) := by
+  have hLatitude : ∀ u ∈ Set.Ioc a (Real.pi / 2),
+      (2 * R ^ 2 * Real.sin (2 * u)) *
+        laplaceKernel3D ‖spherePolarPoint R 0 0 - spherePolarPoint R u φ‖ =
+        R / (2 * Real.pi) * Real.cos u := by
+    intro u hu
+    have hu0 : 0 < u := ha.trans_lt hu.1
+    have hsin : 0 < Real.sin u := Real.sin_pos_of_pos_of_lt_pi hu0
+      (hu.2.trans_lt (by linarith [Real.pi_pos]))
+    let d := spherePolarPoint R 0 0 - spherePolarPoint R u φ
+    have hsquare : ‖d‖ ^ 2 = (2 * R * Real.sin u) ^ 2 := by
+      calc
+        ‖d‖ ^ 2 = R ^ 2 * (2 - 2 * Real.cos (2 * u)) := by
+          rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
+          simp only [Real.norm_eq_abs, sq_abs]
+          simp [d, spherePolarPoint, PiLp.sub_apply]
+          linear_combination R ^ 2 * Real.sin (2 * u) ^ 2 * Real.sin_sq_add_cos_sq φ +
+            R ^ 2 * Real.sin_sq_add_cos_sq (2 * u)
+        _ = _ := by
+          rw [Real.cos_two_mul_eq_one_sub]
+          ring
+    have hDistance : ‖d‖ = 2 * R * Real.sin u :=
+      (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp hsquare
+    change (2 * R ^ 2 * Real.sin (2 * u)) * laplaceKernel3D ‖d‖ = _
+    rw [hDistance, Real.sin_two_mul, laplaceKernel3D]
+    field_simp [hR.ne', hsin.ne', Real.pi_ne_zero]
+    ring
+  unfold sphericalLaplaceConstantTrace
+  rw [intervalIntegral.integral_of_le haπ,
+    MeasureTheory.setIntegral_congr_fun measurableSet_Ioc hLatitude,
+    ← intervalIntegral.integral_of_le haπ, intervalIntegral.integral_const_mul,
+    integral_cos, Real.sin_pi_div_two]
+  field_simp [Real.pi_ne_zero]
 
 theorem planarLaplaceKernel_pos {r : ℝ} (hr : 0 < r) : 0 < planarLaplaceKernel r := by
   unfold planarLaplaceKernel

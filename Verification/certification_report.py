@@ -23,11 +23,12 @@ EXTERNAL_GATES = {
     "G9": "Empirical validation",
 }
 TRUSTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+REPORT_PROOF_STATUS = {1: "VERIFIED", 2: "PROOF_DECLARED"}
 
 
 def new_report(offline, bootstrap):
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "mode": {"offline": offline, "bootstrap": bootstrap},
         "checks": {name: "NOT_RUN" for name in CHECKS},
         "theorems": [],
@@ -81,6 +82,9 @@ def claims(report):
 
 
 def validate_report(report):
+    schema = report["schema_version"]
+    if type(schema) is not int or schema not in REPORT_PROOF_STATUS:
+        raise ValueError("Unsupported certification report schema")
     checks = report["checks"]
     if checks.keys() != set(CHECKS) or any(v not in {"PASS", "FAIL", "NOT_RUN"} for v in checks.values()):
         raise ValueError("Invalid execution status for certification checks")
@@ -135,12 +139,15 @@ def validate_report(report):
             raise ValueError("Invalid G5-T045 claim for Independent Fine Structure baseline")
     elif "t045_independent_fs_dependency_audit" in report:
         raise ValueError("Route results require a completed T045 Independent Fine Structure audit")
-    proof_status = gate_status([checks[name] for gate in ("G2", "G3", "G4")
-                                for name in AUTOMATED_CHECKS[gate]])
     for theorem in report["theorems"]:
-        status = proof_status if theorem["formal_proof_status"] == "VERIFIED" else "NOT_RUN"
+        status, kernel = proof_execution(checks, theorem, schema)
         if theorem.get("formal_verification_execution") != status or theorem["empirical_status"] != "NOT_RUN":
             raise ValueError(f"Invalid certification claim for {theorem['id']}")
+        if schema >= 2 and theorem.get("kernel_checked") != kernel:
+            raise ValueError(f"Invalid kernel status for {theorem['id']}")
+    if schema >= 2 and "formal_integrity_counts" in report:
+        if report["formal_integrity_counts"] != formal_integrity_counts(report["theorems"]):
+            raise ValueError("Invalid formal integrity counts")
     if checks["axiom_and_placeholder_audit"] == "PASS":
         declarations = [d for theorem in report["theorems"] for d in theorem["declarations"]]
         if not declarations or any(not isinstance(d["axioms"], list)
@@ -153,8 +160,19 @@ def _declaration_name(entry):
 
 
 ALLOWED_DECLARATION_KINDS = frozenset({
-    "substantive_proof", "conditional_reduction", "identity", "alias", "metadata", "UNCLASSIFIED",
+    "substantive_proof", "conditional_reduction", "constructive_witness", "identity",
+    "hypothesis_echo", "alias", "metadata", "UNCLASSIFIED",
 })
+
+
+def proof_execution(checks, theorem, schema):
+    if theorem["formal_proof_status"] == "UNRESOLVED":
+        return "NOT_RUN", "NOT_APPLICABLE"
+    if theorem["formal_proof_status"] != REPORT_PROOF_STATUS[schema]:
+        raise ValueError(f"Invalid proof inventory status for {theorem['id']}")
+    execution = gate_status([checks[name] for gate in ("G2", "G3", "G4")
+                             for name in AUTOMATED_CHECKS[gate]])
+    return execution, "KERNEL_CHECKED" if execution == "PASS" else "NOT_KERNEL_CHECKED"
 
 
 def formal_integrity_counts(theorems):
@@ -163,12 +181,12 @@ def formal_integrity_counts(theorems):
     Untagged declarations default to UNCLASSIFIED. Substantive-proof statistics must not be
     published as complete while any UNCLASSIFIED declarations remain.
     """
-    verified = [t for t in theorems if t.get("formal_proof_status") == "VERIFIED"]
+    declared = [t for t in theorems if t.get("formal_proof_status") in REPORT_PROOF_STATUS.values()]
     unresolved = [t for t in theorems if t.get("formal_proof_status") == "UNRESOLVED"]
-    decl_names = [_declaration_name(d) for t in verified for d in t.get("declarations", [])]
+    decl_names = [_declaration_name(d) for t in declared for d in t.get("declarations", [])]
     obligations = [o for t in theorems for o in t.get("unresolved_obligations", [])]
     kinds = dict.fromkeys(ALLOWED_DECLARATION_KINDS, 0)
-    for theorem in verified:
+    for theorem in declared:
         kind_map = theorem.get("declaration_kinds", {})
         for entry in theorem.get("declarations", []):
             name = _declaration_name(entry)
@@ -179,19 +197,22 @@ def formal_integrity_counts(theorems):
     unclassified = kinds["UNCLASSIFIED"]
     substance_complete = unclassified == 0
     return {
-        "verified_theorem_families": len(verified),
+        "declared_theorem_families": len(declared),
+        "kernel_checked_theorem_families": sum(t.get("kernel_checked") == "KERNEL_CHECKED" for t in declared),
         "unresolved_theorem_families": len(unresolved),
         "registered_declarations": len(decl_names),
         "unresolved_obligation_entries": len(obligations),
         "substantive_proofs": kinds["substantive_proof"],
         "conditional_reductions": kinds["conditional_reduction"],
+        "constructive_witnesses": kinds["constructive_witness"],
         "identities": kinds["identity"],
+        "hypothesis_echoes": kinds["hypothesis_echo"],
         "aliases": kinds["alias"],
         "metadata_statements": kinds["metadata"],
         "UNCLASSIFIED": unclassified,
         "proof_substance_statistics_complete": substance_complete,
         "note": (
-            "KERNEL_CHECKED is recorded per verified family from G2–G4 execution and is "
+            "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is "
             "distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. "
             "Untagged declarations default to UNCLASSIFIED. "
             "Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0."
@@ -202,19 +223,9 @@ def formal_integrity_counts(theorems):
 def write_report(path, report):
     report["gates"], report["execution_status"] = claims(report)
     checks = report["checks"]
-    proof_status = gate_status([checks[name] for gate in ("G2", "G3", "G4")
-                                for name in AUTOMATED_CHECKS[gate]])
     for theorem in report["theorems"]:
-        theorem["formal_verification_execution"] = (
-            proof_status if theorem["formal_proof_status"] == "VERIFIED" else "NOT_RUN"
-        )
-        # Amendment F: KERNEL_CHECKED is separate from empirical / Canon / kind status.
-        if theorem["formal_proof_status"] == "VERIFIED" and proof_status == "PASS":
-            theorem["kernel_checked"] = "KERNEL_CHECKED"
-        elif theorem["formal_proof_status"] == "VERIFIED":
-            theorem["kernel_checked"] = "NOT_KERNEL_CHECKED"
-        else:
-            theorem["kernel_checked"] = "NOT_APPLICABLE"
+        theorem["formal_verification_execution"], theorem["kernel_checked"] = proof_execution(
+            checks, theorem, report["schema_version"])
     report["formal_integrity_counts"] = formal_integrity_counts(report.get("theorems", []))
     validate_report(report)
     path = Path(path)

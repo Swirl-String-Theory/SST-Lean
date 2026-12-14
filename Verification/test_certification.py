@@ -362,9 +362,22 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot register certified declarations"):
             check_registry(self.registry, self.mapping)
 
-    def test_verified_without_proof(self):
+    def test_declared_without_proof(self):
         self.registry["theorems"][0]["declarations"] = []
         with self.assertRaisesRegex(ValueError, "needs Lean declarations"):
+            check_registry(self.registry, self.mapping)
+
+    def test_t012_rejects_missing_sub_obligation(self):
+        t012 = next(entry for entry in self.registry["theorems"] if entry["id"] == "SST_T012")
+        t012["sub_obligations"].pop()
+        with self.assertRaisesRegex(ValueError, "exactly T012-A through T012-E"):
+            check_registry(self.registry, self.mapping)
+
+    def test_t012_rejects_conditional_exact_integral(self):
+        t012 = next(entry for entry in self.registry["theorems"] if entry["id"] == "SST_T012")
+        exact = next(group for group in t012["sub_obligations"] if group["id"] == "T012-D")
+        exact["mathematical_status"] = "CONDITIONAL_CONCLUSION"
+        with self.assertRaisesRegex(ValueError, "Invalid mathematical scope for T012-D"):
             check_registry(self.registry, self.mapping)
 
     def test_conditional_without_assumptions(self):
@@ -472,11 +485,33 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires a module inventory"):
             validate_report(report)
 
+    def test_inventory_and_kernel_acceptance_are_independent(self):
+        report = new_report(False, False)
+        theorem = {"id": "SST_T009", "formal_proof_status": "PROOF_DECLARED",
+                   "formal_verification_execution": "NOT_RUN", "empirical_status": "NOT_RUN",
+                   "kernel_checked": "NOT_KERNEL_CHECKED"}
+        report["theorems"] = [theorem]
+        report["gates"], report["execution_status"] = claims(report)
+        validate_report(report)
+        theorem["kernel_checked"] = "KERNEL_CHECKED"
+        with self.assertRaisesRegex(ValueError, "Invalid kernel status"):
+            validate_report(report)
+
+    def test_legacy_inventory_status_requires_legacy_schema(self):
+        report = new_report(False, False)
+        report["theorems"] = [{"id": "SST_T009", "formal_proof_status": "VERIFIED",
+                               "empirical_status": "NOT_RUN", "formal_verification_execution": "NOT_RUN"}]
+        report["gates"], report["execution_status"] = claims(report)
+        with self.assertRaisesRegex(ValueError, "Invalid proof inventory status"):
+            validate_report(report)
+        report["schema_version"] = 1
+        validate_report(report)
+
     def test_reproducible_failure_report(self):
         report = new_report(False, False)
         report["checks"]["build"] = "PASS"
         report["checks"]["kernel_replay"] = "FAIL"
-        report["theorems"] = [{"id": "SST_T009", "formal_proof_status": "VERIFIED",
+        report["theorems"] = [{"id": "SST_T009", "formal_proof_status": "PROOF_DECLARED",
                                "empirical_status": "NOT_RUN"}]
         with TemporaryDirectory() as directory:
             path = Path(directory) / "report.json"

@@ -1,0 +1,71 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "archive_sha256": "27e4562fb751d39516cc5e592960613df8662a7d24b32322a9f0f79899b9a348",
+  "certificate_sha256": "79370c306cbbdae1a22754fecf89d57d8cea20d296bcc044139d93d51d24cac6",
+  "certified_source_inventory_sha256": "99fddb27e8e6c05952bc360b59ab9fb78d439e165e418087d640d4bde8b84e81",
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "isolated_archive_python": {
+    "log_sha256": "72475d21e04b5bb349a4a3fbdc86f9a6533daed6160bd989018f986ba1dbc7b9",
+    "status": "PASS",
+    "tests": 126
+  },
+  "manifest_sha256": "e4849cf6dadac58e5892d11565f7366e37110cbe6f67a4ee196dd36c382e4c17",
+  "release": "v0.3.1-RC6.1",
+  "requirements": {
+    "P0-historical-fixtures": "PASS",
+    "P0-isolated-archive-regressions": "PASS",
+    "P1-exact-native-self-linking": "KERNEL_CHECKED",
+    "P2-tubular-chart-and-reach": "UNRESOLVED"
+  },
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+}

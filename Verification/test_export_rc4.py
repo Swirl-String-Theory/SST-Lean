@@ -54,6 +54,7 @@ class RC4ExportTests(unittest.TestCase):
         if policy_flag is not None:
             self.documents[POLICY] = replace_policy(self.documents[POLICY], RELEASE_QUALIFIED=policy_flag)
         cert = new_report(False, False)
+        cert["schema_version"] = 1  # Historical RC4 certificate layout.
         for check in cert["checks"].keys() - {"cache_bootstrap"}:
             cert["checks"][check] = "PASS"
         routes = {"canonical": {"status": "TARGET_DEPENDENT"}, "independent": {"status": "UNRESOLVED"}}

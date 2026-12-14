@@ -1,5 +1,299 @@
 # SST-Lean validation
 
+## v0.3.1-RC6.2 · Source-bound release packaging
+
+On 2026-12-14 the unified exporter froze the original RC6.1-remediation
+mathematics under the official RC6.2 identity. All 62 mathematical Lean
+files match the original archive byte for byte. The later T038 work remains
+in the development checkout.
+
+The frozen SOURCE passed fresh online certification on native Windows and
+Linux through WSL2. Each run built SST, replayed 60 kernel modules, audited
+675 registered declarations and verified reverse registry coverage. Both ran
+against the same SOURCE SHA-256
+`08883be42fdc52a39e02a8b814ee36a5a10e405415121b945c1ec5cfa76d1c9a`.
+The Windows run took 464.778 seconds and the Linux run took 121.466 seconds.
+The accepted runs reused separately pinned dependency caches and built the
+project in fresh extractions. Earlier unsuccessful Windows attempts are
+preserved with the release evidence.
+
+The final SOURCE and REVIEW archives each passed 135 isolated Python
+regressions on Windows and WSL2. ZIP CRC, exact SHA-256, JSON Schema and
+source-to-certificate verification passed for the published distribution.
+All six original release snapshots were checked against their original
+hashes. The original RC6.1 review ZIP lacks four Claude fixtures. RC6.2
+contains and checks their historical copies. A packaging-only attempt to
+carry the later worktree mathematics was rejected, a certification-only
+freeze preserved exact SOURCE bytes, and the COMPLETE verifier rejected a
+forged qualification flag with a recomputed archive manifest.
+
+The probe classified CPU Hopf and Ruban quadratures as passing numerical
+regressions. G7–G9, EulerBridge rerun, upstream Comparator, GPU validation
+and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
+`true` and `RELEASE_QUALIFIED` is `false`.
+[Acceptance](Releases/v0.3.1/RC6.2/ACCEPTANCE.json) ·
+[Export index](Releases/v0.3.1/RC6.2/EXPORT_INDEX.json)
+
+## Scheduled proof positions
+
+- Last ID first treated with a Lean proof or proof part is `SST_T053`.
+  The RC2 registry already records the affine-lattice proofs, and the
+  current roadmap contains no specified new successor. `SST_T037` still
+  requires independent alpha-free geometry and spectral inputs.
+- Last improvement ID is `SST_T038`. The incoming improvement position
+  was `SST_T036`, whose latest exact Ruban result stays recorded below.
+
+## T038 · Constant-density spherical Laplace trace
+
+On 2026-12-14 the scheduled run narrowed `RB-T038-K` by verifying
+`SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq`. The concrete
+criterion was to evaluate the polar-coordinate integral of the existing
+3D Laplace kernel at the north pole of a sphere of radius `R > 0`, with
+cap half-angle `0 ≤ a ≤ π/2`. The result is `R(1 − sin a)` for every
+azimuth. It gives the full constant-density trace `R` at `a = 0` and
+the exact omitted-cap contribution `R sin a`. The proof uses the actual
+spherical chord and cancels the singular factor on the integration
+interval away from the pole. Higher spherical modes, general curved
+boundary operators and BEM approximation error remain open.
+[Lean proof](SST/FiniteCore/RouteB/BoundaryOperators.lean) ·
+[Route B obligations](Integration/RouteBProofObligations.md)
+
+The focused Lean check with `warningAsError` and the complete online
+WSL2 `Verification/certify.py` run passed with 60 kernel modules,
+676 registered declarations and 126 Python regressions. The source
+inventory of `.lake/certification/t038-spherical-trace.json` matches the
+working checkout. The new proof uses only `Classical.choice`, `Quot.sound`
+and `propext`. G7–G9 were `NOT_RUN`. The RC6.1 review archive passed
+its verifier.
+
+## v0.3.1-RC6.1 · Review remediation and exact Ruban self-linking
+
+On 2026-12-14 the focused Lean checks and complete online WSL2
+`Verification/certify.py --bootstrap` run passed. Lean 4.34.0-rc2 with
+Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0` replayed 60 kernel
+modules and audited 675 declarations in 53 families. The reverse registry
+and unsafe-declaration audits passed. The Python suite passed all 126 tests
+on WSL2 and Windows. The WSL2 certificate source inventory matches the
+working checkout. G7–G9 were `NOT_RUN`.
+
+The endpoint `SST.FiniteCore.rubanReferenceRibbon_selfLinking_eq_neg_six`
+is kernel-checked with `Classical.choice`, `Quot.sound` and `propext`.
+It evaluates the actual Gauss integral of the unmodified A008 reference
+ribbon for `R0 > 0`, `0 < b < 1` and `0 < ε < R0(1-b)`. The preceding
+embedding, normal, ribbon realization, separation and width-invariance
+results remain registered. The numerical benchmark reproduces all four
+1024-point values and resolves the narrow-width discrepancy under
+refinement. [Proof and numerical review](Integration/RC6_1_RubanReview.md)
+
+The initial RC6.1 ZIP contains zero of the four historical Claude fixtures
+required by the RC4 regressions. The remediated exporter requires exactly
+those files from `.archive`, checks their frozen RC6 digests, and binds
+the ZIP manifest, Lean certificate and isolated Python regression log in
+its acceptance record. `RELEASE_QUALIFIED` remains `false`. The frozen RC6
+distribution passed its verifier. Smooth quotient charts, full transverse
+tube injectivity, the candidate reach bound and discrete correspondence
+remain open.
+
+A second full WSL2 certification ran from a fresh extraction of the final
+review ZIP with only the pinned dependency cache reused. It independently
+passed 60 kernel modules, 675 declarations and 126 Python regressions.
+Its source hashes, toolchain pins, kernel inventory, theorem and axiom
+rows, and gates match the embedded certificate. The replay report is
+`.lake/certification/rc6-1-archive-replay.json`.
+
+## T036 · Width invariance of Ruban Gauss self-linking
+
+On 2026-12-14 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_selfLinking_eq_of_widths`.
+For `R0 > 0`, `0 < b < 1` and any two widths in `(0, R0(1-b))`, the
+A008 reference ribbon has the same Gauss self-linking integral.
+The smooth T036 ribbon and its positive separation at every width
+discharge the hypotheses of `ThinTube.Ribbon.selfLinking_eq_of_widths`
+from T014, which applies the T013 Gauss homotopy invariance theorem.
+The value of the integral, integrated twist, and tubular reach remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-width-invariance.json`
+run passed with 53 registered families, 669 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · Separation of the outward Ruban push-off
+
+On 2026-12-14 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_pushOff_separated`. For `R0 > 0`,
+`0 < b < 1` and `0 < ε < R0(1-b)`, the distance between any centerline
+point and any point on the outward A008 push-off is at least `ε`.
+The proof uses the T036 reference ribbon and its exact angular fields.
+The planar chord estimate reduces to the meridional chord, where the
+minor radii are `R0 b` and `R0 b + ε`. This proves the `Separated`
+condition used by the T011 Gauss kernel and the T014 ribbon results.
+Integrated twist, transverse tube injectivity and reach remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-pushoff-separation.json`
+run passed with 53 registered families, 668 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · A008 reference ribbon on the unit interval
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_geometry`. For `R0 > 0`, `b ≠ 0`
+and `|b| < 1`, the concrete `ThinTube.Ribbon` evaluates the analytic
+Ruban centerline and the A008 reference normal at `2π` times the label.
+Its tangents are derivatives of those rescaled fields. The construction
+uses the T036 speed, half-open-period injectivity, and unit-normal
+results to prove the T014 regularity, seam and orthogonality fields.
+The theorem gives smooth unit-periodic lifts and their exact formulas.
+This gives a concrete ribbon for the geometric inputs of T015–T016
+and T049. The separation from its positive-width push-off, integrated
+twist, and tubular chart with a reach bound remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-reference-ribbon.json`
+run passed with 53 registered families, 667 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · Smooth periodic Ruban reference normal
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanTorusNormal_geometry`. The A008 field `U` from the
+pinned generator has period `2π`, is smooth, has norm one and is
+orthogonal to the actual angular derivative of `rubanCenterline` for
+all real `R0`, `b` and `t`. The identities use the analytic derivative
+already proved in T036. Together with the previous closed embedding
+and nonzero-speed results, they supply the reference normal data
+for a T014 ribbon and the framing inputs for T015–T016 and T049.
+Constructing the ribbon on the unit label interval, evaluating its
+integrated twist and constructing a smooth tube with a reach bound
+remain open. [Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-torus-normal.json`
+run passed with 53 registered families, 666 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. G7–G9 were `NOT_RUN`.
+
+## T036 · Closed embedding of the periodic Ruban curve
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanCenterlineCircle_isClosedEmbedding` in the standard
+SST library. For `R0 > 0`, `b ≠ 0` and `|b| < 1`, the analytic centerline
+on `AddCircle (2π)` is homeomorphic to its closed image in Euclidean
+three-space. The proof descends continuity from the actual centerline
+derivative, reuses half-open-period injectivity on representatives and
+applies compactness of the angular circle. This supplies topological core
+geometry for T014–T016 and T049. The smooth quotient charts, the discrete
+correspondence, the tubular chart and the reach estimate remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online Windows
+`python -B Verification/certify.py --report .lake/certification/t036-ruban-circle-embedding.json`
+run passed with 53 registered families, 665 declarations, 59 kernel modules
+and 123 Python regressions. The frozen RC6 export passed its verifier.
+G7–G9 were `NOT_RUN`.
+
+## v0.3.1-RC6 · Formal integrity and Euler reuse
+
+On 2026-12-13, fresh online certifications of the exact archived RC5
+source passed in WSL2 and Windows with 53 registered families, 662
+declarations, 59 kernel modules and 116 Python regressions. The final
+RC6 runs passed in both environments with 53 families, 664 declarations,
+59 kernel modules and 123 Python regressions. There were zero unsafe
+SST declarations or missing registrations. The RC6 source and certificate
+digests are bound to the archive manifests. The WSL2 run used Lean
+`4.34.0-rc2` and Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`,
+rechecked 2,989 cached artifacts and reached 5,985,580 KiB maximum RSS.
+The certification evidence archive includes the native Linux timing
+log, OS, toolchain, certificate and pinned source inventory.
+
+The optional EulerBridge Windows build, replay and axiom probe passed
+separately. Comparator was `NOT_RUN`. T012's exact Hopf endpoints remain
+unconditional. The new consistency corollary assumes supplied degree data
+and fixes their degree at −1. The construction of canonical nonzero
+degree data remains open. The 447 prior unclassified declarations now
+have explicit kinds and 73 unresolved obligation entries remain.
+[T012 ledger](Integration/T012_SubObligations_v0.3.1-rc6.md) ·
+[Classification review](Integration/FormalIntegrityClassification_v0.3.1-rc6.md) ·
+[Euler reuse audit](Research/EulerReuse/EULER_REUSE_AUDIT.md)
+
+Independent review (G7), Workbench-wide numerical parity (G8) and
+empirical validation (G9) remain `NOT_RUN`. `RELEASE_QUALIFIED` is
+`false` and the scientific status is `EXPLORATORY / NOT CERTIFIED`.
+The preserved RC2 ZIP omits the workflow file whose digest is listed in
+its report. The corresponding historical Git commit supplies the exact
+file. The RC3–RC5 three-archive exports pass their own verifiers.
+
+## T036 · Injectivity of the analytic Ruban centerline
+
+On 2026-12-13 the latest verified refinement was
+`SST.FiniteCore.rubanCenterline_injOn_period` under `SST_T036`.
+For `R0 > 0` and `0 < |b| < 1`, the analytical centerline is
+injective on the half-open angular period `[0,2π)`. The proof uses
+the earlier T036 coordinate and positive radius lemmas to recover both
+angular phases from a point on the centerline. The frequencies 2 and 3
+determine its label modulo one period. Alongside the existing positive
+speed, this supplies initial curve geometry for the framing hypotheses
+in T014–T016 and for a future material embedding application of T049.
+The periodic embedding, smooth tube, discrete correspondence and reach
+bound remain open. [Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check and axiom inspection passed with only `propext`,
+`Classical.choice` and `Quot.sound`. The online
+`python -B Verification/certify.py --report .lake/certification/t036-ruban-injectivity.json`
+passed on Windows with 59 kernel modules, 663 registered declarations
+and 116 Python regressions. G7–G9 were `NOT_RUN`.
+
+## Optional EulerBridge · T036/T049 Cauchy transport
+
+On 2026-12-13, `lake -d EulerBridge build` passed. The optional
+`leanchecker SSTEulerBridge --verbose` replayed both bridge modules.
+The four new theorems use only `propext`, `Classical.choice` and
+`Quot.sound`. The bridge result covers the included endpoints of
+the finite horizon with the stated continuity hypotheses. The SST
+Cartesian curl corollary additionally requires ambient differentiability
+at the two evaluation points.
+
+The standard `python -B Verification/certify.py --report .lake/certification/euler-bridge-standard-regression.json`
+passed with 59 kernel modules, 662 registered declarations and all
+116 Python regressions on Windows. The standard report is byte-identical
+to the RC5 report. Comparator and G7–G9 were `NOT_RUN`.
+[Optional build and theorem scope](EulerBridge/README.md)
+
+## v0.3.1-RC5 T012 concrete Hopf integral
+
+On 2026-12-13 the fresh RC4 baseline run passed with 58 kernel modules,
+633 registered declarations and 110 Python regressions. Its normalized
+source digests match the preserved RC4 certificate.
+
+The final online RC5 run using
+`python -B Verification/certify.py --report .lake/certification/rc5-t012-hopf-integral-final.json`
+passed with 59 kernel modules, 53 theorem families and 662 registered
+declarations. The reverse audit covered 1057 public theorems with zero
+unknown or unsafe entries. An initial reverse-audit run reported a duplicate
+generated superclass congruence theorem. The final reversal proof reduces
+the constructor projections definitionally and the repeat inventory has
+no duplicate. All 116 Python regressions passed on Windows and Ubuntu 24.04.
+The three exact linking values depend on `propext`, `Classical.choice`
+and `Quot.sound`. Linux Lean, hosted CI and G7–G9 were `NOT_RUN`.
+
+The verified RC5 export carries complete source, certification and numerical
+manifests. The concrete Hopf integral and orientation reversal are proved.
+The general degree and nontrivial `GaussDegreeData` obligations remain
+open. The scientific status is `EXPLORATORY_NOT_CERTIFIED` and
+`RELEASE_QUALIFIED` remains `false`.
+[RC5 review](Integration/T012_HopfIntegralReview_v0.3.1-rc5.md) ·
+[RC5 policy](Integration/ReleaseAcceptance_v0.3.1-RC5.json)
+
 ## v0.3.1-RC4 T012 Hopf non-vacuity
 
 Scientific status remains EXPLORATORY / NOT CERTIFIED. `RELEASE_QUALIFIED`

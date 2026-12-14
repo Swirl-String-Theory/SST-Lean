@@ -1,0 +1,52 @@
+{
+  "architecture": "AMD64",
+  "cache": "REUSED_PINNED_PACKAGES",
+  "candidate_release": "v0.3.1-RC6.2",
+  "certificate_sha256": "3fc14b3aa8ab4cf7734ae2a0c4b4cbb633b6b6d3751a998c63e06d4f2a41b13d",
+  "command": [
+    "C:\\Program Files\\Python313\\python.exe",
+    "-E",
+    "-B",
+    "Verification/certify.py",
+    "--bootstrap",
+    "--report",
+    "C:\\Users\\oscar\\AppData\\Local\\Temp\\sst-lean-rc6-c2a94f\\rc62-win\\CERTIFICATE.json",
+    "--evidence-dir",
+    "C:\\Users\\oscar\\AppData\\Local\\Temp\\sst-lean-rc6-c2a94f\\rc62-win"
+  ],
+  "dependency_commits": {
+    "Cli": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af",
+    "LeanSearchClient": "ba67e212be1197b84c1f1f6299488a10a3002713",
+    "Qq": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+    "aesop": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+    "batteries": "d54dddc581e08be364c278052863524bff7a99a9",
+    "importGraph": "d8823026ac7ef130c253089d95685f9877b95323",
+    "mathlib": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "plausible": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+    "proofwidgets": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f"
+  },
+  "ended_utc": "2026-12-14T15:38:11+00:00",
+  "exit_code": 1,
+  "host_os": "Windows",
+  "lake": "Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)",
+  "log_sha256": "f5ed2192ddab9e5a872ee76fe28dd451ed631be9dfafdbfde6a5a163bb7f550d",
+  "os_version": "Windows-11-10.0.26300-SP0",
+  "peak_rss_kib": null,
+  "python": "3.13.9",
+  "python_dependencies": {
+    "numpy": "2.5.3"
+  },
+  "schema_version": 1,
+  "seconds": 341.657,
+  "source_archive_sha256": "95f2de7d4fd48eae35a9eb093429df2b2ad7cb5fffab3f8df2b31cf3d1e652e2",
+  "source_sha256_after": "a729bd764987969d56f2fd8896aeff906f6a650aa6a2b2209db7ed31e798c9c7",
+  "source_sha256_before": "a729bd764987969d56f2fd8896aeff906f6a650aa6a2b2209db7ed31e798c9c7",
+  "started_utc": "2026-12-14T15:32:28+00:00",
+  "toolchain": {
+    "lean_version": "4.34.0-rc2",
+    "lean_version_output": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib_commit": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+    "toolchain_pin": "leanprover/lean4:v4.34.0-rc2"
+  },
+  "working_directory": "C:\\Users\\oscar\\AppData\\Local\\Temp\\sst-release-kernel-yp84yrtd\\source"
+}

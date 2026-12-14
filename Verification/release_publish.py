@@ -1,0 +1,512 @@
+"""Assemble and verify the source-bound SST-Lean release distribution."""
+
+from pathlib import Path
+import math
+import os
+import platform
+import subprocess
+import sys
+import time
+from tempfile import TemporaryDirectory
+
+from certify import ROOT
+from export_rc3 import json_bytes, parse, sha
+from release_archive import (CORE_KINDS, KINDS, METADATA, excluded_reason, extract_files,
+                             file_record, fingerprint, member, verify_artifact, write_artifact)
+from release_history import load_zip
+from release_pipeline import (check_source, isolated_python, output_name, pin_numpy, read_candidate,
+                              utc_now, verify_certification, version_parts)
+
+
+ACCEPTANCE = "ACCEPTANCE.json"
+INDEX = "EXPORT_INDEX.json"
+SUMS = "SHA256SUMS.txt"
+DOCS = ("CHANGELOG.md", "REPRODUCE.md", "REVIEW.md")
+SCIENCE = "EXPLORATORY_NOT_CERTIFIED"
+
+
+def in_temp(files):
+    with TemporaryDirectory(prefix="sst-release-python-") as temp:
+        return isolated_python(files, Path(temp) / "extracted")
+
+
+def check_cpu_result(name, result):
+    if name == "hopf":
+        expected = {"outer_boundary": 0.0, "jacobian_integral": -4 * math.pi,
+                    "orientation_reversed_jacobian_integral": 4 * math.pi, "limit": 4 * math.pi}
+        if any(not math.isclose(result[field], value, rel_tol=0, abs_tol=1e-8) for field, value in expected.items()):
+            raise ValueError("Hopf CPU regression differs from the reference")
+        return
+    expected_cases = {(width, 1024) for width in (0.01, 0.05, 0.20, 0.80)} | {(0.01, 2048), (0.01, 4096)}
+    original = result["samples_per_edge"]
+    samples = {(row["width_over_R0"], row["N"]): row["gauss_integral"] for row in original}
+    if (name != "ruban" or result["B0"] != 0.154 or len(samples) != len(original) or samples.keys() != expected_cases
+            or any(not math.isfinite(number) for number in samples.values())):
+        raise ValueError("Ruban CPU benchmark inputs differ from the reference")
+    if (any(abs(number + 6) > 1e-4 for (width, n), number in samples.items() if width > 0.01 or n == 4096)
+            or not abs(samples[0.01, 4096] + 6) < abs(samples[0.01, 2048] + 6) < abs(samples[0.01, 1024] + 6)):
+        raise ValueError("Resolved Ruban CPU regression differs from the reference")
+
+
+def build_numerical(path, release, files, source_sha, series):
+    assets = {}
+    runs = {}
+    with TemporaryDirectory(prefix="sst-release-numerical-") as temp:
+        source = Path(temp) / "source"
+        extract_files(files, source)
+        for key, script in (("hopf", "hopf_integral_numerical"), ("ruban", "ruban_self_linking_numerical")):
+            command = [sys.executable, "-E", "-B", f"Verification/{script}.py"]
+            started = time.monotonic()
+            execution = subprocess.run(command, cwd=source, capture_output=True, check=False)
+            if execution.returncode:
+                raise ValueError(f"{script} failed: {execution.stderr.decode(errors='replace')}")
+            check_cpu_result(key, parse(execution.stdout))
+            assets[f"cpu/{key}.json"] = member(execution.stdout, "numerical", release)
+            if execution.stderr:
+                assets[f"cpu/{key}.stderr.log"] = member(execution.stderr, "numerical", release)
+            runs[key] = {"exit_code": execution.returncode, "command": command, "working_directory": str(source),
+                         "seconds": round(time.monotonic() - started, 3), "sha256": sha(execution.stdout)}
+    report = {"release": release, "source_sha256": source_sha, "status": "PASS", "backend": "reference CPU binary64",
+              "machine": platform.machine(), "os": platform.platform(), "python": platform.python_version(),
+              "numpy": pin_numpy(), "thresholds": {"hopf_absolute": 1e-8, "ruban_resolved_absolute": 1e-4},
+              "intel_arc": "NOT_RUN", "cuda": "NOT_RUN", "physical_validation": "NOT_RUN", "runs": runs}
+    assets["NUMERICAL_STATUS.json"] = member(json_bytes(report), "numerical", release)
+    references = [name for name in files if name in {"Integration/LegacyTrefoilSources.json",
+                  "Integration/RubanT023GeometryCertificate.json", "Integration/WorkbenchReadOnlyBaseline_v0.3.1-rc2.json"}
+                  or name.endswith("/PACKAGE_PIN.json")]
+    for name in references:
+        assets["provenance/" + name] = member(files[name], "reference", release, provenance="pinned SOURCE record")
+    external = external_references(files, references)
+    assets["EXTERNAL_DATA.json"] = member(json_bytes(external), "reference", release)
+    for older in ("RC3", "RC4", "RC5", "RC6"):
+        past = sorted((series / older).glob("*_NUMERICAL_EVIDENCE.zip"))
+        for archive in past:
+            for name, raw in load_zip(archive).items():
+                if any(token in name.lower() for token in ("hopf", "ruban", "quadrature", "route-b", "bem")):
+                    assets[f"historical/{older}/{name}"] = member(raw, "historical", f"v0.3.1-{older}", False,
+                                                                archive.name)
+    return write_artifact(path, release, "NUMERICAL_EVIDENCE", assets)
+
+
+def external_references(files, references):
+    pins = parse(files["Integration/LegacyTrefoilSources.json"])
+    archived = []
+    for name in sorted(p for p in files if p.startswith("Integration/ReleaseCandidates/") and p.endswith("_EXTERNAL_DATA.json")):
+        archived.extend(parse(files[name])["verified_original_archives"])
+    for row in archived:
+        pin = pins["archives"][row["id"]]
+        if row["file"] != pin["file"] or row["sha256"] != pin["sha256"] or row["bytes"] <= 0:
+            raise ValueError("External data entry differs from its source pin")
+    return {"schema_version": 1, "included_external_datasets": [], "required_for_default_build": [],
+            "reference_ledgers": references, "legacy_input_pins": pins, "external_originals": archived,
+            "workbench_status": "REFERENCE_ONLY",
+            "availability_for_offline_reconstruction": "NOT_RUN",
+            "note": "The CPU regressions construct their samples from SOURCE. Original datasets and Workbench inputs are not redistributed. The source ledgers record available names, digests, locators, input parameters and versions."}
+
+
+def read_runs(receipt, files, evidence_dirs):
+    records = {}
+    certificates = {}
+    for folder in evidence_dirs:
+        assets = {path.name: path.read_bytes() for path in folder.iterdir() if path.is_file()}
+        run = parse(assets["EXECUTION.json"])
+        host = run["host_os"]
+        if host not in {"Windows", "Linux", "Darwin"} or host in records:
+            raise ValueError(f"Expected one selected certification per named host: {host}")
+        if run["exit_code"] == 0:
+            certificates[host] = verify_certification(receipt, files, assets)
+        elif (run["candidate_release"] != receipt["release"]
+              or run["source_archive_sha256"] != receipt["source_archive_sha256"]
+              or run["source_sha256_before"] != receipt["source_sha256"]
+              or run["log_sha256"] != sha(assets["certify.log"])):
+            raise ValueError(f"Failed attempt does not belong to this candidate: {host}")
+        records[host] = {f"runs/{host}/{name}": member(raw, "certification", receipt["release"], host in certificates,
+                         "observed execution against the frozen SOURCE archive") for name, raw in assets.items()}
+    if not certificates:
+        raise ValueError("Publication requires a fresh, source-bound passing kernel certification")
+    for report in certificates.values():
+        reference = next(iter(certificates.values()))
+        for key in ("gates", "theorems", "kernel_modules", "local_sha256_lf", "formal_integrity_counts"):
+            if report[key] != reference[key]:
+                raise ValueError(f"Independent certificates disagree about {key}")
+    return records, certificates
+
+
+def historical_certification(series, release, files):
+    assets = {}
+    observations = {"EulerBridge": "NOT_RUN", "upstream_Comparator": "NOT_RUN"}
+    bridge = [name for name in files if name.startswith("EulerBridge/")]
+    pins = parse(files["EulerBridge/lake-manifest.json"])
+    assets["OPTIONAL_VERIFICATION.json"] = member(json_bytes({"status": observations,
+        "eulerbridge_inventory": {name: file_record(files[name]) for name in bridge},
+        "eulerbridge_lake_lock": pins, "note": "Historical run logs retain their original release identity."}),
+        "certification", release)
+    for older in ("RC4", "RC6"):
+        for path in (series / older).glob("*_CERTIFICATION_EVIDENCE.zip"):
+            for name, raw in load_zip(path).items():
+                if name.endswith((".log", ".json", ".md")) and any(t in name.lower() for t in
+                        ("baseline", "oom", "eulerbridge", "comparator", "dependency-map")):
+                    assets[f"historical/{older}/{name}"] = member(raw, "historical", f"v0.3.1-{older}", False, path.name)
+    failures = series / "Experiments" / version_parts(release)[1]
+    for path in sorted(failures.glob("**/*")):
+        if path.is_file() and path.name in {"README.md", "certify.log", "EXECUTION.json", "CERTIFICATE.json"}:
+            relative = path.relative_to(failures).as_posix()
+            assets["rejected-attempts/" + relative] = member(
+                path.read_bytes(), "historical", release, False, "failed candidate run; excluded from accepted evidence")
+    return assets
+
+
+def make_docs(receipt, files):
+    release = receipt["release"]
+    scope = receipt["scope"]
+    metadata = parse(files[METADATA])
+    change = f"# {release} — {scope}\n\nParent {receipt['parent']}.\n\n"
+    if release == "v0.3.1-RC6.2":
+        change += ("The RC6.1-remediation snapshot adds the exact native Ruban reference-ribbon self-linking "
+                   "value −6 and six registered declarations beyond RC6.1. This release adds the unified "
+                   "packaging, fresh certification and isolated source and reviewer regressions.\n")
+    else:
+        change += f"Release class: {receipt['kind']}. Frozen mathematical SHA-256: {metadata['mathematical_sha256']}.\n"
+    reproduction = ("# Reproduce the release\n\nExtract SOURCE into a clean directory. Install the toolchain named in "
+                    "lean-toolchain and use Python 3.12 or newer with requirements-release.txt. Execute "
+                    "python -B Verification/certify.py --bootstrap --report <out>/CERTIFICATE.json "
+                    "--evidence-dir <out> to build and replay the default library. Run the wrapper's "
+                    "--test-isolated on SOURCE and REVIEW to check the Python regressions. Network or "
+                    "prepopulated exact dependency caches are required. Offline reconstruction has status NOT_RUN. "
+                    "EulerBridge has its own instructions and locks.\n")
+    if not any(name in files for name in ("LICENSE", "COPYING")):
+        reproduction += "\nNo standalone SST-Lean license file was available in the frozen source. Preserve existing attributions and consult the release owner about redistribution.\n"
+    review = ("# Independent review\n\nStart with ACCEPTANCE.json, the theorem registry and the appropriate "
+              "obligation ledgers. Certification logs and CPU numerical evidence identify their execution scope "
+              "and origin. SOURCE, CERTIFICATION_EVIDENCE and NUMERICAL_EVIDENCE in COMPLETE are authoritative. "
+              "The standalone REVIEW has all source and the selected latest observations. Consult "
+              "Integration/RELEASE_PACKAGING_STANDARD.md for manifest coverage and external dependencies.\n")
+    return dict(zip(DOCS, (change.encode(), reproduction.encode(), review.encode()), strict=True))
+
+
+def verify_acceptance(record, expected_release, reports, scope):
+    required_true = ("ARCHIVE_INTEGRITY", "SOURCE_INTEGRITY", "ISOLATED_PYTHON_REGRESSIONS", "LEAN_BUILD",
+                     "KERNEL_REPLAY", "AXIOM_AUDIT", "REGISTRY_AUDIT", "NUMERICAL_VALIDATION")
+    if (record["release"] != expected_release or record["scope"] != scope
+            or any(record[key] != "PASS" for key in required_true)
+            or record["WORKING_BASELINE_ACCEPTED"] is not True or record["RELEASE_QUALIFIED"] is not False
+            or record["SCIENTIFIC_VALIDATION"] != "NOT_RUN" or record["EULERBRIDGE_VERIFICATION"] != "NOT_RUN"
+            or record["UPSTREAM_COMPARATOR"] != "NOT_RUN" or record["offline_reconstruction"] != "NOT_RUN"
+            or record["scientific_status"] != SCIENCE
+            or any(report["gates"] != record["gates"] for report in reports)):
+        raise ValueError("Acceptance flags differ from the evidence or upgrade scientific status")
+    if any(record["gates"][gate]["status"] != "NOT_RUN" for gate in ("G7", "G8", "G9")):
+        raise ValueError("Unexecuted scientific gates are marked as run")
+
+
+def verify_runs(payload, binding, files, acceptance):
+    certificates = {}
+    for host in ("Windows", "Linux", "Darwin"):
+        prefix = f"runs/{host}/"
+        run = {n.removeprefix(prefix): raw for n, raw in payload.items() if n.startswith(prefix)}
+        actual = "NOT_RUN"
+        if run:
+            observed = parse(run["EXECUTION.json"])
+            if observed["host_os"] != host:
+                raise ValueError("Evidence stored under the wrong host")
+            if observed["exit_code"] == 0:
+                certificates[host] = verify_certification(binding, files, run)
+                actual = "PASS"
+            else:
+                if (observed["source_archive_sha256"] != binding["source_archive_sha256"]
+                        or observed["log_sha256"] != sha(run["certify.log"])):
+                    raise ValueError("Failed certification log differs from its execution record")
+                actual = "FAIL"
+        if acceptance["PLATFORM_CERTIFICATION"][host] != actual:
+            raise ValueError("Platform certification flag differs from evidence")
+    if not certificates:
+        raise ValueError("No current passing certification")
+    for name in ("source_sha256", "source_archive_sha256"):
+        if acceptance[name] != binding[name]:
+            raise ValueError("Acceptance identity differs from the certification binding")
+    return certificates
+
+
+def verify_review(files, manifest):
+    source = {name: raw for name, raw in files.items() if manifest["files"][name]["role"] == "source"}
+    source_identity = check_source(source)
+    binding = parse(files["CERTIFICATION_BINDING.json"])
+    acceptance = parse(files[ACCEPTANCE])
+    if (binding["release"] != manifest["release"] or binding["source_release"] != source_identity["release"]
+            or fingerprint(source) != binding["source_sha256"]):
+        raise ValueError("REVIEW differs from its frozen SOURCE")
+    certificates = verify_runs(files, binding, source, acceptance)
+    verify_acceptance(acceptance, manifest["release"], certificates.values(), binding["scope"])
+    verify_numerical(files, binding)
+    return source
+
+
+def verify_numerical(payload, binding):
+    numerical = parse(payload["NUMERICAL_STATUS.json"])
+    if (numerical["source_sha256"] != binding["source_sha256"] or numerical["release"] != binding["release"]
+            or numerical["status"] != "PASS" or numerical["intel_arc"] != "NOT_RUN"
+            or numerical["cuda"] != "NOT_RUN" or numerical["physical_validation"] != "NOT_RUN"
+            or numerical["runs"].keys() != {"hopf", "ruban"}):
+        raise ValueError("Numerical evidence flags or source binding differ")
+    for name, run in numerical["runs"].items():
+        if run["exit_code"] != 0 or run["sha256"] != sha(payload[f"cpu/{name}.json"]):
+            raise ValueError("Numerical result differs from the execution record")
+        check_cpu_result(name, parse(payload[f"cpu/{name}.json"]))
+
+
+def validate_components(parts, release):
+    source, source_manifest, _ = verify_artifact(parts["SOURCE"], "SOURCE")
+    identity = check_source(source)
+    cert, _, _ = verify_artifact(parts["CERTIFICATION_EVIDENCE"], "CERTIFICATION_EVIDENCE", release)
+    numeric, _, _ = verify_artifact(parts["NUMERICAL_EVIDENCE"], "NUMERICAL_EVIDENCE", release)
+    acceptance = parse(cert[ACCEPTANCE])
+    binding = parse(cert["CERTIFICATION_BINDING.json"])
+    if (binding["release"] != release or source_manifest["release"] != identity["release"]
+            or source_manifest["release"] != binding["source_release"]
+            or binding["source_archive_sha256"] != sha(parts["SOURCE"]) or binding["source_sha256"] != fingerprint(source)):
+        raise ValueError("Authoritative components do not share the frozen SOURCE identity")
+    if identity["release"] != release and (version_parts(release)[3] != "certification"
+            or version_parts(release)[2] != version_parts(identity["release"])[2]):
+        raise ValueError("Only a certification revision can refer to an earlier SOURCE identity")
+    certificates = verify_runs(cert, binding, source, acceptance)
+    verify_acceptance(acceptance, release, certificates.values(), binding["scope"])
+    verify_numerical(numeric, binding)
+    for label in ("source", "review"):
+        info = parse(cert[f"isolation/{label}.json"])
+        log = cert[f"isolation/{label}.log"]
+        if (info["status"] != "PASS" or info["exit_code"] != 0 or info["tests"] != acceptance["PYTHON_TESTS"][label]
+                or info["log_sha256"] != sha(log)):
+            raise ValueError("Isolation receipt differs from acceptance or actual log")
+    return source, cert, numeric, certificates
+
+
+def verify_zip(path):
+    files, manifest, _ = verify_artifact(path)
+    kind, release = manifest["kind"], manifest["release"]
+    if kind == "SOURCE":
+        if check_source(files)["release"] != release:
+            raise ValueError("SOURCE manifest has a different release identity")
+    elif kind == "REVIEW":
+        verify_review(files, manifest)
+    elif kind == "COMPLETE":
+        expected = {output_name(release, name) for name in CORE_KINDS}
+        if files.keys() != expected | {METADATA, ACCEPTANCE, *DOCS}:
+            raise ValueError("COMPLETE must contain exactly the three authoritative components and release documents")
+        source, cert, _, _ = validate_components({name: files[output_name(release, name)] for name in CORE_KINDS}, release)
+        release_metadata = parse(files[METADATA])
+        if (files[ACCEPTANCE] != cert[ACCEPTANCE] or release_metadata["release"] != release
+                or release_metadata["mathematical_sha256"] != parse(source[METADATA])["mathematical_sha256"]):
+            raise ValueError("COMPLETE documents differ from the authoritative components")
+    return files, manifest
+
+
+def directory_hashes(directory):
+    return "".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in sorted(directory.iterdir())
+                   if p.is_file() and p.name != SUMS).encode("ascii")
+
+
+def check_release(directory):
+    if (directory / SUMS).read_bytes() != directory_hashes(directory):
+        raise ValueError("Release SHA256SUMS differs from the actual files")
+    index = parse((directory / INDEX).read_bytes())
+    version = index["release"]
+    if index["archives"].keys() != set(KINDS):
+        raise ValueError("Incomplete export index")
+    raw_parts = {}
+    for kind in KINDS:
+        archive = directory / output_name(version, kind)
+        files, manifest, manifest_sha = verify_artifact(archive, kind)
+        raw_parts[kind] = archive.read_bytes()
+        if index["archives"][kind] != {**file_record(raw_parts[kind]), "file": archive.name,
+                                       "members": len(files) + 1, "manifest_sha256": manifest_sha}:
+            raise ValueError(f"Export index differs from {archive.name}")
+        if kind != "SOURCE" and manifest["release"] != version:
+            raise ValueError(f"Archive release mismatch: {kind}")
+    source, cert, _, reports = validate_components(raw_parts, version)
+    complete, _ = verify_zip(directory / output_name(version, "COMPLETE"))
+    review_files, review_manifest, _ = verify_artifact(raw_parts["REVIEW"], "REVIEW", version)
+    if verify_review(review_files, review_manifest) != source or any(
+            complete[output_name(version, kind)] != raw_parts[kind] for kind in CORE_KINDS):
+        raise ValueError("COMPLETE or REVIEW differs from the authoritative source")
+    for name in (ACCEPTANCE, METADATA, *DOCS):
+        if (directory / name).read_bytes() != complete[name] or (name != METADATA and
+                (directory / name).read_bytes() != review_files[name]):
+            raise ValueError(f"Distributable metadata differs: {name}")
+    receipt = parse((directory / "ISOLATION_FINAL.json").read_bytes())
+    if (receipt["review_sha256"] != index["archives"]["REVIEW"]["sha256"] or receipt["status"] != "PASS"
+            or receipt["log_sha256"] != sha((directory / "ISOLATION_FINAL.log").read_bytes())
+            or receipt["tests"] != parse(cert[ACCEPTANCE])["PYTHON_TESTS"]["review"]):
+        raise ValueError("Final REVIEW isolation receipt differs")
+    registry = parse(source["THEOREM_REGISTRY.json"])
+    expected = index_content(parse(complete[METADATA]), source, cert, reports, registry, index["archives"])
+    if index != expected:
+        raise ValueError("Export index counts, fingerprints or claims differ from the authoritative components")
+    return index
+
+
+def index_content(identity, source, cert, reports, registry, slots):
+    report = next(iter(reports.values()))
+    return {"schema_version": 1, **{key: identity[key] for key in
+            ("release", "scope", "parent", "git", "mathematical_sha256", "registry_sha256", "dependency_lock_sha256")},
+            "source_sha256": fingerprint(source),
+            "certificate_sha256": {host: sha(cert[f"runs/{host}/CERTIFICATE.json"]) for host in sorted(reports)},
+            "numerical_sha256": slots["NUMERICAL_EVIDENCE"]["sha256"], "archives": slots,
+            "declarations": sum(len(t["declarations"]) for t in registry["theorems"]),
+            "proof_classification": report["formal_integrity_counts"],
+            "open_proof_obligations": sum(len(t.get("unresolved_obligations", [])) for t in registry["theorems"]),
+            "certification_status": report["execution_status"], "scientific_status": SCIENCE}
+
+
+def repo_size(root, included=()):
+    totals = {"original_repository_bytes": 0, "generated_build_bytes": 0, "excluded_dependency_bytes": 0}
+    large = []
+    for directory, folders, filenames in os.walk(root, followlinks=False):
+        for name in filenames:
+            p = Path(directory) / name
+            try:
+                size = p.stat(follow_symlinks=False).st_size
+            except FileNotFoundError:
+                continue
+            relative = p.relative_to(root).as_posix()
+            totals["original_repository_bytes"] += size
+            reason = excluded_reason(relative)
+            if "/.lake/packages/" in "/" + relative:
+                totals["excluded_dependency_bytes"] += size
+            if "/.lake/build/" in "/" + relative:
+                totals["generated_build_bytes"] += size
+            if relative not in included:
+                large.append((size, relative, reason or "outside source allowlist or retained as an independent snapshot"))
+    totals["largest_excluded"] = [{"bytes": n, "path": p, "reason": why}
+                                  for n, p, why in sorted(large, reverse=True)[:12]]
+    return totals
+
+
+def sizes(slots, source, cert, numeric):
+    report = repo_size(ROOT, source)
+    report.update({"source_uncompressed_bytes": sum(map(len, source.values())),
+                   "certification_uncompressed_bytes": sum(map(len, cert.values())),
+                   "numerical_uncompressed_bytes": sum(map(len, numeric.values())),
+                   "archive_bytes": {k: v["bytes"] for k, v in slots.items()},
+                   "largest_included": [{"path": p, "bytes": n} for n, p in sorted(
+                       ((len(raw), name) for bucket in (source, cert, numeric) for name, raw in bucket.items()),
+                       reverse=True)[:12]], "truncation": "none"})
+    return report
+
+
+def publish(candidate, evidence_dirs, series):
+    receipt, source_zip, source = read_candidate(candidate)
+    release = receipt["release"]
+    series.mkdir(parents=True, exist_ok=True)
+    lock = series / ".release-publish.lock"
+    lock.mkdir()
+    try:
+        destination = series / version_parts(release)[1]
+        if destination.exists():
+            raise FileExistsError(f"Release already exists: {destination}")
+        pointer = series / "CURRENT_RELEASE.json"
+        if pointer.exists() and parse(pointer.read_bytes())["release"] != receipt["parent"]:
+            raise ValueError("Candidate parent is no longer the latest accepted working baseline")
+        with TemporaryDirectory(prefix=".release-stage-", dir=series) as temp:
+            stage = Path(temp) / "release"
+            stage.mkdir()
+            index = assemble(stage, receipt, source_zip, source, evidence_dirs, series)
+            check_release(stage)
+            stage.rename(destination)
+        history_path = series / "RELEASE_HISTORY.json"
+        history = parse(history_path.read_bytes()) if history_path.is_file() else {"schema_version": 1, "releases": {}}
+        history["releases"][release] = {"release": release, "scope": receipt["scope"], "parent": receipt["parent"],
+                                        "kind": receipt["kind"], "registered_declarations": index["declarations"],
+                                        "certification_status": "PASS", "scientific_status": SCIENCE,
+                                        "WORKING_BASELINE_ACCEPTED": True, "RELEASE_QUALIFIED": False,
+                                        "export_index_sha256": sha((destination / INDEX).read_bytes())}
+        atomic_json(history_path, history)
+        atomic_json(pointer, {"schema_version": 1, **history["releases"][release],
+                              "mathematical_sha256": index["mathematical_sha256"],
+                              "source_sha256": index["source_sha256"],
+                              "dependency_lock_sha256": index["dependency_lock_sha256"],
+                              "directory": destination.name})
+        return destination
+    finally:
+        lock.rmdir()
+
+
+def atomic_json(path, model):
+    pending = path.with_suffix(".pending")
+    with pending.open("xb") as stream:
+        stream.write(json_bytes(model))
+    pending.replace(path)
+
+
+def assemble(stage, receipt, source_zip, source, evidence_dirs, series):
+    release = receipt["release"]
+    scope = receipt["scope"]
+    records, reports = read_runs(receipt, source, evidence_dirs)
+    report = next(iter(reports.values()))
+    platforms = {host: "PASS" if host in reports else "FAIL" if host in records else "NOT_RUN"
+                 for host in ("Windows", "Linux", "Darwin")}
+    slots = {}
+    source_path = stage / output_name(release, "SOURCE")
+    source_path.write_bytes(source_zip.read_bytes())
+    _, source_manifest, manifest_sha = verify_artifact(source_path, "SOURCE", receipt["source_release"])
+    slots["SOURCE"] = {**file_record(source_path.read_bytes()), "file": source_path.name, "members": len(source) + 1,
+                       "manifest_sha256": manifest_sha}
+    num_path = stage / output_name(release, "NUMERICAL_EVIDENCE")
+    slots["NUMERICAL_EVIDENCE"] = build_numerical(num_path, release, source, receipt["source_sha256"], series)
+    numerical, numerical_manifest, _ = verify_artifact(num_path)
+    binding = {key: receipt[key] for key in ("source_release", "source_archive_sha256", "source_sha256",
+                                            "release", "scope", "parent")}
+    docs = make_docs(receipt, source)
+    cert_assets = {name: row for host in records.values() for name, row in host.items()}
+    cert_assets.update(historical_certification(series, release, source))
+    cert_assets["CERTIFICATION_BINDING.json"] = member(json_bytes(binding), "certification", release)
+    core_review = {name: (raw, {k: row[k] for k in ("role", "required", "origin", "provenance")})
+                   for name, raw in source.items() for row in (source_manifest["files"][name],)}
+    core_review.update({name: values for name, values in cert_assets.items() if not name.startswith("historical/")})
+    core_review.update({n: (v, {k: numerical_manifest["files"][n][k] for k in
+                             ("role", "required", "origin", "provenance")})
+                        for n, v in numerical.items() if not n.startswith("historical/")})
+    core_review.update({name: member(raw, "documentation", release) for name, raw in docs.items()})
+    source_isolation, source_log = in_temp(verify_zip(source_path)[0])
+    path = stage / output_name(release, "REVIEW")
+    with TemporaryDirectory(prefix="sst-review-preview-") as tmp:
+        preview = Path(tmp) / path.name
+        write_artifact(preview, release, "REVIEW", core_review)
+        review_isolation, review_log = in_temp(verify_artifact(preview, "REVIEW", release)[0])
+    statuses = {key: "PASS" for key in ("ARCHIVE_INTEGRITY", "SOURCE_INTEGRITY", "ISOLATED_PYTHON_REGRESSIONS",
+                "LEAN_BUILD", "KERNEL_REPLAY", "AXIOM_AUDIT", "REGISTRY_AUDIT", "NUMERICAL_VALIDATION")}
+    acceptance = {**statuses, "schema_version": 1, "release": release, "scope": scope,
+                  "source_sha256": receipt["source_sha256"], "source_archive_sha256": receipt["source_archive_sha256"],
+                  "EULERBRIDGE_VERIFICATION": "NOT_RUN", "UPSTREAM_COMPARATOR": "NOT_RUN",
+                  "SCIENTIFIC_VALIDATION": "NOT_RUN", "scientific_status": SCIENCE,
+                  "RELEASE_QUALIFIED": False, "WORKING_BASELINE_ACCEPTED": True,
+                  "PLATFORM_CERTIFICATION": platforms, "gates": report["gates"], "issued_utc": utc_now(),
+                  "PYTHON_TESTS": {"source": source_isolation["tests"], "review": review_isolation["tests"]},
+                  "offline_reconstruction": "NOT_RUN"}
+    acceptance_bytes = json_bytes(acceptance)
+    cert_assets[ACCEPTANCE] = core_review[ACCEPTANCE] = member(acceptance_bytes, "acceptance", release)
+    for label, info, log in (("source", source_isolation, source_log), ("review", review_isolation, review_log)):
+        cert_assets[f"isolation/{label}.json"] = member(json_bytes(info), "certification", release)
+        cert_assets[f"isolation/{label}.log"] = core_review[f"isolation/{label}.log"] = member(log, "certification", release)
+    slots["CERTIFICATION_EVIDENCE"] = write_artifact(stage / output_name(release, "CERTIFICATION_EVIDENCE"),
+                                                    release, "CERTIFICATION_EVIDENCE", cert_assets)
+    slots["REVIEW"] = write_artifact(path, release, "REVIEW", core_review)
+    final, final_log = in_temp(verify_zip(path)[0])
+    if final["tests"] != review_isolation["tests"]:
+        raise ValueError("Final REVIEW regressions differed from the preview")
+    (stage / "ISOLATION_FINAL.json").write_bytes(json_bytes({**final, "review_sha256": slots["REVIEW"]["sha256"]}))
+    (stage / "ISOLATION_FINAL.log").write_bytes(final_log)
+    identity = parse(source[METADATA])
+    bundle_identity = {**identity, "release": release, "parent": receipt["parent"], "scope": scope, "kind": receipt["kind"]}
+    for name, raw in {METADATA: json_bytes(bundle_identity), ACCEPTANCE: acceptance_bytes, **docs}.items():
+        (stage / name).write_bytes(raw)
+    complete = {name: member((stage / name).read_bytes(), "documentation", release)
+                for name in (METADATA, ACCEPTANCE, *DOCS)}
+    complete.update({slots[kind]["file"]: member((stage / slots[kind]["file"]).read_bytes(), "component", release)
+                     for kind in CORE_KINDS})
+    slots["COMPLETE"] = write_artifact(stage / output_name(release, "COMPLETE"), release, "COMPLETE", complete)
+    cert = {n: raw for n, (raw, _) in cert_assets.items()}
+    index = index_content(bundle_identity, source, cert, reports, parse(source["THEOREM_REGISTRY.json"]), slots)
+    (stage / INDEX).write_bytes(json_bytes(index))
+    (stage / "SIZE_REPORT.json").write_bytes(json_bytes(sizes(slots, source, cert, numerical)))
+    (stage / SUMS).write_bytes(directory_hashes(stage))
+    return index
