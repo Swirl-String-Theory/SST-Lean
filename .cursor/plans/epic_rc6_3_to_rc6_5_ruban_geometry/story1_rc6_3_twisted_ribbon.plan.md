@@ -308,7 +308,8 @@ After each block: compile → record proven names → update this table → pres
 - [x] Amendment C direct linking route selected (`Lk(C,Y_m)=Lk(C,Y_0)+m·Lk(C,M)`); hLocal writhe+twist route retained unused
 - [x] Numerics (`Verification/rc63_twist_meridian_sl_numerical.py`) — gates PASS for twist/meridian/SL(m)=-12..12
 - [x] `Verification/certify.py` PASS; export/publish `v0.3.1-RC6.3`; synced into main `SST-Lean` Releases
-- [ ] Git commit (not requested)
+- [x] Equal-arclength Ribbon bridge (`rubanTwistedRibbonArclength_*` twist + SL) + mathematical revision `v0.3.1-RC6.3.1`
+- [x] Git commit + push (`c8460a6d` RC6.3; `212fcf25` RC6.3.1)
 
 ## §11 Acceptance gate
 
@@ -319,7 +320,7 @@ RC6.3 accepted only when **all** hold:
 - [x] Positive admissible push-off separation proved
 - [x] `Tw(m)−Tw(0)=m` kernel-checked
 - [x] `SL(m)=m−6` kernel-checked **without** unresolved linking hypotheses
-- [x] Native RC6.2 results preserved (campaign baseline still freeze math; Story 1 WIP uncommitted)
+- [x] Native RC6.2 results preserved; historical RC6.3 archive unchanged; RC6.3.1 mathematical revision published
 - [x] All certification and packaging gates PASS (see epic shared gate)
 
 If only twist increment is proved: report **PARTIAL**, do not claim exact self-linking closure, preserve experimental candidate, record exact blocker, **stop** (do not proceed to RC6.4 as accepted chain).
@@ -334,7 +335,7 @@ If only twist increment is proved: report **PARTIAL**, do not claim exact self-l
 6. [x] Isolated SOURCE + REVIEW regressions — PASS (135 tests)
 7. [x] Update `CURRENT_RELEASE` / history; update VALIDATION.md with actual commands/exit codes (also synced to main repo)
 
-**No GitHub push.**
+GitHub push completed for RC6.3 and RC6.3.1 on `main`.
 
 ## Scientific limitations (unchanged)
 
@@ -344,11 +345,11 @@ Independent mass / fine-structure / physical twist / stability / finite-core rea
 
 | Field | Value |
 |---|---|
-| Commit | uncommitted in campaign + main checkouts; baseline parent `829773d2`; no auto-commit/push |
+| Commit | `c8460a6d` (RC6.3) → `212fcf25` (RC6.3.1 equal-arclength); on `origin/main` |
 | Modules | Framing/Orthonormal/Acceleration/NormalSeparation/TwistIncrement/TwistedRibbon + MeridionalTools/Flatten/Linking + SelfLinkingIncrement |
-| Release dir | `Releases/v0.3.1/RC6.3/` (present in campaign worktree **and** main `SST-Lean`) |
-| SOURCE SHA-256 | `2ae8a43479b1d5a22c6d2c7edbb0c2e2d47b20617fcde8b266092d45df6cabad` |
-| mathematical SHA-256 | `e22889e4e1ad7b71bc7a170894b058414b12e8a02bc17a43084c71a70ee8fa69` |
-| Status | **completed** — `WORKING_BASELINE_ACCEPTED=true`, `RELEASE_QUALIFIED=false`, scientific `EXPLORATORY_NOT_CERTIFIED` |
+| Release dir | `Releases/v0.3.1/RC6.3/` (historical) + `Releases/v0.3.1/RC6.3.1/` (CURRENT) |
+| SOURCE SHA-256 (RC6.3.1) | `7d034c1f8cd0596d698eb6073f4cec070a5fd07d4f9375a94756c150a93d6ecd` |
+| mathematical SHA-256 (RC6.3.1) | `2895e7db47817101e6bb5213ecf35ad6ebe8d5efbf7846504f1dc0e93710ee8e` |
+| Status | **ACCEPTED / completed** — `WORKING_BASELINE_ACCEPTED=true`, `RELEASE_QUALIFIED=false`, scientific `EXPLORATORY_NOT_CERTIFIED` |
 | Blocker | none for Story 1; do not start RC6.4 without explicit authorization |
-| SL route | Amendment C direct linking increment (hLocal not used) |
+| SL route | Amendment C direct linking increment (hLocal not used); equal-arclength via path homotopy transfer |

@@ -333,8 +333,10 @@ theorem abs_rubanNormalProj_second_deriv_le {R0 b s : ℝ} {n : EulerSpace3} {h 
   rw [rubanNormalProj_second_deriv]
   exact abs_inner_rubanAcceleration_le hR0 hb0 hb1
 
-/-- Double MVT on an ordered interval: if `f(0)=f'(0)=0` and `|f''|≤M`, then `|f(h)|≤M h²`. -/
-private theorem abs_of_double_mvt {f f' f'' : ℝ → ℝ} {h M : ℝ}
+/-- Double MVT on an ordered interval: if `f(0)=f'(0)=0` and `|f''|≤M`, then `|f(h)|≤M h²`.
+Generic calculus helper (not specific to the `19 R0` bound); kept non-private so RC6.4's
+Amendment-D route (`RubanReach.lean`) can reuse it with the sharper `(4+15b) R0` bound. -/
+theorem abs_of_double_mvt {f f' f'' : ℝ → ℝ} {h M : ℝ}
     (hf0 : f 0 = 0) (hf'0 : f' 0 = 0)
     (hf : ∀ x, HasDerivAt f (f' x) x)
     (hf' : ∀ x, HasDerivAt f' (f'' x) x)

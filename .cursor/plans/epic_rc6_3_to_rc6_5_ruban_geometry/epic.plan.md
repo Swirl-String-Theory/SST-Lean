@@ -167,10 +167,10 @@ A periodic coordinate-level embedding alone does **not** satisfy the full RC6.5 
 | Amendments A–I applied to plans | done |
 | Story 0 — T038 preserve + campaign worktree + verify + reserves + before-manifest | **done** |
 | Story 0 — baseline certify | **PASS** (Windows; unblocks Story 1) |
-| Story 1 — proof recovery S1.1–S1.6 | **done** (angular Tw(m)=Tw(0)+m; meridian Lk=1; SL(m)=m-6; certify PASS; `v0.3.1-RC6.3` published) |
+| Story 1 — proof recovery S1.1–S1.6 | **ACCEPTED / done** (angular + equal-arclength Tw/SL; `v0.3.1-RC6.3` + math revision `v0.3.1-RC6.3.1`) |
 | Story 2–4 | pending (Story 1 complete; start RC6.4 only with explicit authorization) |
 | T038 research snapshot | `.archive/t038-postfreeze-research-snapshot/` + branch `research/t038-spherical-laplace` |
-| Campaign worktree | `C:/workspace/projects/SST-Lean-RC6-ruban-campaign` (`campaign/rc6-ruban-from-rc62`) |
-| Campaign baseline commit | `829773d2` |
-| RC6.3 CURRENT | `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `2ae8a434…`; math SHA `e22889e4…` |
-| Commits / push | no auto-commit; no GitHub push |
+| Campaign worktree | removed after sync into main `SST-Lean` |
+| Campaign baseline commit | `829773d2` (historical) |
+| CURRENT release | `v0.3.1-RC6.3.1`; `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `7d034c1f…`; math SHA `2895e7db…` |
+| Commits / push | `c8460a6d` (RC6.3), `212fcf25` (RC6.3.1) on `origin/main` |

@@ -1,5 +1,54 @@
 # SST-Lean validation
 
+## v0.3.1-RC6.4 · Quantitative Ruban metric reach (Story 2)
+
+Story 2 (RC6.4) proves a certified **metric-reach lower bound** for the analytic Ruban
+centerline: for `R0 > 0` and `3/20 ≤ b ≤ 39/250` (0.150–0.156),
+`reach(X_b) ≥ rubanReachCandidate R0 = 0.140385 R0`
+(`SST.FiniteCore.rubanReach_ge_certifiedRadius`, Federer-style unique-nearest-point
+reach). The near-diagonal region uses the Amendment D acceleration bound
+`‖X_b''‖ ≤ (4+15b) R0` (`RubanAcceleration.lean`) in place of the coarse `19 R0` bound;
+the intermediate/antipodal regions reuse the existing Amendment E chord estimates with
+tightened radius thresholds. Periodic reduction (`RubanChordBounds.lean`, reusing the
+existing generic `exists_rep_Ioc_at`) and compactness of the closed periodic centerline
+image supply existence and uniqueness of the nearest point for every point within the
+certified radius (Fermat's theorem gives the orthogonality of the displacement to the
+tangent at the minimizer). `RubanCurvature.lean` separately certifies curvature-ratio
+bounds `κ ≤ (198125/89042)/R0 ≈ 2.2251/R0` (Amendment D) and `κ ≤ 2.7/R0` (fallback,
+`4+22b`) on the same window — a curvature bound alone, not the reach theorem.
+
+New modules `SST/FiniteCore/RubanChordBounds.lean`, `RubanCurvature.lean` and
+`RubanReach.lean` are wired into `SST.lean` after the existing Ruban imports. T036's
+`rubanAnalyticReachObligation` is updated from `UNRESOLVED_A008_ANALYTIC_REACH_0p150_0p156`
+to `CLOSED_LOWER_BOUND_A008_ANALYTIC_REACH_0p150_0p156_EXACT_REACH_OPEN`; the registry's
+quantitative-reach unresolved obligation is replaced with a precise remaining item (the
+exact reach value, as opposed to the certified lower bound, remains open). The generic
+double-MVT helper `abs_of_double_mvt` (`RubanNormalSeparation.lean`) was un-privatized so
+the Amendment D route could reuse it instead of duplicating it.
+
+On 2026-12-14, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report
+.lake/certification/story2-rc6_4-ruban-reach.json` exited with status 0 on Windows.
+`lake build` passed (3088 jobs). Kernel replay (`leanchecker`) covered **73 modules**
+(including the three new files) using only `propext`, `Classical.choice` and
+`Quot.sound`. The registry audit covered **1094** registered declarations in 53
+families. All **135** Python regressions passed. G5/G5-alpha/G5-routeB/G5-twist/G5-T045
+reported `audit_execution=PASS` with their canonical/independent routes unchanged
+(`TARGET_DEPENDENT`/`UNRESOLVED`). G7–G9 were `NOT_RUN`. No `sorry` in the new endpoints.
+A first `leanchecker` attempt without `LEAN_NUM_THREADS` set hit the same host-level
+kernel-replay OOM documented for the RC4 pre-edit baseline; setting
+`LEAN_NUM_THREADS=4` made the replay succeed, consistent with that prior precedent.
+Scientific status remains `EXPLORATORY_NOT_CERTIFIED`; this is a proved Lean lower bound
+on the metric reach, not a numerically fitted value, not the exact reach, and not a
+physical promotion of the SST core radius `r_c`.
+
+Independent binary64 diagnostics
+[`Verification/rc64_ruban_reach_numerical.py`](Verification/rc64_ruban_reach_numerical.py)
+check the exact chord identity, Amendment D speed/acceleration/curvature bounds, region
+thresholds versus `0.140385`, periodic-seam chords, and sampled nearest-point projection
+for `b ∈ {0.150,0.152,0.154,0.156}`. All five gates passed (exit 0). Dense sampling does
+not replace the Lean metric-reach theorem. The scaled lower-bound identity
+`rubanReach_ge_certifiedRadius_scale` records dimensional homogeneity in `R0`.
+
 ## v0.3.1-RC6.3.1 · Equal-arclength Ruban ribbon
 
 Story 1 is **ACCEPTED** as a mathematical revision. The source is the

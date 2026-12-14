@@ -28,8 +28,10 @@ vorticity twist.
 
 The discrete XYZ fixture under T036 remains immutable and
 `REFERENCE_NOT_PROMOTED`. Coordinate sampling equivalence is distinct from
-raw-file SHA equivalence. Analytic reach bounds for `0.150 ≤ b ≤ 0.156`
-remain candidate obligations (not Lean evidence).
+raw-file SHA equivalence. A certified metric-reach **lower bound** for
+`0.150 ≤ b ≤ 0.156` is proved in `RubanReach.lean`
+(`rubanReach_ge_certifiedRadius`); see `rubanAnalyticReachObligation` below.
+The exact reach value (as opposed to this certified lower bound) remains open.
 -/
 
 namespace SST.FiniteCore
@@ -577,16 +579,24 @@ theorem slNative_benchmarks :
       slNative 9 = 3 ∧ slNative 12 = 6 := by
   decide
 
-/-- Candidate reach lower bound for the A008 amplitude window (obligation only). -/
+/-- Certified metric-reach lower-bound candidate for the A008 amplitude window.
+`RubanReach.lean`'s `rubanReach_ge_certifiedRadius` proves the analytic Ruban
+centerline's metric reach is at least `rubanReachCandidate R0` for `R0 > 0` and
+`0.150 ≤ b ≤ 0.156`. This is a certified **lower bound**, not a claim of the exact
+reach value. -/
 def rubanReachCandidate (R0 : ℝ) : ℝ := (0.140385 : ℝ) * R0
 
-/-- Explicit unresolved analytic reach obligation for `0.150 ≤ b ≤ 0.156`. -/
+/-- RC6.4 analytic reach obligation status: the quantitative lower bound
+`reach(X_b) ≥ rubanReachCandidate R0` is closed (kernel-checked) for `R0 > 0` and
+`0.150 ≤ b ≤ 0.156` via `RubanReach.rubanReach_ge_certifiedRadius`. The exact reach
+value for this window remains an open (unresolved) question; only the stated lower
+bound is certified. -/
 def rubanAnalyticReachObligation : String :=
-  "UNRESOLVED_A008_ANALYTIC_REACH_0p150_0p156"
+  "CLOSED_LOWER_BOUND_A008_ANALYTIC_REACH_0p150_0p156_EXACT_REACH_OPEN"
 
 theorem ruban_analytic_reach_obligation_recorded :
     rubanAnalyticReachObligation =
-      "UNRESOLVED_A008_ANALYTIC_REACH_0p150_0p156" :=
+      "CLOSED_LOWER_BOUND_A008_ANALYTIC_REACH_0p150_0p156_EXACT_REACH_OPEN" :=
   rfl
 
 /-- Scientific status of the discrete Ruban fixture remains unpromoted. -/

@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "f44a74a7ef0cb259b09b8671311da2469c742df1f404073689ee4acc03f9880b",
+  "git": {
+    "commit": "212fcf257eacfe0f03ba64ac6c4ed2782bb0e803",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "5e941c2d99ce4dfe9306989a5ccdf5d0fd7ec6a5d0e8860537beca9d201dbdd9",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "working checkout",
+  "package_version": "0.3.1-RC6.4",
+  "parent": "v0.3.1-RC6.3.1",
+  "registry_sha256": "917a4eea3ecc16a159234a7a24a66d7021d76d856307d779eedcfd1e49070fca",
+  "release": "v0.3.1-RC6.4",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)"
+}

@@ -39,6 +39,9 @@ import SST.FiniteCore.RubanMeridionalTools
 import SST.FiniteCore.RubanMeridionalFlatten
 import SST.FiniteCore.RubanMeridionalLinking
 import SST.FiniteCore.RubanSelfLinkingIncrement
+import SST.FiniteCore.RubanChordBounds
+import SST.FiniteCore.RubanCurvature
+import SST.FiniteCore.RubanReach
 import SST.FiniteCore.ExteriorHarmonic
 import SST.FiniteCore.BEMScaleCovariance
 import SST.FiniteCore.SteklovNormalization

@@ -316,6 +316,18 @@
       "release": "v0.3.1-RC6.3.1",
       "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
       "scope": "Ruban Story 1 Equal-Arclength Ribbon Completion"
+    },
+    "v0.3.1-RC6.4": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "87174440d03dcffe4314d4b3241c63b685bd550b82a93b3a94c1d2989c16ab6e",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.3.1",
+      "registered_declarations": 1099,
+      "release": "v0.3.1-RC6.4",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)"
     }
   },
   "schema_version": 1

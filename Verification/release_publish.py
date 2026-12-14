@@ -25,6 +25,7 @@ DOCS = ("CHANGELOG.md", "REPRODUCE.md", "REVIEW.md")
 SCIENCE = "EXPLORATORY_NOT_CERTIFIED"
 STORY1_LEDGER = "Integration/RC6.3.1_Story1.json"
 STORY1_SCRIPT = "Verification/rc63_twist_meridian_sl_numerical.py"
+STORY2_SCRIPT = "Verification/rc64_ruban_reach_numerical.py"
 
 
 def numerical_programs(files):
@@ -32,6 +33,8 @@ def numerical_programs(files):
                 "ruban": "Verification/ruban_self_linking_numerical.py"}
     if STORY1_LEDGER in files:
         programs["ruban_story1"] = STORY1_SCRIPT
+    if STORY2_SCRIPT in files:
+        programs["ruban_reach"] = STORY2_SCRIPT
     return programs
 
 
@@ -64,6 +67,10 @@ def in_temp(files):
 def check_cpu_result(name, result):
     if name == "ruban_story1":
         from rc63_twist_meridian_sl_numerical import validate_report
+        validate_report(result)
+        return
+    if name == "ruban_reach":
+        from rc64_ruban_reach_numerical import validate_report
         validate_report(result)
         return
     if name == "hopf":

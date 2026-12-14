@@ -1,0 +1,141 @@
+{
+  "ARCHIVE_INTEGRITY": "PASS",
+  "AXIOM_AUDIT": "PASS",
+  "EULERBRIDGE_VERIFICATION": "NOT_RUN",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
+  "LEAN_BUILD": "PASS",
+  "NUMERICAL_VALIDATION": "PASS",
+  "PLATFORM_CERTIFICATION": {
+    "Darwin": "NOT_RUN",
+    "Linux": "NOT_RUN",
+    "Windows": "PASS"
+  },
+  "PYTHON_TESTS": {
+    "review": 135,
+    "source": 135
+  },
+  "REGISTRY_AUDIT": "PASS",
+  "RELEASE_QUALIFIED": false,
+  "RUBAN_STORY_1": {
+    "endpoint_axioms": {
+      "Windows": {
+        "SST.FiniteCore.rubanMeridian_linking_eq_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_geometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "6c3e38d7b76b84cbefd0c73d6df5acf684d4646e702d3b5341c3df1ed9cfd2d6",
+    "numerical_suite": "ruban_story1",
+    "status": "ACCEPTED"
+  },
+  "SCIENTIFIC_VALIDATION": "NOT_RUN",
+  "SOURCE_INTEGRITY": "PASS",
+  "UPSTREAM_COMPARATOR": "NOT_RUN",
+  "WORKING_BASELINE_ACCEPTED": true,
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "issued_utc": "2026-12-14T22:50:43+00:00",
+  "offline_reconstruction": "NOT_RUN",
+  "release": "v0.3.1-RC6.4",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)",
+  "source_archive_sha256": "fcc0d1880f1e750abf398e7c498566d819504e8d10fcc7927cb8ba3d6a8ebf21",
+  "source_sha256": "cb02e354f6f6bc3214c577582003d972a68e8fd6f0bd254548192b84d22db679"
+}

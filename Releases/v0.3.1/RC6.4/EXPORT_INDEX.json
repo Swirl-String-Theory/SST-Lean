@@ -1,0 +1,77 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 269696,
+      "file": "SST-Lean_v0.3.1-RC6.4_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "827d3dd6a92e349e05af8c5583b41e4541664d2daeb1a1c13a53901d34bcccf8",
+      "members": 24,
+      "sha256": "2b595cff188765da6df42721105a4ad8b12dae22bb4317107ce59c591af4dfa8"
+    },
+    "COMPLETE": {
+      "bytes": 1843521,
+      "file": "SST-Lean_v0.3.1-RC6.4_COMPLETE.zip",
+      "manifest_sha256": "e8596314107937e5fbcde852bef7659e7c4dfe821596c5383d5cc2b9884449b4",
+      "members": 9,
+      "sha256": "301aa484b31f305cd6098605775650c3ee87d0cb713cc129cb8704c2d6636151"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 165925,
+      "file": "SST-Lean_v0.3.1-RC6.4_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "9d1dab06f081417a3ec1675f10480d34cfa8e6264a426bf01d3eb9e1b8bf039a",
+      "members": 22,
+      "sha256": "a3c8c3f9d8dd9a619b8976449d3491ac92db4e73a3d77a4ba5acac5a9c68a87b"
+    },
+    "REVIEW": {
+      "bytes": 1566972,
+      "file": "SST-Lean_v0.3.1-RC6.4_REVIEW.zip",
+      "manifest_sha256": "ca7fa8f61e263d8b238a40a3eb5674d9969d5bc3eda3bfa563a0344bf5d3b82e",
+      "members": 269,
+      "sha256": "a4ed14db056ce76a088d6715392e94a429b38f75ce67e343630f941ec69a6da9"
+    },
+    "SOURCE": {
+      "bytes": 1434423,
+      "file": "SST-Lean_v0.3.1-RC6.4_SOURCE.zip",
+      "manifest_sha256": "f22ab7360932ac3d94565512d59be5519759decd3ec447dcd75ca92897b76f4d",
+      "members": 246,
+      "sha256": "fcc0d1880f1e750abf398e7c498566d819504e8d10fcc7927cb8ba3d6a8ebf21"
+    }
+  },
+  "certificate_sha256": {
+    "Windows": "a8c4624d4a1d57833655a542ee0caa8315ba0c9f533e02836218abc25f3e3f27"
+  },
+  "certification_status": "PASS",
+  "declarations": 1099,
+  "dependency_lock_sha256": "f44a74a7ef0cb259b09b8671311da2469c742df1f404073689ee4acc03f9880b",
+  "git": {
+    "commit": "212fcf257eacfe0f03ba64ac6c4ed2782bb0e803",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "mathematical_sha256": "5e941c2d99ce4dfe9306989a5ccdf5d0fd7ec6a5d0e8860537beca9d201dbdd9",
+  "numerical_sha256": "a3c8c3f9d8dd9a619b8976449d3491ac92db4e73a3d77a4ba5acac5a9c68a87b",
+  "open_proof_obligations": 77,
+  "parent": "v0.3.1-RC6.3.1",
+  "proof_classification": {
+    "UNCLASSIFIED": 0,
+    "aliases": 35,
+    "conditional_reductions": 128,
+    "constructive_witnesses": 16,
+    "declared_theorem_families": 52,
+    "hypothesis_echoes": 12,
+    "identities": 215,
+    "kernel_checked_theorem_families": 52,
+    "metadata_statements": 86,
+    "note": "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. Untagged declarations default to UNCLASSIFIED. Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0.",
+    "proof_substance_statistics_complete": true,
+    "registered_declarations": 1099,
+    "substantive_proofs": 607,
+    "unresolved_obligation_entries": 77,
+    "unresolved_theorem_families": 1
+  },
+  "registry_sha256": "917a4eea3ecc16a159234a7a24a66d7021d76d856307d779eedcfd1e49070fca",
+  "release": "v0.3.1-RC6.4",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)",
+  "source_sha256": "cb02e354f6f6bc3214c577582003d972a68e8fd6f0bd254548192b84d22db679"
+}
