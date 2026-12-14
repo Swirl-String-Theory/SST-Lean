@@ -1,0 +1,41 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 263743,
+      "file": "SST-Lean_v0.3.1-RC6.3_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "c915a93e93b12a0f9bbc3229ce628e31747a23b37bc4f12d64d069905af10b43",
+      "members": 24,
+      "sha256": "a342fa78d3559e64416e1d985f726254cc83e0813570bd6fbb386e2dde67d60c"
+    },
+    "COMPLETE": {
+      "bytes": 1808500,
+      "file": "SST-Lean_v0.3.1-RC6.3_COMPLETE.zip",
+      "manifest_sha256": "8793f73fe452d890fb45488806e01b5cbb21d72c569b874e7f66aac7b3a81396",
+      "members": 9,
+      "sha256": "5f0112331b6d76e96dde5562a20e14066fd5d7796a81f27e25b60a2997235c1a"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 157140,
+      "file": "SST-Lean_v0.3.1-RC6.3_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "81975a42fb5d6bcd7d070d7717450d5e287e5f2e31e3a24f20ce17ffc2aaefe5",
+      "members": 20,
+      "sha256": "bec83e6e5d5f26359949e38c96f7cddf9b0675e7505caeca7505d14497b3d8b2"
+    },
+    "REVIEW": {
+      "bytes": 1532385,
+      "file": "SST-Lean_v0.3.1-RC6.3_REVIEW.zip",
+      "manifest_sha256": "37bf1371b6608cfc0b2f18cdac8e137327c96ab6022568ba7b74dfc160f9867e",
+      "members": 261,
+      "sha256": "feca67cf50e759361c749face73c832d0cdf525c0425274e9b4796b2e4fc281d"
+    },
+    "SOURCE": {
+      "bytes": 1414784,
+      "file": "SST-Lean_v0.3.1-RC6.3_SOURCE.zip",
+      "manifest_sha256": "26df8c887f58c98a85435d940ea8ab9b551a3aff8810a4bc47944bdbf4bc9d80",
+      "members": 240,
+      "sha256": "2fcda319c367247a49c9b3d2399647951e00b0fa5773c48a3c8bad85fea75e11"
+    }
+  },
+  "directory": "C:\\workspace\\projects\\SST-Lean-RC6-ruban-campaign\\Releases\\v0.3.1\\RC6.3",
+  "release": "v0.3.1-RC6.3"
+}

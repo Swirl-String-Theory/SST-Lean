@@ -1,0 +1,8 @@
+{
+  "release": "v0.3.1-RC6.4",
+  "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)",
+  "parent": "v0.3.1-RC6.3",
+  "reserved": true,
+  "campaign": "RC6.3-RC6.5 Ruban Geometry",
+  "note": "Parent fingerprint recorded at RC6.3 acceptance; do not publish before RC6.3 acceptance"
+}

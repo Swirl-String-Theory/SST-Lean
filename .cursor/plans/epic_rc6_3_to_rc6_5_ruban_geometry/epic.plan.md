@@ -7,7 +7,7 @@ todos:
     status: completed
   - id: story-1-rc63
     content: "Story 1: RC6.3 twisted ribbon (writhe+twist and/or direct Lk); certify/export or PARTIAL"
-    status: pending
+    status: completed
   - id: story-2-rc64
     content: "Story 2: RC6.4 reach with stronger accel/curv candidate; certify/export or PARTIAL"
     status: pending
@@ -165,9 +165,12 @@ A periodic coordinate-level embedding alone does **not** satisfy the full RC6.5 
 | Item | Status |
 |---|---|
 | Amendments A–I applied to plans | done |
-| Story 0 — T038 preserve + campaign worktree + verify + reserves + before-manifest | done |
+| Story 0 — T038 preserve + campaign worktree + verify + reserves + before-manifest | **done** |
 | Story 0 — baseline certify | **PASS** (Windows; unblocks Story 1) |
-| Story 1–4 | pending (Story 1 ready) |
+| Story 1 — proof recovery S1.1–S1.6 | **done** (angular Tw(m)=Tw(0)+m; meridian Lk=1; SL(m)=m-6; certify PASS; `v0.3.1-RC6.3` published) |
+| Story 2–4 | pending (Story 1 complete; start RC6.4 only with explicit authorization) |
 | T038 research snapshot | `.archive/t038-postfreeze-research-snapshot/` + branch `research/t038-spherical-laplace` |
 | Campaign worktree | `C:/workspace/projects/SST-Lean-RC6-ruban-campaign` (`campaign/rc6-ruban-from-rc62`) |
-| Commits / push | none until asked; no push |
+| Campaign baseline commit | `829773d2` |
+| RC6.3 CURRENT | `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `2ae8a434…`; math SHA `e22889e4…` |
+| Commits / push | no auto-commit; no GitHub push |

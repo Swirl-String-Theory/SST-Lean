@@ -95,6 +95,24 @@ noncomputable def rubanVelocity (R0 b t : ℝ) : EulerSpace3 :=
     (R0 * (dr * Real.sin (2 * t) + r * (Real.cos (2 * t) * 2))) • e1 +
     (R0 * (b * (Real.cos (3 * t) * 3))) • e2
 
+theorem rubanVelocity_x (R0 b t : ℝ) :
+    rubanVelocity R0 b t 0 =
+      R0 *
+        ((b * (-Real.sin (3 * t) * 3)) * Real.cos (2 * t) +
+          (1 + b * Real.cos (3 * t)) * (-Real.sin (2 * t) * 2)) := by
+  simp [rubanVelocity, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem rubanVelocity_y (R0 b t : ℝ) :
+    rubanVelocity R0 b t 1 =
+      R0 *
+        ((b * (-Real.sin (3 * t) * 3)) * Real.sin (2 * t) +
+          (1 + b * Real.cos (3 * t)) * (Real.cos (2 * t) * 2)) := by
+  simp [rubanVelocity, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem rubanVelocity_z (R0 b t : ℝ) :
+    rubanVelocity R0 b t 2 = R0 * (b * (Real.cos (3 * t) * 3)) := by
+  simp [rubanVelocity, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
 theorem hasDerivAt_rubanCenterline (R0 b t : ℝ) :
     HasDerivAt (rubanCenterline R0 b) (rubanVelocity R0 b t) t := by
   have hArg (k : ℝ) : HasDerivAt (fun x : ℝ => k * x) k t := by

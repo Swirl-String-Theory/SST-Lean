@@ -1,0 +1,12 @@
+{
+  "release": "v0.3.1-RC6.3",
+  "scope": "Exact Twisted Ribbon Closure (SL(m)=m-6)",
+  "parent": "v0.3.1-RC6.2",
+  "parent_source_sha256": "08883be42fdc52a39e02a8b814ee36a5a10e405415121b945c1ec5cfa76d1c9a",
+  "parent_mathematical_sha256": "19102d2116f311a6680dc3928a3a04f92b62e813d04c14508fd350776867725c",
+  "reserved": false,
+  "campaign": "RC6.3-RC6.5 Ruban Geometry",
+  "published": true,
+  "working_baseline_accepted": true,
+  "directory": "Releases/v0.3.1/RC6.3"
+}

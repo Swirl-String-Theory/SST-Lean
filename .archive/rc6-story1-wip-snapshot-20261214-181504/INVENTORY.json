@@ -1,0 +1,37 @@
+[
+  {
+    "path": "SST.lean",
+    "sha256": "c055f00d05acd526c2c4fd50f61e554a89396c396381c6a11db3eb004f9a6104",
+    "bytes": 2677
+  },
+  {
+    "path": "SST/FiniteCore/RubanFraming.lean",
+    "sha256": "f836f10692eafe2ad382d8f03809245bca685ab8066055bac4cd1fcc9fe981d1",
+    "bytes": 5804
+  },
+  {
+    "path": "SST/FiniteCore/RubanFrameOrthonormal.lean",
+    "sha256": "bfe1a4829a4905bdbc6aab5ae449597bf793afe0b3890f1600e43942fdc6585b",
+    "bytes": 11519
+  },
+  {
+    "path": "SST/FiniteCore/RubanNormalSeparation.lean",
+    "sha256": "d9a20c3129fdf123b7b8d9d2e2ded7f98fa081788ba3a2daf9bfca1e820e3025",
+    "bytes": 13230
+  },
+  {
+    "path": "SST/FiniteCore/RubanAcceleration.lean",
+    "sha256": "54e00ddbfa6b469b65b1fc00263dfd5b9290aca102626fa079dcbbcf7a609565",
+    "bytes": 7945
+  },
+  {
+    "path": "SST/FiniteCore/RubanTwistIncrement.lean",
+    "sha256": "3ea55529f20baee0d4f37d6d206922f824043d5d5b44c2621e5125815a6aaf1e",
+    "bytes": 2475
+  },
+  {
+    "path": "SST/FiniteCore/RubanTwistedRibbon.lean",
+    "sha256": "c71f350506737f7dd464c1442627fa45456e9db64effec3c25ade53dac746ffa",
+    "bytes": 3015
+  }
+]

@@ -1,5 +1,24 @@
 # SST-Lean validation
 
+## v0.3.1-RC6.3 · Angular twisted ribbon SL(m)=m-6 (campaign worktree)
+
+On 2026-12-14 the campaign worktree `campaign/rc6-ruban-from-rc62` closed
+Story 1 S1.4–S1.6 for the angular packaging. `lake build` and
+`python -B Verification/certify.py` passed (53 families, 1054 declarations,
+70 kernel modules, 135 Python tests). G7–G9 were `NOT_RUN`.
+
+Kernel-checked endpoints (axioms only `propext`, `Classical.choice`,
+`Quot.sound`):
+
+- `SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding`
+- `SST.FiniteCore.rubanMeridian_linking_eq_one`
+- `SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six`
+
+for `R0 > 0`, `0 < b < 1` and `0 < ε < rubanSafeRadius R0 b`. Scientific
+status remains `EXPLORATORY_NOT_CERTIFIED`. Equal-arclength twisted Ribbon
+packaging was not required for these angular endpoints.
+[Numerical diagnostics](Verification/rc63_twist_meridian_sl_numerical.py)
+
 ## v0.3.1-RC6.2 · Source-bound release packaging
 
 On 2026-12-14 the unified exporter froze the original RC6.1-remediation
@@ -40,8 +59,31 @@ and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
   The RC2 registry already records the affine-lattice proofs, and the
   current roadmap contains no specified new successor. `SST_T037` still
   requires independent alpha-free geometry and spectral inputs.
-- Last improvement ID is `SST_T038`. The incoming improvement position
-  was `SST_T036`, whose latest exact Ruban result stays recorded below.
+- Last improvement ID is `SST_T039`, following `SST_T038`.
+
+## T039 · Finite relative characteristic polynomial under a basis change
+
+On 2026-12-14 the scheduled run narrowed `RB-T039-L` with
+`SST.FiniteCore.RouteB.relativeRT_charpoly_congr`. For square real matrices
+on a finite decidable index set and a common invertible basis matrix `P`,
+the characteristic polynomial of the relative operator agrees before and
+after the congruence `M ↦ Pᵀ M P`. Expanding the total nonsingular inverse
+turns the transformed relative operator into `P⁻¹ (A⁻¹ B) P`. Cyclic
+invariance of the characteristic polynomial proves equality of the whole
+polynomial. This extends the family’s finite determinant covariance to all
+characteristic coefficients. The continuum relative R–T spectral theory
+and identification with `N_RT` remain open.
+[Lean proof](SST/FiniteCore/RouteB/RelativeRTOperator.lean) ·
+[Route B obligations](Integration/RouteBProofObligations.md)
+
+The targeted Lean check with `warningAsError` and the complete online
+Windows `python -B Verification/certify.py` run both exited with code 0.
+The SST build and replay of 60 kernel modules passed. The axiom and
+bidirectional registry audits covered 677 declarations in 53 families.
+The boundary examples and all 135 Python regressions passed. G7–G9 were
+`NOT_RUN`. The local certificate and raw logs are under
+`.lake/release-runs/scheduled-20261214-t039-relative-charpoly/`.
+RC6.2 remains the accepted release baseline.
 
 ## T038 · Constant-density spherical Laplace trace
 

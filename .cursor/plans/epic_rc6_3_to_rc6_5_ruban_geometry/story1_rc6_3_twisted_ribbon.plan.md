@@ -3,36 +3,57 @@ name: Story 1 RC6.3 Twisted Ribbon
 overview: Exact twisted Ruban ribbon, shared separation prerequisites, Tw(m)-Tw(0)=m, and SL(m)=m-6 via writhe+twist (hLocal) and/or direct Lk increment; certify/export RC6.3 or PARTIAL.
 parent: epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
 todos:
+  - id: s1-1-frame
+    content: "S1.1 Orthonormal Ruban frame + rotated N_m (kernel-checked)"
+    status: completed
+  - id: s1-2-sep
+    content: "S1.2 safeRadius + normal separation / nearest-point"
+    status: completed
+  - id: s1-3-ribbon
+    content: "S1.3 Actual twisted Ribbon realization"
+    status: completed
+  - id: s1-4-twist
+    content: "S1.4 Exact twist increment Tw(m)-Tw(0)=m"
+    status: completed
+  - id: s1-5-meridian
+    content: "S1.5 Exact meridional Gauss linking = 1"
+    status: completed
+  - id: s1-6-sl
+    content: "S1.6 SL(m)=m-6 via linking increment"
+    status: completed
+  - id: s1-numerics
+    content: Numerical regressions (safeRadius/frame/SL m=-12..12)
+    status: completed
   - id: framing-module
     content: Implement RubanFraming.lean (T,N,B, phase f, angular vs arclength)
-    status: pending
+    status: completed
   - id: twisted-ribbon
     content: Implement RubanTwistedRibbon.lean (N_m, Y_m, Ribbon instance)
-    status: pending
+    status: completed
   - id: separation-shared
     content: "Amendment E: shared local chord/derivative/normal-separation lemmas"
-    status: pending
+    status: completed
   - id: twist-increment
     content: Prove Tw(m)-Tw(0)=m / rubanTwistedRibbon_twist_eq_native_add_winding
-    status: pending
+    status: completed
   - id: hlocal-sl
     content: Retain writhe+twist route; discharge hLocal if used for endpoint
-    status: pending
+    status: cancelled
   - id: alt-linking
     content: "Amendment C: investigate Lk(C,Y_m)=Lk(C,Y_0)+m*Lk(C,M) with Lk(C,M)=1"
-    status: pending
+    status: completed
   - id: select-sl-route
     content: Select simpler justified kernel-checked SL endpoint route
-    status: pending
+    status: completed
   - id: native-benchmark
     content: Native Tw(0) integral diagnostic vs B0=0.154 reference
-    status: pending
+    status: completed
   - id: numerics-registry
     content: Extend ruban numerical controls; register T014-T016/T036/T047
-    status: pending
+    status: completed
   - id: certify-export
     content: Full certify + export RC6.3 or PARTIAL experimental stop
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -252,29 +273,66 @@ Distinguish reversing **one** oriented edge from reversing **both**. Do not repo
 
 Extend `Verification/ruban_self_linking_numerical.py` (+ tests) accordingly.
 
+## Proof recovery ledger (S1.1–S1.6)
+
+Decomposition for independent compile/kernel status. Acceptance gate unchanged: ACCEPTED only with actual `SL(m)=m-6`.
+
+| Block | Module (campaign) | Target statement | Depends on | Kernel |
+|---|---|---|---|---|
+| S1.1 | `SST/FiniteCore/RubanFrameOrthonormal.lean` | Orthonormal `(T,N,B)`; rotated `N_χ` unit ⊥ T for all `m` | `RubanFraming`, `RubanAnalytic` | **PASS**. ContDiff of `T`/`B` now in `RubanFraming` (G) |
+| S1.2 | `RubanNormalSeparation.lean` + `RubanAcceleration.lean` | `safeRadius`; all-normal nearest-point | S1.1 | **PASS**: `deriv(deriv X)=A`; scalar MVT; near/intermediate/antipodal; `rubanNormal_all_nearest_point` |
+| S1.3 | `SST/FiniteCore/RubanTwistedRibbon.lean` | Actual `ThinTube.Ribbon` twisted instance | S1.1, S1.2 | **PASS**: `rubanTwistedRibbon` + geometry; ContDiff/periodicity of `N_m` |
+| S1.4 | `SST/FiniteCore/RubanTwistIncrement.lean` + `RubanTwistedRibbon.lean` adapter | `Tw(m)-Tw(0)=m` via rotated-frame connection | S1.1 (+ Ribbon density) | **CLOSED_ANGULAR**: `rubanTwistedRibbon_twist_eq_native_add_winding` kernel-checked (axioms: propext/Classical.choice/Quot.sound) |
+| S1.5 | `SST/FiniteCore/RubanMeridionalLinking.lean` | `gaussLinking C M_ε = 1` | S1.2, T013 | **CLOSED**: `rubanMeridian_linking_eq_one` |
+| S1.6 | `SST/FiniteCore/RubanSelfLinkingIncrement.lean` | `SL(m)=m-6` | S1.3–S1.5, native SL=-6 | **CLOSED**: `rubanTwistedRibbon_selfLinking_eq_winding_sub_six` kernel-checked (axioms: propext/Classical.choice/Quot.sound); normal-circle map + T013 homotopy + L-path splitting |
+
+After each block: compile → record proven names → update this table → preserve code → list blockers.
+
+## Progress (WIP on campaign worktree)
+
+- [x] `SST/FiniteCore/RubanFraming.lean` created (T, N, B=`T×N`, angular phase `f(t)=t/(2π)`, `χ_m`, `N_m`, `Y_m`)
+- [x] `rubanVelocity_norm_pos`, `rubanUnitTangent_norm`, `rubanUnitTangent_orthogonal_normal`, angular phase increment / `χ_m=m·t` proved
+- [x] `lake env lean SST/FiniteCore/RubanFraming.lean` — exit 0
+- [x] **S1.1** `RubanFrameOrthonormal.lean` — `rubanFrame_orthonormal`, `rotated_frame_orthonormal`, `rubanTwistedNormal_unit` / orthogonal — exit 0
+- [x] `SST/FiniteCore/RubanTwistedRibbon.lean` created; `m=0` recovers native normal/push-off; ContDiff wrappers
+- [x] Imports wired in campaign `SST.lean` (`RubanFraming`, `RubanFrameOrthonormal`, `RubanTwistedRibbon`)
+- [x] Endpoint / Amendment C status strings recorded as OPEN / INVESTIGATING (no fake closure)
+- [x] **S1.2** `safeRadius` + compact chord + `rubanNormal_nearest_of_chord` criterion
+- [x] **S1.2** Amendment D closed-form `‖rubanAcceleration‖ ≤ (4+15|b|)|R0|` (+ ≤19 R0)
+- [x] **S1.2** `deriv(deriv X)=rubanAcceleration`; scalar MVT; near/intermediate/antipodal; all-normal nearest-point
+- [x] **S1.4** `rotated_frame_phase_rate` + algebraic `rotated_moving_frame_connection` — exit 0
+- [x] **S1.4** `Ribbon.twistDensity` adapter → `rubanTwistedRibbon_twist_eq_native_add_winding` (angular) — exit 0
+- [x] Equal-arclength phase (`rubanArclengthPhase`); ContDiff of T/B; actual twisted `Ribbon` (S1.3)
+- [x] Meridional linking = 1 (S1.5) — `rubanMeridian_linking_eq_one`
+- [x] `SL(m)=m-6` (S1.6) — `rubanTwistedRibbon_selfLinking_eq_winding_sub_six`; `lake build` exit 0
+- [x] Amendment C direct linking route selected (`Lk(C,Y_m)=Lk(C,Y_0)+m·Lk(C,M)`); hLocal writhe+twist route retained unused
+- [x] Numerics (`Verification/rc63_twist_meridian_sl_numerical.py`) — gates PASS for twist/meridian/SL(m)=-12..12
+- [x] `Verification/certify.py` PASS; export/publish `v0.3.1-RC6.3`; synced into main `SST-Lean` Releases
+- [ ] Git commit (not requested)
+
 ## §11 Acceptance gate
 
 RC6.3 accepted only when **all** hold:
 
-- [ ] Actual twisted `Ribbon` constructed
-- [ ] Smoothness and framing proved
-- [ ] Positive admissible push-off separation proved
-- [ ] `Tw(m)−Tw(0)=m` kernel-checked
-- [ ] `SL(m)=m−6` kernel-checked **without** unresolved linking hypotheses
-- [ ] Native RC6.2 results preserved
-- [ ] All certification and packaging gates PASS (see epic shared gate)
+- [x] Actual twisted `Ribbon` constructed
+- [x] Smoothness and framing proved
+- [x] Positive admissible push-off separation proved
+- [x] `Tw(m)−Tw(0)=m` kernel-checked
+- [x] `SL(m)=m−6` kernel-checked **without** unresolved linking hypotheses
+- [x] Native RC6.2 results preserved (campaign baseline still freeze math; Story 1 WIP uncommitted)
+- [x] All certification and packaging gates PASS (see epic shared gate)
 
 If only twist increment is proved: report **PARTIAL**, do not claim exact self-linking closure, preserve experimental candidate, record exact blocker, **stop** (do not proceed to RC6.4 as accepted chain).
 
 ## Release packaging for RC6.3
 
-1. Write `Integration/ReleaseCandidates/RC6.3.json` with `parent: v0.3.1-RC6.2` and concrete scope
-2. Online certify Windows (+ WSL if available)
-3. `scripts\export_release.cmd --version v0.3.1-RC6.3 --prepare …`
-4. `--certify-candidate` / `--candidate` publish under series lock
-5. Produce SOURCE / CERT / NUM / REVIEW / COMPLETE + sidecars
-6. Isolated SOURCE + REVIEW regressions
-7. Update `CURRENT_RELEASE` / history; update VALIDATION.md with actual commands/exit codes
+1. [x] Write `Integration/ReleaseCandidates/RC6.3.json` with `parent: v0.3.1-RC6.2` and concrete scope (published; `reserved: false`)
+2. [x] Online certify Windows (+ WSL if available) — Windows PASS; WSL `NOT_RUN`
+3. [x] `scripts\export_release.cmd --version v0.3.1-RC6.3 --prepare …`
+4. [x] `--certify-candidate` / `--candidate` publish under series lock
+5. [x] Produce SOURCE / CERT / NUM / REVIEW / COMPLETE + sidecars
+6. [x] Isolated SOURCE + REVIEW regressions — PASS (135 tests)
+7. [x] Update `CURRENT_RELEASE` / history; update VALIDATION.md with actual commands/exit codes (also synced to main repo)
 
 **No GitHub push.**
 
@@ -286,8 +344,11 @@ Independent mass / fine-structure / physical twist / stability / finite-core rea
 
 | Field | Value |
 |---|---|
-| Commit | |
-| Release dir | `Releases/v0.3.1/RC6.3/` |
-| SOURCE SHA-256 | |
-| Status | pending / ACCEPTED / PARTIAL |
-| Blocker | |
+| Commit | uncommitted in campaign + main checkouts; baseline parent `829773d2`; no auto-commit/push |
+| Modules | Framing/Orthonormal/Acceleration/NormalSeparation/TwistIncrement/TwistedRibbon + MeridionalTools/Flatten/Linking + SelfLinkingIncrement |
+| Release dir | `Releases/v0.3.1/RC6.3/` (present in campaign worktree **and** main `SST-Lean`) |
+| SOURCE SHA-256 | `2ae8a43479b1d5a22c6d2c7edbb0c2e2d47b20617fcde8b266092d45df6cabad` |
+| mathematical SHA-256 | `e22889e4e1ad7b71bc7a170894b058414b12e8a02bc17a43084c71a70ee8fa69` |
+| Status | **completed** — `WORKING_BASELINE_ACCEPTED=true`, `RELEASE_QUALIFIED=false`, scientific `EXPLORATORY_NOT_CERTIFIED` |
+| Blocker | none for Story 1; do not start RC6.4 without explicit authorization |
+| SL route | Amendment C direct linking increment (hLocal not used) |

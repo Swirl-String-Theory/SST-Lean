@@ -1,0 +1,8 @@
+{
+  "release": "v0.3.1-RC6.5",
+  "scope": "Embedded Tubular Geometry (S1 x openDisk chart)",
+  "parent": "v0.3.1-RC6.4",
+  "reserved": true,
+  "campaign": "RC6.3-RC6.5 Ruban Geometry",
+  "note": "Parent fingerprint recorded at RC6.4 acceptance; do not publish before RC6.4 acceptance"
+}

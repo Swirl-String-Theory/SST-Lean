@@ -1,0 +1,128 @@
+{
+  "archive_bytes": {
+    "CERTIFICATION_EVIDENCE": 263743,
+    "COMPLETE": 1808500,
+    "NUMERICAL_EVIDENCE": 157140,
+    "REVIEW": 1532385,
+    "SOURCE": 1414784
+  },
+  "certification_uncompressed_bytes": 2134535,
+  "excluded_dependency_bytes": 3873512260,
+  "generated_build_bytes": 3244352432,
+  "largest_excluded": [
+    {
+      "bytes": 548877248,
+      "path": ".lake/packages/mathlib/.git/objects/pack/pack-1ed30f59fc62524ac57ad04d9482606ccf0f787f.pack",
+      "reason": "repository metadata, tool cache or virtual environment"
+    },
+    {
+      "bytes": 248193488,
+      "path": ".lake/packages/batteries/.lake/build/bin/runLinter",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 111416832,
+      "path": ".lake/packages/mathlib/.lake/build/bin/cache.exe",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 99850446,
+      "path": ".lake/packages/batteries/.lake/build.barrel",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 31162225,
+      "path": ".lake/packages/batteries/.git/objects/pack/pack-f23af2cd13fb8f90b1f06422fe83d52081367167.pack",
+      "reason": "repository metadata, tool cache or virtual environment"
+    },
+    {
+      "bytes": 22204204,
+      "path": ".lake/packages/mathlib/.git/objects/pack/pack-1ed30f59fc62524ac57ad04d9482606ccf0f787f.idx",
+      "reason": "repository metadata, tool cache or virtual environment"
+    },
+    {
+      "bytes": 18998709,
+      "path": ".archive/SST-Lean_T037.zip",
+      "reason": "outside source allowlist or retained as an independent snapshot"
+    },
+    {
+      "bytes": 13550395,
+      "path": ".archive/lake-bundel.zip",
+      "reason": "outside source allowlist or retained as an independent snapshot"
+    },
+    {
+      "bytes": 5651135,
+      "path": "Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/bem_smoke/ideal.txt",
+      "reason": "outside source allowlist or retained as an independent snapshot"
+    },
+    {
+      "bytes": 5514802,
+      "path": ".archive/sst-lean (2).zip",
+      "reason": "outside source allowlist or retained as an independent snapshot"
+    },
+    {
+      "bytes": 5407576,
+      "path": ".lake/packages/batteries/.lake/build/lib/lean/Batteries/Data/List/Lemmas.olean.private",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 5143504,
+      "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Module.olean.private",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    }
+  ],
+  "largest_included": [
+    {
+      "bytes": 6124468,
+      "path": "Research/EulerReuse/EULER_DEPENDENCY_MAP.json"
+    },
+    {
+      "bytes": 555773,
+      "path": "runs/Windows/CERTIFICATE.json"
+    },
+    {
+      "bytes": 420798,
+      "path": "historical/RC6/rc5-linux-fresh-baseline.json"
+    },
+    {
+      "bytes": 420796,
+      "path": "historical/RC6/rc5-fresh-baseline.json"
+    },
+    {
+      "bytes": 311487,
+      "path": "runs/Windows/axiom-audit.json"
+    },
+    {
+      "bytes": 236594,
+      "path": "historical/RC4/rc4-baseline-pre-edit.json"
+    },
+    {
+      "bytes": 231793,
+      "path": "THEOREM_REGISTRY.json"
+    },
+    {
+      "bytes": 152431,
+      "path": "historical/RC4/v0.3.1-rc2-baseline-pre-edit.json"
+    },
+    {
+      "bytes": 150918,
+      "path": "historical/RC4/Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    },
+    {
+      "bytes": 150918,
+      "path": "historical/RC3/Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    },
+    {
+      "bytes": 150918,
+      "path": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    },
+    {
+      "bytes": 95226,
+      "path": "Verification/PublicTheoremExclusions.json"
+    }
+  ],
+  "numerical_uncompressed_bytes": 380959,
+  "original_repository_bytes": 4184503289,
+  "source_uncompressed_bytes": 8566091,
+  "truncation": "none"
+}

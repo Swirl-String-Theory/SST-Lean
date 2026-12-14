@@ -1,0 +1,6 @@
+PASS G0 registry: 53 theorem IDs, 675 Lean declarations
+Build completed successfully (3085 jobs).
+G2 kernel replay: lake env leanchecker SST --verbose
+PASS G2: pinned Lean build and kernel replay of 70 modules
+Certification report: C:\workspace\projects\SST-Lean-RC6-ruban-campaign\.lake\certification\report.json
+Certification failed: Reverse theorem coverage failed; inspect environment_coverage in the report

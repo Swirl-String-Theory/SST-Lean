@@ -292,6 +292,18 @@
       "release": "v0.3.1-RC6.2",
       "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
       "scope": "Exact Native Ruban Self-Linking & Reproducible Packaging"
+    },
+    "v0.3.1-RC6.3": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "ee7bae6e945e0138358df393da861ac47b1549733021f69155bb03ff6c947a45",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.2",
+      "registered_declarations": 1054,
+      "release": "v0.3.1-RC6.3",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Exact Twisted Ribbon Closure (SL(m)=m-6)"
     }
   },
   "schema_version": 1

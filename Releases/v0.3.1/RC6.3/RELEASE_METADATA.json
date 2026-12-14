@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "51f6f5ec10dd75ee267595c4693834a549bfd64385a9ab39ed052007cc53b296",
+  "git": {
+    "commit": "829773d25829ec35aec00501c14b28ceb4a7c57a",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "e22889e4e1ad7b71bc7a170894b058414b12e8a02bc17a43084c71a70ee8fa69",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "working checkout",
+  "package_version": "0.3.1-RC6.3",
+  "parent": "v0.3.1-RC6.2",
+  "registry_sha256": "aee8d3b87c24bd22326b91c6464654d7e658b78ed67f8f0c8f94a492c8ed3d2d",
+  "release": "v0.3.1-RC6.3",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Exact Twisted Ribbon Closure (SL(m)=m-6)"
+}

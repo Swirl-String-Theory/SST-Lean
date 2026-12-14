@@ -1,0 +1,21 @@
+PASS G0 registry: 53 theorem IDs, 1054 Lean declarations
+Build completed successfully (3085 jobs).
+G2 kernel replay: lake env leanchecker SST --verbose
+PASS G2: pinned Lean build and kernel replay of 70 modules
+PASS G3/G4: audited 1054 registered declarations
+PASS G1: Lean exported 48 checked inventory entries
+PASS G0 source content: 3 pinned files, 20 Canon locators, 48 constant locators and 7 Workbench locators
+G5 audit_execution=PASS canonical_mass_route=TARGET_DEPENDENT independent_mass_route=UNRESOLVED physical_closure=UNRESOLVED
+G5-alpha audit_execution=PASS canonical_alpha_route=TARGET_DEPENDENT independent_alpha_route=UNRESOLVED
+G5-routeB audit_execution=PASS canonical_route_b_geometry=TARGET_DEPENDENT independent_route_b_candidate=UNRESOLVED
+G5-twist audit_execution=PASS canonical_twist_route=TARGET_DEPENDENT independent_twist_route=UNRESOLVED
+G5-T045 audit_execution=PASS calibrated_geometric_leading=TARGET_DEPENDENT independent_fine_structure=UNRESOLVED
+.......................................................................................................................................
+----------------------------------------------------------------------
+Ran 135 tests in 10.376s
+
+OK
+PASS G6: Lean boundary examples and certification regressions
+NOT_RUN G7/G8/G9: independent review, Workbench numerical parity and empirical validation
+Certification report: C:\workspace\projects\SST-Lean-RC6-ruban-campaign\.lake\certification\report.json
+Automated execution: PASS

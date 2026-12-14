@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Symmetric
@@ -160,6 +161,21 @@ theorem relativeRT_det_conj (A B P : Matrix ι ι ℝ) [Invertible P] :
     rw [invOf_eq_nonsing_inv, det_nonsing_inv, Ring.inverse_eq_inv']
   simp only [det_mul, hPinv]
   field_simp [hP]
+
+/-- The finite relative pencil retains its characteristic polynomial when both
+forms are expressed in the same new basis, including a permutation basis. -/
+theorem relativeRT_charpoly_congr (A B P : Matrix ι ι ℝ) [Invertible P] :
+    (relativeRT (Pᵀ * A * P) (Pᵀ * B * P)).charpoly = (relativeRT A B).charpoly := by
+  have hP : IsUnit Pᵀ.det := by
+    rw [det_transpose]
+    exact isUnit_det_of_invertible P
+  calc
+    _ = (P⁻¹ * ((A⁻¹ * B) * P)).charpoly := by
+      simp only [relativeRT, Matrix.mul_inv_rev, Matrix.mul_assoc,
+        nonsing_inv_mul_cancel_left _ _ hP]
+    _ = (relativeRT A B).charpoly := by
+      rw [charpoly_mul_comm, Matrix.mul_assoc, mul_inv_of_invertible, mul_one]
+      rfl
 
 /-- Explicit disclaimer that continuum relative spectra remain unresolved. -/
 def relativeContinuumObligation : String :=

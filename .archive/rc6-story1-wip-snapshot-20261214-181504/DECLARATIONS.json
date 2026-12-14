@@ -1,0 +1,32 @@
+[
+  {
+    "module": "SST/FiniteCore/RubanFraming.lean",
+    "count": 17,
+    "decls": "euclidCross, rubanVelocity_norm_pos, rubanUnitTangent, rubanUnitTangent_norm, rubanUnitTangent_orthogonal_normal, rubanBinormal, rubanAngularPhase, rubanAngularPhase_periodic_increment, rubanAngularWindingPhase, rubanAngularWindingPhase_eq_mul, rubanTwistedNormal_angular, rubanTwistedPushOff_angular, rubanArclengthPhaseObligation, rubanArclengthPhaseObligation_recorded, ruban_phase_conventions_recorded, rubanQualitativeNormalRadius, rubanQualitativeNormalRadius_pos"
+  },
+  {
+    "module": "SST/FiniteCore/RubanFrameOrthonormal.lean",
+    "count": 34,
+    "decls": "ofLp_fromCoordinates, euclidCross_ofLp, inner_eq_dot_ofLp, norm_sq_eq_dot_ofLp, inner_euclidCross, inner_self_euclidCross, inner_left_euclidCross_self, inner_right_euclidCross_self, norm_euclidCross_of_orthogonal, orientation_euclidCross, rubanTorusNormal_norm, rubanBinormal_norm, rubanBinormal_orthogonal_tangent, rubanBinormal_orthogonal_normal, rubanFrame_orientation, rubanFrame_orthonormal, rotatedNormal, rotatedBinormal, rotatedNormal_unit, rotatedNormal_orthogonal_tangent, rotatedBinormal_unit, rotatedBinormal_orthogonal_tangent, rotatedNormal_orthogonal_rotatedBinormal, rotated_frame_orthonormal, rubanTwistedNormal_eq_rotated, rubanTwistedNormal_unit, rubanTwistedNormal_orthogonal_tangent, rubanTwistedNormal_frame, rubanCenterline_periodic_frame, rubanTorusNormal_periodic, rubanTorusNormal_contDiff', rubanCenterline_contDiff', rubanS11Status, rubanS11Status_recorded"
+  },
+  {
+    "module": "SST/FiniteCore/RubanNormalSeparation.lean",
+    "count": 22,
+    "decls": "rubanSafeRadius, rubanSafeRadius_pos, rubanSafeRadius_le_half_b, rubanSafeRadius_le_quad, rubanPlanarRadiusFactor, rubanPlanarRadiusFactor_pos, rubanPolarChord_sq, one_sub_cos_eq_two_sin_sq, rubanCenterline_norm_sq_diff, rubanCenterline_norm_sq_diff_sin, rubanRadiusVertical_chord_sq, rubanCenterline_norm_sq_diff_compact, rubanCenterline_chord_sq_compact, rubanNormalDisplacement_sq_diff, rubanNormal_nearest_of_chord, rubanAllNormalNearestPointObligation, rubanAllNormalNearestPointObligation_recorded, rubanChordSplitDelta, rubanChordSplitDelta_pos, rubanSafeRadius_le_qualitative, rubanS12Status, rubanS12Status_recorded"
+  },
+  {
+    "module": "SST/FiniteCore/RubanAcceleration.lean",
+    "count": 21,
+    "decls": "rubanEr, rubanEφ, rubanEr_norm, rubanEφ_norm, rubanEr_orthogonal_Eφ, rubanEr_orthogonal_ez, rubanEφ_orthogonal_ez, ez_norm, rubanAcceleration, rubanAccelerationRemainder, rubanAcceleration_eq_add_remainder, rubanAccelerationRemainder_norm_sq, rubanAccelerationRemainder_norm_le, rubanAcceleration_norm_le, rubanAcceleration_norm_le_of_nonneg, rubanAcceleration_norm_le_nineteen, rubanAcceleration_norm_le_of_eq, rubanAccelerationDerivObligation, rubanAccelerationDerivObligation_recorded, rubanS12AccelStatus, rubanS12AccelStatus_recorded"
+  },
+  {
+    "module": "SST/FiniteCore/RubanTwistIncrement.lean",
+    "count": 7,
+    "decls": "rotated_frame_phase_rate, rubanMovingFrameConnectionObligation, rubanMovingFrameConnectionObligation_recorded, rubanTwistIncrementIntegralObligation, rubanTwistIncrementIntegralObligation_recorded, rubanTwistIncrementStatus, rubanTwistIncrementStatus_recorded"
+  },
+  {
+    "module": "SST/FiniteCore/RubanTwistedRibbon.lean",
+    "count": 13,
+    "decls": "rubanCenterline_contDiff, rubanTorusNormal_contDiff, rubanTwistedNormal_angular_zero, rubanTwistedPushOff_angular_zero, rubanTwisted_qualitative_radius_pos, rubanTwistIncrementObligation, rubanTwistIncrementObligation_recorded, rubanSelfLinkingIncrementObligation, rubanSelfLinkingIncrementObligation_recorded, rubanLinkingIncrementRouteStatus, rubanLinkingIncrementRouteStatus_recorded, rubanRC63StoryStatus, rubanRC63StoryStatus_recorded"
+  }
+]
