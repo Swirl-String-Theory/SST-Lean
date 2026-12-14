@@ -10,7 +10,7 @@ todos:
     status: completed
   - id: story-2-rc64
     content: "Story 2: RC6.4 reach with stronger accel/curv candidate; certify/export or PARTIAL"
-    status: pending
+    status: completed
   - id: story-3-rc65
     content: "Story 3: RC6.5 tubular diffeomorphism; stronger Jacobian if D succeeds"
     status: pending
@@ -168,9 +168,10 @@ A periodic coordinate-level embedding alone does **not** satisfy the full RC6.5 
 | Story 0 — T038 preserve + campaign worktree + verify + reserves + before-manifest | **done** |
 | Story 0 — baseline certify | **PASS** (Windows; unblocks Story 1) |
 | Story 1 — proof recovery S1.1–S1.6 | **ACCEPTED / done** (angular + equal-arclength Tw/SL; `v0.3.1-RC6.3` + math revision `v0.3.1-RC6.3.1`) |
-| Story 2–4 | pending (Story 1 complete; start RC6.4 only with explicit authorization) |
+| Story 2 — RC6.4 reach | **ACCEPTED / done** (`reach ≥ 0.140385 R0`; Amendment D; `v0.3.1-RC6.4`) |
+| Story 3–4 | pending (start RC6.5 only with explicit authorization) |
 | T038 research snapshot | `.archive/t038-postfreeze-research-snapshot/` + branch `research/t038-spherical-laplace` |
 | Campaign worktree | removed after sync into main `SST-Lean` |
 | Campaign baseline commit | `829773d2` (historical) |
-| CURRENT release | `v0.3.1-RC6.3.1`; `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `7d034c1f…`; math SHA `2895e7db…` |
-| Commits / push | `c8460a6d` (RC6.3), `212fcf25` (RC6.3.1) on `origin/main` |
+| CURRENT release | `v0.3.1-RC6.4`; `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `cb02e354…`; math SHA `5e941c2d…` |
+| Commits / push | `c8460a6d` (RC6.3), `212fcf25` (RC6.3.1), `cbffa5dc` (RC6.4) on `origin/main` |

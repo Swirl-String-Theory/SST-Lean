@@ -5,28 +5,28 @@ parent: epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
 todos:
   - id: chord-identity
     content: Prove exact chord identity + d-reduction to [0,π]
-    status: pending
+    status: completed
   - id: accel-d-route
     content: "Amendment D: exact X'' in cylindrical basis; ‖X''‖≤(4+15b)R0; κ≤198125/89042 / R0"
-    status: pending
+    status: completed
   - id: speed-accel-curv
     content: Speed bound; retain 4+22b / κ≤2.7/R0 as fallback
-    status: pending
+    status: completed
   - id: region-estimates
     content: Near/intermediate/antipodal chord and normal estimates
-    status: pending
+    status: completed
   - id: unique-nearest
     content: Prove unique nearest-point / metric reach lower bound
-    status: pending
+    status: completed
   - id: scaling-dims
     content: Scaling theorem + dimensional consistency notes
-    status: pending
+    status: completed
   - id: numerics-registry
     content: Reach diagnostics; update rubanReachCandidate obligation
-    status: pending
+    status: completed
   - id: certify-export
     content: Full certify + export RC6.4 or PARTIAL stop
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -232,25 +232,26 @@ Report differences between:
 
 ## §20 Acceptance gate
 
-- [ ] Kernel-checked unique-nearest-point property at certified radius
-- [ ] Preferred endpoint `rubanReach_ge_certifiedRadius`
-- [ ] `rubanReachCandidate` obligation updated accurately
-- [ ] Lower bound ≠ claimed exact reach (unless matching upper+lower proved)
-- [ ] Full certify + packaging PASS
-- [ ] RC6.3 mathematics preserved
+- [x] Kernel-checked unique-nearest-point property at certified radius
+- [x] Preferred endpoint `rubanReach_ge_certifiedRadius`
+- [x] `rubanReachCandidate` obligation updated accurately
+- [x] Lower bound ≠ claimed exact reach (unless matching upper+lower proved)
+- [x] Full certify + packaging PASS
+- [x] RC6.3 mathematics preserved
 
 Else: PARTIAL experimental candidate, exact blocker, **stop**.
 
 ## Release packaging for RC6.4
 
-Same pattern as Story 1 with `v0.3.1-RC6.4`, parent `v0.3.1-RC6.3`. No GitHub push.
+Same pattern as Story 1 with `v0.3.1-RC6.4`, parent `v0.3.1-RC6.3.1`. Push authorized separately after acceptance.
 
 ## Trace
 
 | Field | Value |
 |---|---|
-| Commit | |
+| Commit | `cbffa5dc` (on `origin/main`) |
 | Release dir | `Releases/v0.3.1/RC6.4/` |
-| SOURCE SHA-256 | |
-| Status | pending / ACCEPTED / PARTIAL |
+| SOURCE SHA-256 | `cb02e354f6f6bc3214c577582003d972a68e8fd6f0bd254548192b84d22db679` |
+| Math SHA-256 | `5e941c2d99ce4dfe9306989a5ccdf5d0fd7ec6a5d0e8860537beca9d201dbdd9` |
+| Status | **ACCEPTED** (`WORKING_BASELINE_ACCEPTED=true`; `RELEASE_QUALIFIED=false`; `EXPLORATORY_NOT_CERTIFIED`) |
 | Blocker | |
