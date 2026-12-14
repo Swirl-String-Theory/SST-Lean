@@ -1,0 +1,575 @@
+# SST-Lean validation
+
+## v0.3.1-RC6.2 · Source-bound release packaging
+
+On 2026-12-14 the unified exporter froze the original RC6.1-remediation
+mathematics under the official RC6.2 identity. All 62 mathematical Lean
+files match the original archive byte for byte. The later T038 work remains
+in the development checkout.
+
+The frozen SOURCE passed fresh online certification on native Windows and
+Linux through WSL2. Each run built SST, replayed 60 kernel modules, audited
+675 registered declarations and verified reverse registry coverage. Both ran
+against the same SOURCE SHA-256
+`08883be42fdc52a39e02a8b814ee36a5a10e405415121b945c1ec5cfa76d1c9a`.
+The Windows run took 464.778 seconds and the Linux run took 121.466 seconds.
+The accepted runs reused separately pinned dependency caches and built the
+project in fresh extractions. Earlier unsuccessful Windows attempts are
+preserved with the release evidence.
+
+The final SOURCE and REVIEW archives each passed 135 isolated Python
+regressions on Windows and WSL2. ZIP CRC, exact SHA-256, JSON Schema and
+source-to-certificate verification passed for the published distribution.
+All six original release snapshots were checked against their original
+hashes. The original RC6.1 review ZIP lacks four Claude fixtures. RC6.2
+contains and checks their historical copies. A packaging-only attempt to
+carry the later worktree mathematics was rejected, a certification-only
+freeze preserved exact SOURCE bytes, and the COMPLETE verifier rejected a
+forged qualification flag with a recomputed archive manifest.
+
+The probe classified CPU Hopf and Ruban quadratures as passing numerical
+regressions. G7–G9, EulerBridge rerun, upstream Comparator, GPU validation
+and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
+`true` and `RELEASE_QUALIFIED` is `false`.
+[Acceptance](Releases/v0.3.1/RC6.2/ACCEPTANCE.json) ·
+[Export index](Releases/v0.3.1/RC6.2/EXPORT_INDEX.json)
+
+## Scheduled proof positions
+
+- Last ID first treated with a Lean proof or proof part is `SST_T053`.
+  The RC2 registry already records the affine-lattice proofs, and the
+  current roadmap contains no specified new successor. `SST_T037` still
+  requires independent alpha-free geometry and spectral inputs.
+- Last improvement ID is `SST_T038`. The incoming improvement position
+  was `SST_T036`, whose latest exact Ruban result stays recorded below.
+
+## T038 · Constant-density spherical Laplace trace
+
+On 2026-12-14 the scheduled run narrowed `RB-T038-K` by verifying
+`SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq`. The concrete
+criterion was to evaluate the polar-coordinate integral of the existing
+3D Laplace kernel at the north pole of a sphere of radius `R > 0`, with
+cap half-angle `0 ≤ a ≤ π/2`. The result is `R(1 − sin a)` for every
+azimuth. It gives the full constant-density trace `R` at `a = 0` and
+the exact omitted-cap contribution `R sin a`. The proof uses the actual
+spherical chord and cancels the singular factor on the integration
+interval away from the pole. Higher spherical modes, general curved
+boundary operators and BEM approximation error remain open.
+[Lean proof](SST/FiniteCore/RouteB/BoundaryOperators.lean) ·
+[Route B obligations](Integration/RouteBProofObligations.md)
+
+The focused Lean check with `warningAsError` and the complete online
+WSL2 `Verification/certify.py` run passed with 60 kernel modules,
+676 registered declarations and 126 Python regressions. The source
+inventory of `.lake/certification/t038-spherical-trace.json` matches the
+working checkout. The new proof uses only `Classical.choice`, `Quot.sound`
+and `propext`. G7–G9 were `NOT_RUN`. The RC6.1 review archive passed
+its verifier.
+
+## v0.3.1-RC6.1 · Review remediation and exact Ruban self-linking
+
+On 2026-12-14 the focused Lean checks and complete online WSL2
+`Verification/certify.py --bootstrap` run passed. Lean 4.34.0-rc2 with
+Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0` replayed 60 kernel
+modules and audited 675 declarations in 53 families. The reverse registry
+and unsafe-declaration audits passed. The Python suite passed all 126 tests
+on WSL2 and Windows. The WSL2 certificate source inventory matches the
+working checkout. G7–G9 were `NOT_RUN`.
+
+The endpoint `SST.FiniteCore.rubanReferenceRibbon_selfLinking_eq_neg_six`
+is kernel-checked with `Classical.choice`, `Quot.sound` and `propext`.
+It evaluates the actual Gauss integral of the unmodified A008 reference
+ribbon for `R0 > 0`, `0 < b < 1` and `0 < ε < R0(1-b)`. The preceding
+embedding, normal, ribbon realization, separation and width-invariance
+results remain registered. The numerical benchmark reproduces all four
+1024-point values and resolves the narrow-width discrepancy under
+refinement. [Proof and numerical review](Integration/RC6_1_RubanReview.md)
+
+The initial RC6.1 ZIP contains zero of the four historical Claude fixtures
+required by the RC4 regressions. The remediated exporter requires exactly
+those files from `.archive`, checks their frozen RC6 digests, and binds
+the ZIP manifest, Lean certificate and isolated Python regression log in
+its acceptance record. `RELEASE_QUALIFIED` remains `false`. The frozen RC6
+distribution passed its verifier. Smooth quotient charts, full transverse
+tube injectivity, the candidate reach bound and discrete correspondence
+remain open.
+
+A second full WSL2 certification ran from a fresh extraction of the final
+review ZIP with only the pinned dependency cache reused. It independently
+passed 60 kernel modules, 675 declarations and 126 Python regressions.
+Its source hashes, toolchain pins, kernel inventory, theorem and axiom
+rows, and gates match the embedded certificate. The replay report is
+`.lake/certification/rc6-1-archive-replay.json`.
+
+## T036 · Width invariance of Ruban Gauss self-linking
+
+On 2026-12-14 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_selfLinking_eq_of_widths`.
+For `R0 > 0`, `0 < b < 1` and any two widths in `(0, R0(1-b))`, the
+A008 reference ribbon has the same Gauss self-linking integral.
+The smooth T036 ribbon and its positive separation at every width
+discharge the hypotheses of `ThinTube.Ribbon.selfLinking_eq_of_widths`
+from T014, which applies the T013 Gauss homotopy invariance theorem.
+The value of the integral, integrated twist, and tubular reach remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-width-invariance.json`
+run passed with 53 registered families, 669 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · Separation of the outward Ruban push-off
+
+On 2026-12-14 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_pushOff_separated`. For `R0 > 0`,
+`0 < b < 1` and `0 < ε < R0(1-b)`, the distance between any centerline
+point and any point on the outward A008 push-off is at least `ε`.
+The proof uses the T036 reference ribbon and its exact angular fields.
+The planar chord estimate reduces to the meridional chord, where the
+minor radii are `R0 b` and `R0 b + ε`. This proves the `Separated`
+condition used by the T011 Gauss kernel and the T014 ribbon results.
+Integrated twist, transverse tube injectivity and reach remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-pushoff-separation.json`
+run passed with 53 registered families, 668 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · A008 reference ribbon on the unit interval
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanReferenceRibbon_geometry`. For `R0 > 0`, `b ≠ 0`
+and `|b| < 1`, the concrete `ThinTube.Ribbon` evaluates the analytic
+Ruban centerline and the A008 reference normal at `2π` times the label.
+Its tangents are derivatives of those rescaled fields. The construction
+uses the T036 speed, half-open-period injectivity, and unit-normal
+results to prove the T014 regularity, seam and orthogonality fields.
+The theorem gives smooth unit-periodic lifts and their exact formulas.
+This gives a concrete ribbon for the geometric inputs of T015–T016
+and T049. The separation from its positive-width push-off, integrated
+twist, and tubular chart with a reach bound remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-reference-ribbon.json`
+run passed with 53 registered families, 667 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. The frozen RC6 export passed its verifier. G7–G9 were `NOT_RUN`.
+
+## T036 · Smooth periodic Ruban reference normal
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanTorusNormal_geometry`. The A008 field `U` from the
+pinned generator has period `2π`, is smooth, has norm one and is
+orthogonal to the actual angular derivative of `rubanCenterline` for
+all real `R0`, `b` and `t`. The identities use the analytic derivative
+already proved in T036. Together with the previous closed embedding
+and nonzero-speed results, they supply the reference normal data
+for a T014 ribbon and the framing inputs for T015–T016 and T049.
+Constructing the ribbon on the unit label interval, evaluating its
+integrated twist and constructing a smooth tube with a reach bound
+remain open. [Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online WSL2
+`python -B Verification/certify.py --report …/t036-ruban-torus-normal.json`
+run passed with 53 registered families, 666 declarations, 59 kernel modules
+and 123 Python regressions. The certificate source digests match the local
+checkout. The new theorem uses only `Classical.choice`, `Quot.sound` and
+`propext`. G7–G9 were `NOT_RUN`.
+
+## T036 · Closed embedding of the periodic Ruban curve
+
+On 2026-12-13 the scheduled run verified
+`SST.FiniteCore.rubanCenterlineCircle_isClosedEmbedding` in the standard
+SST library. For `R0 > 0`, `b ≠ 0` and `|b| < 1`, the analytic centerline
+on `AddCircle (2π)` is homeomorphic to its closed image in Euclidean
+three-space. The proof descends continuity from the actual centerline
+derivative, reuses half-open-period injectivity on representatives and
+applies compactness of the angular circle. This supplies topological core
+geometry for T014–T016 and T049. The smooth quotient charts, the discrete
+correspondence, the tubular chart and the reach estimate remain open.
+[Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check with `warningAsError` and the full online Windows
+`python -B Verification/certify.py --report .lake/certification/t036-ruban-circle-embedding.json`
+run passed with 53 registered families, 665 declarations, 59 kernel modules
+and 123 Python regressions. The frozen RC6 export passed its verifier.
+G7–G9 were `NOT_RUN`.
+
+## v0.3.1-RC6 · Formal integrity and Euler reuse
+
+On 2026-12-13, fresh online certifications of the exact archived RC5
+source passed in WSL2 and Windows with 53 registered families, 662
+declarations, 59 kernel modules and 116 Python regressions. The final
+RC6 runs passed in both environments with 53 families, 664 declarations,
+59 kernel modules and 123 Python regressions. There were zero unsafe
+SST declarations or missing registrations. The RC6 source and certificate
+digests are bound to the archive manifests. The WSL2 run used Lean
+`4.34.0-rc2` and Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`,
+rechecked 2,989 cached artifacts and reached 5,985,580 KiB maximum RSS.
+The certification evidence archive includes the native Linux timing
+log, OS, toolchain, certificate and pinned source inventory.
+
+The optional EulerBridge Windows build, replay and axiom probe passed
+separately. Comparator was `NOT_RUN`. T012's exact Hopf endpoints remain
+unconditional. The new consistency corollary assumes supplied degree data
+and fixes their degree at −1. The construction of canonical nonzero
+degree data remains open. The 447 prior unclassified declarations now
+have explicit kinds and 73 unresolved obligation entries remain.
+[T012 ledger](Integration/T012_SubObligations_v0.3.1-rc6.md) ·
+[Classification review](Integration/FormalIntegrityClassification_v0.3.1-rc6.md) ·
+[Euler reuse audit](Research/EulerReuse/EULER_REUSE_AUDIT.md)
+
+Independent review (G7), Workbench-wide numerical parity (G8) and
+empirical validation (G9) remain `NOT_RUN`. `RELEASE_QUALIFIED` is
+`false` and the scientific status is `EXPLORATORY / NOT CERTIFIED`.
+The preserved RC2 ZIP omits the workflow file whose digest is listed in
+its report. The corresponding historical Git commit supplies the exact
+file. The RC3–RC5 three-archive exports pass their own verifiers.
+
+## T036 · Injectivity of the analytic Ruban centerline
+
+On 2026-12-13 the latest verified refinement was
+`SST.FiniteCore.rubanCenterline_injOn_period` under `SST_T036`.
+For `R0 > 0` and `0 < |b| < 1`, the analytical centerline is
+injective on the half-open angular period `[0,2π)`. The proof uses
+the earlier T036 coordinate and positive radius lemmas to recover both
+angular phases from a point on the centerline. The frequencies 2 and 3
+determine its label modulo one period. Alongside the existing positive
+speed, this supplies initial curve geometry for the framing hypotheses
+in T014–T016 and for a future material embedding application of T049.
+The periodic embedding, smooth tube, discrete correspondence and reach
+bound remain open. [Lean proof](SST/FiniteCore/RubanAnalytic.lean)
+
+The focused Lean check and axiom inspection passed with only `propext`,
+`Classical.choice` and `Quot.sound`. The online
+`python -B Verification/certify.py --report .lake/certification/t036-ruban-injectivity.json`
+passed on Windows with 59 kernel modules, 663 registered declarations
+and 116 Python regressions. G7–G9 were `NOT_RUN`.
+
+## Optional EulerBridge · T036/T049 Cauchy transport
+
+On 2026-12-13, `lake -d EulerBridge build` passed. The optional
+`leanchecker SSTEulerBridge --verbose` replayed both bridge modules.
+The four new theorems use only `propext`, `Classical.choice` and
+`Quot.sound`. The bridge result covers the included endpoints of
+the finite horizon with the stated continuity hypotheses. The SST
+Cartesian curl corollary additionally requires ambient differentiability
+at the two evaluation points.
+
+The standard `python -B Verification/certify.py --report .lake/certification/euler-bridge-standard-regression.json`
+passed with 59 kernel modules, 662 registered declarations and all
+116 Python regressions on Windows. The standard report is byte-identical
+to the RC5 report. Comparator and G7–G9 were `NOT_RUN`.
+[Optional build and theorem scope](EulerBridge/README.md)
+
+## v0.3.1-RC5 T012 concrete Hopf integral
+
+On 2026-12-13 the fresh RC4 baseline run passed with 58 kernel modules,
+633 registered declarations and 110 Python regressions. Its normalized
+source digests match the preserved RC4 certificate.
+
+The final online RC5 run using
+`python -B Verification/certify.py --report .lake/certification/rc5-t012-hopf-integral-final.json`
+passed with 59 kernel modules, 53 theorem families and 662 registered
+declarations. The reverse audit covered 1057 public theorems with zero
+unknown or unsafe entries. An initial reverse-audit run reported a duplicate
+generated superclass congruence theorem. The final reversal proof reduces
+the constructor projections definitionally and the repeat inventory has
+no duplicate. All 116 Python regressions passed on Windows and Ubuntu 24.04.
+The three exact linking values depend on `propext`, `Classical.choice`
+and `Quot.sound`. Linux Lean, hosted CI and G7–G9 were `NOT_RUN`.
+
+The verified RC5 export carries complete source, certification and numerical
+manifests. The concrete Hopf integral and orientation reversal are proved.
+The general degree and nontrivial `GaussDegreeData` obligations remain
+open. The scientific status is `EXPLORATORY_NOT_CERTIFIED` and
+`RELEASE_QUALIFIED` remains `false`.
+[RC5 review](Integration/T012_HopfIntegralReview_v0.3.1-rc5.md) ·
+[RC5 policy](Integration/ReleaseAcceptance_v0.3.1-RC5.json)
+
+## v0.3.1-RC4 T012 Hopf non-vacuity
+
+Scientific status remains EXPLORATORY / NOT CERTIFIED. `RELEASE_QUALIFIED`
+remains `false`. No G7–G9 promotion. No Workbench edits. No push.
+
+| RC4 field | Status | Observation |
+|---|---|---|
+| Pre-edit baseline certification | FAIL (kernel OOM) then recoverable | First pre-edit attempt OOMed on leanchecker; build/G0/pins passed. [RC4 baseline](Integration/RC4BaselinePreEdit.md) |
+| `HopfCore.lean`, `GaussDegreeWitness.lean` | KERNEL_CHECKED (with SST) | Compiled, imported via `SST.lean`, included in 58-module kernel replay |
+| Registry / exclusions | UPDATED | SST_T012 has 61 declarations (32 substantive, 22 identity, 7 conditional reductions) and retained/extended unresolved global degree obligations. Helpers excluded as `support` |
+| Hopf numerical regressions | PASS | 9 tests OK (`.lake/certification/rc4-hopf-python.log`). Resolution-limited evidence only; not a global degree proof |
+| Full Python suite | PASS | Windows and Linux (WSL): 110 tests OK each |
+| Final certify (online) | PASS | `.lake/certification/rc4-t012-hopf-final.json`: G0–G6 automated PASS; kernel 58 modules; 633 registered / 1028 public / 395 exclusions / 0 unregistered / 0 unsafe; G7–G9 NOT_RUN |
+| Workbench before snapshot | PASS | `.lake/certification/rc4-workbench-before.json` |
+| G7 independent review | NOT_RUN | [RC4 Hopf review packet](Integration/T012_HopfReview_v0.3.1-rc4.md) |
+| G8 / G9 | NOT_RUN | |
+
+The local review statuses are as follows. Proved: the degree-zero inhabitant
+(abstract Dirac area, not spherical area), the Hopf cores, positive separation,
+the exact Jacobian, the critical-set characterization, the ±e₀ regular fibers,
+the signed and unsigned counts, noninjectivity, and conditional degree −1
+given `GaussDegreeData`. Not proved: the fold singularity type. Unresolved:
+full nontrivial Hopf `GaussDegreeData` and the unconditional global
+integral-degree identity.
+[Non-vacuity summary](Integration/T011_T016_NonVacuityReview.md) ·
+[Remediation ledger](Integration/FormalIntegrityRemediationLedger.md)
+
+## v0.3.1-RC3 qualification policy and export verification
+
+The version 2 policy fixes all 53 requirement IDs and the evidence source for
+each. Its 51 mandatory requirements need `PASS`. The unresolved historical
+RC2 cause and G9 are recorded outside the formal qualification decision. G8 is
+tracked separately. The candidate has 14 mandatory blockers, including the
+pending G7 review, and its verified release flag is `false`.
+[Qualification policy](Integration/ReleaseAcceptance_v0.3.1.json) ·
+[G7 evidence format](Verification/IndependentReview.md)
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/rc3-final.json`
+passed on an isolated copy of the archived RC3 source with the qualification
+changes applied. Windows Lean replayed 56 modules and audited 586 registered
+declarations. The 75 Python regressions passed on Windows and Ubuntu 24.04,
+including 11 RC3 export regressions. The new exporter produced and verified all
+three archives with the ledger digest in the index. The verifier also accepted
+the intact frozen version 1 export and rejected temporary copies with either
+the index flag or the loose ledger flag changed. Automated G7–G9 were
+`NOT_RUN`. Full Linux Lean and hosted CI were `NOT_RUN`.
+
+## v0.3.1-RC3 bounded mathematical and certification remediation
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/rc3-final.json` passed on Windows using the unchanged Lean and Mathlib pins. The kernel replayed **56 modules**. The report binds **137 normalized source files**, including the CI workflow, and has SHA-256 `7b6140bf7cc5a2314536c68fa41a8efe1569384ac6b3e25c98d64b5310822333`. The environment contained **923 public theorems**, with **586 registered declarations** across 53 families and 337 named, justified exclusions. The guard found zero unknown public theorems, stale exclusions, module mismatches or unsafe declarations. The Lean boundary checks and all **64 distinct Python tests** passed on Windows. The same 64 Python tests passed on Ubuntu 24.04 under WSL. Full Linux Lean/hosted CI was not executed in this tranche.
+
+T040 proves common-leading cancellation from the two separately summable remainders and checks a nonsummable harmonic leading witness. T044 preserves its four coordinate derivatives and encloses all simultaneous uncertainties with signed coefficient and correction intervals. T045 now computes `C·L/2 + ΔF/(2·N_RT)` from separate B001, geometric and B004 inputs. The finite decomposition derives its sum from disjoint index sets. The four provenance branches execute separately and all remain `UNRESOLVED`.
+
+The T023 circle proof includes the exact hard-cutoff integral, its local logarithmic slope and the explicit quartic error. Six Cartesian quadrature cases agreed with the closed form, with maximum absolute error approximately `4.26e-12`. T036 ties the analytic speed formula to the derivative and proves a conditional sampled-edge bound. The diagnostic matches 2048 pinned Ruban vertices to analytic parameters with maximum coordinate-vector error approximately `6.42e-15` in binary64. Certified geometric correspondence, embedding and reach remain open. T047 derives the connection law from differentiable orthonormal fields. T049 proves restricted Cartesian divergence and closed-box flux for curl fields. T053 proves the strict lattice criterion in both directions, the exact midpoint tie, general interval selection and translation covariance. The T011–T016 local review enumerates all 77 registered declarations. [RC3 review](Integration/T011_T016_ProofReview_v0.3.1-rc3.md) · [Scope and obligations](Integration/RouteBProofObligations.md)
+
+The original Ruban fixture matched its pinned SHA-256. All 310 Workbench-pinned files and the complete read-only inventory, including 28 preexisting Python cache files, matched before and after the tranche. The exact cause of the pre-edit RC2 kernel replay failure remains undetermined because its stderr was not persisted. [RC2 evidence comparison](Integration/RC3BaselineInvestigation.md)
+
+The RC3 acceptance ledger keeps `RELEASE_QUALIFIED=false`. Of the 586 registered declarations, 447 remain explicitly `UNCLASSIFIED`. G7–G9 were `NOT_RUN` in the automated certificate. The SOURCE, CERTIFICATION_EVIDENCE and NUMERICAL_EVIDENCE archives carry individual manifests and are bound by the shared export index. [Acceptance policy](Integration/ReleaseAcceptance_v0.3.1.json)
+
+## T023 exact unit-circle Biot–Savart energy
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/t023-unit-circle-exact-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. Lean replayed 56 modules and audited 570 declarations in 53 families. The boundary examples, including exact normalized energy at chord cutoff 1, and all 56 certification regressions passed. The new T023 theorem `unitCircle_normalizedEnergy_eq_exact` proves that the strict cutoff (0<a<2) reduces each oriented unit-circle row to the integral starting at `2 arcsin(a/2)` and obtains the closed form by exact antidifferentiation. The explicit O(a⁴) bound for the quadratic truncation and the general T035 derivative bound remain open. G7–G9 were `NOT_RUN`. [Unit-circle proof](SST/FiniteCore/RouteB/UnitCircleFilament.lean) · [Registered scope](THEOREM_REGISTRY.json)
+
+## Route B v0.3.1 formal-integrity follow-up (post Stage 5 audit)
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/formal-integrity-followup-v0.3.1.json` exited with status 0 on Windows for library version `0.3.1`. Necessary follow-ups from the Stage 4 integrity gap audit: T033 positive-`c` theorems + registry assumption; T025 `HollowCoreNoGoAssumptions`; `declaration_kinds` on T023/T025/T033/T036/T043; [T011_T016_NonVacuityReview.md](Integration/T011_T016_NonVacuityReview.md); foreign-cwd certify tests; ledger F4/F5/F7/F8/F11/F12 updated. Kernel replayed **53** modules; axiom audit **474** declarations in **52** families; `formal_integrity_counts` reports 465 substantive / 5 identity / 4 alias / 1 unresolved family / 62 obligation entries. G5 audits `audit_execution=PASS` with independent/candidate routes `UNRESOLVED`. All **40** G6 certification regressions passed. F2 (unit-circle BSFilament witness) and F6 (Ruban discrete→smooth) remain OPEN. G7–G9 `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. **No GitHub push.** Scientific status remains EXPLORATORY / NOT CERTIFIED. Report: [.lake/certification/formal-integrity-followup-v0.3.1.json](.lake/certification/formal-integrity-followup-v0.3.1.json).
+
+## Route B v0.3.1 Stage 5 — qualification (no push)
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/v0.3.1-qualify.json` exited with status 0 on Windows for library version `0.3.1`. The kernel replayed **53** modules. The axiom audit covered **471** registered declarations in **52** families (T001–T052). `formal_integrity_counts` and per-family `kernel_checked` are bound into the report. G5 audits report `audit_execution=PASS` with canonical routes `TARGET_DEPENDENT` and independent/candidate routes `UNRESOLVED` (audit execution recorded separately from physical target independence). All **38** certification regressions passed. G7–G9 were `NOT_RUN`. Historical FAIL/BLOCKED/INCOMPLETE evidence preserved. Unresolved registry families/obligations are **not** counted as proved. No α / `N_RT` / Electron Closure physical promotion. **No GitHub push.** Scientific status remains EXPLORATORY / NOT CERTIFIED. Report: [.lake/certification/v0.3.1-qualify.json](.lake/certification/v0.3.1-qualify.json).
+
+## Route B v0.3.1 Stage 4 — formal integrity
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/formal-integrity-v0.3.1.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **53** modules with **471** audited declarations in **52** families. Amendment F: `kernel_checked=KERNEL_CHECKED` per verified family (distinct from empirical/Canon/kind); `formal_integrity_counts` in the report; unit-circle `E_norm` benchmark under T023 with explicit `UNRESOLVED_UNIT_CIRCLE_BSFILAMENT_WITNESS_O_A4`; Linux `scripts/certify.sh` alongside `scripts/certify.cmd`; CI matrix already includes Ubuntu+Windows. Ledger: [FormalIntegrityRemediationLedger.md](Integration/FormalIntegrityRemediationLedger.md). Subsequent follow-up addressed F4/F5/F7/F8/F11/F12; open ledger items remaining after follow-up are F2/F6/F9 (witness, Ruban gap, bidirectional scan). G7–G9 were `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. Report: [.lake/certification/formal-integrity-v0.3.1.json](.lake/certification/formal-integrity-v0.3.1.json).
+
+## Route B v0.3.1 Stage 3 — T043–T045
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t038-t045-stage3.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **52** modules. The axiom audit covered **466** registered declarations in **52** families (T001–T052 complete). Amendment C: T043 separates affine harmonic dimension from admissible pressure modes. Amendment D: T044 budget with M-sensitivity and signed intervals; `Verification/test_routeb_error_budget.py` (7 analytical tests) loaded into G6. Amendment E: T045 four separate unpromoted contracts; twist `q` vs GP `k` unresolved distinct types. All **38** certification regressions passed. G5 audits report `audit_execution=PASS` with independent/candidate routes `UNRESOLVED`. G7–G9 were `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. Report: [.lake/certification/t038-t045-stage3.json](.lake/certification/t038-t045-stage3.json).
+
+## Route B v0.3.1 Stage 2 — T040–T042
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t038-t045-stage2.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **49** modules. The axiom audit covered **437** registered declarations in **49** families (T001–T042 + T046–T052; T043–T045 still absent). Amendment A: T041 planar single-boundary `q₋₂` remainder and T040 pair subtraction (order−2 need not survive). Amendment B: exact `F_M = ½ log(M+1)` abstract counterexample with historical diagnostic labels kept distinct. All **31** certification regressions passed. G5 audits report `audit_execution=PASS` with independent/candidate routes `UNRESOLVED`. G7–G9 were `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. Report: [.lake/certification/t038-t045-stage2.json](.lake/certification/t038-t045-stage2.json).
+
+## Route B v0.3.1 Stage 1 — T038–T039
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t038-t045-stage1.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **46** modules. The axiom audit covered **417** registered declarations in **46** families (T001–T039 + T046–T052; T040–T045 still absent). Boundary smoke covers T038 operator-kind separation / spherical DtN asymmetry and T039 log-det / truncated spectral sums. All **31** certification regressions passed. G5 mass / alpha / routeB / twist each report `audit_execution=PASS` with canonical `TARGET_DEPENDENT` and independent/candidate `UNRESOLVED`. G7–G9 were `NOT_RUN`. No α / `N_RT` / Electron Closure promotion. Report: [.lake/certification/t038-t045-stage1.json](.lake/certification/t038-t045-stage1.json) · Lean: [BoundaryOperators.lean](SST/FiniteCore/RouteB/BoundaryOperators.lean), [RelativeRTOperator.lean](SST/FiniteCore/RouteB/RelativeRTOperator.lean).
+
+## Route B v0.3.1 Stage 0 — baseline pre-T038
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/v0.3.0-baseline-pre-t038.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **44** modules. The axiom audit covered **388** registered declarations in **44** families (T001–T037 + T046–T052; T038–T045 still absent). All **31** certification regressions passed. G5 mass / alpha / routeB / twist each report `audit_execution=PASS` with canonical `TARGET_DEPENDENT` and independent/candidate `UNRESOLVED` (audit execution recorded separately from physical target independence). G7–G9 were `NOT_RUN`. Stage 0 also seeded [FormalIntegrityRemediationLedger.md](Integration/FormalIntegrityRemediationLedger.md), [PhaseB_T038_T045_ProofSpec.md](PhaseB_T038_T045_ProofSpec.md) (historical redirect: [PhaseB_T038_T039_ProofSpec.md](Integration/PhaseB_T038_T039_ProofSpec.md)), [RouteB_v031_SourceLedger.json](Integration/RouteB_v031_SourceLedger.json), and compact evidence under [RouteB_v0.3.1_sources/](Integration/RouteB_v0.3.1_sources/). T046–T052 registry entries were confirmed unchanged. No α / `N_RT` / Electron Closure promotion. Report: [.lake/certification/v0.3.0-baseline-pre-t038.json](.lake/certification/v0.3.0-baseline-pre-t038.json).
+
+## T014 absolute integrability of writhe across the periodic diagonal
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/t014-writhe-integrability-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. Lean replayed 44 modules and audited 388 registered declarations, including all 17 T014 declarations. The Lean boundary checks and all 31 certification regressions passed. The new proof uses a regular simple periodic centerline lift, differentiable everywhere with Lipschitz tangent. A periodic C² lift and its tangent supply that Lipschitz bound by compactness. Near coincident labels the cancellation in the T011 Gauss numerator gives a cubic bound, and the chord denominator has a positive cubic lower bound. Periodicity and Gauss-kernel symmetry cover the seam corners. The result supplies absolute writhe integrability to the T013-based two-scale reduction. Its positive-width kernel comparison and disjoint-width geometry remain explicit obligations for the general identity. G7–G9 were `NOT_RUN`. [Writhe proof and reduction](SST/Vorticity/Ribbon.lean) · [Roadmap](ROADMAP.md)
+
+## T014 signed near-diagonal Taylor profile
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/t014-signed-profile-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 44 modules. The axiom and placeholder audit covered 384 declarations in 44 families, including all 14 T014 declarations. The Lean boundary checks and all 31 certification regressions passed. The new boundary case checks exact cancellation with width 3, speed 2, cutoff 2, twist coefficient 0 and signed curvature coefficient 7. The local polynomial numerator and its model-denominator integral are proved. The pointwise limit equals the twist density. Transferring the local model to the actual ribbon kernel across the seam and proving self-kernel integrability remain open. G7–G9 were `NOT_RUN`. [Signed local profile](SST/Vorticity/Ribbon.lean) · [Remaining geometric estimates](ROADMAP.md)
+
+## T024 direct link to the T023 Biot–Savart limit
+
+On 2026-12-12, `python -B Verification/certify.py --report .lake/certification/t024-option-b-online.json` passed on Windows with `LEAN_NUM_THREADS=1` after earlier attempts encountered reads of Lean and Mathlib cache files that failed. The kernel replayed 44 modules. The axiom and placeholder audit covered 381 declarations in 44 families, including all 18 T024 declarations. Lean boundary checks and all 31 certification regressions passed. The pinned Option B file matched its recorded LF-normalized SHA-256. G7–G9 were `NOT_RUN`. The new corollary identifies the log-only model coefficient with the T023 limit. Stationarity for the full continuum energy still requires a bound on the derivative of the finite-radius remainder. [Lean corollary](SST/FiniteCore/TargetFreeRadius.lean) · [Option B source and assumptions](Integration/LegacyTrefoilRecovery.md#t024-target-free-dimensionless-radius)
+
+## Twist closure integration v0.3.0 (T046–T052)
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/twist-closure-integration.json` exited with status 0 on Windows for library version `0.3.0`. The kernel replayed **44** modules. The axiom audit covered **380** registered declarations in **44** families (T001–T037 plus T046–T052; T038–T045 remain reserved with no Lean). T046–T048 are proved (affine twist energy, circular frame invariance, Schur complement algebra). T049–T052 register proved local lemmas plus honest unresolved obligations (global closed two-form, pressure-phase Hessian, B001 mode-counting / `N_RT`, `w_⊥=1` / `k=q` exclusions). Boundary smoke covers T046–T048 and T052. All **31** certification regressions passed (mass, FineStructure, Route-B, TwistedCore negatives, Ruban SHA-fail). G5 mass / alpha / routeB / twist each report canonical `TARGET_DEPENDENT` and independent/candidate `UNRESOLVED`. TwistedCore package evidence is staged under [TwistedCorePressurePhase_v0.1.1](Integration/TwistedCorePressurePhase_v0.1.1/) with classifications preserved (`DIAGNOSTIC_ONLY` / `FAIL` / `BLOCKED` / `INCOMPLETE` / `UNRESOLVED` / `BLOCKED_NO_OBSERVABLE_MAP`). No α / `N_RT` / Electron Closure promotion. Scientific status remains EXPLORATORY / NOT CERTIFIED. G7–G9 stay `NOT_RUN` for the automated certificate; package G9 narrative remains `BLOCKED_NO_OBSERVABLE_MAP`. Report: [.lake/certification/twist-closure-integration.json](.lake/certification/twist-closure-integration.json) · deps: [TwistedCorePressurePhaseDependencies.json](Integration/TwistedCorePressurePhaseDependencies.json).
+
+## Phase A hardening v0.2.1 (T034–T037)
+
+On 2026-12-12, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t034-t037-v0.2.1.json` exited with status 0 on Windows for library version `0.2.1`. The kernel replayed 37 modules. The axiom and placeholder audit covered **345** registered declarations in 37 families. Boundary smoke covers T034 `a↔y` and T036 scale/Gilbert identities. All **25** certification regressions passed (mass, FineStructure, Route-B, Ruban SHA-fail). G5 mass, G5-alpha, and G5-routeB each report canonical `TARGET_DEPENDENT` and independent/candidate `UNRESOLVED`. G7–G9 were `NOT_RUN`. Ruban absolute envelope `δ≈2.30539` is insufficient for precision radius; P1 BEM v18 remains `FAIL_NOT_ENOUGH_KNOTS`. Scientific status remains EXPLORATORY / NOT CERTIFIED. Evidence: [PhaseA_v0.2.1_EvidenceManifest.json](Integration/PhaseA_v0.2.1_EvidenceManifest.json) · [Geometry prep](Integration/GeometryComparisonCampaign_v0.2.1-plan.json) · [Route-B deps](Integration/RouteBAlphaDependencies.json) · [T035 research spec](Integration/T035_RemainderBoundResearchSpec.md) · [T038/T039 specs](Integration/PhaseB_T038_T039_ProofSpec.md)
+
+## Phase A T034–T037 (finite-core + target independence) — v0.2.0 baseline
+
+On 2026-12-11, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t034-t037-phase-a.json` exited with status 0 on Windows for library version `0.2.0`. The kernel replayed 37 modules. The axiom and placeholder audit covered 333 registered declarations in 37 families (T001–T037; T037 has no Lean declarations and is formal-status `UNRESOLVED`). Boundary smoke includes the T034 zero-remainder global-minimizer case. All 20 certification regressions passed, including FineStructure dependency tests. G5 mass and G5-alpha both report canonical `TARGET_DEPENDENT` and independent `UNRESOLVED`. G7–G9 were `NOT_RUN`. Scientific status remains EXPLORATORY / NOT CERTIFIED; Phase B (T038–T045) is out of scope pending review. [Ruban cert](Integration/RubanT023GeometryCertificate.json) · [FineStructure deps](Integration/FineStructureDependencies.json)
+
+## P1 discrete trefoil / BEM CPU reference campaign
+
+On 2026-12-11, `python -B Verification/p1_discrete_trefoil_campaign.py --workbench ../SST-Workbench --n-a 16` wrote [P1_DiscreteTrefoilCampaign_v0.1.0-outputs](Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/) and the sibling zip (sha256 `7f1d4890…`; re-check `summary.json` after reruns). Fixture SHAs match the Lean pins for Gilbert `ideal.txt`, Ruban A075 and Boocher `4_1`; the unit-circle control was generated and frozen. Discrete NumPy A-fits vs `A_req = 1/(4π)`:
+
+| Fixture | `A_K` | `A_K / A_req` | remainder proxy |
+|---|---:|---:|---:|
+| unit circle N=1024 | 0.07362 | 0.925 | 0.0131 |
+| Ruban 2048 | 0.07727 | 0.971 | 0.0153 |
+| Boocher `4_1` N=2400 | 0.07893 | 0.992 | 0.0097 |
+
+BEM smoke (v8→v13 on Gilbert `3:1:1`, soft mesh `6/2/8`) reported `L_cert = 16.371637`, `M_max = 19.0` and diagnostic `M_max L_cert² ≈ 5092.58` with `N_RT_promoted = false`. Status is `REFERENCE_NOT_PROMOTED`. Independent `Γ`/`v`/`E` for T033 remain unresolved; next Lean step is P2 (`|R'|`). Runner: [p1_discrete_trefoil_campaign.py](Verification/p1_discrete_trefoil_campaign.py) · summary: [summary.json](Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json).
+
+## P0 independent mass provenance inventory
+
+On 2026-12-11 the P0 inventory [IndependentMassProvenance.json](Integration/IndependentMassProvenance.json) was filled with concrete paths and LF digests. `light_speed_c` is `independent` (`SST/Constants/CanonV0836.lean`, sha256 `4b0ccd53…`). Correction envelopes are explicitly `0 J`. Canonical `v_*` (P03) and `Γ₀` (P06) from Workbench `PROVENANCE.md` (commit `883f4d5…`, sha256 `1bf44acb…`) are recorded as `excluded`. Independent `Γ`, `v` and `E` remain `missing`; `independent_route_ready` stays `false`. P1 supplies geometry/BEM diagnostics only; it does not close G9.
+
+## T027–T033 epic (BEM scale through independent mass)
+
+On 2026-12-11, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t027-t033-online.json` exited with status 0 on Windows. The kernel replayed 35 modules. The axiom and placeholder audit covered 322 registered declarations in 33 families, including T027–T033. Boundary smoke covers Route-B normalizer scaling, DtN energy recovery, Madelung phase patches, healing length, matched energy and independent mass intervals. All 16 certification regressions passed. G7–G9 were `NOT_RUN`. Sub-plans live under [`.cursor/plans/`](.cursor/plans/).
+
+## T026 exterior harmonic circulation and energy
+
+On 2026-12-11, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t026-online.json` exited with status 0 on Windows. The kernel replayed 29 modules. The axiom and placeholder audit covered 268 registered declarations in 26 families, including all 18 T026 theorems (`HarmonicVelocityOn`, local and box Green identities, Neumann compatibility, cut-domain energy `(1/2) ρ Γ Φ_cut`, far-field decay, scalar gauge invariance, prescribed cohomology periods and obstruction to global potentials). The Lean boundary checks and all 16 certification regressions passed. G7–G9 were `NOT_RUN`. [Exterior harmonic proofs](SST/FiniteCore/ExteriorHarmonic.lean) · [Scope and open obligation](Integration/LegacyTrefoilRecovery.md#t026-exterior-harmonic-circulation-and-energy)
+
+## T024 stationary-shift sensitivity (partial closure of the remainder obligation)
+
+On 2026-12-11, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/t024b-online.json` exited with status 0 on Windows. The kernel replayed 28 modules. The audit covered 250 registered declarations, including the four new T024 declarations `normalizedEnergy_hasDerivAt`, `stationary_shift_of_remainder`, `targetFree_continuum_shift` and `stationary_shift_zero_remainder`. The boundary check verifies that the zero-remainder bound collapses to the target-free root. All 16 certification regressions passed. G7–G9 were `NOT_RUN`. The T023 remainder derivative bound remains open. [Sensitivity lemma](SST/FiniteCore/TargetFreeRadius.lean) · [Scope and open point](Integration/LegacyTrefoilRecovery.md#t024-target-free-dimensionless-radius)
+
+## T025 hollow-horn cavitation no-go and T001/T006–T008 links
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t025-online.json` exited with status 0 on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 28 modules. The axiom and placeholder audit covered 246 registered declarations in 25 families, including all 8 T025 theorems linking the positive-cavitation exclusion of `2π` to T001 SI energy dimensions, T006 `E/c²` conversion, T007 `massFromHorn`/`hornDensity` closure and T008 `(v, r, ρ)` rescaling invariance. The Lean boundary checks and all 16 certification regressions passed. G7–G9 were `NOT_RUN`. [Hollow-horn proofs](SST/ElectronClosure/HollowCoreNoGo.lean) · [Recovery audit](Integration/LegacyTrefoilRecovery.md)
+
+## T024 target-free dimensionless radius
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t024-online.json` exited with status 0 on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 28 modules. The axiom and placeholder audit covered 241 registered declarations in 25 families, including all 11 T024 theorems. The Lean boundary checks (including `Γ = -2, v = 1` yielding `a_* = 1/π` and `y_* = 1/(2π)`) and all 16 certification regressions passed. G7–G9 were `NOT_RUN`. [Target-free radius proofs](SST/FiniteCore/TargetFreeRadius.lean) · [Assumptions, root shifts and open obligations](Integration/LegacyTrefoilRecovery.md#t024-target-free-dimensionless-radius)
+
+## T023 continuum Biot–Savart energy
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t023-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 27 modules. The axiom and placeholder audit covered 230 registered declarations in 24 families, including all five T023 declarations. The Lean boundary checks (including exclusion at exact chord-cutoff equality) and all 16 certification regressions passed. The archived v9.3 source also matched its recorded LF-normalized SHA-256 at the pinned Workbench commit. [Proof and explicit error bound](SST/FiniteCore/BiotSavartAsymptotics.lean) · [Continuum model, source and limitations](Integration/LegacyTrefoilRecovery.md#t023-continuum-biot–savart-log-coefficient)
+
+G7–G9 were `NOT_RUN` in the T023 certification. The earlier G8 parity report covers T002, T006 and T007. Numerical convergence of the finite trefoil scan remains open for T023.
+
+## T022 shift-free contact barrier and external gates
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t022-online.json` passed on Windows with `LEAN_NUM_THREADS=4`. Lean replayed 26 modules. The audit covered 225 declarations in 23 families, including all eight T022 declarations. The boundary examples and certification regressions passed. The v9.3 result covers the zero value and derivative at the admissible anchor, nonnegativity on the open interval and uniqueness of the zero. The dimensional energy corollary assumes the T020 minimum is admissible and the contact weight is nonnegative. [T022 proofs](SST/FiniteCore/ContactBarrier.lean) · [Source and assumptions](Integration/LegacyTrefoilRecovery.md#t022-anchored-contact-energy)
+
+### G7 independent review — NOT_RUN
+
+The local certification report is ready for review (SHA-256 `ed8a9567fdde585a2db7aebb73010eecaa5e653d299e340bdf35913847770fe4`). The review packet covers T001–T011. No completed record with an independent reviewer, revision and verdict for each family was found in the repository or its pull requests. [Review packet](Verification/IndependentReview.md)
+
+### G8 Workbench parity — PASS for suite v0.1.0
+
+After building SST, `python -B Verification/run_workbench_parity.py ../SST-Workbench --report .lake/certification/t022-g8.json` compared the three frozen cases against P06, P08 and P09 of Workbench commit `883f4d5aa1535795547f8626d44386b6c84b2607`. All three binary64 results met their original tolerances. Lean also checked all three absolute-error inequalities on the exact decimal inputs with warnings treated as errors. The suite covers the T002 circular circulation, the T006 historical density fixture and the T007 electron-calibrated horn density. The general certification runner records external checks as `NOT_RUN`; the separate G8 run supplies the verdict below. [Frozen cases](Integration/WorkbenchParityCases.json) · [Executed report with inputs, units, tolerances and residuals](Verification/WorkbenchParityResult-v0.1.0.json)
+
+| Workbench reference | Absolute error | Allowed error |
+| --- | ---: | ---: |
+| P06 circulation (m²/s) | 2.349 × 10⁻¹⁷ | 9.684 × 10⁻¹⁵ |
+| P08 mass-equivalent density (kg/m³) | 3.505 × 10⁻¹⁸ | 2.330 × 10⁻¹⁷ |
+| P09 calibrated horn density (kg/m³) | 3.770 × 10¹² | 1.947 × 10¹³ |
+
+### G9 empirical validation — NOT_RUN
+
+The A027 v0.2.1 dataset provenance in SST-Workbench describes a scalar VortexLab diagnostic excerpt and excludes scalar-only logs from its primary speed estimator. No independent physical clock-response observations suitable for G9 were identified. For the mass test, `python -B Verification/DependencyAudit/audit.py` found three declared paths to measured electron mass in the canonical reconstruction. The independent candidate still needs a horn-equivalent density, swirl speed and core radius with independent provenance. The pinned Workbench D0.1/D1.1 source also marks D1 readiness blocked. [Declared dependencies](Integration/ElectronMassDependencies.json) · [Workbench source pin](Integration/WorkbenchMapping.json)
+
+## T021 v9.3 contact barrier
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new cases check curvature `16` at `D=2, p=1, y=1/2` and the tangent-subtracted barrier value `10/9` at `β=4, p=2, x=1/2` with anchor 1. The archived v9.3 file matched its LF-normalized source digest. Lean verifies strict convexity in both branches, strict convexity of the physical legacy total, and the normalized stationary-radius comparison to T020. [Contact proofs](SST/FiniteCore/ContactBarrier.lean) · [Boundary checks](Verification/BoundarySmoke.lean) · [v9.3 source pin](Integration/LegacyTrefoilSources.json)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t021-online.json` exited with status 0 on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 26 modules, the audit covered 222 declarations in 23 families including all 16 T021 declarations, and all 16 Python regressions passed. G7–G9 are `NOT_RUN`.
+
+## T020 unique contact-free stationary radius
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new cases use stationary radius 2 with negative circulation. A closed cutoff at 1 attains its minimum at 1, and an open cutoff at 2 has no minimizer. Lean checks the unconstrained stationary point, its unique global minimum, a quadratic energy gap, the reference-radius calibration equivalence and the minimum of the T019 shell functional. The pinned Option B file matched its LF-normalized source digest. [Radius proofs](SST/FiniteCore/EnergyFunctional.lean) · [Shell minimizer](SST/FiniteCore/RadiusReduction.lean) · [Boundary checks](Verification/BoundarySmoke.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t020-online.json` exited with status 0 on Windows with `LEAN_NUM_THREADS=4`. The kernel replayed 26 modules, the audit covered 213 declarations in 23 families including all 16 T020 declarations, and all 16 Python regressions passed. G7–G9 are `NOT_RUN`.
+
+## T019 Trefoil Stability radius functional
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The two new boundary cases verify a squared negative circulation in the annular term and infinite energy at the archived contact threshold `2a = d`. The Trefoil Stability source was read from the pinned Workbench Git commit and its LF-normalized SHA-256 matched the source manifest. [Lean reduction](SST/FiniteCore/RadiusReduction.lean) · [Boundary checks](Verification/BoundarySmoke.lean) · [Source pin](Integration/LegacyTrefoilSources.json)
+
+On 2026-12-11, the first certification attempt stopped during kernel replay when `leanchecker` could not read the cached Mathlib module `Mathlib.Algebra.Module.Congruence.Defs`. The file was subsequently readable. A full rerun with `LEAN_NUM_THREADS=4` and `python -B Verification/certify.py --report .lake/certification/t019-retry-online.json` exited with status 0. The kernel replayed 26 modules, the audit covered 204 declarations in 23 families including all 15 T019 declarations, and all 16 Python regressions passed. G7–G9 are `NOT_RUN`.
+
+## T018 helicity-constrained kinetic energy
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The signed boundary check evaluates the kinetic energy `1/2` and helicity `−2` of a helical mode and verifies equality in the magnitude-based bound for curl scale 2. The registered periodic Euler construction proves that every positive kinetic energy occurs at fixed unit helicity on the same unit cell. The T016 application uses a uniform upper curl scale and convergent kinetic energy in addition to the stated profile, framing and degree assumptions. [Helicity bounds](SST/Vorticity/HelicityEnergyBounds.lean) · [Signed boundary case](Verification/BoundarySmoke.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t018-online.json` exited with status 0 on Windows. The kernel replayed 25 project modules. The axiom and placeholder audit covered 194 declarations in 23 theorem families, including all 19 registered T018 declarations. All 16 Python certification regressions passed. G7–G9 are `NOT_RUN`.
+
+## T017 Euler kinetic energy
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new boundary check supplies the smooth unforced Euler field `u(t,x) = (t,0,0)` and the pressure per unit mass `p(t,x) = −x₁`. At time 2 on the unit box, Lean verifies the outward energy flux `−2` from the exact energy derivative `2`. This checks the sign and the pressure contribution for a region with a nonzero boundary flux. The conservation proof also verifies cancellation on impermeable walls and periodic faces. [Energy proofs](SST/Vorticity/EulerEnergy.lean) · [Pressure-work check](Verification/BoundarySmoke.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t017-online.json` exited with status 0 on Windows. The kernel replayed 24 project modules. The axiom and placeholder audit covered 175 declarations in 22 theorem families, including all 15 registered T017 declarations. All 16 Python certification regressions passed. G7–G9 are `NOT_RUN`.
+
+## T016 finite vortex-link helicity
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new boundary case enumerates the three distinct pairs of a three-index family and checks the signed mutual sum `−62` for supplied circulations `(2, 3, 5)` and linking values `(−1, 2, −3)`. The finite-family proof expands Eulerian helicity, combines the T011 and T015 limits, and uses T012 and T014 for the degree and writhe–twist form. The material theorem assembles T009 and T013 conservation for the same terms. [Finite-link proofs](SST/Vorticity/VortexLinkHelicity.lean) · [Three-component boundary case](Verification/BoundarySmoke.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t016-online.json` exited with status 0 on Windows. The kernel replayed 23 project modules. The axiom and placeholder audit covered 160 declarations in 21 families, including all seven registered T016 declarations. All 16 Python certification regressions passed. G7–G9 are `NOT_RUN`.
+
+## T015 single-tube self-helicity
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new signed check sets the circulation to 3 and the reference link to −2 under the realization and framing hypotheses, and obtains the single self contribution −18. Lean proves an inverse-square bound and absolute integrability for bounded spatial density on bounded support. Fubini, atomlessness and T013 then give the finite-width identity and the T015 limit. The classical writhe–twist form uses the identity in the applicable T014 case. [Single-tube proofs](SST/Vorticity/SelfHelicity.lean) · [Signed boundary case](Verification/BoundarySmoke.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t015-online.json` exited with status 0 on Windows. The kernel replayed 22 project modules. The axiom and placeholder audit covered 153 declarations in 20 families, including all 17 registered T015 declarations. All 16 Python certification regressions passed. G7–G9 are `NOT_RUN`.
+
+## T014 framed ribbons
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new boundary check evaluates the local twist profile integral at width 3 and cutoff 4, giving `8/5`. T014 also checks the signed equal-label kernel, preservation of self-linking across disjoint widths, the fixed-cutoff off-diagonal limit and the planar identity. The general Călugăreanu–White–Fuller identity uses explicit integrability and local error hypotheses. The roadmap records the remaining Taylor estimate and treatment of the periodic seam. [Ribbon proofs](SST/Vorticity/Ribbon.lean) · [Boundary check](Verification/BoundarySmoke.lean) · [Proof obligations](ROADMAP.md)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t014-online.json` exited with status 0 on Windows. The kernel replayed 21 modules. The axiom and placeholder audit covered 136 declarations in 19 families, including all 11 registered T014 declarations. All 16 Python certification regressions passed. G7–G9 are `NOT_RUN`.
+
+## T013 linking invariance
+
+The Windows `lake build SST` and the Lean boundary runner with warnings treated as errors passed. The new boundary case uses two disjoint unit circles at heights 0 and 1, each transported by the same nonzero constant velocity. Lean checks the material-loop hypotheses and applies T013 between times 0 and 1. The proof registers Gauss integral invariance, the transport of the T012 integer and the T009 and T011 mutual-helicity corollaries. [Moving-circle case](Verification/BoundarySmoke.lean) · [T013 proof](SST/Vorticity/LinkingInvariance.lean)
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t013-online.json` exited with status 0 on Windows. The kernel replayed 20 project modules. The axiom and placeholder audit covered 125 declarations in 18 theorem families, including all six T013 theorems. All 16 Python certification regressions passed. G7 independent review, G8 numerical parity and G9 empirical validation are `NOT_RUN`.
+
+## v0.1.1 hardening and current proofs
+
+On 2026-12-11, `python -B Verification/certify.py --report .lake/certification/t012-online.json` exited with status 0 on Windows. The build used the pinned Lean and Mathlib versions and completed 3002 jobs. Lean's kernel replayed 19 project modules. The axiom and placeholder audit covered 119 declarations across 17 theorem families. It found only allowlisted dependencies and zero proof placeholders. Source verification checked three pinned files, 20 Canon locators, 48 constant locators and seven Workbench locators. All 16 Python certification regressions passed. The JSON report passed validation and reproduced byte for byte when serialized again.
+
+G5 dependency audit execution is `PASS`. The declared canonical route is `TARGET_DEPENDENT`, the independent route is `UNRESOLVED`, and physical closure is `UNRESOLVED`. G7 independent review, G8 numerical parity and G9 empirical validation are `NOT_RUN`.
+
+The Windows bootstrap passed for the T001–T011 baseline, with kernel replay of 15 project modules, an axiom audit of 78 registered declarations and 15 certification regressions. The Linux and Windows CI workflow passed a static `actionlint` 1.7.12 check. Hosted execution on both platforms is `NOT_RUN`.
+
+The current Lean boundary runner passed with warnings treated as errors. It covers the zero Gauss integral for coplanar axes and the finite-core cases for T019–T022 and T025. The T012 area identity applies to the signed Gauss kernel of T011. Its integer conclusion requires oriented sheet data, local change of variables, and almost-everywhere constancy of the signed regular-fiber count. Deriving these conditions or a general area-degree formula for arbitrary disjoint embedded curves remains open in Lean. [Boundary cases](Verification/BoundarySmoke.lean) · [T012 proof](SST/Vorticity/GaussDegree.lean)
+
+## v0.1.0 certification run
+
+On 2026-12-10, `scripts\bootstrap.cmd` and `scripts\certify.cmd` each exited with status 0 on Windows. The bootstrap used the existing pinned Mathlib cache. `scripts\certify.cmd --offline` also passed with remote source verification marked `NOT_RUN`. The Ubuntu workflow passed `actionlint` 1.7.12. Its GitHub-hosted run is `NOT_RUN`.
+
+`lake env leanchecker SST --verbose` returned status 0 after replaying the 11 project modules with Lean's kernel. Isolated failure cases confirmed that the certification checks reject a duplicate theorem ID, an unknown Canon locator, an incorrect source digest, a missing registered theorem, an unimported Lean module, a project axiom and a proof that depends on `sorryAx`.
+
+## Gate results
+
+- **G0 · PASS FOR THE IMPLEMENTED FORMULAS.** `python -B Verification/certify.py` checked the three pinned sources, 20 Canon locators, 48 constant locators and five Workbench locators. The T008 source locators also matched the pinned local Canon with line endings normalized to LF. [Canon mapping](CANON_MAPPING.json) · [Workbench mapping](Integration/WorkbenchMapping.json)
+- **G1 · PASS FOR T001 AND ITS T002–T011 LINKS.** The 48-entry inventory assigns seven SI exponents per entry and checks every recorded formula and reduction against them. The circulation product in T002 has SI dimensions `m² s⁻¹`. The quotient in T003 has dimension `s⁻¹`, as declared for the Compton angular frequency. Both powers `(v/c)²` and `(v/c)⁴` have the dimensionless unit of the Swirl Clock rate. T006 checks the conversion between `kg m⁻¹ s⁻²` and `kg m⁻³` in both directions. T007 checks `kg m⁻³` for the horn-density formula and `kg` for the mass-closure formula. T008 checks that the dimensionless scale factors preserve the units of the speed, radius and compensated density. T009 checks `m² s⁻¹` for circulation and `m² s⁻²` for its time derivative, pressure per unit mass and squared speed. T010 checks the helicity balance and flux dimensions. T011 uses the T010 check that total helicity has the SI dimension of circulation squared. Lean proves the dimensional mismatch between the VAM-7 generating expression and the reference density. [Canon constants](SST/Constants/CanonV0836.lean)
+- **G2 · PASS.** `lake build` succeeded with `warningAsError = true` on Lean `v4.34.0-rc2` and Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
+- **G3 · PASS.** The SST-Lean sources contain zero proof placeholders.
+- **G4 · PASS.** The certification runner audited 15 SST modules and 78 registered declarations. The T009–T011 circulation, helicity and linking declarations use only `propext`, `Classical.choice` and `Quot.sound`. The T008–T010 dimension theorems are axiom-free. [Axiom audit](Verification/AxiomAudit.lean)
+- **G5 · TARGET_DEPENDENT / UNRESOLVED.** The canonical reconstruction reaches the measured electron mass through three declared paths. The candidate reconstruction still needs a horn-equivalent density, a speed and a radius with independent provenance. The audit was also exercised with a missing node, a cycle and a graph without a declared target path. [Dependency graph](Integration/ElectronMassDependencies.json)
+- **G6 · PASS FOR THE IMPLEMENTED STATEMENTS.** The automated examples cover the Swirl Clock at `v = 0` and `v = ±c`, the endpoint error in the weak-swirl approximation, horn rescaling and counterexamples at `c = 0`. The T002 circulation check used a translated circle of radius 2 and signed tangential speeds `+2` and `−2`, yielding `+8π` and `−8π`. [Automated examples](Verification/BoundarySmoke.lean) · [Circulation proof](SST/Vorticity/Circulation.lean)
+- **G7 · NOT_RUN.** Independent review of the statements and proof evidence remains open.
+- **G8 · NOT_RUN.** Numerical parity with Workbench evidence remains open.
+- **G9 · NOT_RUN.** Physical clock response and a prediction of the electron mass remain open.
+
+`lake env lean --run Verification/ConstantAudit.lean` exported the inventory with source locators, SI exponents, formulas, declared inputs and electron-mass status. The validation checked the two source hashes, the exported locations and the expected statuses for 18 entries spanning direct, inherited, cancelling, external, open and historical routes.
+
+T003 was exercised at `t = 1` with angle `−t²` on a translated circle of radius 3. Lean checked `v_* = −6`, `ω_c = −2`, and the T002 corollary `Γ₀ = −36π` for a field with that constant signed speed around the loop. A nonzero rational instance of the Compton calibration identity also compiled. [Core-frequency proof](SST/Vorticity/CoreFrequency.lean)
+
+T005 was exercised at `c = 5` and `v = −3`, where the clock equals `4/5` and the signed remainder is `−1/50`. At `v = −c`, the approximation error attains `1/2`. Lean also checked the Big-O statement at fixed `c = 5` and both circular substitutions on a radius-two circle with normalized speed `−3/5`. [Weak-swirl proof](SST/SwirlClock/WeakSwirl.lean) · [Circular substitutions](SST/SwirlClock/CircularKinematics.lean)
+
+T006 was exercised in both directions with nonzero `c`, including a negative algebraic input, and with an explicit counterexample to the unrestricted equivalence at `c = 0`. Under the local model at `c = 5`, `v = −3` and `ρ_eff = 10`, Lean obtained `ρ_m = 9/5` and an exact signed error of `−1/5` relative to `ρ_eff (1 − S)`. The absolute error bound was also checked at `ρ_eff = −10`. [Conversion proof](SST/ElectronClosure/HornMass.lean) · [Clock identities](SST/ElectronClosure/SwirlEnergyDensity.lean)
+
+T007 was exercised in both directions at `ρ_horn = 1/2`, `m_e = π`, `v_* = 2`, `r_c = 1` and `c = 2`. Lean also checked the T006 normalization, exact recovery for a nonzero calibrated example, and separate counterexamples for `v_* = 0`, `r_c = 0` and `c = 0`. The provenance audit reproduced the three declared paths to the measured electron mass. [Horn-mass proof](SST/ElectronClosure/HornMass.lean) · [Dependency graph](Integration/ElectronMassDependencies.json)
+
+T008 was exercised with `(ρ_horn, v_*, r_c) = (6, 2, 1)` and `(3, 1, 2)` at `c = 3`. Lean verified the rescaling, equal products and masses, the compensating density and the T007 closure after rescaling. A `c = 0` example yielded equal masses for different products, checking the need for the nonzero condition in the identifiability statement. An initial Lean toolchain file read failed on Windows. The retry and the complete certification run succeeded. [Horn-mass proofs](SST/ElectronClosure/HornMass.lean)
+
+The T009 certification run exited with status 0. Lean checked the zero time derivative, equality of circulation at two times and conservation of the T002 initial value on the material loop. A separate Lean smoke example instantiated the main theorem in Euclidean three-space at times 0 and 1 for a stationary trigonometric loop in a flow at rest. [Kelvin proof](SST/Vorticity/Kelvin.lean)
+
+The T010 certification run exited with status 0. Lean checked the local helicity balance, its integral on a compact region and the flux identity and conservation theorem for a Cartesian box. The audit includes cancellation on a periodic cell and zero outward flux under wall tangency of velocity and vorticity. `lake env leanchecker SST --verbose` replayed all 13 SST modules with exit status 0. A separate Lean smoke example proved the Euler hypotheses for the stationary shear `u = (0, x₁, 1)` at zero pressure, checked helicity density 1 and the three flux components, and applied conservation between times 0 and 1 on a box. [Helicity proof](SST/Vorticity/Helicity.lean)
+
+The T011 certification run exited with status 0. Lean checked positive separation of disjoint compact axes, the signed Gauss kernel, convergence of the off-diagonal interaction, the two ordered Eulerian pairings and the thin-tube limits for mutual and total helicity. It also checked the T002 circle specialization, T009 preservation of the strengths and the passage of T010 conservation to existing limits. The integer linking formula and the self-helicity limits have the hypotheses recorded in the theorem registry. `lake env leanchecker SST --verbose` replayed all 15 SST modules with exit status 0. A separate Lean smoke check evaluated the Gauss kernel at a right-handed coordinate triple as `1/(4π)` and recovered its negative after reversing one tangent. It also checked the factor and sign at `Γ₁ = 2`, `Γ₂ = 3`, `L = −1`, and exercised the convergent zero-interaction case for two separated constant curves. [Gauss limit](SST/Vorticity/FilamentLinking.lean) · [Helicity limit and Euler corollaries](SST/Vorticity/ThinTubeHelicity.lean)

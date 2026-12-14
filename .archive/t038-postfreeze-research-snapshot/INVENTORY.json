@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-14T16:20:06.544470Z",
+  "source_commit": "c725b68f",
+  "purpose": "Preserve post-freeze T038 delta vs RC6.2 SOURCE freeze; for separate RouteB tranche",
+  "certified": false,
+  "certification_note": "Post-freeze development checkout; not part of accepted RC6.2 SOURCE certificate",
+  "freeze_source_sha256": "08883be42fdc52a39e02a8b814ee36a5a10e405415121b945c1ec5cfa76d1c9a",
+  "delta": {
+    "added_declarations": [
+      {
+        "name": "SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq",
+        "family": "SST_T038",
+        "kind": "substantive_proof",
+        "statement": "Constant-density spherical Laplace trace identity (polar-coordinate integral evaluation narrowing RB-T038-K)"
+      }
+    ],
+    "modified_files": [
+      {
+        "path": "SST/FiniteCore/RouteB/BoundaryOperators.lean",
+        "sha256": "2c26944f47fe522ae72dd1d95f232a313609d798567689256a82121dd8f57f97",
+        "bytes": 10936
+      },
+      {
+        "path": "THEOREM_REGISTRY.json",
+        "sha256": "423b722cbe20b9c5d5bdcf4a39d019482897660f1edf9b79d36799c11fa9a259",
+        "bytes": 182092
+      },
+      {
+        "path": "VALIDATION.md",
+        "sha256": "b9cac8de061471aaf9772a184daac493e8eb5e01dbe0ee6771d7017e4dc37d5a",
+        "bytes": 68594
+      }
+    ]
+  },
+  "branch": "research/t038-spherical-laplace",
+  "no_github_push": true
+}
