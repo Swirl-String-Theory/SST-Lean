@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC7 Story 4 (RC7-V3–V5 Piola, global extension, exact flux)",
+  "scope": "Concrete Euclidean Piola pushforward with actual spatial divergence identity; global zero extension of the finite-core vorticity with ContDiff, compact support and global div=0; exact cross-sectional circulation integral equal to Gamma",
+  "mathematical_acceptance": "ACCEPTED",
+  "proof_endpoints": {
+    "V3_local_piola": [
+      "SST.FiniteCore.rubanFiniteCoreOmegaParam_div_x_eq",
+      "SST.FiniteCore.rubanFiniteCoreOmegaLocal_div_x_eq",
+      "SST.FiniteCore.rubanFiniteCoreOmegaLocal_div_x_eq_zero",
+      "SST.FiniteCore.rubanFiniteCoreOmegaLocal_finiteCore_div_x_eq_zero"
+    ],
+    "V4_global_extension": [
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_contDiff",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_hasCompactSupport",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_div_x_eq_zero",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_eq_zero_of_not_mem_supportSet",
+      "SST.FiniteCore.rubanFiniteCoreSupportSet_subset_tube",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobalBoundarySourceNote_recorded"
+    ],
+    "V5_circulation": [
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_inner_unitTangent",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_eq_Gamma",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_section_indep",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_eq_zero_of_Gamma_eq_zero",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_pos_of_Gamma_pos",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_neg_of_Gamma_neg",
+      "SST.FiniteCore.rubanFiniteCoreCirculationNote_recorded"
+    ]
+  },
+  "reused_certified_witnesses": [
+    "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero",
+    "SST.FiniteCore.rubanFiniteCoreF_one_sub_zero",
+    "SST.FiniteCore.rubanTubularMapCLM",
+    "SST.FiniteCore.rubanTubularMapCLMInv",
+    "SST.FiniteCore.rubanTubularMapCLE",
+    "SST.FiniteCore.rubanTubularInverse",
+    "SST.FiniteCore.inner_unitTangent_omegaParam_finiteCore"
+  ],
+  "model_sources": [
+    "SST/FiniteCore/RubanFiniteCorePiola.lean",
+    "SST/FiniteCore/RubanFiniteCoreExtension.lean",
+    "SST/FiniteCore/RubanFiniteCoreCirculation.lean",
+    "SST/FiniteCore/RubanFiniteCoreFlux.lean",
+    "SST/FiniteCore/RubanFiniteCoreProfile.lean",
+    "SST/FiniteCore/RubanFiniteCoreGeometry.lean",
+    "SST/FiniteCore/RubanTubularSmooth.lean",
+    "SST/FiniteCore/RubanTubularInverse.lean"
+  ],
+  "assumptions": [
+    "RubanFiniteCoreGeometry: 0 < aStar < a with RubanTubeRadiusAdmissible",
+    "ContDiff infinity chi with Function.Periodic (deriv chi) (2*pi) for the global extension ContDiff glue (native and angular phases satisfy this)",
+    "aStar ≠ 0 for ContDiff of G_uv / W",
+    "Arbitrary real Gamma; disk integral uses explicit nested polar intervalIntegral with Jacobian r"
+  ],
+  "axiom_audit": {
+    "endpoints": [
+      "SST.FiniteCore.rubanFiniteCoreOmegaLocal_div_x_eq",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_div_x_eq_zero",
+      "SST.FiniteCore.rubanFiniteCoreCirculationIntegral_eq_Gamma"
+    ],
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "custom_axioms": [],
+    "allowlist_ok": true
+  },
+  "open": [],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "note": "No new theorem family; declarations under SST_T036. Circulation integral is the explicit polar nested intervalIntegral matching G-normalization; not bridged to an abstract 2D Lebesgue MeasureTheory.integral. Boundary-source note records ContDiff+classical div=0 (no jump) rather than a full distributional current pairing.",
+  "dependency_order": "V0-V2 -> V3 -> V4 -> V5 -> V6-V8"
+}

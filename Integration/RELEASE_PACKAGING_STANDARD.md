@@ -16,6 +16,24 @@ published parent SOURCE and allowlist the files and registry families to overlay
 Everything outside the overlay is inherited from the verified parent archive.
 Exact Lean bytes from the default and optional bridge projects determine the
 mathematical fingerprint. The registry and dependency locks have separate fingerprints.
+
+### Parent-SOURCE delta review (mandatory before accepted publication)
+
+Before publishing an accepted release, compare the candidate mathematical SOURCE
+inventory against the accepted **parent** SOURCE archive. Classify every delta as
+exactly one of:
+
+1. **Authorized release-scope mathematics** — declared in the candidate / story scope.
+2. **Authorized inherited research** — previously KEEP-authorized extras (for example
+   [Decisions/ROUTE_B_INTEGRATION_KEEP.json](Decisions/ROUTE_B_INTEGRATION_KEEP.json)).
+3. **Unexpected out-of-scope additions** — require explicit review and a written
+   KEEP/STRIP (or defer) decision before acceptance; do not auto-discard valid
+   independent research — park it in an isolated research context until authorized.
+4. **Packaging-only changes** — exporter / sidecar / documentation with no Lean math.
+5. **Provenance or documentation changes** — ledgers, fingerprints, decision records.
+
+Unexpected additions without authorization block ACCEPTED publication.
+
 An aborted task allocates no accepted version. Scheduled tasks read the current pointer,
 verify the release, check the current proofs and dependency locks against it, pick the
 next authorized bounded obligation, verify the resulting snapshot, and publish only

@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "06725d0ac1f753adf5c286806a23d28d0f3674557241f55929a14e9610324144",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "fd6a0d957f0a23189c851f969c908549b4271f9331d7b1e4b9218932d45831bf",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "working checkout",
+  "package_version": "0.3.1-RC6.5",
+  "parent": "v0.3.1-RC6.4",
+  "registry_sha256": "b3a62fd614241ff30bf896ccb8c9fbd419f807e15fe4b84d3f460ce10a55185d",
+  "release": "v0.3.1-RC6.5",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Embedded Tubular Geometry (coordinate-level Phi; Amendment F Jacobian; PARTIAL S1 x disk diffeomorphism)"
+}

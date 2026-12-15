@@ -1,5 +1,361 @@
 # SST-Lean validation
 
+## v0.3.1-RC6.5.2 · Smooth Ruban tubular diffeomorphism (CURRENT)
+
+Story 3 Block B5 is closed in the concrete short-window circle atlas. For
+`R0 > 0`, `3/20 ≤ b ≤ 39/250` and `0 < a < 0.140385 R0`, the actual
+Ruban tubular map is a smooth bijection with smooth inverse between
+`AddCircle (2π) × openDisk(a)` and the open metric tube. The existing
+B1–B4 differential, determinant, image and inverse supply the inputs.
+The normal chart is Cartesian throughout the disk, and overlapping
+angular lifts differ by an integer multiple of `2π` on each connected
+component. The T049 embedded tubular certificate supplies the same
+smooth diffeomorphism. [Story 3 proof ledger](Integration/RC6.5.2_Story3.json)
+· [Campaign report](Integration/RC6.5.2_CampaignReport.md)
+
+The immutable RC6.5.1 SOURCE ZIP is the parent. The overlay changes only
+three Lean modules and registry families T036 and T049. The frozen RC6.5.2
+SOURCE ZIP has SHA-256
+`f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c` and the
+certified source fingerprint is
+`1d61f4777fb56b56b6599a3159d7f968980f9c98874f96a7fef252503fb260b6`.
+
+The source-bound Windows and Linux runs passed the Lean build, replay of
+82 kernel modules, axiom and bidirectional registry audits, and 136 Python
+regressions on each platform.
+The registry records 1205 declarations, 698 substantive proofs, 76 open
+obligation entries, and zero unclassified declarations. The reverse audit
+found no unregistered public theorems, stale exclusions or unsafe
+declarations. The B5 endpoint uses only `propext`, `Classical.choice` and
+`Quot.sound`. A separate Lean check applies the endpoint at
+`R0 = 1, b = 3/20, a = 1/10` and checks the chart transition from angle
+`0` to `2π` on the core axis.
+
+All five reference CPU suites passed, including all 11 tubular checks.
+The inherited tubular runner tests the differential and inverse contract
+of RC6.5.1. The source-bound Lean endpoint establishes B5.
+
+Earlier Linux runs reached kernel replay and failed reverse registration
+on the generated `AddCircle.openPartialHomeomorphCoe.congr_simp` lemma.
+Their evidence remains in `.lake/release-runs/rc652-linux` and
+`.lake/release-runs/rc652-linux-final`. The final export uses the fresh
+reports for the frozen bytes from `rc652-windows-sealed` and
+`rc652-linux-sealed`.
+
+Independent review of the RC6.5.2 archives is confirmed (CRC / manifest /
+checksum / Windows+Linux certification / isolated Python / tubular gates /
+exporter verify-only). The COMPLETE ZIP SHA-256 is
+`bc0c99c535118d871592e01a727620ca395a69ddc9d0a5566ceeb00ec9563429`.
+The acceptance record binds 27 Story 3 endpoints on each platform.
+`CURRENT_RELEASE` points at `v0.3.1-RC6.5.2` after RC7-P0 reconciliation.
+Route B keep/strip publication blocker is **RESOLVED** by explicit KEEP
+([Decisions/ROUTE_B_INTEGRATION_KEEP.json](Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json);
+provenance [RouteB_IntegrationProvenance.md](Integration/RouteB_IntegrationProvenance.md)).
+No Route B expansion during RC7. G7–G9 scientific qualification, EulerBridge and
+the upstream Comparator are `NOT_RUN`. Scientific status is
+`EXPLORATORY_NOT_CERTIFIED` and `RELEASE_QUALIFIED` is `false`.
+RC7 work continues from this baseline ([RC7 changelog](Integration/RC7_CHANGELOG.md)).
+RC7-P1 geometric covariance is **ACCEPTED**
+([Story 1 proof ledger](Integration/RC7_Story1.json)); equal-arclength differential
+covariance reuses the certified ContDiff witness
+`rubanArclengthWindingPhase_contDiff`. RC7-P2 replaces the numerical `chi_arc`
+proxy with the normalized integral phase; the eleven tubular gates remain green
+([`rc65_ruban_tubular_numerical.py`](Verification/rc65_ruban_tubular_numerical.py)).
+RC7 Story 3 (V0–V2) is **ACCEPTED**
+([Story 3 proof ledger](Integration/RC7_Story3.json)): certified geometry with
+`0 < aStar < a`, smooth radial profile with `F(1)−F(0)=1`, and actual
+parameter-domain `div_p W = 0`.
+RC7 Story 4 (V3–V5) is **ACCEPTED**
+([Story 4 proof ledger](Integration/RC7_Story4.json)): local Piola identity
+`(div_x ω)∘Φ = (div_p W)/J`, global ContDiff compactly supported extension with
+`div_x = 0`, and exact polar disk circulation `= Γ`.
+
+## RC7 Story 5 · V6 static field-line equations (PARTIAL)
+
+For a nonzero longitudinal flux density `G`, normalization of the actual
+parameter field gives `du/dt = −ψ′(t)v` and `dv/dt = ψ′(t)u`.
+On an open preconnected longitudinal interval with differentiable active
+phase, the graph has `z(t) = z(t₀) exp(i(ψ(t) − ψ(t₀)))` and constant normal
+radius. The explicit phase path gives a graph from every initial point
+inside the support disk when `Γ ≠ 0`. Under the certified tube hypotheses
+and periodicity of the phase derivative, its spatial derivative is
+`(J/G) • ω_global`. At zero circulation both fields vanish and the
+parameter-field integral curves are constant.
+[Lean source](SST/FiniteCore/RubanFiniteCoreWinding.lean) ·
+[Proof ledger](Integration/RC7_Story5.json)
+
+Windows passed the warning-as-error module check, the `SST` build,
+the axiom and bidirectional registry audits of 1372 declarations,
+and 139 Python regressions. The registry restores 106 omitted declarations
+from the accepted RC6.5.2 archive and the previously verified native twist
+entry. The reverse audit also accounts for 50 existing RC7 prerequisite
+theorems and 15 generated or support declarations.
+
+Linux/WSL passed full `Verification/certify.py --bootstrap` on a clean
+proof snapshot. It replayed 89 kernel modules, audited 1372 registered
+declarations, and passed 139 Python regressions. All ten Story 5 endpoints
+use only the approved axioms. The exact-byte source fingerprint matched
+before and after the run
+(`0878c620833a17eda5914269bc54c5297ad17d052a26b6810dce3eaf42d32ec2`).
+The receipt, certificate and logs are under
+`.lake/release-runs/rc7-story5-v6/`. G7–G9, EulerBridge and GPU diagnostics
+were `NOT_RUN`. G5 audit execution passed with physical closure
+`UNRESOLVED`. RC6.5.2 remains the accepted release baseline.
+
+The ribbon identification, radial and phase linking homotopies, V7 field
+covariance, and V8 numerical diagnostics and RC7 release export remain open.
+
+## RC7 Story 5 · Ribbon linking, passive covariance and V8 diagnostics
+
+The subsequent Story 5 tranche closes the four remaining mathematical tasks.
+The explicit spatial phase path is the winding curve with radius `‖z₀‖`
+and the phase offset determined by `arg z₀` and the initial longitudinal
+label. Its angular and equal-arclength branches are the existing ribbon edges.
+The disjoint radius and phase homotopies use the full certified tube and
+T013. They apply the older ribbon result only after reducing the radius to
+a strictly admissible width. Increasing longitudinal orientation gives actual
+Gauss linking `m − 6`. The sign of `J/G` records agreement with the signed
+vorticity direction.
+[V6 mathematical endpoints](SST/FiniteCore/RubanFiniteCoreLinking.lean)
+
+For V7, the transverse radius is invariant under the passive rotation, and
+`W_(ψ−χ)(G_χ(p)) = DG_χ(p) W_ψ(p)` gives equality of the global spatial
+fields after the Piola map. Equality of the actual winding curves in both
+frames establishes relative winding `m − k`, rotated reference linking
+`k − 6`, and physical linking `(k − 6) + (m − k) = m − 6`.
+[V7 mathematical endpoints](SST/FiniteCore/RubanFiniteCoreFrameField.lean)
+
+The binary64 CPU suite passed 1620 field cases and 204 phase cases on
+Windows. Maximum dimensionless reconstruction, divergence and frame
+covariance errors were approximately `3.45e-10`, `8.15e-8` and `5.89e-16`.
+Maximum absolute circulation error was approximately `8.47e-11`.
+The observed ratios after halving the divergence stencil step were about
+`0.25`. The zero-circulation check and the samples on and outside the
+support boundary returned exact zero. The C++, Intel Arc and NVIDIA lanes
+were `NOT_RUN`.
+[V8 CPU runner](Verification/rc7_finite_core_vorticity_numerical.py)
+
+The RC7 SOURCE delta contains twelve authorized Lean paths. It inherits the
+accepted Route B mathematics with the recorded KEEP decision. The separate
+local native-twist proof is deferred from this distribution and remains in
+the project checkout.
+[Parent SOURCE delta](Integration/RC7_ParentSourceDelta.json)
+
+Fresh RC7 certification passed on native Windows and Linux/WSL against
+the same frozen SOURCE ZIP
+`e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e`.
+The source fingerprint
+`7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303`
+matched before and after each run. Both platforms replayed 91 kernel
+modules, audited 1396 registered declarations and passed 140 Python
+regressions. G5 audit execution passed. G7–G9 were `NOT_RUN` and physical
+closure remains `UNRESOLVED`. Optional EulerBridge and the upstream
+Comparator were `NOT_RUN`.
+
+The final SOURCE and REVIEW archives each passed 140 Python regressions from
+clean extractions on Windows and Linux/WSL. All five exported archives passed
+the release verifier, ZIP CRC checks and exact-byte SHA-256 checks. All 35
+Story 5 endpoints passed the per-platform axiom checks. The COMPLETE archive
+has SHA-256 `66d585fc77f6980bf1337c1b1aa0cc71e1fb74f0bb8f51fbcd5de0f1dbbdd157`.
+The RC7 package is available for independent review. The accepted series
+pointer still names RC6.5.2, and RC7 `RELEASE_QUALIFIED` is `false`.
+[RC7 acceptance record](Releases/v0.3.1/_review_RC7/ACCEPTANCE.json) ·
+[RC7 archive checksums](Releases/v0.3.1/_review_RC7/SHA256SUMS.txt)
+
+## RC7 Story 6 · ITG research ledger (PLAN_ONLY)
+
+Story 6 locks the Intrinsic Torus Geometry research ledger outside mandatory
+RC7 acceptance. ITG-1A/1B/1C and ITG-2 are restored; T055 is not bundled into
+ITG-1A. Under an exact `C_ℓ` stabilizer the Poloidal Symmetry Compatibility
+condition is `q ∣ ℓ·m` (not a reduction of the whole investigation to
+`m ∈ qℤ`). Scientific obligations (gyromagnetic no-go, frame invariance,
+independent radius, multi-target audit, `|g|=|Tw₀|` exploratory, α/anomaly/
+Electron Closure unresolved) remain documented research items, not RC7 gates.
+
+The proposed `SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip` stays
+`UNVERIFIED_RESEARCH_PATCH` on parent RC6.2 (SHA-256
+`2C9FE24C72F8FE03E412605B6AFFEEA499B00FC5EB8A7E438551F9341D11CA94`). Overlay
+modules and torus-gyro tests are absent from the live tree; blind overlay is
+forbidden. No ITG Lean/registry execution in this tranche. Future work needs
+an explicit `EXECUTE_TRANCHE` after RC7 freeze/cert/export.
+[Decision](Integration/Decisions/ITG_PLAN_ONLY.json) ·
+[Complementary ledger](Integration/RC7_ITG_ComplementaryLedger.json) ·
+[Research ledger](Integration/ITG_ResearchLedger.md) ·
+[Story 6 ledger](Integration/RC7_Story6.json)
+
+## v0.3.1-RC6.5.1 · Tubular differential closure (Story 3 follow-up) — PARTIAL
+
+Mathematical revision of immutable `v0.3.1-RC6.5`. Parent COMPLETE
+`289bb6adc0f164949fa85468ee062071ff148326ee2f1442103362f92af91559`, SOURCE zip
+`74fe0276f9255cc99f47130971c93bc986224d53dcce0987505e766a1f29890a`, certified
+fingerprint `f7e765e8aa72d35960424230b69e2bc1fbc7c44eec61d2e4bf38194074e20370`
+verified unchanged as historical baseline.
+
+**Discharged (B1–B4 + covariance/numerics):** actual `HasFDerivAt` / `fderiv` for
+`Φ`; frame-matrix `det DΦ = σ(1−κ₁u−κ₂v)` identified with
+`rubanTubularJacobianAngular` and positive/`IsUnit`; `AddCircle` injectivity;
+`range(Φ) = rubanMetricTube`; metric tube open; full inverse from `x` alone with
+both inverse identities; concrete `RubanEmbeddedTubularCertificate` carrying those
+witnesses; pathwise `χ(t)` frame covariance, winding frames, positive scale;
+strengthened FD / full-inverse / multi-scale numerical suite (all gates pass).
+
+**Still PARTIAL (B5):** `ContinuousLinearEquiv` packaging of `DΦ` and
+`ContDiffAt.to_localInverse` atlas gluing for a full smooth
+`S¹ × openDisk(a) ≃ Tube_a(C)` diffeomorphism remain open
+(`rubanTubularSmoothStatus`, `RubanTubularQuotientDiffeomorphismClaimed := False`).
+
+**Acceptance distinctions:** software certification and `WORKING_BASELINE_ACCEPTED`
+are not Story 3 mathematical acceptance. Source-bound ledgers:
+[`Integration/RC6.4_Story2.json`](Integration/RC6.4_Story2.json),
+[`Integration/RC6.5.1_Story3.json`](Integration/RC6.5.1_Story3.json),
+[`Integration/RC6.5.1_Story3_PARTIAL.json`](Integration/RC6.5.1_Story3_PARTIAL.json).
+`RUBAN_STORY_3.status = PARTIAL`. Route B keep/strip still unresolved before any
+stronger fully ACCEPTED campaign baseline. Scientific status remains
+`EXPLORATORY_NOT_CERTIFIED`. No RC7 / ITG. No auto Git push.
+
+Packaged under `Releases/v0.3.1/RC6.5.1/` (CURRENT pointer). Observed stats:
+**1183** registered declarations, **684** substantive proofs, **82** kernel modules,
+**53** theorem families, **79** open obligation entries, **0** UNCLASSIFIED.
+Windows certification **PASS**; Linux/Darwin **NOT_RUN**. Isolated Python: **135/135**
+source and review. Strengthened tubular numerical suite gates all pass.
+
+| Artifact | SHA-256 |
+|---|---|
+| COMPLETE | `6941fe9cc9ffa1911d700b7a904ec2508c1db3ab1afc751142b7899d8695cc77` |
+| SOURCE zip | `3e0e5e6ce813046a39a8f700463b55debf3702652d80ae53020775b23e56c87f` |
+| Certified source fingerprint | `5e1d28cc62a5f77cb1300c88246566c658403e1e8a5859bee0ac109e749b7899` |
+| Parent RC6.5 COMPLETE (immutable) | `289bb6adc0f164949fa85468ee062071ff148326ee2f1442103362f92af91559` |
+
+Historical note: while RC6.5.1 was CURRENT, Story 4 completion was blocked on
+B5. B5 closed in RC6.5.2; the RC7-P0 reconciliation finishes Story 4 against
+that accepted endpoint.
+
+## Story 4 · RC6.3–RC6.5.2 campaign summary (RC7-P0 close)
+
+Campaign mathematical sequence accepted through **RC6.5.2** (B5 smooth
+tubular diffeomorphism). Historical PARTIAL markers for RC6.5 / RC6.5.1 remain
+immutable compatibility records. Independent review of RC6.5.2 is confirmed.
+Route B keep/strip is an explicit publication blocker (no fabricated KEEP).
+RC7 kinematics open from this baseline; no physical closure promotion.
+
+- Summary: [`Integration/RC6_3_5_CampaignSummary.md`](Integration/RC6_3_5_CampaignSummary.md)
+- Per-release reports:
+  [`RC6.3`](Integration/RC6.3_CampaignReport.md) ·
+  [`RC6.4`](Integration/RC6.4_CampaignReport.md) ·
+  [`RC6.5 PARTIAL`](Integration/RC6.5_CampaignReport.md) ·
+  [`RC6.5.1 PARTIAL B5`](Integration/RC6.5.1_CampaignReport.md) ·
+  [`RC6.5.2 ACCEPTED`](Integration/RC6.5.2_CampaignReport.md)
+- Story 3 ACCEPTED ledger: [`Integration/RC6.5.2_Story3.json`](Integration/RC6.5.2_Story3.json)
+- Route B KEEP (blocker resolved):
+  [`Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json`](Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json)
+  · historical discrepancy note:
+  [`Integration/RouteB_PublicationBlocker.md`](Integration/RouteB_PublicationBlocker.md)
+- CURRENT: `v0.3.1-RC6.5.2` (`WORKING_BASELINE_ACCEPTED=true`,
+  `RELEASE_QUALIFIED=false`, `EXPLORATORY_NOT_CERTIFIED`)
+- RC6 epic Trace:
+  `.cursor/plans/epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md`
+- RC7 epic:
+  `.cursor/plans/epic_rc7_finite_core_ruban_vorticity/epic.plan.md`
+- RC7 changelog: [`Integration/RC7_CHANGELOG.md`](Integration/RC7_CHANGELOG.md)
+
+§33 scientific limitations remain UNRESOLVED (independent mass / fine-structure /
+physical twist closure, physical stability, physical finite-core realization).
+KEEP does not discharge continuum Route B, α, mass, or Electron Closure.
+
+## RC6.5 preflight · RC6.4 baseline audit (S3.0)
+
+At Story 3 start, accepted CURRENT was `v0.3.1-RC6.4`
+(`WORKING_BASELINE_ACCEPTED=true`, `RELEASE_QUALIFIED=false`,
+`EXPLORATORY_NOT_CERTIFIED`). Verified fingerprints matched the Story 3 brief:
+
+| Artifact | Expected | Observed |
+|---|---|---|
+| SOURCE archive SHA-256 | `fcc0d188…a8ebf21` | match |
+| Certified source fingerprint | `cb02e354…2db679` | match |
+| COMPLETE archive SHA-256 | `301aa484…6636151` | match |
+| Parent | `v0.3.1-RC6.3.1` | match |
+
+RC6.4 remains an immutable historical release. Live dirty `_prepare_RC6.4*` scratch
+dirs are packaging leftovers only and are not part of the accepted snapshot.
+
+### Route B scope discrepancy (historical) → KEEP authorized 2026-12-15
+
+Relative to the **published** RC6.3.1 SOURCE archive, later accepted SOURCE packs
+also contain Route B declarations outside the Ruban campaign scope:
+
+- `SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq` (first in RC6.4 SOURCE)
+- `SST.FiniteCore.RouteB.relativeRT_charpoly_congr` (first in RC6.4 SOURCE)
+- `SST.FiniteCore.RouteB.pair_subtraction_summable_iff_leading_coeff_eq`
+  (first in RC6.5.1 SOURCE; absent from RC6.4 / RC6.5 SOURCE)
+
+**Historical unresolved state:** these were recorded as a publication blocker
+during RC7-P0 (no fabricated KEEP). That narrative remains as provenance.
+
+**Current resolution:** explicit project-owner KEEP on 2026-12-15 retains the
+existing certified results as authorized library components.
+Decision record: [Decisions/ROUTE_B_INTEGRATION_KEEP.json](Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json).
+Provenance: [RouteB_IntegrationProvenance.md](Integration/RouteB_IntegrationProvenance.md).
+No Route B expansion during RC7. `RELEASE_QUALIFIED` stays `false`. Physical
+closure and G5 independence classifications are unchanged.
+
+### S3.0 numerical remediation
+
+- `Verification/rc64_ruban_reach_numerical.py` now distinguishes **formal**
+  double-MVT / rational Lean thresholds
+  (`near ≈ 0.22024 R0`, `intermediate = 0.16036 R0`, `antipodal = 0.14325 R0` at the
+  window endpoints) from sharper Taylor / plan-table candidates. Historical RC6.4
+  archive evidence is unchanged.
+- `Verification/rc63_twist_meridian_sl_numerical.py` adds supplementary amplitude
+  coverage for `b ∈ {0.150,0.152,0.154,0.156}` with `m = -12…+12` and multiple
+  widths, without reopening proved RC6.3.1 endpoints.
+
+## v0.3.1-RC6.5 · Embedded tubular geometry (Story 3) — PARTIAL
+
+Story 3 constructs the analytic Ruban tubular map
+`Φ(t,u,v) = X_b(t) + u N(t) + v B(t)` on angular labels with
+`u²+v² < a²` and `0 < a < rubanReachCandidate R0` on the primary window
+`3/20 ≤ b ≤ 39/250`. Discharged coordinate-level content:
+
+- ContDiff of `Φ` and `2π`-periodicity (`RubanTubularMap.lean`)
+- Unique nearest centerline point on the tube via the RC6.4 certified
+  normal nearest-point inequality
+- Injectivity on `Ico(0,2π) × openDisk(a)` and right-inverse normal coordinates
+- Amendment F Jacobian factor `h = 1 − κ₁u − κ₂v > 0.6875` (and positive
+  angular Jacobian `σ h`), using `κ ≤ 2.2251/R0` from Story 2
+- T047-aligned frame covariance of the spatial point and of `h`
+- Concrete `RubanEmbeddedTubularCertificate` with historical
+  `EmbeddedTubularChart` adapter (`chartCertified := True`)
+
+**Amendment G status:** full smooth manifold diffeomorphism
+`S¹ × openDisk(a) → tube` remains **PARTIAL**. The release claim is
+coordinate-level embedding with injectivity/Jacobian, not the completed
+quotient-manifold diffeomorphism.
+
+New modules: `RubanCurvatureComponents.lean`, `RubanTubularMap.lean`,
+`RubanTubularCertificate.lean`. Registry families T036 and T049 updated.
+EulerBridge Cauchy-transport compatibility is documented in
+`EulerBridge/README.md` without importing upstream Euler into the default build.
+
+Independent binary64 diagnostics
+[`Verification/rc65_ruban_tubular_numerical.py`](Verification/rc65_ruban_tubular_numerical.py)
+cover `a/R0 ∈ {0.01,0.05,0.10,0.14}` plus out-of-domain controls
+`{0.15,0.20}` (reported as outside the proved domain). All five in-domain
+gates passed (exit 0).
+
+On 2026-12-15, `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report
+.lake/certification/story3-rc6_5-tubular.json` exited with status 0 on Windows.
+`lake build` passed (3091 jobs). Kernel replay covered **76 modules** using only
+`propext`, `Classical.choice` and `Quot.sound`. The registry audit covered
+**1134** registered declarations in 53 families. All **135** Python regressions
+passed. G5 family audits `audit_execution=PASS` with routes unchanged. G7–G9
+were `NOT_RUN`. Scientific status remains `EXPLORATORY_NOT_CERTIFIED`. Packaging
+status for this story is **PARTIAL** (Amendment G coordinate-level claim only;
+full `S¹ × openDisk` diffeomorphism open). Packaged under
+`Releases/v0.3.1/RC6.5/` with CURRENT pointer updated; see
+[`Integration/RC6.5_Story3_PARTIAL.json`](Integration/RC6.5_Story3_PARTIAL.json).
+SOURCE fingerprint `f7e765e8aa72d35960424230b69e2bc1fbc7c44eec61d2e4bf38194074e20370`.
+Story 4 campaign summary written; independent review **STOPPED** (no RC7).
+
 ## v0.3.1-RC6.4 · Quantitative Ruban metric reach (Story 2)
 
 Story 2 (RC6.4) proves a certified **metric-reach lower bound** for the analytic Ruban
@@ -149,11 +505,142 @@ and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
 
 ## Scheduled proof positions
 
-- Last ID first treated with a Lean proof or proof part is `SST_T053`.
-  The RC2 registry already records the affine-lattice proofs, and the
-  current roadmap contains no specified new successor. `SST_T037` still
-  requires independent alpha-free geometry and spectral inputs.
-- Last improvement ID is `SST_T039`, following `SST_T038`.
+- Last ID first treated with a Lean proof or proof part is `SST_T054`,
+  following `SST_T053`. The analytic thin limit is proved. The general
+  geometric identification remains open.
+- Last improvement ID is `SST_T036`, following `SST_T040`. The previous
+  scheduled run discharged the native analytic Ruban twist integral.
+
+## T054 · Thin limit of the torus twist integral
+
+The 2026-12-15 scheduled P1 run selected the thin-limit obligation from
+section P1 of the Electron Closure roadmap supplied on 2026-12-15. The exact
+attachment SHA-256 is
+`5706d860e7591fb112eff5e4774beddd91f33f6959e0d136af12005fc1d4da69`.
+The exporter reverified the accepted RC6.5.2 SOURCE fingerprint
+`1d61f4777fb56b56b6599a3159d7f968980f9c98874f96a7fef252503fb260b6` and the
+separate RC7 Story 5 review snapshot fingerprint
+`7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303`.
+The latter contains the V6–V8 results and is pending independent review.
+
+For P0, the accepted RC6.5.2 sources already contain the actual smooth
+`RubanEmbeddedTubularCertificate.smoothDiffeomorphism` on the open metric
+tube for `R0 > 0`, `3/20 ≤ b ≤ 39/250` and `0 < a < 0.140385 R0`. The
+deprecated `toEmbeddedTubularChart` adapter assigns `chartCertified := True`.
+The previous local T036 proof already supplies the exact native T(2,3)
+integral. The bundled XYZ seed matched its pinned SHA-256. A certified
+sample-to-parameter correspondence and quantitative smooth-lift bounds are
+still needed for that seed. Exact reach and the general T014 seam remainder
+retain their open status.
+
+`SST.FiniteCore.torusNativeTwistIntegral_tendsto_thin` proves that
+`−pq/(2π) · ∫₀²π (√(p²(1 + b cos(qθ))² + q²b²))⁻¹ dθ` tends to `−q` as
+`b → 0⁺` for any fixed real `q` and `p > 0`. Near zero, the denominator is
+bounded below by `p/2` uniformly in the angle. At zero it equals `p`.
+Dominated convergence gives the limit and the integral of a constant gives
+its exact value. T036 identifies the native T(2,3) ribbon twist with the
+specialized integral for `R0 > 0` and `0 < b < 1`. T014's geometric twist
+and T047's frame-connection law supply the context for the open general
+identification. The analytic limit uses no framing increment, electron
+mass, radius calibration, or additional physical parameter.
+[Lean proof](SST/FiniteCore/RubanIntrinsicTwist.lean)
+
+On the Windows checkout the focused Lean check with warnings as errors,
+`lake build SST`, the endpoint axiom probe through `import SST`, and 140
+Python regressions passed. The checkout mathematical fingerprint for
+`SST.lean` and `SST/**/*.lean` was
+`7fe6ba37e3127e05660342fef2a02d1515516222e7e530fb55be94027933499f`.
+The root `lakefile.toml` differs from the accepted archive only in the
+package version string. The Lean toolchain and Lake dependency pins match.
+The endpoint uses `propext`, `Classical.choice`, and `Quot.sound`. The
+checkout axiom inventory and bidirectional public theorem audit passed for
+1398 registered declarations.
+
+An initial Linux/WSL build succeeded and its kernel replay exited 137.
+The Linux kernel recorded an out-of-memory kill of `leanchecker`. That
+attempt is retained in
+`.lake/release-runs/scheduled-20261215-t054-thin-integral/linux-certified/`.
+The next attempt passed the kernel replay for 83 modules with three Lean
+workers and six logical CPUs. Its axiom audit rejected the candidate registry
+entry for the integral definition. The registry now lists only the limit
+theorem. The second attempt is retained in the `linux-bounded/` subdirectory.
+
+Fresh full certification passed on Linux/WSL for an isolated RC6.5.2 SOURCE
+overlay containing the new module, its `SST.lean` import, and the T054 registry
+entry. The covered source fingerprint before and after the run was
+`78114ad81e1e35bae5bd4c63b465ded39d35597373e36fe66de36b7ff80f17a4`.
+The run replayed 83 kernel modules, audited 1206 declarations, and passed
+136 Python regressions. G0–G4 and G6 passed. G5 audit execution passed and
+the physical closure status remains `UNRESOLVED`. G7–G9, EulerBridge,
+Comparator, and the G8 Python/C++, Intel Arc, and CUDA lanes were `NOT_RUN`.
+The source receipt, certificate and logs are under
+`.lake/release-runs/scheduled-20261215-t054-thin-integral/linux-verified/`.
+RC6.5.2 remains the accepted release baseline. The RC7 review archive
+retains its certified Story 5 source identity and `RELEASE_QUALIFIED=false`.
+
+## T036 · Exact native Ruban twist integral
+
+The 2026-12-15 scheduled P0 run selected the exact native twist
+obligation from T036. The Ruban tube and T049 smooth certificate
+are already proved in the verified RC6.5.2 baseline. The pinned
+XYZ seed still lacks a certified parameter correspondence with the analytic
+curve and quantitative bounds for that correspondence.
+
+`SST.FiniteCore.rubanTwistedRibbon_native_twist_eq_integral` proves that
+the native ribbon's actual T014 twist equals
+`(-6 / (2π)) * ∫₀²π (rubanSpeedFactor b θ)⁻¹ dθ` for `R0 > 0` and
+`0 < b < 1`. The pinned A008 normal and positive angular orientation
+give the scalar triple product `⟨X′, N × N′⟩ = -6 R0`. Dividing by
+the speed and changing the unit-label integral to the angular period
+gives the formula. The existing winding theorems add the integer `m`
+for either phase convention. At the end of that run the general T054
+formula, thin limit, and T014 local remainder were still open.
+[Lean proof](SST/FiniteCore/RubanTwistedRibbon.lean)
+
+The Windows source check with warnings as errors passed. The full
+Linux/WSL certification ran on a clean extraction of the accepted
+RC6.5.2 SOURCE with only this proof, its registry entry and the roadmap
+overlay. The covered source fingerprint
+`26fb16e73c7000c2a3ff23ab448381d5b74ef608ba1e4ab66961c4a851b30f10`
+matched before and after the run. The build, replay of 82 kernel modules,
+axiom and bidirectional registry audits of 1206 declarations, Lean
+boundary checks, and 136 Python regressions passed. The endpoint depends
+on `propext`, `Classical.choice` and `Quot.sound`. G5 audit execution
+passed. Physical closure remains `UNRESOLVED`. G7–G9 and EulerBridge
+were `NOT_RUN` for this proof snapshot. The run is local proof evidence
+and RC6.5.2 stays the accepted release baseline.
+The source overlay receipt, certificate and logs are under
+`.lake/release-runs/scheduled-20261215-t036-native-twist/linux/`.
+
+The Windows checkout build also passed. The checkout already included a
+concurrent RC7 covariance edit, so the Windows run was stopped during
+kernel replay and supplies no certificate for this isolated proof
+snapshot. The partial Windows log is retained in the parent directory
+of the Linux evidence.
+
+## T040 · Leading-coefficient criterion for paired spectral series
+
+On 2026-12-15 the scheduled run narrowed `RB-T040-S` with
+`SST.FiniteCore.RouteB.pair_subtraction_summable_iff_leading_coeff_eq`.
+On a shared natural-number index, suppose the two mode lists have a common
+nonsummable scale and separately summable remainders. The pair difference
+is summable exactly when their leading coefficients agree. Subtracting the
+summable difference of the remainders isolates the coefficient mismatch
+times the common scale. If the mismatch were nonzero, rescaling would
+make the common scale summable. The sufficiency direction reuses T040's
+common-coefficient series theorem. A justified comparison of curved BEM
+boundary modes and their actual leading coefficients remains open.
+[Lean proof](SST/FiniteCore/RouteB/PairSubtraction.lean) ·
+[Route B obligations](Integration/RouteBProofObligations.md)
+
+The targeted check with `warningAsError` and the complete online Windows
+`python -B Verification/certify.py` run both exited with code 0. The
+SST build and replay of 76 kernel modules passed. The axiom and
+bidirectional registry audits covered 1,135 declarations in 53 families.
+The boundary examples and 135 Python regressions passed. G7–G9 were
+`NOT_RUN`. The certificate and raw logs are under
+`.lake/release-runs/scheduled-20261215-t040-leading-coeff/`. The proof
+was verified in the local checkout alongside the RC6.5 baseline.
 
 ## T039 · Finite relative characteristic polynomial under a basis change
 

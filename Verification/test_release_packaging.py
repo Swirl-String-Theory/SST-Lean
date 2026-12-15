@@ -8,10 +8,11 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile, ZipInfo
 
-from release_archive import (MANIFEST, check_names, extract_files, member, read_zip, verify_artifact,
+from release_archive import (MANIFEST, check_names, extract_files, json_bytes, member, read_zip, verify_artifact,
                              write_artifact)
 from release_pipeline import check_version_change, check_version_sequence, version_parts
-from release_publish import check_cpu_result, verify_acceptance
+from release_publish import (RC7_STORY5_LEDGER, STORY3_CLOSURE_LEDGER, STORY3_LEDGER, check_cpu_result,
+                             rc7_story5_evidence, story3_evidence, verify_acceptance)
 
 
 class ReleasePackagingTests(unittest.TestCase):
@@ -91,6 +92,34 @@ class ReleasePackagingTests(unittest.TestCase):
                                 ("RC6.3", "RC6.3.1"), ("RC6.3-r1", "RC6.3.1")):
             with self.subTest(version=version, parent=parent), self.assertRaises(ValueError):
                 check_version_sequence("v0.3.1-" + version, "v0.3.1-" + parent)
+
+    def test_story3_closure_requires_kernel_endpoint_per_platform(self):
+        closure = "SST.FiniteCore.rubanTubularSmoothDiffeomorphism_exists"
+        ledger = {"family": "SST_T036", "proof_endpoints": {"B5": [closure]}, "open": []}
+        partial = {STORY3_LEDGER: json_bytes({**ledger, "mathematical_acceptance": "PARTIAL"})}
+        source = {**partial, STORY3_CLOSURE_LEDGER: json_bytes({**ledger, "mathematical_acceptance": "ACCEPTED"})}
+        family = {"id": "SST_T036", "kernel_checked": "KERNEL_CHECKED",
+                  "declarations": [{"name": closure, "axioms": ["propext", "Classical.choice", "Quot.sound"]}]}
+        good = {"theorems": [family]}
+        self.assertEqual(story3_evidence(partial, {"Windows": good})["status"], "PARTIAL")
+        self.assertEqual(story3_evidence(source, {"Windows": good, "Linux": good})["status"], "ACCEPTED")
+        with self.assertRaisesRegex(ValueError, "Linux certificate is missing"):
+            story3_evidence(source, {"Windows": good, "Linux": {"theorems": []}})
+
+    def test_rc7_story5_acceptance_requires_both_hosts_and_closed_obligations(self):
+        name = "SST.FiniteCore.rubanFiniteCoreOmegaRotatedGlobal_eq"
+        ledger = {"family": "SST_T036", "proof_endpoints": {"V7": [name]},
+                  "mathematical_acceptance": "ACCEPTED", "open": []}
+        report = {"theorems": [{"id": "SST_T036", "kernel_checked": "KERNEL_CHECKED",
+                               "declarations": [{"name": name, "axioms": []}]}]}
+        source = {RC7_STORY5_LEDGER: json_bytes(ledger)}
+        self.assertEqual(rc7_story5_evidence(source, {"Linux": report, "Windows": report})["status"],
+                         "ACCEPTED")
+        with self.assertRaisesRegex(ValueError, "Windows/Linux"):
+            rc7_story5_evidence(source, {"Linux": report})
+        with self.assertRaisesRegex(ValueError, "closed mathematical obligations"):
+            rc7_story5_evidence({RC7_STORY5_LEDGER: json_bytes({**ledger, "open": ["V7"]})},
+                                {"Linux": report, "Windows": report})
 
     def test_hopf_cpu_reference_checks_orientation_and_outer_boundary(self):
         record = {"limit": 4 * pi, "outer_boundary": 0.0, "jacobian_integral": -4 * pi,

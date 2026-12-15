@@ -1,0 +1,29 @@
+{
+  "release": "v0.3.1-RC6.5.2",
+  "scope": "Ruban Story 3 Smooth Tubular Diffeomorphism",
+  "parent": "v0.3.1-RC6.5.1",
+  "parent_source_sha256": "3e0e5e6ce813046a39a8f700463b55debf3702652d80ae53020775b23e56c87f",
+  "route_b_integration": {
+    "decision": "KEEP",
+    "decision_status": "AUTHORIZED",
+    "decision_date": "2026-12-15",
+    "decision_record": "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json",
+    "note": "Prospective KEEP of existing certified T038–T040 extras already in this SOURCE; not a new mathematical release. No Route B expansion."
+  },
+  "parent_overlay": {
+    "files": [
+      "SST/FiniteCore/RubanTubularImage.lean",
+      "SST/FiniteCore/RubanTubularSmooth.lean",
+      "SST/FiniteCore/RubanTubularCertificate.lean",
+      "Integration/RC6.5.2_Story3.json",
+      "ROADMAP.md",
+      "Verification/PublicTheoremExclusions.json",
+      "Verification/release_publish.py",
+      "Verification/test_release_packaging.py"
+    ],
+    "registry_ids": [
+      "SST_T036",
+      "SST_T049"
+    ]
+  }
+}

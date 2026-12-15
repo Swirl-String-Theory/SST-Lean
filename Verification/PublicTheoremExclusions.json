@@ -1975,6 +1975,246 @@
       "module": "SST.Vorticity.ThinTubeHelicity",
       "kind": "support",
       "reason": "Curl-linearity helper under the regularity used by T011 and T016."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.contDiff": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hR0": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hadm": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb0_ne": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_hi": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_lo": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_right": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.jacobian_gt": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.manifoldStatus_eq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "AddCircle.openPartialHomeomorphCoe.congr_simp": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated congruence lemma for the Mathlib AddCircle chart used by the concrete Ruban atlas."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_cover": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_transition": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_chart": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_lift": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.homeomorph_eq": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.inverse_chart": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.inj": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.injEq": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.quotient_cover": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.inj": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.injEq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_eq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_pos": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hasFDeriv": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_circle": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_period": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverseCoords_right": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_left": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.metricTube_open": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.quotientDiffeo_not_claimed": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.range_eq_metricTube": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_R0": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_a": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_b": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hR0": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_lt_a": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_pos": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hadm": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb0_ne": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_hi": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_lo": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.inj": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.injEq": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.factTwoPiPos": {
+      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
+      "kind": "support",
+      "reason": "Positivity instance for the AddCircle period used by the global inverse."
+    },
+    "SST.FiniteCore.rubanFiniteCoreGlobalInverseReal.congr_simp": {
+      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
     }
   }
 }

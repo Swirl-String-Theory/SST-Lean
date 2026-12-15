@@ -1,0 +1,77 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 275420,
+      "file": "SST-Lean_v0.3.1-RC6.5.1_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "03a5d23d690b6db759607e9e304975d3b816f80b51d2dfd180f6475bc999c542",
+      "members": 24,
+      "sha256": "ac5b001277f0a3f5f60e037c3a4c4462830af8976d44e099a1f7f294ffa252c6"
+    },
+    "COMPLETE": {
+      "bytes": 1900599,
+      "file": "SST-Lean_v0.3.1-RC6.5.1_COMPLETE.zip",
+      "manifest_sha256": "bfe6f58701830693cda64f398f381d41e43ff60737686214ccbd80b8471c0b0e",
+      "members": 9,
+      "sha256": "6941fe9cc9ffa1911d700b7a904ec2508c1db3ab1afc751142b7899d8695cc77"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 173352,
+      "file": "SST-Lean_v0.3.1-RC6.5.1_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "1d5ffa44629636c8ae7829e63f6406620665c61cbf9951b023d23d6b2342cdb2",
+      "members": 23,
+      "sha256": "acc8915df17ce0f0221ac75495a01d251ee8bb217d6bb49c1e80bcc8ecbbf0d8"
+    },
+    "REVIEW": {
+      "bytes": 1624882,
+      "file": "SST-Lean_v0.3.1-RC6.5.1_REVIEW.zip",
+      "manifest_sha256": "0d2a3b24f6029357933ab4216deb96af010b0602928247f7b13f25ef57e80f2f",
+      "members": 285,
+      "sha256": "3e4a1d4ba404b4689c846693ca24b802b22e7d6058f28113fc463215be02e6df"
+    },
+    "SOURCE": {
+      "bytes": 1479178,
+      "file": "SST-Lean_v0.3.1-RC6.5.1_SOURCE.zip",
+      "manifest_sha256": "0efc5c648e591a7a9174ab807086d0560eb50e237da3b6283ac376969a991287",
+      "members": 261,
+      "sha256": "3e0e5e6ce813046a39a8f700463b55debf3702652d80ae53020775b23e56c87f"
+    }
+  },
+  "certificate_sha256": {
+    "Windows": "4cf1de37bbf2e73b46b92333c39ce34688e093ed46932d1909027d1d8fa249fb"
+  },
+  "certification_status": "PASS",
+  "declarations": 1183,
+  "dependency_lock_sha256": "38f4ca7449caec5abaa698c97581a4c15ba9b9281ecbf6d39509b029337fda4c",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "mathematical_sha256": "6c01fb5c7423d00c791d0c22100b9576d178cf55053f0910b8daf05f7a8d8309",
+  "numerical_sha256": "acc8915df17ce0f0221ac75495a01d251ee8bb217d6bb49c1e80bcc8ecbbf0d8",
+  "open_proof_obligations": 79,
+  "parent": "v0.3.1-RC6.5",
+  "proof_classification": {
+    "UNCLASSIFIED": 0,
+    "aliases": 35,
+    "conditional_reductions": 128,
+    "constructive_witnesses": 16,
+    "declared_theorem_families": 52,
+    "hypothesis_echoes": 12,
+    "identities": 215,
+    "kernel_checked_theorem_families": 52,
+    "metadata_statements": 93,
+    "note": "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. Untagged declarations default to UNCLASSIFIED. Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0.",
+    "proof_substance_statistics_complete": true,
+    "registered_declarations": 1183,
+    "substantive_proofs": 684,
+    "unresolved_obligation_entries": 79,
+    "unresolved_theorem_families": 1
+  },
+  "registry_sha256": "31b7cebdb8b98dc56f12625bc15c7e192c409b0a40b3d888e0915061248003f9",
+  "release": "v0.3.1-RC6.5.1",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Actual tubular differential, determinant, full inverse; B5 smooth quotient diffeomorphism PARTIAL (Story 3 remaining obligations)",
+  "source_sha256": "5e1d28cc62a5f77cb1300c88246566c658403e1e8a5859bee0ac109e749b7899"
+}

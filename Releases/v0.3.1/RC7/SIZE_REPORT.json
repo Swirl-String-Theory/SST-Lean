@@ -1,0 +1,128 @@
+{
+  "archive_bytes": {
+    "CERTIFICATION_EVIDENCE": 394470,
+    "COMPLETE": 2101675,
+    "NUMERICAL_EVIDENCE": 175573,
+    "REVIEW": 1827754,
+    "SOURCE": 1560830
+  },
+  "certification_uncompressed_bytes": 3568794,
+  "excluded_dependency_bytes": 25262900722,
+  "generated_build_bytes": 24454408068,
+  "largest_excluded": [
+    {
+      "bytes": 900765448,
+      "path": ".git/objects/pack/pack-5e39e21112a7a32aa09ff8d49ac6b09246e980ff.pack",
+      "reason": "repository metadata, tool cache or virtual environment"
+    },
+    {
+      "bytes": 544559951,
+      "path": ".lake/packages/mathlib/.git/objects/pack/pack-17306d0a9eb936234d4e26ee2a70d34864ee0b7e.pack",
+      "reason": "repository metadata, tool cache or virtual environment"
+    },
+    {
+      "bytes": 248193488,
+      "path": "EulerBridge/.lake/packages/batteries/.lake/build/bin/runLinter",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 248193488,
+      "path": ".tmp.driveupload/5118747",
+      "reason": "temporary files"
+    },
+    {
+      "bytes": 248193488,
+      "path": ".lake/packages/batteries/.lake/build/bin/runLinter",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 111416832,
+      "path": "EulerBridge/.lake/packages/mathlib/.lake/build/bin/cache.exe",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 111416832,
+      "path": ".tmp.driveupload/4832523",
+      "reason": "temporary files"
+    },
+    {
+      "bytes": 111416832,
+      "path": ".lake/packages/mathlib/.lake/build/bin/cache.exe",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 110714368,
+      "path": "EulerBridge/.lake/packages/Comparator/.lake/build/bin/comparator.exe",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 110714368,
+      "path": ".tmp.driveupload/4832227",
+      "reason": "temporary files"
+    },
+    {
+      "bytes": 99850446,
+      "path": ".lake/packages/batteries/.lake/build.barrel",
+      "reason": "generated Lake artifacts or reconstructable pinned dependencies"
+    },
+    {
+      "bytes": 77486943,
+      "path": "EulerBridge/.lake/packages/mathlib/.git/objects/pack/pack-46f49ef0906e7ec40dd03d4bfddbe2b7f881fdf2.pack",
+      "reason": "repository metadata, tool cache or virtual environment"
+    }
+  ],
+  "largest_included": [
+    {
+      "bytes": 5959138,
+      "path": "Research/EulerReuse/EULER_DEPENDENCY_MAP.json"
+    },
+    {
+      "bytes": 722392,
+      "path": "runs/Linux/CERTIFICATE.json"
+    },
+    {
+      "bytes": 722390,
+      "path": "runs/Windows/CERTIFICATE.json"
+    },
+    {
+      "bytes": 420798,
+      "path": "historical/RC6/rc5-linux-fresh-baseline.json"
+    },
+    {
+      "bytes": 420796,
+      "path": "historical/RC6/rc5-fresh-baseline.json"
+    },
+    {
+      "bytes": 409140,
+      "path": "runs/Windows/axiom-audit.json"
+    },
+    {
+      "bytes": 409140,
+      "path": "runs/Linux/axiom-audit.json"
+    },
+    {
+      "bytes": 314072,
+      "path": "THEOREM_REGISTRY.json"
+    },
+    {
+      "bytes": 236594,
+      "path": "historical/RC4/rc4-baseline-pre-edit.json"
+    },
+    {
+      "bytes": 152431,
+      "path": "historical/RC4/v0.3.1-rc2-baseline-pre-edit.json"
+    },
+    {
+      "bytes": 150918,
+      "path": "historical/RC4/Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    },
+    {
+      "bytes": 150918,
+      "path": "historical/RC3/Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    }
+  ],
+  "numerical_uncompressed_bytes": 490923,
+  "original_repository_bytes": 45169446716,
+  "source_uncompressed_bytes": 9002835,
+  "truncation": "none"
+}

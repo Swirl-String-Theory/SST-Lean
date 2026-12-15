@@ -13,3 +13,22 @@ The G5 JSON fields distinguish the audit execution, the canonical route (`TARGET
 The finite-core recovery uses additional historical evidence kept outside the Canon pins. Its source manifest identifies exact archival bytes or LF-normalized Git blobs. The historical benchmark, normalized model, calibration routes and remaining physical obligations are recorded separately. [Legacy source manifest](Integration/LegacyTrefoilSources.json) · [Recovery audit](Integration/LegacyTrefoilRecovery.md)
 
 For a source update, record a full commit and path, compute a digest on LF-normalized bytes, and check each changed locator against the pinned text. Update the Lean inventory, theorem registry and dependency entries that cite the changed material and record the evidence for the new version.
+
+## Route B integration KEEP (2026-12-15)
+
+Project-owner KEEP authorizes retention of three Route B results already present
+in the certified `v0.3.1-RC6.5.2` SOURCE baseline:
+
+- `SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq` (SST_T038)
+- `SST.FiniteCore.RouteB.relativeRT_charpoly_congr` (SST_T039)
+- `SST.FiniteCore.RouteB.pair_subtraction_summable_iff_leading_coeff_eq` (SST_T040)
+
+Decision record: [Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json](Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json).  
+Detailed Git vs SOURCE provenance: [Integration/RouteB_IntegrationProvenance.md](Integration/RouteB_IntegrationProvenance.md).  
+Historical discrepancy / resolution note: [Integration/RouteB_PublicationBlocker.md](Integration/RouteB_PublicationBlocker.md).
+
+This is prospective authorization of existing certified mathematics. It does not
+fabricate earlier KEEP dates, does not expand Route B during RC7, and does not
+alter G5 independence or promote physical / Electron Closure. Parent-SOURCE delta
+review before future accepted publication is required by
+[Integration/RELEASE_PACKAGING_STANDARD.md](Integration/RELEASE_PACKAGING_STANDARD.md).

@@ -324,6 +324,56 @@ def phase_comparison(R0: float, b: float, n: int) -> dict:
                       "Analytic frame derivatives for the pointwise connection check."}
 
 
+STORY1_AMPLITUDES = (0.150, 0.152, 0.154, 0.156)
+
+
+def amplitude_coverage_report(R0: float = 1.0, n: int = 1024) -> dict:
+    """Supplementary Story 1 coverage over the primary b-window (numerical only).
+
+    Universal Lean endpoints remain independent of this sampling. The historical
+    primary report at b=0.154 is unchanged; this block extends diagnostics.
+    """
+    rows = []
+    for b in STORY1_AMPLITUDES:
+        suite = run_suite(R0=R0, b=b, n=n)
+        comparison = phase_comparison(R0, b, n)
+        suite["phase_comparison"] = comparison
+        suite["gates"].update(comparison["gates"])
+        rows.append(
+            {
+                "b": b,
+                "safeRadius": suite["safeRadius"],
+                "widths": [0.35 * suite["safeRadius"], 0.6 * suite["safeRadius"],
+                           0.85 * suite["safeRadius"]],
+                "m_range": list(range(-12, 13)),
+                "max_abs_twist_increment_error": suite["max_abs_twist_increment_error"],
+                "max_abs_SL_error": suite["max_abs_SL_error"],
+                "phase_gates": comparison["gates"],
+                "legacy_gates": {
+                    k: suite["gates"][k]
+                    for k in (
+                        "twist_increment_near_m",
+                        "meridian_near_plus_one",
+                        "inner_near_zero",
+                        "outer_near_plus_one",
+                        "SL_near_m_minus_6",
+                        "scale_control_stable",
+                        "orientation_flips_sign",
+                    )
+                },
+                "pass": all(suite["gates"].values()),
+            }
+        )
+    return {
+        "scope": "supplementary Story 1 amplitude coverage; numerical only",
+        "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+        "note": "Lean RC6.3.1 endpoints are universal; this does not reopen proved theorems",
+        "amplitudes": list(STORY1_AMPLITUDES),
+        "rows": rows,
+        "all_pass": all(r["pass"] for r in rows),
+    }
+
+
 def validate_report(report: dict) -> None:
     """Verify coverage and the archived CPU gate outcomes."""
     comparison = report["phase_comparison"]
@@ -361,6 +411,12 @@ def validate_report(report: dict) -> None:
     }
     if comparison["gates"] != new_gates or report["gates"] != old_gates | new_gates or not all(report["gates"].values()):
         raise ValueError("Ruban Story 1 numerical gates did not all pass")
+    coverage = report.get("amplitude_coverage")
+    if coverage is not None:
+        if (coverage.get("amplitudes") != list(STORY1_AMPLITUDES)
+                or not coverage.get("all_pass")
+                or [row["b"] for row in coverage.get("rows", [])] != list(STORY1_AMPLITUDES)):
+            raise ValueError("Ruban Story 1 supplementary amplitude coverage failed")
 
 
 def main() -> None:
@@ -371,6 +427,8 @@ def main() -> None:
     report["legacy_twist_samples"] = 4096
     report["backend"] = "reference CPU binary64"
     report["gates"].update(comparison["gates"])
+    report["amplitude_coverage"] = amplitude_coverage_report(
+        R0=report["R0"], n=report["sample_count_linking"])
     print(json.dumps(report, indent=2, allow_nan=False))
     validate_report(report)
 

@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "38f4ca7449caec5abaa698c97581a4c15ba9b9281ecbf6d39509b029337fda4c",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "6c01fb5c7423d00c791d0c22100b9576d178cf55053f0910b8daf05f7a8d8309",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "working checkout",
+  "package_version": "0.3.1-RC6.5.1",
+  "parent": "v0.3.1-RC6.5",
+  "registry_sha256": "31b7cebdb8b98dc56f12625bc15c7e192c409b0a40b3d888e0915061248003f9",
+  "release": "v0.3.1-RC6.5.1",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Actual tubular differential, determinant, full inverse; B5 smooth quotient diffeomorphism PARTIAL (Story 3 remaining obligations)"
+}

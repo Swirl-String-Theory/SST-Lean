@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC6 Ruban Geometry Campaign Story 3 (RC6.5.1 differential closure)",
+  "scope": "Actual tubular differential, determinant, metric-tube image, full inverse; smooth quotient diffeomorphism PARTIAL",
+  "mathematical_acceptance": "PARTIAL",
+  "proof_endpoints": {
+    "B1_differential": [
+      "SST.FiniteCore.rubanTubularMap_hasFDerivAt",
+      "SST.FiniteCore.rubanTubularMap_fderiv"
+    ],
+    "B2_determinant": [
+      "SST.FiniteCore.rubanTubularMap_fderiv_det_eq",
+      "SST.FiniteCore.rubanTubularMap_fderiv_det_pos",
+      "SST.FiniteCore.rubanTubularMap_fderiv_invertible"
+    ],
+    "B3_image": [
+      "SST.FiniteCore.rubanTubularMapCircle_injective",
+      "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube",
+      "SST.FiniteCore.rubanMetricTube_isOpen"
+    ],
+    "B4_inverse": [
+      "SST.FiniteCore.rubanTubularInverse_left_inv",
+      "SST.FiniteCore.rubanTubularInverse_right_inv"
+    ],
+    "B5_smooth_partial": [
+      "SST.FiniteCore.rubanTubularSmoothStatus_partial",
+      "SST.FiniteCore.rubanTubularQuotientDiffeomorphism_not_claimed"
+    ],
+    "B6_certificate_markers": [
+      "SST.FiniteCore.rubanTubularManifoldLevelStatus_RC651_recorded",
+      "SST.FiniteCore.rubanLegacyChartAdapterAudit_recorded"
+    ]
+  },
+  "acceptance_requires_endpoints": [
+    "SST.FiniteCore.rubanTubularMap_hasFDerivAt",
+    "SST.FiniteCore.rubanTubularMap_fderiv_det_eq",
+    "SST.FiniteCore.rubanTubularMap_fderiv_invertible",
+    "SST.FiniteCore.rubanTubularInverse_left_inv",
+    "SST.FiniteCore.rubanTubularInverse_right_inv",
+    "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube"
+  ],
+  "full_acceptance_also_requires": [
+    "ContinuousLinearEquiv packaging of DPhi",
+    "ContDiffAt.to_localInverse atlas on angular windows",
+    "AddCircle transition compatibility and global ContDiff diffeomorphism S1 x openDisk(a) ≃ Tube_a(C)"
+  ],
+  "model_sources": [
+    "SST/FiniteCore/RubanTubularDifferential.lean",
+    "SST/FiniteCore/RubanTubularDeterminant.lean",
+    "SST/FiniteCore/RubanTubularImage.lean",
+    "SST/FiniteCore/RubanTubularInverse.lean",
+    "SST/FiniteCore/RubanTubularSmooth.lean",
+    "SST/FiniteCore/RubanTubularCertificate.lean",
+    "SST/FiniteCore/RubanTubularCovariance.lean",
+    "SST/FiniteCore/RubanTubularMap.lean"
+  ],
+  "assumptions": [
+    "R0 > 0",
+    "3/20 <= b <= 39/250",
+    "0 < a < 0.140385*R0",
+    "u^2+v^2 < a^2"
+  ],
+  "open": [
+    "Full smooth S1 x openDisk(a) tubular diffeomorphism (Block B5)",
+    "Route B keep/strip authorization before stronger ACCEPTED campaign baseline promotion",
+    "RC7 vorticity / finite-core field realization (out of scope)"
+  ],
+  "acceptance_record": "ACCEPTANCE.json#RUBAN_STORY_3",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "note": "WORKING_BASELINE_ACCEPTED records successful software certification of a working snapshot; it is not Story 3 mathematical acceptance. Story 3 remains PARTIAL until B5 diffeomorphism endpoints close."
+}

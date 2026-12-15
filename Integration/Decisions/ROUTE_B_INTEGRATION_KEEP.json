@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "record_id": "ROUTE_B_INTEGRATION_KEEP",
+  "decision": "KEEP",
+  "decision_status": "AUTHORIZED",
+  "decision_source": "explicit project-owner instruction",
+  "decision_date": "2026-12-15",
+  "decision_kind": "prospective_integration_authorization",
+  "baseline": "v0.3.1-RC6.5.2",
+  "affected_families": ["SST_T038", "SST_T039", "SST_T040"],
+  "affected_declarations": [
+    "SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq",
+    "SST.FiniteCore.RouteB.relativeRT_charpoly_congr",
+    "SST.FiniteCore.RouteB.pair_subtraction_summable_iff_leading_coeff_eq"
+  ],
+  "mathematical_scope": "existing certified results only; supporting definitions, lemmas, imports and registry entries required by the three endpoints",
+  "route_b_expansion_authorized": false,
+  "publication_blocker": "RESOLVED",
+  "publication_blocker_prior_status": "UNRESOLVED keep/strip discrepancy recorded at RC7-P0",
+  "physical_closure": "UNRESOLVED",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "RELEASE_QUALIFIED": false,
+  "g5_independence_unchanged": true,
+  "g7_g8_g9": "NOT_RUN",
+  "baseline_fingerprints": {
+    "release": "v0.3.1-RC6.5.2",
+    "complete_sha256": "bc0c99c535118d871592e01a727620ca395a69ddc9d0a5566ceeb00ec9563429",
+    "source_archive_sha256": "f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c",
+    "certified_source_fingerprint": "1d61f4777fb56b56b6599a3159d7f968980f9c98874f96a7fef252503fb260b6",
+    "mathematical_sha256": "bb84fa582caacefdfac214e27c67dea26d757bc8009ab8a6b2e91d2f91cf3c42"
+  },
+  "registry_classifications_in_baseline": {
+    "SST.FiniteCore.RouteB.sphericalLaplaceConstantTrace_eq": "substantive_proof",
+    "SST.FiniteCore.RouteB.relativeRT_charpoly_congr": "identity",
+    "SST.FiniteCore.RouteB.pair_subtraction_summable_iff_leading_coeff_eq": "substantive_proof"
+  },
+  "axiom_audit_rc652": {
+    "Windows": ["Classical.choice", "Quot.sound", "propext"],
+    "Linux": ["Classical.choice", "Quot.sound", "propext"],
+    "note": "Same axiom triple for all three endpoints in RC6.5.2 CERTIFICATION_EVIDENCE runs"
+  },
+  "lean_modules": [
+    "SST/FiniteCore/RouteB/BoundaryOperators.lean",
+    "SST/FiniteCore/RouteB/RelativeRTOperator.lean",
+    "SST/FiniteCore/RouteB/PairSubtraction.lean"
+  ],
+  "provenance_record": "Integration/RouteB_IntegrationProvenance.md",
+  "prior_blocker_record": "Integration/RouteB_PublicationBlocker.md",
+  "include_in_next_certified_release": true,
+  "do_not_create_release_solely_for_this_decision": true,
+  "limitations_preserved": [
+    "Continuum curved boundary-operator realization",
+    "General continuum relative spectrum",
+    "Actual spectral asymptotic remainder bounds for SST geometries",
+    "Independent fine-structure closure",
+    "Independent mass closure",
+    "Physical Electron Closure"
+  ]
+}

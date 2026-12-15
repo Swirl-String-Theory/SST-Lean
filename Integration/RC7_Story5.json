@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC7 Story 5 (V6–V8 winding, frame covariance and certification)",
+  "scope": "Closed static Ruban winding lines with radial and phase homotopies, signed orientation, passive parameter and spatial field covariance, and Gauss self-linking accounting",
+  "mathematical_acceptance": "ACCEPTED",
+  "proof_endpoints": {
+    "V6_field_lines": [
+      "SST.FiniteCore.rubanFiniteCoreG_uv_ne_zero_iff",
+      "SST.FiniteCore.rubanFiniteCoreW_graph_hasDerivAt_iff",
+      "SST.FiniteCore.rubanFiniteCore_phase_eq",
+      "SST.FiniteCore.rubanFiniteCoreW_graph_phase_radius",
+      "SST.FiniteCore.rubanFiniteCorePhasePath_initial",
+      "SST.FiniteCore.rubanFiniteCorePhasePath_graph_hasDerivAt",
+      "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_hasDerivAt",
+      "SST.FiniteCore.rubanFiniteCoreW_zero_circulation",
+      "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_zero_circulation",
+      "SST.FiniteCore.rubanFiniteCoreW_zero_circulation_curve_constant"
+    ],
+    "V6_ribbon_correspondence": [
+      "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_eq_windingCurve",
+      "SST.FiniteCore.rubanWindingCurve_angular_eq_pushOff",
+      "SST.FiniteCore.rubanWindingCurve_arclength_eq_pushOff",
+      "SST.FiniteCore.rubanWindingCurve_exists_inner_radius",
+      "SST.FiniteCore.rubanWindingBlend_zero",
+      "SST.FiniteCore.rubanWindingBlend_one",
+      "SST.FiniteCore.rubanWindingBlend_mem_Ioo",
+      "SST.FiniteCore.rubanWindingCurve_radial_homotopy"
+    ],
+    "V6_linking_and_orientation": [
+      "SST.FiniteCore.rubanWindingCurve_centerline_separated",
+      "SST.FiniteCore.rubanWindingCurve_linking_homotopy",
+      "SST.FiniteCore.rubanWindingCurve_linking_eq_of_radii",
+      "SST.FiniteCore.rubanWindingCurve_linking_eq_of_phases",
+      "SST.FiniteCore.rubanWindingCurve_linking_eq_winding_sub_six",
+      "SST.FiniteCore.rubanFiniteCorePhasePath_linking_eq_winding_sub_six",
+      "SST.FiniteCore.rubanFiniteCore_phase_orientation"
+    ],
+    "V7_passive_field": [
+      "SST.FiniteCore.rubanCoordRotation_R2",
+      "SST.FiniteCore.rubanFiniteCoreW_active_passive",
+      "SST.FiniteCore.rubanFiniteCoreRotatedJ_eq",
+      "SST.FiniteCore.rubanFiniteCoreOmegaRotatedParam_eq",
+      "SST.FiniteCore.rubanFiniteCoreOmegaRotatedGlobal_eq"
+    ],
+    "V7_self_linking": [
+      "SST.FiniteCore.rubanRelativeWindingIncrement",
+      "SST.FiniteCore.rubanRotatedWindingCurve_eq",
+      "SST.FiniteCore.rubanRotatedWindingCurve_zero_eq",
+      "SST.FiniteCore.rubanRotatedReference_selfLinking",
+      "SST.FiniteCore.rubanRotatedWindingCurve_selfLinking_add_relative"
+    ]
+  },
+  "model_sources": [
+    "SST/FiniteCore/RubanFiniteCoreWinding.lean",
+    "SST/FiniteCore/RubanFiniteCoreFlux.lean",
+    "SST/FiniteCore/RubanFiniteCoreProfile.lean",
+    "SST/FiniteCore/RubanFiniteCorePiola.lean",
+    "SST/FiniteCore/RubanFiniteCoreExtension.lean",
+    "SST/FiniteCore/RubanFiniteCoreLinking.lean",
+    "SST/FiniteCore/RubanFiniteCoreFrameField.lean",
+    "SST/FiniteCore/RubanTubularCovariance.lean",
+    "SST/FiniteCore/RubanSelfLinkingIncrement.lean",
+    "SST/Vorticity/LinkingInvariance.lean"
+  ],
+  "assumptions": [
+    "Parameter graph normalized by its nonzero longitudinal flux density G.",
+    "On the open support disk 0 < aStar and u² + v² < aStar², G is nonzero exactly when Γ is nonzero.",
+    "Phase and radius evolution along a graph use a differentiable active phase on an open preconnected longitudinal interval.",
+    "The explicit spatial path uses the certified Ruban tube, initial transverse radius inside the support disk, nonzero Γ and a 2π-periodic active phase derivative.",
+    "Linking uses a positive radius strictly inside the support disk and smooth phases with integer seam increments.",
+    "The passive angle is smooth. The active phase is differentiable for field covariance and smooth for the topology statements.",
+    "Linking is expressed in increasing longitudinal orientation. The sign of J/G specifies agreement with the oriented physical field."
+  ],
+  "open": [],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "release_qualified": false,
+  "numerical_suite": "ruban_finite_core",
+  "execution_policy": "RC7 working-baseline evidence requires source-bound Windows and Linux execution and isolated SOURCE/REVIEW checks. Scientific gates are separate."
+}

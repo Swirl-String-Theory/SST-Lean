@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "family": null,
+  "story": "RC7 Story 6 (ITG research ledger — not mandatory RC7 scope)",
+  "scope": "Lock PLAN_ONLY ITG policy, complementary RC7↔ITG↔RESEARCH_PATCH ledger, restored ITG-1A/1B/1C/ITG-2 split, Poloidal Symmetry Compatibility q|ℓ·m under C_ℓ stabilizer, and RESEARCH_PATCH isolation; no Lean/registry/test execution",
+  "mathematical_acceptance": "PLAN_ONLY",
+  "execution_status": "NOT_EXECUTED",
+  "mandatory_for_rc7_pass": false,
+  "proof_endpoints": {},
+  "tranches": {
+    "ITG-1A": {
+      "scope": "Exact native T(2,3) Ribbon twist",
+      "family_policy": "reuse SST_T036 / SST_T014 / SST_T047; no new family",
+      "status": "PLAN_ONLY"
+    },
+    "ITG-1B": {
+      "scope": "Generalized T(p,q) native twist",
+      "family_policy": "candidate SST_T054 only on explicit auth; reconcile live thin-limit T054",
+      "status": "PLAN_ONLY"
+    },
+    "ITG-1C": {
+      "scope": "Generalized framing increment",
+      "family_policy": "reuse RC6.3.1 / RC7-P1; no auto new family",
+      "status": "PLAN_ONLY"
+    },
+    "ITG-2": {
+      "scope": "Asymptotics including actual uniform sixth-order remainder",
+      "family_policy": "candidate SST_T055 only on explicit auth; never auto-bundle into ITG-1A",
+      "status": "PLAN_ONLY"
+    }
+  },
+  "poloidal_symmetry_compatibility": {
+    "hypothesis": "exact C_ell profile stabilizer",
+    "condition": "q | ell * m",
+    "do_not_reduce_entire_investigation_to": "m in qZ"
+  },
+  "scientific_obligations_preserved": [
+    "Actual gyromagnetic current no-go theorem",
+    "Non-proportional current correction",
+    "Frame invariance of observables",
+    "QED second-order coefficient discrepancy",
+    "Independent radius selection",
+    "Multi-target dependency audit",
+    "Retrospective target-exposure classification",
+    "|g|=|Tw0| remains EXPLORATORY / NOT CERTIFIED",
+    "alpha / anomaly / Electron Closure remain UNRESOLVED; no fitting for promotion"
+  ],
+  "reused_certified_witnesses_for_future_execute": [
+    "SST_T036 Ruban geometry / native T(2,3) twist identification",
+    "SST_T014 Ribbon.twist",
+    "SST_T047 CircularTubeFrame / framing connection",
+    "RC7-P1 rubanCoordRotation / passive vs active",
+    "RC7 V6–V7 winding / linking / frame covariance (conceptual adjacency only)"
+  ],
+  "model_sources": [
+    "Integration/Decisions/ITG_PLAN_ONLY.json",
+    "Integration/RC7_ITG_ComplementaryLedger.json",
+    "Integration/ITG_ResearchLedger.md"
+  ],
+  "research_patch_isolation": {
+    "kind": "UNVERIFIED_RESEARCH_PATCH",
+    "filename": "SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip",
+    "parent": "v0.3.1-RC6.2",
+    "sha256": "2C9FE24C72F8FE03E412605B6AFFEEA499B00FC5EB8A7E438551F9341D11CA94",
+    "applied_to_live_tree": false,
+    "blind_overlay": "FORBIDDEN",
+    "live_overlay_paths_absent": true
+  },
+  "rc7_freeze_gate": {
+    "stories_1_to_5": "ACCEPTED",
+    "review_package": "Releases/v0.3.1/_review_RC7",
+    "RELEASE_QUALIFIED": false,
+    "itg_execute_authorized_by_this_story": false,
+    "requires_explicit_execute_tranche": true
+  },
+  "open": [
+    "ITG Lean/registry/tests await post-RC7-freeze explicit EXECUTE_TRANCHE",
+    "RESEARCH_PATCH remains UNVERIFIED; adapt only after EXECUTE",
+    "T055 not allocated in live registry",
+    "Physical gyromagnetic / alpha / Electron Closure remain UNRESOLVED"
+  ],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "release_qualified": false,
+  "note": "Story 6 deliverable is the locked research ledger only. No ITG modules imported into SST.lean. No new theorem families allocated for ITG in this tranche.",
+  "dependency_order": "RC7 Stories 1-5 -> freeze/cert/export -> EXECUTE_TRANCHE ITG-1A (optional later)"
+}

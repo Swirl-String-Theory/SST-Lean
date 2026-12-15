@@ -45,6 +45,35 @@ The default SST Lake target binds only its own dependencies.
 T036's initial Ruban geometry, embeddedness and reach and T049's global
 axis chart and discrete-to-continuum flux remain separate obligations.
 
+## RC6.5 initial tube vs material transport (documentation only)
+
+RC6.5 constructs an initial Euclidean normal tube
+
+```text
+Φ(t,u,v) = X_b(t) + u N(t) + v B(t),   u²+v² < a²
+```
+
+with `0 < a < rubanReachCandidate R0` on the certified window. That object is an
+**initial** tubular chart in ambient Euclidean space. Under a smooth
+incompressible Euler material flow `X_t` the Cauchy transport identity
+
+```text
+ω(t, X_t(a)) = D_a X_t(a) · ω(0,a)
+```
+
+pushes vorticity forward. Distinctions that must not be collapsed:
+
+1. Initial Euclidean normal-tube geometry (RC6.5).
+2. Materially transported tube coordinates along `X_t`.
+3. The deformed tube image under the Euler flow.
+4. A fresh Euclidean nearest-point tubular chart rebuilt at a later time.
+
+Material transport need not preserve circular cross-sections or the original
+quantitative reach lower bound. Volume-preserving flow does not conserve
+Federer reach. This README does **not** import the upstream Euler repository
+into the default SST-Lean build; EulerBridge verification remains an optional
+independent gate (`NOT_RUN` for working-baseline publish).
+
 ## Verification
 
 From `EulerBridge`, run the optional build, kernel replay and axiom

@@ -499,6 +499,101 @@ theorem rubanTwistedRibbon_twistDensity_integrable {R0 b : ℝ} (m : ℤ)
     Integrable (rubanTwistedRibbon m hR0 hb0 hb1).twistDensity parameterMeasure :=
   (rubanTwistedRibbon_twistDensity_continuous m hR0 hb0 hb1).integrableOn_Icc
 
+private theorem nativeNormal_components (t : ℝ) :
+    (rubanTorusNormal t).ofLp =
+      ![Real.cos (3 * t) * Real.cos (2 * t), Real.cos (3 * t) * Real.sin (2 * t),
+        Real.sin (3 * t)] := by
+  change ((Real.cos (3 * t) * Real.cos (2 * t)) •
+      EuclideanSpace.single (0 : Fin 3) (1 : ℝ) +
+    (Real.cos (3 * t) * Real.sin (2 * t)) • EuclideanSpace.single (1 : Fin 3) (1 : ℝ) +
+    Real.sin (3 * t) • EuclideanSpace.single (2 : Fin 3) (1 : ℝ)).ofLp = _
+  ext i
+  fin_cases i <;> simp [PiLp.add_apply, PiLp.smul_apply]
+
+private theorem nativeNormal_deriv_components (t : ℝ) :
+    (deriv rubanTorusNormal t).ofLp =
+      ![-3 * Real.sin (3 * t) * Real.cos (2 * t) -
+          2 * Real.cos (3 * t) * Real.sin (2 * t),
+        -3 * Real.sin (3 * t) * Real.sin (2 * t) +
+          2 * Real.cos (3 * t) * Real.cos (2 * t),
+        3 * Real.cos (3 * t)] := by
+  have hN := (rubanTorusNormal_contDiff.differentiable (by simp) t).hasDerivAt
+  have hd (i : Fin 3) :
+      HasDerivAt (fun s => (rubanTorusNormal s).ofLp i)
+        ((deriv rubanTorusNormal t).ofLp i) t :=
+    (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp_hasDerivAt t hN
+  have f (i : Fin 3) : (fun s => (rubanTorusNormal s).ofLp i) =
+      fun s => (![Real.cos (3 * s) * Real.cos (2 * s), Real.cos (3 * s) * Real.sin (2 * s),
+        Real.sin (3 * s)] : Fin 3 → ℝ) i :=
+    funext fun s => congrFun (nativeNormal_components s) i
+  have h3 := (hasDerivAt_id' t).const_mul 3
+  have h2 := (hasDerivAt_id' t).const_mul 2
+  ext i
+  rw [← (hd i).deriv, f i]
+  fin_cases i
+  · change deriv (fun s => Real.cos (3 * s) * Real.cos (2 * s)) t =
+      -3 * Real.sin (3 * t) * Real.cos (2 * t) - 2 * Real.cos (3 * t) * Real.sin (2 * t)
+    rw [show deriv (fun s => Real.cos (3 * s) * Real.cos (2 * s)) t = _ from
+      (h3.cos.mul h2.cos).deriv]
+    ring
+  · change deriv (fun s => Real.cos (3 * s) * Real.sin (2 * s)) t =
+      -3 * Real.sin (3 * t) * Real.sin (2 * t) + 2 * Real.cos (3 * t) * Real.cos (2 * t)
+    rw [show deriv (fun s => Real.cos (3 * s) * Real.sin (2 * s)) t = _ from
+      (h3.cos.mul h2.sin).deriv]
+    ring
+  · change deriv (fun s => Real.sin (3 * s)) t = 3 * Real.cos (3 * t)
+    rw [h3.sin.deriv]
+    ring
+
+private theorem velocity_native_triple (R0 b t : ℝ) :
+    ribbonTriple (rubanVelocity R0 b t) (rubanTorusNormal t)
+      (deriv rubanTorusNormal t) = -6 * R0 := by
+  unfold ribbonTriple
+  rw [nativeNormal_components, nativeNormal_deriv_components]
+  simp only [cross_apply, Matrix.vec3_dotProduct, cons_val_zero, cons_val_one, cons_val_two, head_cons, tail_cons]
+  rw [show (rubanVelocity R0 b t).ofLp 0 = _ from rubanVelocity_x R0 b t,
+      show (rubanVelocity R0 b t).ofLp 1 = _ from rubanVelocity_y R0 b t,
+      show (rubanVelocity R0 b t).ofLp 2 = _ from rubanVelocity_z R0 b t]
+  have hc := Real.sin_sq_add_cos_sq (2 * t)
+  have hk := Real.sin_sq_add_cos_sq (3 * t)
+  linear_combination
+    (-6 * R0 * (Real.sin (3 * t) ^ 2 + Real.cos (3 * t) ^ 2)) * hc - 6 * R0 * hk
+
+private theorem native_connection {R0 b : ℝ} (hR0 : 0 < R0) (hb0 : 0 < b)
+    (hb1 : b < 1) (t : ℝ) :
+    ⟪rubanBinormal R0 b t, deriv rubanTorusNormal t⟫_ℝ = -6 / rubanSpeedFactor b t := by
+  change ⟪euclidCross (rubanUnitTangent R0 b t) (rubanTorusNormal t),
+    deriv rubanTorusNormal t⟫_ℝ = _
+  rw [← ribbonTriple_eq_binormal_inner]
+  have hv := velocity_native_triple R0 b t
+  unfold ribbonTriple rubanUnitTangent at *
+  rw [show ((R0 * rubanSpeedFactor b t)⁻¹ • rubanVelocity R0 b t).ofLp =
+      (R0 * rubanSpeedFactor b t)⁻¹ • (rubanVelocity R0 b t).ofLp from rfl, smul_dotProduct, hv]
+  simp only [smul_eq_mul]
+  field_simp [hR0.ne', (rubanSpeedFactor_pos (t := t) hb0.le hb1).ne']
+
+open scoped Interval in
+/-- The actual native Ruban T(2,3) ribbon has twist
+`(-6 / (2π)) * ∫₀²π (rubanSpeedFactor b t)⁻¹ dt`. -/
+theorem rubanTwistedRibbon_native_twist_eq_integral {R0 b : ℝ}
+    (hR0 : 0 < R0) (hb0 : 0 < b) (hb1 : b < 1) :
+    (rubanTwistedRibbon (0 : ℤ) hR0 hb0 hb1).twist =
+      (-6 / (2 * Real.pi)) *
+        (∫ t in (0 : ℝ)..(2 * Real.pi), (rubanSpeedFactor b t)⁻¹) := by
+  have hd : (rubanTwistedRibbon (0 : ℤ) hR0 hb0 hb1).twistDensity =
+      fun s => -6 * (rubanSpeedFactor b ((2 * Real.pi) * s))⁻¹ := by
+    funext s
+    rw [rubanTwistedRibbon_twistDensity_eq 0 hR0 hb0 hb1, native_connection hR0 hb0 hb1]
+    simp [div_eq_mul_inv]
+  unfold Ribbon.twist parameterMeasure parameterInterval
+  rw [hd, integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
+    intervalIntegral.integral_const_mul]
+  have hscale := intervalIntegral.integral_comp_mul_left
+    (a := (0 : ℝ)) (b := 1) (c := 2 * Real.pi) (fun t => (rubanSpeedFactor b t)⁻¹)
+    (mul_ne_zero (by norm_num) Real.pi_ne_zero)
+  rw [hscale]
+  simp [smul_eq_mul, div_eq_mul_inv, mul_assoc]
+
 /-- S1.4 endpoint (angular packaging): `Tw(m) = Tw(0) + m`. -/
 theorem rubanTwistedRibbon_twist_eq_native_add_winding {R0 b : ℝ} (m : ℤ)
     (hR0 : 0 < R0) (hb0 : 0 < b) (hb1 : b < 1) :

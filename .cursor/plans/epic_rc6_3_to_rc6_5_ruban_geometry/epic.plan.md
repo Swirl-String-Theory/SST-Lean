@@ -13,10 +13,10 @@ todos:
     status: completed
   - id: story-3-rc65
     content: "Story 3: RC6.5 tubular diffeomorphism; stronger Jacobian if D succeeds"
-    status: pending
+    status: completed
   - id: story-4-summary
     content: "Story 4: campaign summary + Trace"
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -169,9 +169,11 @@ A periodic coordinate-level embedding alone does **not** satisfy the full RC6.5 
 | Story 0 — baseline certify | **PASS** (Windows; unblocks Story 1) |
 | Story 1 — proof recovery S1.1–S1.6 | **ACCEPTED / done** (angular + equal-arclength Tw/SL; `v0.3.1-RC6.3` + math revision `v0.3.1-RC6.3.1`) |
 | Story 2 — RC6.4 reach | **ACCEPTED / done** (`reach ≥ 0.140385 R0`; Amendment D; `v0.3.1-RC6.4`) |
-| Story 3–4 | pending (start RC6.5 only with explicit authorization) |
+| Story 3 — RC6.5 tubular | **ACCEPTED via RC6.5.2** (historical PARTIAL at RC6.5 / RC6.5.1; B5 closed at `v0.3.1-RC6.5.2`) |
+| Story 4 — campaign summary | **done (RC7-P0)** — [`Integration/RC6_3_5_CampaignSummary.md`](../../../Integration/RC6_3_5_CampaignSummary.md); RC6.5.2 independently reviewed |
 | T038 research snapshot | `.archive/t038-postfreeze-research-snapshot/` + branch `research/t038-spherical-laplace` |
 | Campaign worktree | removed after sync into main `SST-Lean` |
 | Campaign baseline commit | `829773d2` (historical) |
-| CURRENT release | `v0.3.1-RC6.4`; `WORKING_BASELINE_ACCEPTED=true`; SOURCE SHA `cb02e354…`; math SHA `5e941c2d…` |
-| Commits / push | `c8460a6d` (RC6.3), `212fcf25` (RC6.3.1), `cbffa5dc` (RC6.4) on `origin/main` |
+| CURRENT release | `v0.3.1-RC6.5.2`; fingerprint `1d61f477…`; math SHA `bb84fa58…`; parent `v0.3.1-RC6.5.1`; Route B **KEEP authorized** 2026-12-15 |
+| Commits / push | `c8460a6d` (RC6.3), `212fcf25` (RC6.3.1), `cbffa5dc` (RC6.4) on `origin/main`; RC6.5–RC6.5.2 packaged locally — **no GitHub push** from Stories 3–4 / RC7-P0 |
+| Stop reason | Campaign math closed at RC6.5.2; RC7 opened separately; Route B KEEP not fabricated |

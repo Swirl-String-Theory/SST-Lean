@@ -10,7 +10,7 @@ Do not mark complete because an interface or docstring exists.
 |---|---|---|---|---|
 | RB-T038-K | Separate kernels, multipliers, realizations; curved kernel→multiplier open | T038 | PARTIAL | Planar SL↔multiplier, Yukawa at zero screening, and exact constant-density spherical Laplace trace with polar cap error are proved. Higher spherical modes and general curved operators remain open. |
 | RB-T039-L | Log-det / perm covariance beyond diagonal where Mathlib allows | T039 | PARTIAL | General det/log-det identities and full characteristic-polynomial covariance under a shared invertible basis change are proved in the finite model. Continuum relative R–T spectral theory remains open. |
-| RB-T040-S | Common-leading infinite-series cancellation | T040 | PASS | Separate summable remainders and nonsummable harmonic leading witness. Curved spectral realisation remains open. |
+| RB-T040-S | Common-leading infinite-series cancellation | T040 | PASS | With separately summable remainders and the same nonsummable scale, pair summability holds exactly when the leading coefficients agree. The harmonic scale gives a concrete witness. Curved spectral realisation remains open. |
 | RB-T041-T | Explicit Tendsto; connect relative symbol to T038 multipliers | T041 | PASS | Tendsto r²q→-μ²/2 + log(Yukawa/Laplace) PASS; curved transfer UNRESOLVED |
 | RB-T042-N | Exclude all constant-coeff linear laws; F_M/M → 0; curved normalizer open | T042 | PASS | not_const_linear + F_M/M→0 PASS; curved-boundary normalizer UNRESOLVED |
 | RB-T043-K | B001 k=(ℓ−1)(ℓ+2); volume integrals; ∫sin²/cos² equipartition | T043 | PASS | Restored in RC2 SoftSectorCoefficient |

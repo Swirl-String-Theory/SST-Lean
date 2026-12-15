@@ -1,0 +1,78 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 394470,
+      "file": "SST-Lean_v0.3.1-RC7_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "9aea991f0cff4894768801f8ca6b5926cd6e262940140b501fd5a0518693bd82",
+      "members": 29,
+      "sha256": "289a6001c71f4e20b0ca2f10384091f789d9c6f31a31cfb2e85897a23170e1fd"
+    },
+    "COMPLETE": {
+      "bytes": 2101675,
+      "file": "SST-Lean_v0.3.1-RC7_COMPLETE.zip",
+      "manifest_sha256": "47c00132620d8e7edaaaadc2e58c4c053ec85c9968fa8d8a81c4e42912f76aad",
+      "members": 9,
+      "sha256": "66d585fc77f6980bf1337c1b1aa0cc71e1fb74f0bb8f51fbcd5de0f1dbbdd157"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 175573,
+      "file": "SST-Lean_v0.3.1-RC7_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "9ab977421de8a33a188f16a93f58442c31f41f303c6888ad6b4a1d8f9236743f",
+      "members": 24,
+      "sha256": "9b6309ffcabad0aefd96453afcec175e79d3f7581cb48ff3dea275ba42772786"
+    },
+    "REVIEW": {
+      "bytes": 1827754,
+      "file": "SST-Lean_v0.3.1-RC7_REVIEW.zip",
+      "manifest_sha256": "b1274719303f298ddce4244899b3e672662c0830f850e1a874ebe83df6682b78",
+      "members": 314,
+      "sha256": "cab3767a4f285907007d62ccfe3fca684e28033f0d4eb82eead4b9f011beabea"
+    },
+    "SOURCE": {
+      "bytes": 1560830,
+      "file": "SST-Lean_v0.3.1-RC7_SOURCE.zip",
+      "manifest_sha256": "9e58e3dbe163d70e60c0c3300492a8f25e0b92fdf248b7e63a6a35ddd29387a6",
+      "members": 284,
+      "sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e"
+    }
+  },
+  "certificate_sha256": {
+    "Linux": "ff5d1a923a787682e1ee280c0ad337dd50bd126e3e9bbaceead4982db1acab85",
+    "Windows": "925af997d969bfe052126e1e6ca046af5c7f440bea8b783de972d46a4c6dfc8f"
+  },
+  "certification_status": "PASS",
+  "declarations": 1396,
+  "dependency_lock_sha256": "9a6fb98a442331735b82c04fdb38de17497ea61c66b814108307c45b4736565e",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "mathematical_sha256": "5c9005c527ed809957bd895e69b1fa602a9c48121f804935b2e9ec7ff24f620a",
+  "numerical_sha256": "9b6309ffcabad0aefd96453afcec175e79d3f7581cb48ff3dea275ba42772786",
+  "open_proof_obligations": 77,
+  "parent": "v0.3.1-RC6.5.2",
+  "proof_classification": {
+    "UNCLASSIFIED": 0,
+    "aliases": 52,
+    "conditional_reductions": 128,
+    "constructive_witnesses": 17,
+    "declared_theorem_families": 52,
+    "hypothesis_echoes": 12,
+    "identities": 232,
+    "kernel_checked_theorem_families": 52,
+    "metadata_statements": 100,
+    "note": "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. Untagged declarations default to UNCLASSIFIED. Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0.",
+    "proof_substance_statistics_complete": true,
+    "registered_declarations": 1396,
+    "substantive_proofs": 855,
+    "unresolved_obligation_entries": 77,
+    "unresolved_theorem_families": 1
+  },
+  "registry_sha256": "23fdddd6065d23eadec38688dfdabc36306e99143bc4b5f16f3409ba0b0542d9",
+  "release": "v0.3.1-RC7",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Concrete Finite-Core Ruban Vorticity, Winding and Passive Frame Covariance",
+  "source_sha256": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303"
+}

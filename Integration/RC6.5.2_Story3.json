@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC6 Ruban Geometry Campaign Story 3 (RC6.5.2 smooth closure)",
+  "scope": "Concrete smooth quotient tubular diffeomorphism through the actual Ruban map, including the angular seam and core axis",
+  "mathematical_acceptance": "ACCEPTED",
+  "proof_endpoints": {
+    "B1_differential": [
+      "SST.FiniteCore.rubanTubularMap_hasFDerivAt",
+      "SST.FiniteCore.rubanTubularMap_fderiv"
+    ],
+    "B2_determinant": [
+      "SST.FiniteCore.rubanTubularMap_fderiv_det_eq",
+      "SST.FiniteCore.rubanTubularMap_fderiv_det_pos",
+      "SST.FiniteCore.rubanTubularMap_fderiv_invertible"
+    ],
+    "B3_image": [
+      "SST.FiniteCore.rubanTubularMapCircle_injective",
+      "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube",
+      "SST.FiniteCore.rubanMetricTube_isOpen"
+    ],
+    "B4_inverse": [
+      "SST.FiniteCore.rubanTubularInverse_left_inv",
+      "SST.FiniteCore.rubanTubularInverse_right_inv"
+    ],
+    "B5_1_triangular_inverse": [
+      "SST.FiniteCore.rubanTubularMapCLM_leftInverse",
+      "SST.FiniteCore.rubanTubularMapCLM_rightInverse"
+    ],
+    "B5_2_continuous_linear_equivalence": [
+      "SST.FiniteCore.rubanTubularMapCLE_toCLM",
+      "SST.FiniteCore.rubanTubularMapCLE_symm_toCLM",
+      "SST.FiniteCore.rubanTubularMap_hasFDerivAt_equiv"
+    ],
+    "B5_3_actual_local_inverses": [
+      "SST.FiniteCore.rubanTubularMap_exists_contDiff_localInverse",
+      "SST.FiniteCore.rubanTubularInverse_eq_project_localInverse"
+    ],
+    "B5_4_global_homeomorphism": [
+      "SST.FiniteCore.rubanTubularMapCircle_continuous_joint",
+      "SST.FiniteCore.rubanTubularInverse_continuous"
+    ],
+    "B5_5_quotient_atlas": [
+      "SST.FiniteCore.mem_rubanTubeChart_center",
+      "SST.FiniteCore.rubanTubeChart_covers",
+      "SST.FiniteCore.rubanTubeChart_transition_eventually",
+      "SST.FiniteCore.rubanTubeChart_transition_contDiffAt",
+      "SST.FiniteCore.rubanTubeChart_transition_on_preconnected"
+    ],
+    "B5_6_actual_smooth_diffeomorphism": [
+      "SST.FiniteCore.rubanTubularHomeomorph_forward_chart",
+      "SST.FiniteCore.rubanTubularHomeomorph_inverse_chart",
+      "SST.FiniteCore.rubanTubularSmoothDiffeomorphism_exists"
+    ]
+  },
+  "model_sources": [
+    "SST/FiniteCore/RubanTubularDifferential.lean",
+    "SST/FiniteCore/RubanTubularDeterminant.lean",
+    "SST/FiniteCore/RubanTubularImage.lean",
+    "SST/FiniteCore/RubanTubularInverse.lean",
+    "SST/FiniteCore/RubanTubularSmooth.lean",
+    "SST/FiniteCore/RubanTubularCertificate.lean",
+    "SST/FiniteCore/RubanTubularCovariance.lean",
+    "SST/FiniteCore/RubanTubularMap.lean"
+  ],
+  "assumptions": [
+    "R0 > 0",
+    "3/20 <= b <= 39/250",
+    "0 < a < 0.140385*R0",
+    "u^2+v^2 < a^2"
+  ],
+  "open": [],
+  "acceptance_record": "ACCEPTANCE.json#RUBAN_STORY_3",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "note": "B5 uses the product of local angular windows in AddCircle(2π) and an open Cartesian disk. The normal coordinates include the core axis. The forward and inverse smoothness statements concern these explicit charts.",
+  "adapter_endpoint": "SST.FiniteCore.RubanEmbeddedTubularCertificate.smoothDiffeomorphism_exists",
+  "outside_scope": [
+    "Exact reach value and the discrete-to-smooth correspondence for the pinned Ruban seed.",
+    "General T014 hLocal remainder bound.",
+    "Route B KEEP authorized 2026-12-15 (Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json); no Route B expansion during RC7.",
+    "RC7 continuum vorticity realization, ITG and physical closure."
+  ]
+}

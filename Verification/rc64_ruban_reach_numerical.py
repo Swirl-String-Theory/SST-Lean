@@ -66,27 +66,49 @@ def finite_diff_acceleration(R0: float, b: float, t: np.ndarray, h: float = 1e-6
 
 
 def region_thresholds(b: float) -> dict:
+    """Region thresholds matching Lean RC6.4 vs sharper analytical candidates.
+
+    The kernel-checked near-region proof uses the weaker double-MVT estimate
+    `|f(h)| ≤ M h²` (not Taylor with factor 1/2). Formal near threshold:
+
+        (99/50)² (1-b)² / (2 (4+15b))
+
+    Intermediate / antipodal formal certificates use the rational Lean forms
+    `(19/100)(1-b)` and `(191/200) b`. Sharper plan-table candidates are reported
+    separately and are **not** claimed kernel-checked.
+    """
     near_coeff = 2 * (1 - b) * (1 - DELTA**2 / 6)
-    # conservative plan table used 4+22b; Amendment D uses 4+15b
     accel_D = 4 + 15 * b
     accel_fallback = 4 + 22 * b
-    near_radius_D = near_coeff**2 / accel_D
-    near_radius_fb = near_coeff**2 / accel_fallback
-    intermediate = (1 - b) * (DELTA - DELTA**3 / 6)
-    antipodal = b * (1 - (1.5 * DELTA) ** 2 / 2)
+    # Formal (kernel-checked) near: squared chord coeff (99/50)(1-b) over 2 M
+    near_formal_double_mvt = ((99 / 50) * (1 - b)) ** 2 / (2 * accel_D)
+    intermediate_formal = (19 / 100) * (1 - b)
+    antipodal_formal = (191 / 200) * b
+    # Sharper analytical candidates (not the Lean near proof)
+    near_sharper_taylor_D = near_coeff**2 / accel_D
+    near_sharper_taylor_fallback = near_coeff**2 / accel_fallback
+    intermediate_plan_candidate = (1 - b) * (DELTA - DELTA**3 / 6)
+    antipodal_plan_candidate = b * (1 - (1.5 * DELTA) ** 2 / 2)
+    formal = (near_formal_double_mvt, intermediate_formal, antipodal_formal)
     return {
         "b": b,
-        "near_chord_coeff": near_coeff,
+        "near_chord_coeff_plan": near_coeff,
         "accel_D": accel_D,
         "accel_fallback_4_22b": accel_fallback,
-        "near_radius_threshold_D": near_radius_D,
-        "near_radius_threshold_fallback": near_radius_fb,
-        "intermediate_half_chord": intermediate,
-        "antipodal_half_chord": antipodal,
+        "near_radius_formal_double_mvt": near_formal_double_mvt,
+        "intermediate_formal_half_chord": intermediate_formal,
+        "antipodal_formal_half_chord": antipodal_formal,
+        "near_radius_sharper_taylor_D": near_sharper_taylor_D,
+        "near_radius_sharper_taylor_fallback": near_sharper_taylor_fallback,
+        "intermediate_plan_candidate": intermediate_plan_candidate,
+        "antipodal_plan_candidate": antipodal_plan_candidate,
         "certified": CERTIFIED,
-        "all_exceed_certified": all(
-            v > CERTIFIED
-            for v in (near_radius_D, near_radius_fb, intermediate, antipodal)
+        "formal_all_exceed_certified": all(v > CERTIFIED for v in formal),
+        # Backward-compatible alias: gate uses formal (kernel-checked) thresholds.
+        "all_exceed_certified": all(v > CERTIFIED for v in formal),
+        "note": (
+            "formal_* match RubanReach.lean double-MVT / rational certificates; "
+            "sharper_* / plan candidates are analytical only, not kernel-checked"
         ),
     }
 
@@ -194,7 +216,10 @@ def run_suite(R0: float = 1.0, n: int = 2048) -> dict:
         "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
         "R0": R0,
         "certified_reach_over_R0": CERTIFIED,
-        "note": "Lower bound only; not claimed exact reach. Dense sampling validates Lean identities.",
+        "note": (
+            "Lower bound only; not claimed exact reach. Dense sampling validates Lean identities. "
+            "Region threshold gates use formal double-MVT / rational certificates, not sharper Taylor candidates."
+        ),
         "amplitudes": list(BS),
         "reports": reports,
         "gates": gates,

@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "ad3b993c187c337550b6da12712b1f553a9bab9d6ceee0ca6e54777023f8e575",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "bb84fa582caacefdfac214e27c67dea26d757bc8009ab8a6b2e91d2f91cf3c42",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "v0.3.1-RC6.5.1",
+  "package_version": "0.3.1-RC6.5.2",
+  "parent": "v0.3.1-RC6.5.1",
+  "registry_sha256": "f1ecd90f0fa7802d7fec1c280f1540ca8b7e6cace9b920f3b64c3a88997d7c0c",
+  "release": "v0.3.1-RC6.5.2",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Ruban Story 3 Smooth Tubular Diffeomorphism"
+}

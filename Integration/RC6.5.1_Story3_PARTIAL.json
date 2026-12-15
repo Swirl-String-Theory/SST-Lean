@@ -1,0 +1,41 @@
+{
+  "release": "v0.3.1-RC6.5.1",
+  "story": "Story 3 — Embedded Tubular Geometry (differential closure)",
+  "status": "PARTIAL",
+  "manifold_level_claim": "B1-B4 closed (actual FDeriv, det, circle injectivity, range=metric tube, full inverse); B5 FULL_S1_DISK_DIFFEO_PARTIAL",
+  "parent_complete_sha256": "289bb6adc0f164949fa85468ee062071ff148326ee2f1442103362f92af91559",
+  "parent_source_archive_sha256": "74fe0276f9255cc99f47130971c93bc986224d53dcce0987505e766a1f29890a",
+  "parent_certified_source_fingerprint": "f7e765e8aa72d35960424230b69e2bc1fbc7c44eec61d2e4bf38194074e20370",
+  "release_complete_sha256": "6941fe9cc9ffa1911d700b7a904ec2508c1db3ab1afc751142b7899d8695cc77",
+  "release_source_archive_sha256": "3e0e5e6ce813046a39a8f700463b55debf3702652d80ae53020775b23e56c87f",
+  "release_certified_source_fingerprint": "5e1d28cc62a5f77cb1300c88246566c658403e1e8a5859bee0ac109e749b7899",
+  "registered_declarations": 1183,
+  "substantive_proofs": 684,
+  "kernel_modules": 82,
+  "platform_certification": {"Windows": "PASS", "Linux": "NOT_RUN", "Darwin": "NOT_RUN"},
+  "ledger": "Integration/RC6.5.1_Story3.json",
+  "discharged": [
+    "Actual HasFDerivAt / fderiv for Phi (B1)",
+    "det DPhi = sigma*(1-kappa1*u-kappa2*v) identified with rubanTubularJacobianAngular; positive; IsUnit (B2)",
+    "AddCircle injectivity; range(Phi)=metric tube; metric tube open (B3)",
+    "Full inverse from x in the metric tube with both inverse identities (B4)",
+    "Concrete RubanEmbeddedTubularCertificate with B1-B4 witnesses; legacy chart adapter deprecated",
+    "Pathwise chi(t) frame covariance, winding frames, positive scale",
+    "Strengthened numerical suite: FD differential, full inverse-from-x, windings, scales"
+  ],
+  "open": [
+    "ContinuousLinearEquiv packaging of DPhi and ContDiffAt.to_localInverse atlas gluing (B5)",
+    "Full smooth S1 x openDisk(a) ≃ Tube_a(C) diffeomorphism",
+    "Route B keep/strip decision before fully accepted campaign baseline promotion"
+  ],
+  "distinctions": {
+    "software_certification": "required for WORKING_BASELINE_ACCEPTED",
+    "working_snapshot": "WORKING_BASELINE_ACCEPTED flag",
+    "story3_mathematical_acceptance": "PARTIAL until B5 closes",
+    "scientific_qualification": "EXPLORATORY_NOT_CERTIFIED"
+  },
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "stop_for_independent_review": true,
+  "no_github_push": true,
+  "no_rc7": true
+}

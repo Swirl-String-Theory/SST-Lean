@@ -1,0 +1,27 @@
+{
+  "release": "v0.3.1-RC6.5",
+  "story": "Story 3 — Embedded Tubular Geometry",
+  "status": "PARTIAL",
+  "manifold_level_claim": "coordinate-level only",
+  "working_baseline_pointer": "Releases/v0.3.1/CURRENT_RELEASE.json",
+  "source_sha256": "f7e765e8aa72d35960424230b69e2bc1fbc7c44eec61d2e4bf38194074e20370",
+  "complete_sha256": "289bb6adc0f164949fa85468ee062071ff148326ee2f1442103362f92af91559",
+  "certify_report": ".lake/certification/story3-rc6_5-tubular.json",
+  "discharged": [
+    "Phi(t,u,v)=X+uN+vB ContDiff and 2pi-periodic",
+    "Unique nearest centerline point on the tube via RC6.4 reach",
+    "Injectivity on Ico(0,2pi) x openDisk(a)",
+    "Inverse normal coordinates right-inverse",
+    "Amendment F Jacobian factor h > 0.6875 and positive angular Jacobian",
+    "T047-aligned frame covariance",
+    "Concrete RubanEmbeddedTubularCertificate + EmbeddedTubularChart adapter"
+  ],
+  "open": [
+    "Full smooth S1 x openDisk(a) tubular diffeomorphism (Amendment G)",
+    "Route B keep/strip decision relative to RC6.4 parent SOURCE baggage before any stronger ACCEPTED promotion",
+    "RC7 vorticity / finite-core field realization (explicitly out of scope)"
+  ],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "stop_for_independent_review": true,
+  "no_github_push": true
+}

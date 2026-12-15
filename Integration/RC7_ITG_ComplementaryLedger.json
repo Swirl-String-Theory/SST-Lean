@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "record_id": "RC7_ITG_COMPLEMENTARY_LEDGER",
+  "date": "2026-12-15",
+  "status": "PLAN_ONLY",
+  "relationship": "ITG is complementary to RC7 finite-core vorticity and outside mandatory RC7 acceptance",
+  "axes": {
+    "RC7_Stories_1_to_5": {
+      "role": "mandatory kinematic finite-core vorticity (V0–V8)",
+      "family_policy": "SST_T036 only; no new families",
+      "mathematical_acceptance": "ACCEPTED (Stories 1,3,4,5; P2 numerical completed)",
+      "ledgers": [
+        "Integration/RC7_Story1.json",
+        "Integration/RC7_Story3.json",
+        "Integration/RC7_Story4.json",
+        "Integration/RC7_Story5.json"
+      ],
+      "enters_certified_source": true
+    },
+    "Story6_ITG": {
+      "role": "research ledger for Intrinsic Torus Geometry / gyromagnetic obligations",
+      "mandatory_for_rc7_pass": false,
+      "execution_status": "NOT_EXECUTED",
+      "policy": "PLAN_ONLY until post-freeze explicit EXECUTE_TRANCHE",
+      "ledgers": [
+        "Integration/RC7_Story6.json",
+        "Integration/Decisions/ITG_PLAN_ONLY.json",
+        "Integration/ITG_ResearchLedger.md"
+      ],
+      "enters_certified_source": false
+    },
+    "RESEARCH_PATCH": {
+      "kind": "UNVERIFIED_RESEARCH_PATCH",
+      "parent": "v0.3.1-RC6.2",
+      "filename": "SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip",
+      "sha256": "2C9FE24C72F8FE03E412605B6AFFEEA499B00FC5EB8A7E438551F9341D11CA94",
+      "lean_build": "NOT_RUN",
+      "kernel_replay": "NOT_RUN",
+      "axiom_audit": "NOT_RUN",
+      "applied_to_live_tree": false,
+      "blind_complete_overlay": "FORBIDDEN"
+    }
+  },
+  "reuse_only_from_rc7": [
+    {
+      "rc7": "P1 G_chi / passive vs active",
+      "itg": "Framing increment / frame notes (ITG-1C)"
+    },
+    {
+      "rc7": "P2 chi_arc integral",
+      "itg": "Framing phase numerics"
+    },
+    {
+      "rc7": "V0–V5 kinematic field",
+      "itg": "Blocks later physical gyro coupling; no fork of omega construction"
+    },
+    {
+      "rc7": "V6–V7 winding / covariance",
+      "itg": "Conceptual adjacency; statuses remain separate"
+    }
+  ],
+  "conflicts_and_isolation": [
+    {
+      "id": "T054_namespace",
+      "live": "SST_T054 already allocated to SST.FiniteCore.torusNativeTwistIntegral_tendsto_thin in SST/FiniteCore/RubanIntrinsicTwist.lean (thin-limit PROOF_DECLARED; general Ribbon identification open)",
+      "patch": "REGISTRY_ADDITIONS proposes different T054 declarations under SST.FiniteCore.TwistClosure.* plus T055–T060",
+      "policy": "Never blind-merge patch registry onto live T054; ITG-1B may touch candidate T054 only under explicit auth that reconciles live thin-limit vs patch stubs"
+    },
+    {
+      "id": "module_paths",
+      "live_absent": [
+        "SST/ElectronClosure/GyromagneticClosure.lean",
+        "SST/FiniteCore/TwistClosure/TorusTwistAsymptotics.lean",
+        "Verification/torus_gyro_dependency_audit.py",
+        "Verification/torus_twist_numerical.py",
+        "Integration/TorusGyroDependencies.json",
+        "Integration/RC7_T054_T060_ProofSpec.md"
+      ],
+      "patch_overlay": "those paths exist only inside the UNVERIFIED zip overlay/",
+      "policy": "Do not copy overlay into live tree without EXECUTE + adaptation to RC6.5.2/RC7 baseline"
+    },
+    {
+      "id": "parent_baseline",
+      "patch_parent": "v0.3.1-RC6.2",
+      "authoritative_rc7_parent": "v0.3.1-RC6.5.2",
+      "policy": "Patch stubs/Python audits may be adapted after EXECUTE; never treated as already RC6.5.2- or RC7-certified"
+    }
+  ],
+  "dependency_order": [
+    "RC7 Stories 1–5 (mandatory)",
+    "RC7 freeze / cert / export",
+    "explicit EXECUTE_TRANCHE ITG-1A",
+    "optional separately authorized ITG-1B (T054 auth)",
+    "optional ITG-1C (reuse only)",
+    "optional separately authorized ITG-2 (T055 auth)"
+  ]
+}

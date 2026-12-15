@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC7 Story 1 (RC7-P1 geometric covariance)",
+  "scope": "Actual parameter-domain rotation G_chi, Fréchet acceptance, volume bridge, and chain-rule differential covariance for angular and equal-arclength phases",
+  "mathematical_acceptance": "ACCEPTED",
+  "proof_endpoints": {
+    "P1_maps_inverse": [
+      "SST.FiniteCore.rubanTubularMapRotated_comp_coordRotation",
+      "SST.FiniteCore.rubanTubularMapRotated_comp_coordRotation_angular",
+      "SST.FiniteCore.rubanTubularMapRotated_comp_coordRotation_arclength",
+      "SST.FiniteCore.rubanCoordRotation_left_inverse",
+      "SST.FiniteCore.rubanCoordRotation_right_inverse",
+      "SST.FiniteCore.rubanTubularMapRotated_eq_comp_coordRotation_neg"
+    ],
+    "P1_matrix_contDiff": [
+      "SST.FiniteCore.rubanCoordRotationCLMMatrix_det",
+      "SST.FiniteCore.rubanCoordRotation_contDiff"
+    ],
+    "P1_scalar_frechet": [
+      "SST.FiniteCore.rubanCoordRotationCLM_eq_UV",
+      "SST.FiniteCore.rubanCoordRotationU_hasFDerivAt",
+      "SST.FiniteCore.rubanCoordRotationV_hasFDerivAt",
+      "SST.FiniteCore.rubanCoordRotation_hasFDerivAt",
+      "SST.FiniteCore.rubanCoordRotation_neg_hasFDerivAt",
+      "SST.FiniteCore.rubanCoordRotation_fderiv"
+    ],
+    "P1_volume_bridge": [
+      "SST.FiniteCore.rubanCoordRotation_fderiv_volume_eq_matrix_det"
+    ],
+    "P1_chain_rule": [
+      "SST.FiniteCore.rubanCoordRotationCLM_comp_inverse",
+      "SST.FiniteCore.rubanTubularMapRotated_hasFDerivAt",
+      "SST.FiniteCore.rubanTubularMapRotated_fderiv_comp_coordRotation"
+    ],
+    "P1_differential_covariance": [
+      "SST.FiniteCore.rubanTubularMapRotated_fderiv_comp_coordRotation_angular",
+      "SST.FiniteCore.rubanTubularMapRotated_fderiv_comp_coordRotation_arclength"
+    ]
+  },
+  "reused_certified_witnesses": [
+    "SST.FiniteCore.rubanArclengthWindingPhase_contDiff",
+    "SST.FiniteCore.rubanArclengthPhase_contDiff",
+    "SST.FiniteCore.rubanTubularMap_hasFDerivAt",
+    "SST.FiniteCore.rubanTubularMap_fderiv"
+  ],
+  "model_sources": [
+    "SST/FiniteCore/RubanTubularCovariance.lean",
+    "SST/FiniteCore/RubanFraming.lean",
+    "SST/FiniteCore/RubanTwistedRibbon.lean",
+    "SST/FiniteCore/RubanTubularDifferential.lean"
+  ],
+  "assumptions": [
+    "R0 > 0",
+    "0 <= b < 1",
+    "ContDiff infinity chi for the general G_chi theorems",
+    "Equal-arclength specialization uses geometry-window hypotheses 0 <= b < 1 for rubanArclengthWindingPhase_contDiff"
+  ],
+  "axiom_audit": {
+    "endpoint": "SST.FiniteCore.rubanTubularMapRotated_fderiv_comp_coordRotation_arclength",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "custom_axioms": [],
+    "allowlist_ok": true
+  },
+  "open": [],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "note": "P2 remains a numerical chi_arc implementation correction and is not a prerequisite for analytic ContDiff of the equal-arclength phase. No new theorem family; declarations registered under SST_T036.",
+  "dependency_order": "P1 -> P2 -> V0-V2"
+}

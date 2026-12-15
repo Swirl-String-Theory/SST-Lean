@@ -1,0 +1,43 @@
+{
+  "release": "v0.3.1-RC7",
+  "scope": "Concrete Finite-Core Ruban Vorticity, Winding and Passive Frame Covariance",
+  "parent": "v0.3.1-RC6.5.2",
+  "parent_source_sha256": "f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c",
+  "parent_overlay": {
+    "files": [
+      "SST.lean",
+      "SST/FiniteCore/RubanTubularSmooth.lean",
+      "SST/FiniteCore/RubanTubularCovariance.lean",
+      "SST/FiniteCore/RubanFiniteCoreGeometry.lean",
+      "SST/FiniteCore/RubanFiniteCoreProfile.lean",
+      "SST/FiniteCore/RubanFiniteCoreFlux.lean",
+      "SST/FiniteCore/RubanFiniteCorePiola.lean",
+      "SST/FiniteCore/RubanFiniteCoreExtension.lean",
+      "SST/FiniteCore/RubanFiniteCoreCirculation.lean",
+      "SST/FiniteCore/RubanFiniteCoreWinding.lean",
+      "SST/FiniteCore/RubanFiniteCoreLinking.lean",
+      "SST/FiniteCore/RubanFiniteCoreFrameField.lean",
+      "Verification/PublicTheoremExclusions.json",
+      "Verification/rc65_ruban_tubular_numerical.py",
+      "Verification/rc7_finite_core_vorticity_numerical.py",
+      "Verification/test_rc65_arclength_phase.py",
+      "Verification/test_rc7_circulation_integral.py",
+      "Verification/release_pipeline.py",
+      "Verification/release_publish.py",
+      "Verification/test_release_packaging.py",
+      "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json",
+      "Integration/RouteB_IntegrationProvenance.md",
+      "Integration/RELEASE_PACKAGING_STANDARD.md",
+      "Integration/RC7_CHANGELOG.md",
+      "Integration/RC7_Story1.json",
+      "Integration/RC7_Story3.json",
+      "Integration/RC7_Story4.json",
+      "Integration/RC7_Story5.json",
+      "Integration/RC7_ParentSourceDelta.json"
+    ],
+    "registry_ids": ["SST_T036"],
+    "deferred_declarations": {
+      "SST_T036": ["SST.FiniteCore.rubanTwistedRibbon_native_twist_eq_integral"]
+    }
+  }
+}

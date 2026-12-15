@@ -24,8 +24,18 @@ SUMS = "SHA256SUMS.txt"
 DOCS = ("CHANGELOG.md", "REPRODUCE.md", "REVIEW.md")
 SCIENCE = "EXPLORATORY_NOT_CERTIFIED"
 STORY1_LEDGER = "Integration/RC6.3.1_Story1.json"
+STORY2_LEDGER = "Integration/RC6.4_Story2.json"
+STORY3_LEDGER = "Integration/RC6.5.1_Story3.json"
+STORY3_CLOSURE_LEDGER = "Integration/RC6.5.2_Story3.json"
+RC7_STORY5_LEDGER = "Integration/RC7_Story5.json"
+RC7_NUMERICAL_SCRIPT = "Verification/rc7_finite_core_vorticity_numerical.py"
 STORY1_SCRIPT = "Verification/rc63_twist_meridian_sl_numerical.py"
 STORY2_SCRIPT = "Verification/rc64_ruban_reach_numerical.py"
+STORY3_SCRIPT = "Verification/rc65_ruban_tubular_numerical.py"
+
+
+def story3_ledger_path(source):
+    return next((name for name in (STORY3_CLOSURE_LEDGER, STORY3_LEDGER) if name in source), None)
 
 
 def numerical_programs(files):
@@ -33,30 +43,101 @@ def numerical_programs(files):
                 "ruban": "Verification/ruban_self_linking_numerical.py"}
     if STORY1_LEDGER in files:
         programs["ruban_story1"] = STORY1_SCRIPT
-    if STORY2_SCRIPT in files:
+    if STORY2_LEDGER in files or STORY2_SCRIPT in files:
         programs["ruban_reach"] = STORY2_SCRIPT
+    if story3_ledger_path(files) or STORY3_SCRIPT in files:
+        programs["ruban_tubular"] = STORY3_SCRIPT
+    if RC7_STORY5_LEDGER in files:
+        programs["ruban_finite_core"] = RC7_NUMERICAL_SCRIPT
     return programs
 
 
-def story1_evidence(source, certificates):
-    ledger = parse(source[STORY1_LEDGER])
-    required = {name for endpoints in ledger["proof_endpoints"].values() for name in endpoints}
+def _story_endpoint_axioms(ledger, certificates, label):
+    required = set(ledger.get("acceptance_requires_endpoints") or [])
+    if not required:
+        required = {name for endpoints in ledger["proof_endpoints"].values() for name in endpoints}
     hosts = {}
     for host, certificate in certificates.items():
         endpoints = {d["name"]: d["axioms"] for family in certificate["theorems"]
                      if family["id"] == ledger["family"] and family["kernel_checked"] == "KERNEL_CHECKED"
                      for d in family["declarations"] if d["name"] in required}
         if endpoints.keys() != required:
-            raise ValueError(f"{host} certificate is missing a kernel-checked Story 1 endpoint")
+            raise ValueError(f"{host} certificate is missing a kernel-checked {label} endpoint")
         hosts[host] = endpoints
+    return hosts
+
+
+def story1_evidence(source, certificates):
+    ledger = parse(source[STORY1_LEDGER])
+    hosts = _story_endpoint_axioms(ledger, certificates, "Story 1")
     return {"status": "ACCEPTED", "ledger_sha256": sha(source[STORY1_LEDGER]),
             "endpoint_axioms": hosts, "numerical_suite": "ruban_story1"}
+
+
+def story2_evidence(source, certificates):
+    ledger = parse(source[STORY2_LEDGER])
+    hosts = _story_endpoint_axioms(ledger, certificates, "Story 2")
+    return {"status": "ACCEPTED", "ledger_sha256": sha(source[STORY2_LEDGER]),
+            "endpoint_axioms": hosts, "numerical_suite": "ruban_reach"}
+
+
+def story3_evidence(source, certificates):
+    """Story 3 mathematical acceptance is independent of WORKING_BASELINE_ACCEPTED."""
+    path = story3_ledger_path(source)
+    ledger = parse(source[path])
+    hosts = _story_endpoint_axioms(ledger, certificates, "Story 3")
+    status = ledger.get("mathematical_acceptance", "PARTIAL")
+    if status == "ACCEPTED" and ledger.get("open"):
+        raise ValueError("Story 3 ledger claims ACCEPTED while open obligations remain")
+    if status == "ACCEPTED":
+        closure = "SST.FiniteCore.rubanTubularSmoothDiffeomorphism_exists"
+        if not hosts or any(closure not in endpoint_axioms for endpoint_axioms in hosts.values()):
+            raise ValueError("Story 3 acceptance requires a kernel-checked smooth diffeomorphism")
+    return {"status": status, "ledger_sha256": sha(source[path]),
+            "endpoint_axioms": hosts, "numerical_suite": "ruban_tubular",
+            "manifold_level": ledger.get("scope"),
+            "working_baseline_is_not_story3_acceptance": True}
 
 
 def verify_story1(source, certificates, acceptance):
     expected = story1_evidence(source, certificates) if STORY1_LEDGER in source else None
     if acceptance.get("RUBAN_STORY_1") != expected:
         raise ValueError("Ruban Story 1 acceptance differs from the frozen proof evidence")
+
+
+def verify_story2(source, certificates, acceptance):
+    expected = story2_evidence(source, certificates) if STORY2_LEDGER in source else None
+    if acceptance.get("RUBAN_STORY_2") != expected:
+        raise ValueError("Ruban Story 2 acceptance differs from the frozen proof evidence")
+
+
+def verify_story3(source, certificates, acceptance):
+    expected = story3_evidence(source, certificates) if story3_ledger_path(source) else None
+    if acceptance.get("RUBAN_STORY_3") != expected:
+        raise ValueError("Ruban Story 3 acceptance differs from the frozen proof evidence")
+
+
+def rc7_story5_evidence(source, certificates):
+    ledger = parse(source[RC7_STORY5_LEDGER])
+    endpoints = _story_endpoint_axioms(ledger, certificates, "RC7 Story 5")
+    status = ledger["mathematical_acceptance"]
+    if status == "ACCEPTED" and (ledger["open"] or not {"Windows", "Linux"} <= endpoints.keys()):
+        raise ValueError("RC7 Story 5 requires closed mathematical obligations and Windows/Linux kernel reports")
+    return {"status": status, "ledger_sha256": sha(source[RC7_STORY5_LEDGER]),
+            "endpoint_axioms": endpoints, "numerical_suite": "ruban_finite_core"}
+
+
+def verify_rc7_story5(source, certificates, acceptance):
+    expected = rc7_story5_evidence(source, certificates) if RC7_STORY5_LEDGER in source else None
+    if acceptance.get("RC7_STORY_5") != expected:
+        raise ValueError("RC7 Story 5 acceptance differs from the frozen proof evidence")
+
+
+def diagnostic_model_sources(files, name):
+    ledger = {"ruban_story1": STORY1_LEDGER, "ruban_finite_core": RC7_STORY5_LEDGER}.get(name)
+    if ledger is None:
+        return None
+    return {path: sha(files[path]) for path in parse(files[ledger])["model_sources"]}
 
 
 def in_temp(files):
@@ -71,6 +152,14 @@ def check_cpu_result(name, result):
         return
     if name == "ruban_reach":
         from rc64_ruban_reach_numerical import validate_report
+        validate_report(result)
+        return
+    if name == "ruban_tubular":
+        from rc65_ruban_tubular_numerical import validate_report
+        validate_report(result)
+        return
+    if name == "ruban_finite_core":
+        from rc7_finite_core_vorticity_numerical import validate_report
         validate_report(result)
         return
     if name == "hopf":
@@ -109,9 +198,9 @@ def build_numerical(path, release, files, source_sha, series):
             runs[key] = {"exit_code": execution.returncode, "command": command, "working_directory": str(source),
                          "seconds": round(time.monotonic() - started, 3), "sha256": sha(execution.stdout),
                          "source_sha256": sha(files[script])}
-            if key == "ruban_story1":
-                ledger = parse(files[STORY1_LEDGER])
-                runs[key]["model_sources_sha256"] = {name: sha(files[name]) for name in ledger["model_sources"]}
+            model_hashes = diagnostic_model_sources(files, key)
+            if model_hashes is not None:
+                runs[key]["model_sources_sha256"] = model_hashes
     report = {"release": release, "source_sha256": source_sha, "status": "PASS", "backend": "reference CPU binary64",
               "machine": platform.machine(), "os": platform.platform(), "python": platform.python_version(),
               "numpy": pin_numpy(), "thresholds": {"hopf_absolute": 1e-8, "ruban_resolved_absolute": 1e-4},
@@ -289,6 +378,9 @@ def verify_review(files, manifest):
     verify_acceptance(acceptance, manifest["release"], certificates.values(), binding["scope"])
     verify_numerical(files, binding, source)
     verify_story1(source, certificates, acceptance)
+    verify_story2(source, certificates, acceptance)
+    verify_story3(source, certificates, acceptance)
+    verify_rc7_story5(source, certificates, acceptance)
     return source
 
 
@@ -306,10 +398,10 @@ def verify_numerical(payload, binding, source):
         script = programs[name]
         if ("source_sha256" in run or STORY1_LEDGER in source) and run.get("source_sha256") != sha(source[script]):
             raise ValueError("Numerical runner hash differs from the frozen SOURCE")
-        if name == "ruban_story1":
-            ledger = parse(source[STORY1_LEDGER])
+        model_hashes = diagnostic_model_sources(source, name)
+        if model_hashes is not None:
             if (run["command"][-1] != script or run["seconds"] <= 0
-                    or run["model_sources_sha256"] != {p: sha(source[p]) for p in ledger["model_sources"]}):
+                    or run["model_sources_sha256"] != model_hashes):
                 raise ValueError("Ruban diagnostics are not bound to the executed command and model")
         check_cpu_result(name, parse(payload[f"cpu/{name}.json"]))
 
@@ -332,6 +424,9 @@ def validate_components(parts, release):
     verify_acceptance(acceptance, release, certificates.values(), binding["scope"])
     verify_numerical(numeric, binding, source)
     verify_story1(source, certificates, acceptance)
+    verify_story2(source, certificates, acceptance)
+    verify_story3(source, certificates, acceptance)
+    verify_rc7_story5(source, certificates, acceptance)
     for label in ("source", "review"):
         info = parse(cert[f"isolation/{label}.json"])
         log = cert[f"isolation/{label}.log"]
@@ -545,6 +640,12 @@ def assemble(stage, receipt, source_zip, source, evidence_dirs, series):
                   "offline_reconstruction": "NOT_RUN"}
     if STORY1_LEDGER in source:
         acceptance["RUBAN_STORY_1"] = story1_evidence(source, reports)
+    if STORY2_LEDGER in source:
+        acceptance["RUBAN_STORY_2"] = story2_evidence(source, reports)
+    if story3_ledger_path(source):
+        acceptance["RUBAN_STORY_3"] = story3_evidence(source, reports)
+    if RC7_STORY5_LEDGER in source:
+        acceptance["RC7_STORY_5"] = rc7_story5_evidence(source, reports)
     acceptance_bytes = json_bytes(acceptance)
     cert_assets[ACCEPTANCE] = core_review[ACCEPTANCE] = member(acceptance_bytes, "acceptance", release)
     for label, info, log in (("source", source_isolation, source_log), ("review", review_isolation, review_log)):

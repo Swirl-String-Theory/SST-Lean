@@ -1,0 +1,77 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 271918,
+      "file": "SST-Lean_v0.3.1-RC6.5_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "b66f203b07d6ac39d2a15bcf3c3577ea2df26f744bd5e6af86cc3f4c3e3b5127",
+      "members": 24,
+      "sha256": "96b650162eb0032541b227eff80267b28bc135d2768f5ab393418c18b55a874a"
+    },
+    "COMPLETE": {
+      "bytes": 1866702,
+      "file": "SST-Lean_v0.3.1-RC6.5_COMPLETE.zip",
+      "manifest_sha256": "f5e616aedb6d4a41e6a456926e94619868befcbcba62259bdf5c09558615fb56",
+      "members": 9,
+      "sha256": "289bb6adc0f164949fa85468ee062071ff148326ee2f1442103362f92af91559"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 169158,
+      "file": "SST-Lean_v0.3.1-RC6.5_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "311e8a747c531eb4e0b0274e7c2da5462c2288b89f45481820777fc83b8e0899",
+      "members": 23,
+      "sha256": "8d96021591c9c30cc0d6981f75cbacd9a398d1216f9b47e2331b1c0d99377829"
+    },
+    "REVIEW": {
+      "bytes": 1590464,
+      "file": "SST-Lean_v0.3.1-RC6.5_REVIEW.zip",
+      "manifest_sha256": "8d276b441525889790228556169c0ab7269b5828417f4d6d2f3a38d27c963e11",
+      "members": 274,
+      "sha256": "f9b5e944f65bc128ea553e5ac1cd42ba9301a56ad1b6c8bbd9c0e67ea928bf4e"
+    },
+    "SOURCE": {
+      "bytes": 1452417,
+      "file": "SST-Lean_v0.3.1-RC6.5_SOURCE.zip",
+      "manifest_sha256": "69176589bfe46bcfebbaef337d2d7d6e1e043798fca3e899ccef4aa0f90119f8",
+      "members": 250,
+      "sha256": "74fe0276f9255cc99f47130971c93bc986224d53dcce0987505e766a1f29890a"
+    }
+  },
+  "certificate_sha256": {
+    "Windows": "e78f974eb18f263c8600d656737500bbd9b2ff137ded52474f22b847c1a9a361"
+  },
+  "certification_status": "PASS",
+  "declarations": 1134,
+  "dependency_lock_sha256": "06725d0ac1f753adf5c286806a23d28d0f3674557241f55929a14e9610324144",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "mathematical_sha256": "fd6a0d957f0a23189c851f969c908549b4271f9331d7b1e4b9218932d45831bf",
+  "numerical_sha256": "8d96021591c9c30cc0d6981f75cbacd9a398d1216f9b47e2331b1c0d99377829",
+  "open_proof_obligations": 79,
+  "parent": "v0.3.1-RC6.4",
+  "proof_classification": {
+    "UNCLASSIFIED": 0,
+    "aliases": 35,
+    "conditional_reductions": 128,
+    "constructive_witnesses": 16,
+    "declared_theorem_families": 52,
+    "hypothesis_echoes": 12,
+    "identities": 215,
+    "kernel_checked_theorem_families": 52,
+    "metadata_statements": 87,
+    "note": "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. Untagged declarations default to UNCLASSIFIED. Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0.",
+    "proof_substance_statistics_complete": true,
+    "registered_declarations": 1134,
+    "substantive_proofs": 641,
+    "unresolved_obligation_entries": 79,
+    "unresolved_theorem_families": 1
+  },
+  "registry_sha256": "b3a62fd614241ff30bf896ccb8c9fbd419f807e15fe4b84d3f460ce10a55185d",
+  "release": "v0.3.1-RC6.5",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Embedded Tubular Geometry (coordinate-level Phi; Amendment F Jacobian; PARTIAL S1 x disk diffeomorphism)",
+  "source_sha256": "f7e765e8aa72d35960424230b69e2bc1fbc7c44eec61d2e4bf38194074e20370"
+}

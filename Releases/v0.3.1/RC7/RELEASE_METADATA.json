@@ -1,0 +1,19 @@
+{
+  "dependency_lock_sha256": "9a6fb98a442331735b82c04fdb38de17497ea61c66b814108307c45b4736565e",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "kind": "mathematical",
+  "mathematical_sha256": "5c9005c527ed809957bd895e69b1fa602a9c48121f804935b2e9ec7ff24f620a",
+  "offline_reconstruction": "NOT_RUN",
+  "origin": "v0.3.1-RC6.5.2",
+  "package_version": "0.3.1-RC7",
+  "parent": "v0.3.1-RC6.5.2",
+  "registry_sha256": "23fdddd6065d23eadec38688dfdabc36306e99143bc4b5f16f3409ba0b0542d9",
+  "release": "v0.3.1-RC7",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Concrete Finite-Core Ruban Vorticity, Winding and Passive Frame Covariance"
+}

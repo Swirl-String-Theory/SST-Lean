@@ -13,12 +13,19 @@ obligation when Mathlib exterior calculus coverage is insufficient. B007 reach i
 
 namespace SST.FiniteCore.TwistClosure
 
-/-- Independently certified embedded tubular chart hypothesis (external certificate). -/
+/-- Independently certified embedded tubular chart hypothesis (external certificate).
+
+For the analytic Ruban centerline, prefer the concrete
+`SST.FiniteCore.RubanEmbeddedTubularCertificate` (RC6.5) and the adapter
+`toEmbeddedTubularChart`, which discharges `chartCertified` as `True` while
+keeping the historical T049 interface. -/
 structure EmbeddedTubularChart (E : Type*) where
   axis : ℝ → E
   radius : ℝ
   radius_pos : 0 < radius
-  /-- External geometry-gate certificate (propositional hypothesis, not discharged). -/
+  /-- Geometry-gate certificate. For Ruban RC6.5 this is discharged as `True` via
+  `RubanEmbeddedTubularCertificate.toEmbeddedTubularChart`; the substantive
+  witnesses live on the concrete certificate. -/
   chartCertified : Prop
 
 /-- Local flux through a circular cross-section, normalized by circulation. -/

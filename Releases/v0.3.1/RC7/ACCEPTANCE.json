@@ -1,0 +1,898 @@
+{
+  "ARCHIVE_INTEGRITY": "PASS",
+  "AXIOM_AUDIT": "PASS",
+  "EULERBRIDGE_VERIFICATION": "NOT_RUN",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
+  "LEAN_BUILD": "PASS",
+  "NUMERICAL_VALIDATION": "PASS",
+  "PLATFORM_CERTIFICATION": {
+    "Darwin": "NOT_RUN",
+    "Linux": "PASS",
+    "Windows": "PASS"
+  },
+  "PYTHON_TESTS": {
+    "review": 140,
+    "source": 140
+  },
+  "RC7_STORY_5": {
+    "endpoint_axioms": {
+      "Linux": {
+        "SST.FiniteCore.rubanCoordRotation_R2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreG_uv_ne_zero_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_zero_circulation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaRotatedGlobal_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaRotatedParam_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_graph_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_initial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_linking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_eq_windingCurve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreRotatedJ_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_active_passive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_graph_hasDerivAt_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_graph_phase_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_zero_circulation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_zero_circulation_curve_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCore_phase_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCore_phase_orientation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRelativeWindingIncrement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedReference_selfLinking": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_selfLinking_add_relative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_zero_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_mem_Ioo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_angular_eq_pushOff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_arclength_eq_pushOff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_centerline_separated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_exists_inner_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_of_phases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_of_radii": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_homotopy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_radial_homotopy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "Windows": {
+        "SST.FiniteCore.rubanCoordRotation_R2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreG_uv_ne_zero_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaGlobal_zero_circulation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaRotatedGlobal_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreOmegaRotatedParam_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_graph_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_initial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_linking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_eq_windingCurve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCorePhasePath_spatial_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreRotatedJ_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_active_passive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_graph_hasDerivAt_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_graph_phase_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_zero_circulation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCoreW_zero_circulation_curve_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCore_phase_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanFiniteCore_phase_orientation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRelativeWindingIncrement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedReference_selfLinking": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_selfLinking_add_relative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanRotatedWindingCurve_zero_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_mem_Ioo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingBlend_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_angular_eq_pushOff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_arclength_eq_pushOff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_centerline_separated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_exists_inner_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_of_phases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_of_radii": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_linking_homotopy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanWindingCurve_radial_homotopy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "81e38a63d0d3cedbe76e9defcc338cc6f4f8969c33cff9e70d32dc92747f99e0",
+    "numerical_suite": "ruban_finite_core",
+    "status": "ACCEPTED"
+  },
+  "REGISTRY_AUDIT": "PASS",
+  "RELEASE_QUALIFIED": false,
+  "RUBAN_STORY_1": {
+    "endpoint_axioms": {
+      "Linux": {
+        "SST.FiniteCore.rubanMeridian_linking_eq_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_geometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "Windows": {
+        "SST.FiniteCore.rubanMeridian_linking_eq_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_geometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "6c3e38d7b76b84cbefd0c73d6df5acf684d4646e702d3b5341c3df1ed9cfd2d6",
+    "numerical_suite": "ruban_story1",
+    "status": "ACCEPTED"
+  },
+  "RUBAN_STORY_2": {
+    "endpoint_axioms": {
+      "Linux": {
+        "SST.FiniteCore.rubanCurvatureBound_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanKappaNorm_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point_certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius_scale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "Windows": {
+        "SST.FiniteCore.rubanCurvatureBound_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanKappaNorm_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point_certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius_scale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "98a16b92b603139fb41ac8223d780de1457b9263c09be4e5715501a685532b07",
+    "numerical_suite": "ruban_reach",
+    "status": "ACCEPTED"
+  },
+  "RUBAN_STORY_3": {
+    "endpoint_axioms": {
+      "Linux": {
+        "SST.FiniteCore.mem_rubanTubeChart_center": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanMetricTube_isOpen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_covers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_contDiffAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_eventually": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_on_preconnected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularHomeomorph_forward_chart": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularHomeomorph_inverse_chart": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_continuous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_eq_project_localInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_left_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_right_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLE_symm_toCLM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLE_toCLM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLM_leftInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLM_rightInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_continuous_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_exists_contDiff_localInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_det_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_det_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_invertible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_hasFDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_hasFDerivAt_equiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularSmoothDiffeomorphism_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "Windows": {
+        "SST.FiniteCore.mem_rubanTubeChart_center": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanMetricTube_isOpen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_covers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_contDiffAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_eventually": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubeChart_transition_on_preconnected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularHomeomorph_forward_chart": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularHomeomorph_inverse_chart": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_continuous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_eq_project_localInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_left_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_right_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLE_symm_toCLM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLE_toCLM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLM_leftInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCLM_rightInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_continuous_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_exists_contDiff_localInverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_det_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_det_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_invertible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_hasFDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_hasFDerivAt_equiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularSmoothDiffeomorphism_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "5b80278ff7d5e40e47903c6f5f25666f587a430af480fd837299e12ae3f977c5",
+    "manifold_level": "Concrete smooth quotient tubular diffeomorphism through the actual Ruban map, including the angular seam and core axis",
+    "numerical_suite": "ruban_tubular",
+    "status": "ACCEPTED",
+    "working_baseline_is_not_story3_acceptance": true
+  },
+  "SCIENTIFIC_VALIDATION": "NOT_RUN",
+  "SOURCE_INTEGRITY": "PASS",
+  "UPSTREAM_COMPARATOR": "NOT_RUN",
+  "WORKING_BASELINE_ACCEPTED": true,
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "issued_utc": "2026-12-15T14:41:19+00:00",
+  "offline_reconstruction": "NOT_RUN",
+  "release": "v0.3.1-RC7",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Concrete Finite-Core Ruban Vorticity, Winding and Passive Frame Covariance",
+  "source_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
+  "source_sha256": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303"
+}

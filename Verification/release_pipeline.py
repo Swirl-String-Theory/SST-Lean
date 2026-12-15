@@ -147,6 +147,20 @@ def parent_overlay(old, archive, spec, spec_path):
     selected_ids = set(selected["registry_ids"])
     if not selected_ids <= live.keys() & {row["id"] for row in registry["theorems"]}:
         raise ValueError("A parent overlay can replace only existing registry families")
+    deferred = selected.get("deferred_declarations", {})
+    if not deferred.keys() <= selected_ids:
+        raise ValueError("Deferred declarations must belong to selected registry families")
+    inherited_names = {name for row in registry["theorems"] for name in row["declarations"]}
+    for theorem_id, names in deferred.items():
+        row = live[theorem_id]
+        omitted = set(names)
+        if (len(omitted) != len(names) or not omitted <= set(row["declarations"])
+                or omitted & inherited_names):
+            raise ValueError(f"Only named additions may be deferred from family {theorem_id}")
+        row["declarations"] = [name for name in row["declarations"] if name not in omitted]
+        for field in ("declaration_kinds", "proof_classification"):
+            if field in row:
+                row[field] = {name: kind for name, kind in row[field].items() if name not in omitted}
     registry["theorems"] = [live[row["id"]] if row["id"] in selected_ids else row
                             for row in registry["theorems"]]
     files["THEOREM_REGISTRY.json"] = json_bytes(registry)

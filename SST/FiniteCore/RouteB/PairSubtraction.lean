@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import SST.FiniteCore.RouteB.BoundaryOperators
 import SST.FiniteCore.RouteB.PrincipalSymbolMinusTwo
 import SST.FiniteCore.RouteB.RelativeRTOperator
@@ -96,6 +97,30 @@ theorem pair_subtraction_series_of_summable_remainder
     ring
   rw [he]
   exact hRK.sub hRR
+
+/-- Under a shared nonsummable scale and summable remainders, the pair
+difference is summable exactly when the two leading coefficients agree. -/
+theorem pair_subtraction_summable_iff_leading_coeff_eq
+    (qKnot qRef scale rKnot rRef : ℕ → ℝ) (cKnot cRef : ℝ)
+    (hK : ∀ j, qKnot j = cKnot * scale j + rKnot j)
+    (hRef : ∀ j, qRef j = cRef * scale j + rRef j)
+    (hRK : Summable rKnot) (hRR : Summable rRef) (hScale : ¬ Summable scale) :
+    Summable (fun j => qKnot j - qRef j) ↔ cKnot = cRef := by
+  constructor
+  · intro hPair
+    have hResidual : (fun j => (qKnot j - qRef j) - (rKnot j - rRef j)) =
+        (fun j => (cKnot - cRef) * scale j) := by
+      funext j
+      rw [hK, hRef]
+      ring
+    have hLeading : Summable (fun j => (cKnot - cRef) * scale j) :=
+      hResidual ▸ hPair.sub (hRK.sub hRR)
+    by_contra hMismatch
+    exact hScale ((summable_mul_left_iff (sub_ne_zero.mpr hMismatch)).mp hLeading)
+  · intro hCoefficients
+    subst cRef
+    exact pair_subtraction_series_of_summable_remainder qKnot qRef scale rKnot rRef
+      cKnot hK hRef hRK hRR
 
 /-- The harmonic leading term is genuinely nonsummable. A unit correction
 at index zero survives subtraction and gives a summable pair residual. -/

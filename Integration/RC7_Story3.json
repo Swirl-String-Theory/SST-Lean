@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC7 Story 3 (RC7-V0–V2 geometry, smooth profile, parameter flux)",
+  "scope": "Concrete certified finite-core geometry interface with 0 < aStar < a; smooth radial bump F/G with F(1)-F(0)=1; parameter-domain flux W with actual div_p W = 0",
+  "mathematical_acceptance": "ACCEPTED",
+  "proof_endpoints": {
+    "V0_geometry_iface": [
+      "SST.FiniteCore.RubanFiniteCoreGeometry.supportDisk_subset_tubeDisk",
+      "SST.FiniteCore.RubanFiniteCoreGeometry.aStar_lt_reach",
+      "SST.FiniteCore.rubanFiniteCoreGeometry_ofCertificate",
+      "SST.FiniteCore.rubanFiniteCoreGeometry_halfReach",
+      "SST.FiniteCore.RubanFiniteCorePhysicalCoreRadiusClaimed_not_claimed",
+      "SST.FiniteCore.RubanFiniteCoreDeprecatedAdapterIsWitness_not_claimed"
+    ],
+    "V1_smooth_bump": [
+      "SST.FiniteCore.rubanFiniteCoreRho_contDiff",
+      "SST.FiniteCore.rubanFiniteCoreZ_pos",
+      "SST.FiniteCore.rubanFiniteCoreF_one_sub_zero",
+      "SST.FiniteCore.rubanFiniteCoreF_eq_one_of_one_le",
+      "SST.FiniteCore.rubanFiniteCoreG_contDiff_xi",
+      "SST.FiniteCore.rubanFiniteCoreG_uv_contDiff",
+      "SST.FiniteCore.rubanFiniteCoreG_uv_eq_zero_outside",
+      "SST.FiniteCore.rubanFiniteCoreSupportNote_recorded"
+    ],
+    "V2_flux_div_free": [
+      "SST.FiniteCore.rubanFiniteCoreW_contDiff",
+      "SST.FiniteCore.rubanFiniteCoreW_eq_zero_outside",
+      "SST.FiniteCore.hasDerivAt_rubanFiniteCoreG_uv_u",
+      "SST.FiniteCore.hasDerivAt_rubanFiniteCoreG_uv_v",
+      "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero",
+      "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero_native",
+      "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero_angular",
+      "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero_arclength",
+      "SST.FiniteCore.rubanFiniteCoreChiHypothesesNote_recorded"
+    ]
+  },
+  "reused_certified_witnesses": [
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate",
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism",
+    "SST.FiniteCore.rubanAngularWindingPhase_contDiff",
+    "SST.FiniteCore.rubanArclengthWindingPhase_contDiff",
+    "Real.expNegInvGlue.contDiff"
+  ],
+  "model_sources": [
+    "SST/FiniteCore/RubanFiniteCoreGeometry.lean",
+    "SST/FiniteCore/RubanFiniteCoreProfile.lean",
+    "SST/FiniteCore/RubanFiniteCoreFlux.lean",
+    "SST/FiniteCore/RubanTubularCertificate.lean",
+    "SST/FiniteCore/RubanTubularCovariance.lean"
+  ],
+  "assumptions": [
+    "0 < aStar (and aStar ≠ 0 for ContDiff/deriv of G_uv and W)",
+    "aStar < a with RubanTubeRadiusAdmissible R0 a from the embedded tubular certificate",
+    "ContDiff infinity chi for general W ContDiff / div_p theorems",
+    "Equal-arclength specialization uses 0 ≤ b < 1 for rubanArclengthWindingPhase_contDiff",
+    "Arbitrary real Gamma; canonical constants deferred to numerics"
+  ],
+  "axiom_audit": {
+    "endpoint": "SST.FiniteCore.rubanFiniteCore_div_p_eq_zero",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "custom_axioms": [],
+    "allowlist_ok": true
+  },
+  "open": [
+    "Periodicity of W under lifted chi periodicity is recorded via chi hypotheses note; a separate period-transport theorem may be added with Story 4/5 if needed",
+    "Story 4 Piola / physical pushforward not started"
+  ],
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "note": "No new theorem family; declarations registered under SST_T036. Deprecated chartCertified adapter is explicitly not an RC7 geometry witness. Support compact on quotient-circle × disk only.",
+  "dependency_order": "P1 -> P2 -> V0-V2 -> V3-V5"
+}

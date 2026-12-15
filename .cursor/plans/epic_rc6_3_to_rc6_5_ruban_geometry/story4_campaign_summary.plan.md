@@ -1,17 +1,16 @@
 ---
 name: Story 4 Campaign summary
 overview: After final stop (accepted RC6.5 or first PARTIAL gate), write per-release reports and campaign summary with registry/cert/archive Trace; preserve scientific limitations; recommend RC7 obligations without implementing RC7.
-parent: epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
 todos:
   - id: per-release-reports
     content: Write RC6.3 / RC6.4 / RC6.5 (or PARTIAL) reports per §34
-    status: pending
+    status: completed
   - id: campaign-summary
     content: Write campaign delta, stats, archives, baseline, RC7 recommendations
-    status: pending
+    status: completed
   - id: update-epic-trace
     content: Update epic Trace checkboxes and VALIDATION.md pointers
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -165,7 +164,9 @@ Exact geometric results do **not** prove:
 
 | Field | Value |
 |---|---|
-| Summary path | |
-| Final baseline | |
-| Stop reason | accepted RC6.5 / PARTIAL at RC6.N |
-| Independent review | STOPPED |
+| Summary path | `Integration/RC6_3_5_CampaignSummary.md` |
+| Final baseline | `v0.3.1-RC6.5.2` |
+| Stop reason | accepted RC6.5.2 (B5); historical PARTIAL at RC6.5 / RC6.5.1 preserved |
+| Independent review | RC6.5.2 confirmed (RC7-P0 reconciliation) |
+| Publication blocker | RESOLVED — KEEP 2026-12-15 (`Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json`) |
+| RC7 handoff | `.cursor/plans/epic_rc7_finite_core_ruban_vorticity/` |

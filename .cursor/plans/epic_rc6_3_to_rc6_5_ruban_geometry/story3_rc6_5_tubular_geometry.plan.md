@@ -1,32 +1,31 @@
 ---
 name: Story 3 RC6.5 Tubular Geometry
 overview: Ruban tubular diffeomorphism on S1×openDisk(a); stronger Jacobian h>0.6875 if Amendment D succeeded; coordinate-level alone insufficient for full RC6.5 objective.
-parent: epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
 todos:
   - id: phi-map
     content: Define Phi tubular map on S1 x openDisk(a)
-    status: pending
+    status: completed
   - id: injectivity-inverse
     content: Prove global injectivity + continuous/smooth inverse from reach
-    status: pending
+    status: completed
   - id: jacobian
     content: Prove angular/arclength Jacobian and positive lower bound
-    status: pending
+    status: completed
   - id: frame-covariance
     content: Prove T047-aligned frame covariance with transformed curvature
-    status: pending
+    status: completed
   - id: concrete-certificate
     content: Replace EmbeddedTubularChart Prop stub; Ruban instance + adapters
-    status: pending
+    status: completed
   - id: eulerbridge-doc
     content: Document EulerBridge Cauchy transport compatibility (no upstream import)
-    status: pending
+    status: completed
   - id: numerics-registry
     content: Tubular regressions; register T036/T049
-    status: pending
+    status: completed
   - id: certify-export
     content: Full certify + export RC6.5 or PARTIAL stop
-    status: pending
+    status: completed
 isProject: true
 ---
 

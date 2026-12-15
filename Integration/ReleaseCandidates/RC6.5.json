@@ -1,8 +1,10 @@
 {
   "release": "v0.3.1-RC6.5",
-  "scope": "Embedded Tubular Geometry (S1 x openDisk chart)",
+  "scope": "Embedded Tubular Geometry (coordinate-level Phi on period x openDisk; Amendment F Jacobian; PARTIAL S1 x disk diffeomorphism)",
   "parent": "v0.3.1-RC6.4",
-  "reserved": true,
+  "reserved": false,
   "campaign": "RC6.3-RC6.5 Ruban Geometry",
-  "note": "Parent fingerprint recorded at RC6.4 acceptance; do not publish before RC6.4 acceptance"
+  "status": "PARTIAL",
+  "manifold_level_claim": "coordinate-level only",
+  "note": "Amendment G: coordinate-level embedding with injectivity/Jacobian is discharged; full smooth S1 x openDisk diffeomorphism remains open. Route B extras inherited from RC6.4 parent SOURCE are preserved pending explicit keep/strip decision before any ACCEPTED baseline promotion."
 }

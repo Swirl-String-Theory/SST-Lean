@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.1-RC7",
+  "parent": "v0.3.1-RC6.5.2",
+  "parent_source_archive_sha256": "f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c",
+  "authorized_release_scope_mathematics": {
+    "SST.lean": "Registers the added RC7 library modules.",
+    "SST/FiniteCore/RubanTubularSmooth.lean": "Exposes the existing longitudinal and inverse formulas for RC7 Piola and extension proofs.",
+    "SST/FiniteCore/RubanTubularCovariance.lean": "Adds the passive-coordinate map and actual differential covariance from Story 1.",
+    "SST/FiniteCore/RubanFiniteCoreGeometry.lean": "V0 certified tube interface.",
+    "SST/FiniteCore/RubanFiniteCoreProfile.lean": "V1 smooth finite-core profile.",
+    "SST/FiniteCore/RubanFiniteCoreFlux.lean": "V2 parameter field and divergence.",
+    "SST/FiniteCore/RubanFiniteCorePiola.lean": "V3 actual Piola pushforward and divergence.",
+    "SST/FiniteCore/RubanFiniteCoreExtension.lean": "V4 global smooth zero extension.",
+    "SST/FiniteCore/RubanFiniteCoreCirculation.lean": "V5 exact circulation.",
+    "SST/FiniteCore/RubanFiniteCoreWinding.lean": "V6 phase and radius of static field lines.",
+    "SST/FiniteCore/RubanFiniteCoreLinking.lean": "V6 ribbon correspondence and disjoint Gauss linking homotopies.",
+    "SST/FiniteCore/RubanFiniteCoreFrameField.lean": "V7 passive field covariance and actual self-linking accounting."
+  },
+  "inherited_research": {
+    "decision": "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json",
+    "sha256": "5b18106add399344fb92f9f9369021eba773b2e7b48a6fe17fccdb496514f156",
+    "scope": "The previously accepted Route B mathematics and its registry families are inherited from the parent."
+  },
+  "deferred_local_research": [
+    {
+      "source": "SST/FiniteCore/RubanTwistedRibbon.lean",
+      "declaration": "SST.FiniteCore.rubanTwistedRibbon_native_twist_eq_integral",
+      "scope": "Previously verified local intrinsic-twist proof. The RC7 SOURCE inherits this module from the parent and defers the independent addition."
+    }
+  ],
+  "packaging_and_provenance": "The explicit overlay contains the exporter, diagnostics, registry, release policy and requested proof ledgers. Dependency pins are inherited from RC6.5.2."
+}

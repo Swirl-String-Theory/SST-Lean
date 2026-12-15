@@ -328,6 +328,45 @@
       "release": "v0.3.1-RC6.4",
       "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
       "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)"
+    },
+    "v0.3.1-RC6.5": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "bdfec6bb6f32e2a9997b0849aa46f34b2accf1f5ca9f4045d5169a3ebca5acc7",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.4",
+      "registered_declarations": 1134,
+      "release": "v0.3.1-RC6.5",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Embedded Tubular Geometry (coordinate-level Phi; Amendment F Jacobian; PARTIAL S1 x disk diffeomorphism)"
+    },
+    "v0.3.1-RC6.5.1": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "dd8a65a97d195ca06dd73284d0598ae32535d40fd855182e8f5c00d498a45117",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.5",
+      "registered_declarations": 1183,
+      "release": "v0.3.1-RC6.5.1",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Actual tubular differential, determinant, full inverse; B5 smooth quotient diffeomorphism PARTIAL (Story 3 remaining obligations)"
+    },
+    "v0.3.1-RC6.5.2": {
+      "RELEASE_QUALIFIED": false,
+      "WORKING_BASELINE_ACCEPTED": true,
+      "certification_status": "PASS",
+      "export_index_sha256": "5d6819dea183518ecf630600d5c0e86813f45a7d3dab7f65b2f20fd5e6a67084",
+      "kind": "mathematical",
+      "parent": "v0.3.1-RC6.5.1",
+      "publication_blocker": "RESOLVED",
+      "publication_blocker_resolution": "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json",
+      "registered_declarations": 1205,
+      "release": "v0.3.1-RC6.5.2",
+      "route_b_integration": "KEEP",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "scope": "Ruban Story 3 Smooth Tubular Diffeomorphism"
     }
   },
   "schema_version": 1

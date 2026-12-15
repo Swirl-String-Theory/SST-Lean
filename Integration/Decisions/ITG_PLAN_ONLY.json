@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_id": "ITG_PLAN_ONLY",
+  "decision": "PLAN_ONLY",
+  "decision_status": "LOCKED",
+  "decision_source": "RC7 Story 6 research-ledger implementation (explicit PLAN_ONLY policy)",
+  "decision_date": "2026-12-15",
+  "decision_kind": "execution_policy_lock",
+  "baseline": "v0.3.1-RC6.5.2",
+  "rc7_working_review_package": "Releases/v0.3.1/_review_RC7",
+  "scope": "Intrinsic Torus Geometry / gyromagnetic research complementary to RC7 finite-core vorticity",
+  "mandatory_rc7_scope": false,
+  "blocks_rc7_pass": false,
+  "execution_authorized": false,
+  "execution_gate": {
+    "require_rc7_freeze_cert_export": true,
+    "require_explicit_execute_tranche": true,
+    "execute_message_form": "EXECUTE_TRANCHE ITG-1A Exact Native T(2,3) Ribbon Twist",
+    "work_context_required": "post-RC7-freeze | isolated",
+    "allocate_families_default": "none",
+    "auto_chain_itg_1b_1c_2": false,
+    "auto_chain_physical_closure": false
+  },
+  "same_repo_sequential_rule": [
+    "Finish and freeze the RC7 release",
+    "Certify and export its exact SOURCE",
+    "Preserve the immutable RC7 baseline",
+    "Only then execute an explicitly authorized ITG tranche"
+  ],
+  "hard_forbid_in_rc7_certified_source_without_post_freeze_execute": [
+    "T054–T060 allocation from RESEARCH_PATCH (beyond existing live T054 thin-limit family)",
+    "ITG Lean modules from the RESEARCH_PATCH overlay",
+    "torus gyro tests from the RESEARCH_PATCH overlay",
+    "registry additions from RESEARCH_PATCH REGISTRY_ADDITIONS.json",
+    "blind complete overlay of SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip"
+  ],
+  "research_patch": {
+    "kind": "UNVERIFIED_RESEARCH_PATCH",
+    "filename": "SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip",
+    "parent": "v0.3.1-RC6.2",
+    "sha256": "2C9FE24C72F8FE03E412605B6AFFEEA499B00FC5EB8A7E438551F9341D11CA94",
+    "bytes": 38364,
+    "observed_location_2026_12_15": "C:/Users/oscar/Downloads/SST-Lean_v0.3.1-RC7_RESEARCH_PATCH.zip",
+    "applied_to_live_tree": false,
+    "blind_overlay_authorized": false
+  },
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "RELEASE_QUALIFIED": false,
+  "complementary_ledger": "Integration/RC7_ITG_ComplementaryLedger.json",
+  "story_ledger": "Integration/RC7_Story6.json",
+  "human_spec": "Integration/ITG_ResearchLedger.md",
+  "note": "ITG mathematics may reuse RC7 framing/winding results after authorized EXECUTE. Presence of a review RC7 package does not authorize ITG Lean/registry/test imports without an explicit EXECUTE_TRANCHE."
+}

@@ -1,0 +1,216 @@
+{
+  "ARCHIVE_INTEGRITY": "PASS",
+  "AXIOM_AUDIT": "PASS",
+  "EULERBRIDGE_VERIFICATION": "NOT_RUN",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
+  "LEAN_BUILD": "PASS",
+  "NUMERICAL_VALIDATION": "PASS",
+  "PLATFORM_CERTIFICATION": {
+    "Darwin": "NOT_RUN",
+    "Linux": "NOT_RUN",
+    "Windows": "PASS"
+  },
+  "PYTHON_TESTS": {
+    "review": 135,
+    "source": 135
+  },
+  "REGISTRY_AUDIT": "PASS",
+  "RELEASE_QUALIFIED": false,
+  "RUBAN_STORY_1": {
+    "endpoint_axioms": {
+      "Windows": {
+        "SST.FiniteCore.rubanMeridian_linking_eq_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_geometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twistDensity_eq_native_add_phase_rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_angular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbonArclength_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_selfLinking_eq_winding_sub_six": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTwistedRibbon_twist_eq_native_add_winding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "6c3e38d7b76b84cbefd0c73d6df5acf684d4646e702d3b5341c3df1ed9cfd2d6",
+    "numerical_suite": "ruban_story1",
+    "status": "ACCEPTED"
+  },
+  "RUBAN_STORY_2": {
+    "endpoint_axioms": {
+      "Windows": {
+        "SST.FiniteCore.rubanCurvatureBound_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanKappaNorm_le_window_certificate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanNormal_all_nearest_point_certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanReach_ge_certifiedRadius_scale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "98a16b92b603139fb41ac8223d780de1457b9263c09be4e5715501a685532b07",
+    "numerical_suite": "ruban_reach",
+    "status": "ACCEPTED"
+  },
+  "RUBAN_STORY_3": {
+    "endpoint_axioms": {
+      "Windows": {
+        "SST.FiniteCore.rubanTubularInverse_left_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularInverse_right_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMapCircle_range_eq_metricTube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_det_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_fderiv_invertible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SST.FiniteCore.rubanTubularMap_hasFDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ledger_sha256": "62d228978c0d142171a8c599d10c127344638c7e2a15f4bec4cc5c779c6368b1",
+    "manifold_level": "Actual tubular differential, determinant, metric-tube image, full inverse; smooth quotient diffeomorphism PARTIAL",
+    "numerical_suite": "ruban_tubular",
+    "status": "PARTIAL",
+    "working_baseline_is_not_story3_acceptance": true
+  },
+  "SCIENTIFIC_VALIDATION": "NOT_RUN",
+  "SOURCE_INTEGRITY": "PASS",
+  "UPSTREAM_COMPARATOR": "NOT_RUN",
+  "WORKING_BASELINE_ACCEPTED": true,
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "issued_utc": "2026-12-15T04:57:15+00:00",
+  "offline_reconstruction": "NOT_RUN",
+  "release": "v0.3.1-RC6.5.1",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Actual tubular differential, determinant, full inverse; B5 smooth quotient diffeomorphism PARTIAL (Story 3 remaining obligations)",
+  "source_archive_sha256": "3e0e5e6ce813046a39a8f700463b55debf3702652d80ae53020775b23e56c87f",
+  "source_sha256": "5e1d28cc62a5f77cb1300c88246566c658403e1e8a5859bee0ac109e749b7899"
+}

@@ -1,0 +1,11 @@
+{
+  "release": "v0.3.1-RC6.5.1",
+  "scope": "Actual tubular differential, determinant, full inverse; B5 smooth quotient diffeomorphism PARTIAL (Story 3 remaining obligations)",
+  "parent": "v0.3.1-RC6.5",
+  "reserved": false,
+  "campaign": "RC6.3-RC6.5 Ruban Geometry",
+  "status": "PARTIAL",
+  "mathematical_story3": "PARTIAL",
+  "manifold_level_claim": "B1-B4 closed; B5 FULL_S1_DISK_DIFFEO_PARTIAL",
+  "note": "Mathematical revision of RC6.5. Historical RC6.5 COMPLETE archive remains immutable. B1-B4 closed; B5 diffeomorphism PARTIAL. WORKING_BASELINE_ACCEPTED is not Story 3 mathematical acceptance. Route B keep/strip unresolved before full campaign ACCEPTED promotion. Scientific status EXPLORATORY_NOT_CERTIFIED."
+}

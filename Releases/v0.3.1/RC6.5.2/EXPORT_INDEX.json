@@ -1,0 +1,78 @@
+{
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 376659,
+      "file": "SST-Lean_v0.3.1-RC6.5.2_CERTIFICATION_EVIDENCE.zip",
+      "manifest_sha256": "a428a323ddfaedb9a079755135b48528dd4a2cb334bd484dd46bd7c79d9d579f",
+      "members": 29,
+      "sha256": "7e829350c3b2060862974706777509224761dca8535fa5f5b0e5856ed761db14"
+    },
+    "COMPLETE": {
+      "bytes": 2008705,
+      "file": "SST-Lean_v0.3.1-RC6.5.2_COMPLETE.zip",
+      "manifest_sha256": "bca9bfdc7d60d5b05f725e2b6f527732b72d0093b07a535df013dfe125c27916",
+      "members": 9,
+      "sha256": "bc0c99c535118d871592e01a727620ca395a69ddc9d0a5566ceeb00ec9563429"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 173349,
+      "file": "SST-Lean_v0.3.1-RC6.5.2_NUMERICAL_EVIDENCE.zip",
+      "manifest_sha256": "a3b1d04dc92fa3ecfc438ada6c740ba2a0d24ba4eea0d15f37c055869a92f58b",
+      "members": 23,
+      "sha256": "b25b44f2b7dd37d7f1182639df24c42e12b37e0dce65f229ddb8f625d933fbe6"
+    },
+    "REVIEW": {
+      "bytes": 1733353,
+      "file": "SST-Lean_v0.3.1-RC6.5.2_REVIEW.zip",
+      "manifest_sha256": "5768954e82e604cf359b2aa0a3a1ca606cd4d84c8657ddf8f0679a4e9d88b80f",
+      "members": 292,
+      "sha256": "84bfde2157879cf684bdc6d01d4112736948a489e1e6cdadc5eeb8d28306f184"
+    },
+    "SOURCE": {
+      "bytes": 1486465,
+      "file": "SST-Lean_v0.3.1-RC6.5.2_SOURCE.zip",
+      "manifest_sha256": "77a3368224a026a8b2d2ccf6db824ee3ab41372296d386956c0005e9e5042ad8",
+      "members": 263,
+      "sha256": "f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c"
+    }
+  },
+  "certificate_sha256": {
+    "Linux": "b87d3888c14bcecff176d4ce5c8cb0a226fbc3065fc0fdd8f077fd5b35f3b80f",
+    "Windows": "115dddb451317af9c05db4796d1dd6ee9e5360c7e9698655008ed05cd5f3f3c8"
+  },
+  "certification_status": "PASS",
+  "declarations": 1205,
+  "dependency_lock_sha256": "ad3b993c187c337550b6da12712b1f553a9bab9d6ceee0ca6e54777023f8e575",
+  "git": {
+    "commit": "3c57a23bac5e8332b9db22d4a509a10b2d26061c",
+    "dirty": true,
+    "role": "packaging checkout; historical proof origin is reported separately"
+  },
+  "mathematical_sha256": "bb84fa582caacefdfac214e27c67dea26d757bc8009ab8a6b2e91d2f91cf3c42",
+  "numerical_sha256": "b25b44f2b7dd37d7f1182639df24c42e12b37e0dce65f229ddb8f625d933fbe6",
+  "open_proof_obligations": 76,
+  "parent": "v0.3.1-RC6.5.1",
+  "proof_classification": {
+    "UNCLASSIFIED": 0,
+    "aliases": 37,
+    "conditional_reductions": 128,
+    "constructive_witnesses": 17,
+    "declared_theorem_families": 52,
+    "hypothesis_echoes": 12,
+    "identities": 220,
+    "kernel_checked_theorem_families": 52,
+    "metadata_statements": 93,
+    "note": "KERNEL_CHECKED is derived per declared family from G2–G4 execution and is distinct from Canon fidelity, theorem kind, non-vacuity, and empirical_status. Untagged declarations default to UNCLASSIFIED. Do not publish inflated substantive-proof statistics while UNCLASSIFIED > 0.",
+    "proof_substance_statistics_complete": true,
+    "registered_declarations": 1205,
+    "substantive_proofs": 698,
+    "unresolved_obligation_entries": 76,
+    "unresolved_theorem_families": 1
+  },
+  "registry_sha256": "f1ecd90f0fa7802d7fec1c280f1540ca8b7e6cace9b920f3b64c3a88997d7c0c",
+  "release": "v0.3.1-RC6.5.2",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "Ruban Story 3 Smooth Tubular Diffeomorphism",
+  "source_sha256": "1d61f4777fb56b56b6599a3159d7f968980f9c98874f96a7fef252503fb260b6"
+}

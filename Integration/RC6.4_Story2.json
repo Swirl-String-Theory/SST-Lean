@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "family": "SST_T036",
+  "story": "RC6 Ruban Geometry Campaign Story 2",
+  "scope": "Quantitative Federer-style metric reach lower bound for the analytic Ruban centerline",
+  "proof_endpoints": {
+    "S2_reach": [
+      "SST.FiniteCore.rubanReach_ge_certifiedRadius",
+      "SST.FiniteCore.rubanReach_ge_certifiedRadius_scale",
+      "SST.FiniteCore.rubanNormal_all_nearest_point_certified"
+    ],
+    "S2_curvature": [
+      "SST.FiniteCore.rubanCurvatureBound_le_window_certificate",
+      "SST.FiniteCore.rubanKappaNorm_le_window_certificate"
+    ]
+  },
+  "model_sources": [
+    "SST/FiniteCore/RubanReach.lean",
+    "SST/FiniteCore/RubanCurvature.lean",
+    "SST/FiniteCore/RubanAcceleration.lean",
+    "SST/FiniteCore/RubanChordBounds.lean"
+  ],
+  "assumptions": [
+    "R0 > 0",
+    "3/20 <= b <= 39/250",
+    "Certified lower bound only; exact reach value remains open"
+  ],
+  "open": [
+    "Exact metric reach value of the analytic Ruban centerline",
+    "Route B keep/strip authorization relative to inherited RC6.4 theorems"
+  ],
+  "acceptance_record": "ACCEPTANCE.json#RUBAN_STORY_2"
+}
