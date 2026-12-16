@@ -2,6 +2,10 @@
 
 Status: **PLAN_ONLY** · not mandatory RC7 acceptance · no Lean/registry/test execution in this tranche.
 
+The [post-RC7 execution decision](Decisions/ITG_POST_RC7_EXECUTE.json) authorizes
+the ITG research scope of RC8 Stories 0–5 against the verified RC7 SOURCE.
+Story 6 records any later decision on inclusion in the RC8 candidate.
+
 Authoritative policy lock: [Decisions/ITG_PLAN_ONLY.json](Decisions/ITG_PLAN_ONLY.json)  
 Complementary ledger: [RC7_ITG_ComplementaryLedger.json](RC7_ITG_ComplementaryLedger.json)  
 Story ledger: [RC7_Story6.json](RC7_Story6.json)

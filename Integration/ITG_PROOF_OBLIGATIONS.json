@@ -1,0 +1,17 @@
+{
+  "baseline": "v0.3.1-RC7",
+  "release_allocation": "NOT_ALLOCATED",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "physical_closure": "UNRESOLVED",
+  "formal_integration": "BLOCKED_MISSING_EXACT_SOURCES_AND_LOCAL_GIT_KERNEL",
+  "families": [
+    {"id":"SST_T036", "historical_endpoint":"SST.FiniteCore.rubanTwistedRibbon_native_twist_eq_integral", "historical_certification":"PASS_RC6.5.2_OVERLAY", "rc7_replay":"NOT_RUN", "open":["Recover exact source hash or reprove from original Probe.lean; retain existing RC7 declarations; fresh complete certification."]},
+    {"id":"SST_T054", "historical_endpoint":"SST.FiniteCore.torusNativeTwistIntegral_tendsto_thin", "historical_certification":"PASS_RC6.5.2_OVERLAY", "rc7_replay":"NOT_RUN", "open":["Recover exact RubanIntrinsicTwist.lean", "General positive coprime p,q smooth regular embedded centerline", "Actual native normal and orientation; actual derivatives", "Actual Ribbon instance, unit interval density and integral adapter", "Scale invariance and framing increment; no transferred reach certificate"]},
+    {"id":"SST_T055", "analytic_status":"DERIVATION_AND_EXPLICIT_REMAINDER_BOUND_SUPPLIED", "numerical_status":"CPU_PASS_70_CASES", "rc7_replay":"NOT_RUN", "open":["Actual evenness of normalized integral for nonzero integer q", "Smooth reciprocal sqrt on uniform real window", "Sixth derivative identity and uniform upper bound", "Actual Taylor remainder through degree five, angular moment integration and resulting order-six bound", "No substitution of coefficient algebra for Taylor theorem"]},
+    {"id":"SST_T056", "rc7_replay":"NOT_RUN", "open":["Native outward Gauss linking -pq through oriented homotopy or actual linking-degree proof", "Positive width and disjointness for the general torus family", "Actual meridian linking sign +1 and winding homotopy", "General twisted normal separation and SL=m-pq; no T(2,3) reach transfer"]},
+    {"id":"SST_T057", "analytic_status":"CONDITIONAL_SYMMETRY_AND_T053_REUSE", "rc7_replay":"NOT_RUN", "open":["Actual equivariance for angular and equal-arclength phase", "Exact C_ell stabilizer iff q divides ell*m", "Axisymmetric and subgroup-only distinctions", "Apply T053 only under explicit lattice/energy hypotheses; no dynamical selection law"]},
+    {"id":"SST_T058", "analytic_status":"CLASSICAL_CURRENT_MOMENT_NO_GO_DERIVED", "rc7_replay":"NOT_RUN", "open":["Define actual integrable charge and momentum current moments", "Linearity and proportional-current theorem", "Nonzero mass, charge, total spin and collinearity hypotheses", "Non-proportional current correction and physical current realization", "No identification of hydrodynamic twist with g"]},
+    {"id":"SST_T059", "analytic_status":"CONDITIONAL_COEFFICIENT_RELATIONS_ONLY", "rc7_replay":"NOT_RUN", "open":["Prove analytic coefficient relations via T055", "Independent radius/model selection", "Actual physical electromagnetic response and anomaly identification", "Do not fit b or correction coefficients to alpha or anomaly"]},
+    {"id":"SST_T060", "software_status":"SUPPLEMENTARY_DIAGNOSTIC_EXECUTED", "rc7_replay":"NOT_RUN", "open":["Construct actual ITG observable graphs with target-specific route contracts", "Source-bound provenance of every input, aliases, model-selection events, historical exposure and calibration", "Integrate supplementary audit into official certification schema with historical readback", "Independent external G7-G9 evidence; no promotion from absence of declared target path"]}
+  ]
+}

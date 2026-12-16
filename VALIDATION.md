@@ -1,5 +1,262 @@
 # SST-Lean validation
 
+## RC8 Story 8 · A1–A7 whole-space Biot–Savart velocity
+
+On 2026-12-16 Story 8 constructed the locked whole-space velocity
+`u(x) = (1/(4π)) ∫ ω(y) × (x − y)/‖x − y‖³ dy` (`biotSavartVelocity`) in
+`SST/FiniteCore/NewtonianKernel.lean`, `SST/FiniteCore/BiotSavartVelocity.lean` and
+`SST/FiniteCore/BiotSavartCirculation.lean`, registered under existing `SST_T015`
+(no new family). All seven blocks are proved; none is PARTIAL.
+
+- A1 absolute integrability and A2 `C^n` regularity follow from the Newtonian
+  convolution form, with derivatives on the compactly supported source.
+- A3 `div u = 0` and A4 `curl u = ω` (for divergence-free `ω ∈ C¹_c`) rest on
+  the weak identities `curl K = 0` and `div K = δ₀`. These are proved by
+  Plummer regularization, whole-space integration by parts, dominated
+  convergence and the exact normalization `∫ η₁ = 1`. The singular kernel is
+  never differentiated.
+- A5 gives `O(‖x‖⁻²)` decay, finite kinetic energy, `∫ ω = 0` and
+  `O(‖x‖⁻³)` decay. A6 is a polar Stokes identity giving circulation `Γ`
+  around every RC7 normal cross-section. A7 covers linearity and positive
+  homothety.
+- The Story 7 field certificate instantiates every block. The certified
+  velocity satisfies `ThinTube.vorticity (lift u) = ω`.
+
+Strand current, `SelfRealization` and finite-core helicity remain open for
+Story 9. Compact support of `u`, Euler stationarity and physical closure are
+not claimed. Scientific status stays `EXPLORATORY_NOT_CERTIFIED` with
+`RELEASE_QUALIFIED=false`.
+[Story 8 ledger](Integration/RC8_Story8.md)
+
+Full Windows certification passed with `LEAN_NUM_THREADS=4` and online source
+pins. Lean replayed 103 modules and audited 1,607 registered declarations
+(1,032 substantive, 0 UNCLASSIFIED, 0 unregistered public theorems). All 161
+Python regressions passed. G0–G4 and G6 passed; G5 dependency audits executed
+with unchanged route statuses; G7–G9 and GPU diagnostics are `NOT_RUN`.
+Certificate SHA-256 `9852a3cf78dfdd9f582a430d276f06a39c8a03b017b3daeea12a254f9df27b7f`.
+[Windows certificate](.lake/release-runs/rc8-story8-biot-savart-20261216/windows/CERTIFICATE.json) ·
+[Certification log](.lake/release-runs/rc8-story8-biot-savart-20261216/windows/certify.log)
+
+**Story 8 is complete.** Story 9 (B1–B5 exact finite-core helicity) is next.
+
+## RC8 Story 7 · P0 field certificate
+
+On 2026-12-16 Story 7 packaged the RC7 global finite-core field into
+`SST/FiniteCore/RubanFiniteCoreFieldCertificate.lean` under existing `SST_T036`
+(no new family). Phase `deriv`-periodicity is proved for native, angular and
+equal-arclength windings. Helicity.div transport and named det/polar adapters
+are proved. Weak IBP remains a status note only.
+[Story 7 ledger](Integration/RC8_Story7.md)
+
+Full Windows certification passed with `LEAN_NUM_THREADS=4`. Lean replayed 100
+modules and audited 1,491 registered declarations (0 UNCLASSIFIED). All 161
+Python regressions passed. G0–G4 and G6 passed; G5 dependency audits executed;
+G7–G9 and GPU diagnostics are `NOT_RUN`.
+[Windows certificate](.lake/release-runs/rc8-story7-p0-20261216/windows/CERTIFICATE.json)
+
+**Story 7 is complete.** Story 8 (A1–A7 Biot–Savart) is next.
+
+## RC8 Story 6 · KEEP_VERIFIED scope gate and combined certification
+
+On 2026-12-16 the owner recorded `KEEP_VERIFIED` with `RC8 EXECUTE`.
+The Checkpoint A receipt, seal and Windows/Linux certificate digests matched
+the sealed Story 5 evidence. Live Lean files bound in the Checkpoint A
+inventory had zero mathematical hash mismatches. Route B KEEP, RC7 archives
+and the pinned toolchain were left untouched. The series pointer remains
+`v0.3.1-RC6.5.2`. Scientific status stays `EXPLORATORY_NOT_CERTIFIED` and
+`RELEASE_QUALIFIED=false`. Release allocation is not authorized.
+[Decision](Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json) ·
+[Story 6 ledger](Integration/RC8_Story6.md)
+
+Full Windows certification of the combined RC7 + verified ITG worktree passed
+with `LEAN_NUM_THREADS=4`. Lean replayed 99 modules and audited 1,471
+registered declarations across 58 kernel-checked theorem families
+(0 UNCLASSIFIED). All 161 Python regressions passed. The supplementary ITG
+unit suite passed 17 tests. G0–G4 and G6 passed, and the existing G5
+dependency audits executed successfully. G7–G9 and GPU diagnostics are
+`NOT_RUN`.
+[Windows certificate](.lake/release-runs/rc8-story6-keep-verified-20261216/windows/CERTIFICATE.json) ·
+[Certification log](.lake/release-runs/rc8-story6-keep-verified-20261216/windows/certify.log)
+
+**Story 6 is complete.** Story 7 (P0 field certificate) is the next authorized
+RC8 mathematical tranche.
+
+## RC8 Story 5 · Checkpoint A ITG research overlay
+
+Checkpoint A was accepted as an ITG research snapshot on 2026-12-16.
+The official exporter verified both the accepted RC6.5.2 release and
+the separately frozen RC7 mathematical parent. The overlay contains 312
+source files assembled from the exact RC7 archive and an explicit ITG
+allowlist. Its delta contains 30 additions, four replacements and the
+removal of inherited release metadata. The parent dependency locks and
+unrelated RC7 source bytes were inherited verbatim. The receipt binds
+the registry delta, including the recovered T036 theorem and T054–T059.
+
+Windows and Linux under WSL Ubuntu 24.04 independently reconstructed the
+same source from the archived delta in empty project directories. Both
+runs passed the full pinned certification, replayed 99 Lean modules,
+audited 1,471 declarations across 59 registered IDs and passed 161 Python
+regressions. Both certificates cover the same 250 normalized input
+hashes. The fingerprint of the entire reconstructed source was checked
+before and after each run. Both supplementary T060 audits and all six
+CPU checks on the 70-case twist suite passed. The two audit reports are
+byte-identical. G0–G4 and G6 passed, and the existing G5 dependency audits
+executed successfully. G7–G9 and GPU diagnostics are `NOT_RUN`.
+
+The evidence ZIP contains the full source, exact old and new delta bytes,
+reconstruction instructions, exit codes and raw kernel and axiom evidence.
+The [checkpoint receipt](.lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_RECEIPT.json)
+records the remaining rotated-ribbon and independent-provenance obligations.
+The scientific status is `EXPLORATORY_NOT_CERTIFIED`, release allocation
+is `NOT_ALLOCATED`, and `RELEASE_QUALIFIED=false`. The current series
+pointer identifies RC6.5.2.
+[Evidence ZIP](.lake/release-runs/rc8-story5-itg-overlay-20261216/ITG_CHECKPOINT_A_EVIDENCE.zip) ·
+[Archive and receipt digests](.lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_SEAL.json) ·
+[Windows certificate](.lake/release-runs/rc8-story5-itg-overlay-20261216/windows/CERTIFICATE.json) ·
+[Linux certificate](.lake/release-runs/rc8-story5-itg-overlay-20261216/linux/CERTIFICATE.json)
+
+**Story 5 is complete.** Story 6 recorded `KEEP_VERIFIED` and `RC8 EXECUTE`
+and re-certified the combined source.
+
+## RC8 Story 4 · T060 supplementary diagnostics
+
+The live replay on 2026-12-16 audited the five RC7 dependency graphs
+with their route contracts. All ten input files matched frozen RC7 after
+newline normalization. The original audits matched the handoff results
+for all ten routes, with five `TARGET_DEPENDENT` canonical routes and
+five `UNRESOLVED` candidates. The supplementary audit covers eight target
+families and reports ten `TARGET_DEPENDENT` and 70 `UNRESOLVED` route–target
+pairs. The calibrated twist route retains its path through
+`model_selection_to_alpha` to `fine_structure_constant`.
+
+The regressions exercise transitive aliases, selection edges, cycles,
+missing dependencies and contract edges, retrospective exposure, and
+unverified external provenance. `NO_DECLARED_TARGET_PATH` is a graph
+classification. Provenance independence and physical closure have status
+`UNRESOLVED`. `SST_T060` is recorded in the research ledger as a
+supplementary software diagnostic. Official T060 integration into the G5
+certificate schema has status `NOT_RUN`.
+[Research ledger](Integration/RC8_Story4_T060.json) ·
+[Audit JSON](.lake/release-runs/rc8-story4-t060-20261215/T060_RC7_MULTITARGET_DIAGNOSTIC.json)
+
+All 17 targeted tests passed on Windows and WSL Ubuntu 24.04. The audit
+JSON was byte-identical across the two executions. The handoff twist
+suite passed all six checks across 70 cases using 2,048 and 4,096 samples
+on both platforms. The maximum difference between the two runs in native
+twist was zero. The maximum scalar-versus-Cartesian difference on Windows
+was `4.441e-16`.
+[Windows tests](.lake/release-runs/rc8-story4-t060-20261215/T060_TESTS.log) ·
+[WSL tests](.lake/release-runs/rc8-story4-t060-20261215/T060_TESTS_WSL.log) ·
+[CPU results](.lake/release-runs/rc8-story4-t060-20261215/T055_T060_TWIST_CPU.json)
+
+From the repository root, run the focused tests with
+`python -B -m unittest discover -s Verification -p "test_itg_*.py" -v`.
+Use `python -B Verification/itg_multitarget_audit.py --repo . --out` and
+`python -B Verification/itg_twist_numerical.py --out` with new JSON paths in an
+existing evidence directory.
+
+Full Windows certification passed with the pinned toolchain and
+`LEAN_NUM_THREADS=4`. Lean replayed 99 modules and verified 1,471
+registered declarations. All 161 Python regressions passed, and the
+checkout matched all 251 normalized input hashes. G0–G4 and G6 passed,
+and the existing G5 dependency audits executed successfully. G7–G9,
+full Linux Lean certification and GPU diagnostics are `NOT_RUN`.
+[Windows certificate](.lake/release-runs/rc8-story4-t060-20261215/windows/CERTIFICATE.json) ·
+[Certification log](.lake/release-runs/rc8-story4-t060-20261215/windows/certify.log)
+
+**Story 4 complete.** The next epic checkpoint is separate ITG overlay
+certification in Story 5.
+
+## RC8 Story 3 · T056–T059
+
+On 2026-12-15 the full Windows certification passed with the pinned
+dependencies and `LEAN_NUM_THREADS=4`. The kernel replayed 99 modules.
+Reverse theorem coverage and the axiom audit checked 1,471 registered
+declarations, including the 29 new theorems. All 147 Python regressions and
+five Lean smoke examples passed. The checkout matched all 248 normalized
+certificate input hashes.
+
+Story 3 completed its bounded proof work with outcome `PARTIAL`. General
+native outward Gauss linking `−pq` is proved. The explicit safe width,
+meridional linking increment and self-linking formula for the general
+rotated ribbon remain open. The initial Windows run stopped on a T057 build
+error, and the rerun after the proof correction passed.
+
+G0–G4 and G6 passed, and the G5 dependency audits executed successfully.
+G7–G9, Linux certification and GPU diagnostics are `NOT_RUN` for this story.
+[Story 3 proof ledger](Integration/RC8_Story3_T056_T059.md) ·
+[Windows certificate](.lake/release-runs/rc8-story3-t056-t059-20261215/windows-retry/CERTIFICATE.json)
+
+## RC8 Story 2 · Uniform sixth-order scalar remainder
+
+On 2026-12-15 the full Windows certification passed with the pinned
+dependencies and `LEAN_NUM_THREADS=4`. The kernel replayed 95 modules.
+The reverse coverage and axiom audits checked 1,442 registered declarations,
+including the 14 new T055 theorems. All 147 Python regressions passed, and
+the independent handoff CPU diagnostics passed all six checks across 70 cases.
+Both Lean smoke examples passed with warnings treated as errors.
+G0–G4 and G6 passed, and the G5 dependency audits executed successfully.
+G7–G9, Linux certification and GPU diagnostics are `NOT_RUN` for this story.
+[Story 2 completion ledger](Integration/RC8_Story2_T055.md) ·
+[Windows certificate](.lake/release-runs/rc8-story2-t055-20261215/windows/CERTIFICATE.json)
+
+## RC8 Story 1 · Unit-interval ribbon, integral and framing
+
+On 2026-12-15 the focused Lean check and full Windows certification passed
+with the pinned dependencies. The kernel replayed 94 modules. The reverse
+coverage and axiom audits checked 1,428 registered declarations, including
+nine new T054 ribbon theorems. All 144 Python regressions and both
+`T(3,5)` Lean smoke examples passed. The checkout matched the certificate's
+241 normalized input hashes.
+
+The initial run passed kernel replay and stopped at reverse theorem coverage
+on the two generated Ribbon congruence lemmas. The retry passed after the exact
+generated names were entered in the coverage manifest. G0–G4 and G6 passed
+and the G5 dependency audits executed successfully. G7–G9, Linux
+certification and GPU diagnostics are `NOT_RUN` for this story.
+[Story 1 completion ledger](Integration/RC8_Story1_Ribbon.md) ·
+[Windows certificate](.lake/release-runs/rc8-story1-ribbon-20261215/windows-retry/CERTIFICATE.json)
+
+## RC8 Story 1 · Oriented native frame
+
+On 2026-12-15 the focused Lean check and full Windows certification passed
+with the pinned dependencies. The kernel replayed 93 modules. The reverse
+coverage and axiom audits checked 1,419 registered declarations, including
+eleven new T054 frame theorems. All 144 Python regressions passed.
+G0–G4 and G6 passed, and the G5 dependency audits executed successfully.
+G7–G9, Linux certification and GPU diagnostics are `NOT_RUN` for this tranche.
+The next T054 obligation is the unit-interval Ribbon and transport of the
+angular connection density. [Frame proof ledger](Integration/RC8_Story1_NativeFrame.md) ·
+[Windows certificate](.lake/release-runs/rc8-story1-native-frame-20261215/CERTIFICATE.json)
+
+## RC8 Story 1 · General torus centerline
+
+On 2026-12-15 the focused Lean check and full Windows certification passed
+with the pinned dependencies. The kernel replayed 93 modules. The reverse
+coverage and axiom audits checked 1,408 registered declarations, including
+ten new T054 centerline theorems. All 144 Python regressions passed.
+G0–G4 and G6 passed, and the G5 dependency audits executed successfully.
+G7–G9, Linux certification and GPU diagnostics are `NOT_RUN` for this tranche.
+The next T054 proof obligation is the oriented frame and its native connection
+density. [Centerline proof ledger](Integration/RC8_Story1_Centerline.md) ·
+[Windows certificate](.lake/release-runs/rc8-story1-centerline-20261215/CERTIFICATE.json)
+
+## RC8 Story 0 · RC7-parent ITG intake
+
+On 2026-12-15 the local Windows certification of the live RC7-parent T036/T054
+integration passed with `LEAN_NUM_THREADS=4`. Lean replayed 92 modules and
+audited 1,398 registered declarations across 54 families. Reverse coverage
+accounted for all 1,841 public declarations with 443 documented exclusions.
+All 144 Python regressions passed, including the four recovery tests. The
+live checkout matched all 239 normalized input hashes in the final report.
+
+The first attempt failed during kernel replay with a Windows Mathlib object
+read error. The retry passed with the pinned toolchain and dependency revisions.
+G0–G4 and G6 passed. The G5 dependency audits executed successfully.
+G7–G9, Linux certification and GPU diagnostics are `NOT_RUN` for this intake.
+[Intake and receipts](Integration/RC8_Story0_Intake.md) ·
+[Windows certificate](.lake/release-runs/rc8-story0-20261215/windows-retry/CERTIFICATE.json)
+
 ## v0.3.1-RC6.5.2 · Smooth Ruban tubular diffeomorphism (CURRENT)
 
 Story 3 Block B5 is closed in the concrete short-window circle atlas. For
@@ -253,9 +510,9 @@ RC7 kinematics open from this baseline; no physical closure promotion.
 - CURRENT: `v0.3.1-RC6.5.2` (`WORKING_BASELINE_ACCEPTED=true`,
   `RELEASE_QUALIFIED=false`, `EXPLORATORY_NOT_CERTIFIED`)
 - RC6 epic Trace:
-  `.cursor/plans/epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md`
+  `.cursor/plans/✅epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md`
 - RC7 epic:
-  `.cursor/plans/epic_rc7_finite_core_ruban_vorticity/epic.plan.md`
+  `.cursor/plans/✅epic_rc7_finite_core_ruban_vorticity/epic.plan.md`
 - RC7 changelog: [`Integration/RC7_CHANGELOG.md`](Integration/RC7_CHANGELOG.md)
 
 §33 scientific limitations remain UNRESOLVED (independent mass / fine-structure /

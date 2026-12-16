@@ -1,7 +1,7 @@
 ---
 name: Story 2 RC6.4 Ruban Reach
 overview: Prove reach≥0.140385 R0; prefer Amendment D accel/curv (4+15b, κ≤2.2251/R0) with 4+22b fallback; reuse Story 1 shared separation lemmas.
-parent: epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
+parent: ✅epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
 todos:
   - id: chord-identity
     content: Prove exact chord identity + d-reduction to [0,π]

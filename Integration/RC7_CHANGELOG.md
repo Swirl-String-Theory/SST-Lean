@@ -18,7 +18,7 @@ historical packaging texts and are **not** rewritten.
   working mathematical baseline.
 - Initially recorded Route B keep/strip as a publication blocker (no fabricated
   KEEP at that moment).
-- Opened RC7 epic under `.cursor/plans/epic_rc7_finite_core_ruban_vorticity/`.
+- Opened RC7 epic under `.cursor/plans/✅epic_rc7_finite_core_ruban_vorticity/`.
 
 ## Route B KEEP authorization (2026-12-15)
 

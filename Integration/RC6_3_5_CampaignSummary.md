@@ -1,7 +1,7 @@
 # RC6.3–RC6.5.2 Ruban Geometry Campaign Summary
 
 Date: 2026-12-15 (RC7-P0 final reconciliation). Repo: SST-Lean.
-Campaign epic: `.cursor/plans/epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md`.
+Campaign epic: `.cursor/plans/✅epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md`.
 
 **Final mathematical baseline:** `v0.3.1-RC6.5.2` (Story 3 B5 smooth tubular
 diffeomorphism **ACCEPTED**; independently reviewed).  
@@ -186,7 +186,7 @@ substitute for that decision (decision record is authoritative).
 ## 9. Recommended next RC7 proof obligations
 
 Documented for execution under
-`.cursor/plans/epic_rc7_finite_core_ruban_vorticity/`:
+`.cursor/plans/✅epic_rc7_finite_core_ruban_vorticity/`:
 
 1. RC7-P1: geometric covariance of `G_χ` / rotated tubular maps (finish HasFDerivAt / chain rule)
 2. RC7-P2: correct equal-arclength phase in tubular numerics

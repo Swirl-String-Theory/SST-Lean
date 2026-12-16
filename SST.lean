@@ -35,6 +35,13 @@ import SST.FiniteCore.RubanAcceleration
 import SST.FiniteCore.RubanTwistIncrement
 import SST.FiniteCore.RubanTwistedRibbon
 import SST.FiniteCore.RubanIntrinsicTwist
+import SST.FiniteCore.TorusCenterline
+import SST.FiniteCore.TorusRibbon
+import SST.FiniteCore.TorusTwistAsymptotics
+import SST.FiniteCore.TorusNativeLinking
+import SST.FiniteCore.TorusPoloidalSymmetry
+import SST.FiniteCore.CurrentMoment
+import SST.FiniteCore.TorusAnomalyCoefficients
 import SST.FiniteCore.RubanLinking
 import SST.FiniteCore.RubanMeridionalTools
 import SST.FiniteCore.RubanMeridionalFlatten
@@ -58,6 +65,10 @@ import SST.FiniteCore.RubanFiniteCoreFlux
 import SST.FiniteCore.RubanFiniteCorePiola
 import SST.FiniteCore.RubanFiniteCoreExtension
 import SST.FiniteCore.RubanFiniteCoreCirculation
+import SST.FiniteCore.RubanFiniteCoreFieldCertificate
+import SST.FiniteCore.NewtonianKernel
+import SST.FiniteCore.BiotSavartVelocity
+import SST.FiniteCore.BiotSavartCirculation
 import SST.FiniteCore.RubanFiniteCoreWinding
 import SST.FiniteCore.RubanFiniteCoreLinking
 import SST.FiniteCore.RubanFiniteCoreFrameField

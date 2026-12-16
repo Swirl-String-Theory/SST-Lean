@@ -49,5 +49,10 @@
   "complementary_ledger": "Integration/RC7_ITG_ComplementaryLedger.json",
   "story_ledger": "Integration/RC7_Story6.json",
   "human_spec": "Integration/ITG_ResearchLedger.md",
-  "note": "ITG mathematics may reuse RC7 framing/winding results after authorized EXECUTE. Presence of a review RC7 package does not authorize ITG Lean/registry/test imports without an explicit EXECUTE_TRANCHE."
+  "note": "ITG mathematics may reuse RC7 framing/winding results after authorized EXECUTE. Presence of a review RC7 package does not authorize ITG Lean/registry/test imports without an explicit EXECUTE_TRANCHE.",
+  "post_rc7_execution": {
+    "effective_status": "AUTHORIZED_RESEARCH",
+    "decision_record": "Integration/Decisions/ITG_POST_RC7_EXECUTE.json",
+    "scope": "Post-freeze research on the verified RC7 parent. The historical RC7 policy fields apply to the frozen RC7 scope."
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "ITG_POST_RC7_EXECUTE",
+  "decision": "AUTHORIZED_RESEARCH",
+  "decision_date": "2026-12-15",
+  "authorization": "The owner asked to execute the local epic_rc8 plans through RC8 completion in the Codex thread that owns the scheduled campaign.",
+  "historical_policy": "Integration/Decisions/ITG_PLAN_ONLY.json",
+  "scope": "Post-RC7 ITG research for T054 through T060 in RC8 Stories 0–5, including recovery of the existing T036 endpoint.",
+  "historical_rc7_baseline": {
+    "release": "v0.3.1-RC7",
+    "source_archive": "Releases/v0.3.1/RC7/SST-Lean_v0.3.1-RC7_SOURCE.zip",
+    "source_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
+    "source_fingerprint": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303",
+    "mathematical_fingerprint": "5c9005c527ed809957bd895e69b1fa602a9c48121f804935b2e9ec7ff24f620a"
+  },
+  "accepted_series_pointer_observed": "v0.3.1-RC6.5.2",
+  "rc8_source_inclusion_decision": "KEEP_VERIFIED",
+  "rc8_source_inclusion_decision_date": "2026-12-16",
+  "rc8_source_inclusion_record": "Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json",
+  "rc8_implementation_authorized": true,
+  "release_allocation_authorized": false,
+  "publication_authorized": false,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "RELEASE_QUALIFIED": false
+}

@@ -2206,6 +2206,31 @@
       "kind": "generated",
       "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
     },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ'per": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.inj": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.injEq": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
     "SST.FiniteCore.factTwoPiPos": {
       "module": "SST.FiniteCore.RubanFiniteCoreExtension",
       "kind": "support",
@@ -2215,6 +2240,16 @@
       "module": "SST.FiniteCore.RubanFiniteCoreExtension",
       "kind": "generated",
       "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.torusFramedRibbon.congr_simp": {
+      "module": "SST.FiniteCore.TorusRibbon",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence theorem for the phase-framed ribbon constructor."
+    },
+    "SST.FiniteCore.torusNativeRibbon.congr_simp": {
+      "module": "SST.FiniteCore.TorusRibbon",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence theorem for the native ribbon constructor."
     }
   }
 }

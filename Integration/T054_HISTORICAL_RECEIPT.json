@@ -1,0 +1,41 @@
+{
+  "assumptions": [
+    "The longitudinal parameter p is strictly positive and the poloidal parameter q is fixed. The analytic limit allows real parameters and uses b tending to zero through positive values.",
+    "The integral contains the proposed intrinsic density. Neither an integer framing turn nor a calibrated electron input is used.",
+    "The Canon locator gives the role of twist in thin-tube helicity. The angular integral itself is specified by the Electron Closure roadmap of 2026-12-15, section P1 T054."
+  ],
+  "canon": [
+    "thin_tube_self_helicity"
+  ],
+  "declaration_kinds": {
+    "SST.FiniteCore.torusNativeTwistIntegral_tendsto_thin": "substantive_proof"
+  },
+  "declarations": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "substantive_proof",
+      "name": "SST.FiniteCore.torusNativeTwistIntegral_tendsto_thin"
+    }
+  ],
+  "empirical_status": "NOT_RUN",
+  "formal_proof_status": "PROOF_DECLARED",
+  "formal_verification_execution": "PASS",
+  "id": "SST_T054",
+  "inventory": "SST/FiniteCore/RubanIntrinsicTwist.lean",
+  "kernel_checked": "KERNEL_CHECKED",
+  "physical_applicability": "NOT_APPLICABLE",
+  "provenance_independence": "NOT_APPLICABLE",
+  "related_theorems": [
+    "SST_T014",
+    "SST_T036",
+    "SST_T047"
+  ],
+  "scope": "Analytic part of RubanIntrinsicTwist: the proposed angular torus twist integral tends to -q as b tends to zero from above. Its general geometric identification remains open.",
+  "unresolved_obligations": [
+    "Identify the general (p,q) integral with the actual native T014 ribbon twist under the requisite regularity, orientation, and geometric winding hypotheses. T036 proves the native (2,3) case separately."
+  ]
+}

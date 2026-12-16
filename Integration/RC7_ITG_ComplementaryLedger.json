@@ -93,5 +93,10 @@
     "optional separately authorized ITG-1B (T054 auth)",
     "optional ITG-1C (reuse only)",
     "optional separately authorized ITG-2 (T055 auth)"
-  ]
+  ],
+  "post_rc7_execution": {
+    "effective_status": "AUTHORIZED_RESEARCH",
+    "decision_record": "Integration/Decisions/ITG_POST_RC7_EXECUTE.json",
+    "scope": "Post-freeze research on the verified RC7 parent. The historical RC7 policy fields apply to the frozen RC7 scope."
+  }
 }

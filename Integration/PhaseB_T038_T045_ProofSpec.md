@@ -6,7 +6,7 @@ This document supersedes the historical T038/T039-only draft formerly in
 Scientific status: **EXPLORATORY / NOT CERTIFIED**. No α / `N_RT` / Electron
 Closure physical promotion.
 
-Mandatory plan amendments A–G apply (see `.cursor/plans/route_b_v0.3.1_9114f759.plan.md`).
+Mandatory plan amendments A–G apply (see `.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md`).
 
 ## ID map
 

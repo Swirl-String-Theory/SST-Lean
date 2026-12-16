@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "SST_T060",
+  "story": "RC8 Story 4",
+  "execution_date": "2026-12-16",
+  "software_status": "SUPPLEMENTARY_DIAGNOSTIC_EXECUTED",
+  "provenance_independence": "UNRESOLVED",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "physical_closure": "UNRESOLVED",
+  "theorem_declarations": [],
+  "official_g5_integration": "NOT_RUN",
+  "scope": "Replay the five RC7 dependency graphs with their route contracts and trace declared dependencies to eight target families. Check the native-twist CPU quadratures.",
+  "provenance": {
+    "handoff_archive_sha256": "97c1ba842aae3023c9379637199df07cb4e3ce30872e5d72a41905f17c62078f",
+    "handoff_manifest_members_verified": 43,
+    "rc7_source_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
+    "graph_and_contract_pairs_matching_frozen_rc7_lf": 5,
+    "input_sha256": {
+      "Verification/DependencyAudit/audit.py": "9e3934f03114d0c9cf1ec962f670aeffddd6c30297dce27e97b47e4c42329906",
+      "Verification/itg_multitarget_audit.py": "180442786ca458f3d6a5071dde75dc17e8481dbcabd676581265daed053773ac",
+      "Verification/test_itg_multitarget_audit.py": "436db92878802c06fba2eec3a45d547c87acf6cca47c1db894ba3cd7467311ff",
+      "Verification/itg_twist_numerical.py": "b35c9fbc0acb5293a87073254a5ccfc12c8e39a79c696738ffe89667ae3c1b18",
+      "Verification/test_itg_twist_numerical.py": "c9037736180b6ad954e86ba34b20851b760074ba2b554533ee35cdd2c74f7a19"
+    },
+    "evidence_sha256": {
+      ".lake/release-runs/rc8-story4-t060-20261215/T060_RC7_MULTITARGET_DIAGNOSTIC.json": "80864144fcd2576d0546eaa46c9ddc8dd2df74b93d02b80cbc86667678dda8f8",
+      ".lake/release-runs/rc8-story4-t060-20261215/T060_RC7_MULTITARGET_DIAGNOSTIC_WSL.json": "80864144fcd2576d0546eaa46c9ddc8dd2df74b93d02b80cbc86667678dda8f8",
+      ".lake/release-runs/rc8-story4-t060-20261215/T055_T060_TWIST_CPU.json": "d14234c180d35f83ad727eb2e3f9cf16bc62c8c16d697fdd3f2b01ae3ac01696",
+      ".lake/release-runs/rc8-story4-t060-20261215/T055_T060_TWIST_CPU_WSL.json": "f77f782a3d73febd6116b1cf33f86b5b064b02f29655893afcc260789c517102",
+      ".lake/release-runs/rc8-story4-t060-20261215/T060_TESTS.log": "267d125a22a203a202e70f6a7c0d551f3832f74f7f4f5a4a1f97ab24b23e3e6a",
+      ".lake/release-runs/rc8-story4-t060-20261215/T060_TESTS_WSL.log": "65d9ab58e7a60215b4c1a4ed27edd824e929d16da25f517c0fea168e17d24f2b"
+    }
+  },
+  "observations": {
+    "graphs": 5,
+    "routes": 10,
+    "target_families": [
+      "alpha",
+      "mass",
+      "charge",
+      "g",
+      "anomaly",
+      "bohr_radius",
+      "classical_radius",
+      "compton"
+    ],
+    "route_target_status_counts": {
+      "TARGET_DEPENDENT": 10,
+      "UNRESOLVED": 70
+    },
+    "original_rc7_route_status_counts": {
+      "TARGET_DEPENDENT": 5,
+      "UNRESOLVED": 5
+    },
+    "original_audit_outputs_match_handoff": true,
+    "windows_wsl_audit_json_identical": true,
+    "targeted_tests": {
+      "Windows": 17,
+      "WSL_Ubuntu_24_04": 17
+    },
+    "cpu_quadrature": {
+      "status": "PASS",
+      "cases": 70,
+      "samples": [
+        2048,
+        4096
+      ],
+      "checks": {
+        "scalar_cartesian": true,
+        "triple_identity": true,
+        "quadrature_refinement": true,
+        "evenness": true,
+        "thin_limit_exact_b0": true,
+        "remainder_bound_diagnostic": true
+      },
+      "max_native_twist_windows_wsl_difference": 0.0
+    }
+  },
+  "open_obligations": [
+    "Construct actual ITG observable graphs with target-specific route contracts.",
+    "Establish source-bound provenance for inputs, aliases, calibration, parameter and model-selection events, and retrospective exposure.",
+    "Integrate the supplementary diagnostic into the official G5 schema with historical readback under separate authorization.",
+    "Obtain independent G7–G9 evidence. Missing declared paths do not establish provenance independence."
+  ]
+}

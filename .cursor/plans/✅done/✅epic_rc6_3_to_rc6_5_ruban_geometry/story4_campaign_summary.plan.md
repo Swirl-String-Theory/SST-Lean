@@ -169,4 +169,4 @@ Exact geometric results do **not** prove:
 | Stop reason | accepted RC6.5.2 (B5); historical PARTIAL at RC6.5 / RC6.5.1 preserved |
 | Independent review | RC6.5.2 confirmed (RC7-P0 reconciliation) |
 | Publication blocker | RESOLVED — KEEP 2026-12-15 (`Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json`) |
-| RC7 handoff | `.cursor/plans/epic_rc7_finite_core_ruban_vorticity/` |
+| RC7 handoff | `.cursor/plans/✅epic_rc7_finite_core_ruban_vorticity/` |

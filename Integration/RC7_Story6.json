@@ -82,5 +82,10 @@
   "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
   "release_qualified": false,
   "note": "Story 6 deliverable is the locked research ledger only. No ITG modules imported into SST.lean. No new theorem families allocated for ITG in this tranche.",
-  "dependency_order": "RC7 Stories 1-5 -> freeze/cert/export -> EXECUTE_TRANCHE ITG-1A (optional later)"
+  "dependency_order": "RC7 Stories 1-5 -> freeze/cert/export -> EXECUTE_TRANCHE ITG-1A (optional later)",
+  "post_rc7_execution": {
+    "effective_status": "AUTHORIZED_RESEARCH",
+    "decision_record": "Integration/Decisions/ITG_POST_RC7_EXECUTE.json",
+    "scope": "Post-freeze research on the verified RC7 parent. The historical RC7 policy fields apply to the frozen RC7 scope."
+  }
 }

@@ -92,27 +92,27 @@ On a spatial exterior domain, `HarmonicVelocityOn` requires `C¹` velocity compo
 
 ### T027 BEM scale covariance
 
-Continuous dilation identities for area (`lam²`), unit normals, harmonic gradients (`lam⁻¹`) and filament-normalized energy are verified, together with Route-B scale roles `a_tube = R_horn/χ_h`, `ℓ_K^phys = 2 a_tube L_cert` and `N_RT = M_max L_cert²`. Horn-effective `N_eff` is proved distinct from the certified normalizer when `χ_h ≠ 1`. A P1 CPU BEM smoke reports numerical `L_cert`/`M_max` without promoting `N_RT`; mesh-convergence production grids remain open. [Lean proof](../SST/FiniteCore/BEMScaleCovariance.lean) · [Sub-plan](../.cursor/plans/t027_bem_scale_covariance.plan.md) · [P1 summary](P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json)
+Continuous dilation identities for area (`lam²`), unit normals, harmonic gradients (`lam⁻¹`) and filament-normalized energy are verified, together with Route-B scale roles `a_tube = R_horn/χ_h`, `ℓ_K^phys = 2 a_tube L_cert` and `N_RT = M_max L_cert²`. Horn-effective `N_eff` is proved distinct from the certified normalizer when `χ_h ≠ 1`. A P1 CPU BEM smoke reports numerical `L_cert`/`M_max` without promoting `N_RT`; mesh-convergence production grids remain open. [Lean proof](../SST/FiniteCore/BEMScaleCovariance.lean) · [Sub-plan](../.cursor/plans/✅t027_bem_scale_covariance.plan.md) · [P1 summary](P1_DiscreteTrefoilCampaign_v0.1.0-outputs/summary.json)
 
 ### T028 Steklov normalization
 
-An abstract exterior DtN energy form has symmetry, nonnegativity and a constant zero mode. The Green flux identity recovers twice the kinetic energy. `N_RT = M_max L_cert²` is defined via T027 and kept unresolved as a physical normalizer; heat-kernel versus principal-symbol agreement is conditional on an explicit error bound. [Lean proof](../SST/FiniteCore/SteklovNormalization.lean) · [Sub-plan](../.cursor/plans/t028_steklov_normalization.plan.md)
+An abstract exterior DtN energy form has symmetry, nonnegativity and a constant zero mode. The Green flux identity recovers twice the kinetic energy. `N_RT = M_max L_cert²` is defined via T027 and kept unresolved as a physical normalizer; heat-kernel versus principal-symbol agreement is conditional on an explicit error bound. [Lean proof](../SST/FiniteCore/SteklovNormalization.lean) · [Sub-plan](../.cursor/plans/✅t028_steklov_normalization.plan.md)
 
 ### T029 Madelung decomposition
 
-The algebraic/complex Madelung identity `|∇F|² + F²|∇θ|²`, hydrodynamic velocity `κ ∇θ`, phase-patch invariance under `2πℤ` shifts, and the nonzero-winding obstruction (linked to T026) are verified. Nodal-set regularity remains open. [Lean proof](../SST/FiniteCore/MadelungDecomposition.lean) · [Sub-plan](../.cursor/plans/t029_madelung_decomposition.plan.md)
+The algebraic/complex Madelung identity `|∇F|² + F²|∇θ|²`, hydrodynamic velocity `κ ∇θ`, phase-patch invariance under `2πℤ` shifts, and the nonzero-winding obstruction (linked to T026) are verified. Nodal-set regularity remains open. [Lean proof](../SST/FiniteCore/MadelungDecomposition.lean) · [Sub-plan](../.cursor/plans/✅t029_madelung_decomposition.plan.md)
 
 ### T030–T031 Radial GP/NLSE
 
-Radial energy, first variation and EL residual away from `r = 0` are verified. Healing length `ξ² = κ/lam` is a model input and is not identified with a physical core radius. T031 isolates the single-modulus centrifugal term and positivity of `ξ²`. [Lean proof](../SST/FiniteCore/RadialGP.lean) · [Sub-plan](../.cursor/plans/t030_t031_radial_gp_nlse.plan.md)
+Radial energy, first variation and EL residual away from `r = 0` are verified. Healing length `ξ² = κ/lam` is a model input and is not identified with a physical core radius. T031 isolates the single-modulus centrifugal term and positivity of `ξ²`. [Lean proof](../SST/FiniteCore/RadialGP.lean) · [Sub-plan](../.cursor/plans/✅t030_t031_radial_gp_nlse.plan.md)
 
 ### T032 Matched energy
 
-Disjoint measurable partitions add kinetic energy without double counting. Surface independence holds up to `2 C δ` when each side changes by at most `C δ`. Exterior cut-domain and radial GP energies may supply `E_out` and `E_in`. [Lean proof](../SST/FiniteCore/MatchedEnergy.lean) · [Sub-plan](../.cursor/plans/t032_matched_energy.plan.md)
+Disjoint measurable partitions add kinetic energy without double counting. Surface independence holds up to `2 C δ` when each side changes by at most `C δ`. Exterior cut-domain and radial GP energies may supply `E_out` and `E_in`. [Lean proof](../SST/FiniteCore/MatchedEnergy.lean) · [Sub-plan](../.cursor/plans/✅t032_matched_energy.plan.md)
 
 ### T033 Independent mass scale
 
-Independent mass intervals from energy bounds via `E/c²` are formalized with missing-input and unbounded-correction rejection. The route is contrasted with calibrated T007, uses T024/T025/T027/T032 links, and forbids measured electron mass as an input. Concrete independent numerical sources remain unresolved (G9 `NOT_RUN`). [Lean proof](../SST/ElectronClosure/IndependentMassScale.lean) · [Sub-plan](../.cursor/plans/t033_independent_mass_scale.plan.md)
+Independent mass intervals from energy bounds via `E/c²` are formalized with missing-input and unbounded-correction rejection. The route is contrasted with calibrated T007, uses T024/T025/T027/T032 links, and forbids measured electron mass as an input. Concrete independent numerical sources remain unresolved (G9 `NOT_RUN`). [Lean proof](../SST/ElectronClosure/IndependentMassScale.lean) · [Sub-plan](../.cursor/plans/✅t033_independent_mass_scale.plan.md)
 
 ### T034 uniform-remainder minimizer shift
 

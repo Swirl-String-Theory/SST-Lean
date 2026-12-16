@@ -47,7 +47,7 @@ RC2 is an **amendment**, not a replacement, of:
 4. Latest independent audit of the T001–T052 snapshot
 5. RC2 mathematical corrections and T053 Integer Twist Sector & Helical Locking
 
-The earlier instruction not to implement T038–T045 is **explicitly superseded**. No other prior requirement is silently removed. Prior plan: [`.cursor/plans/route_b_v0.3.1_9114f759.plan.md`](.cursor/plans/route_b_v0.3.1_9114f759.plan.md).
+The earlier instruction not to implement T038–T045 is **explicitly superseded**. No other prior requirement is silently removed. Prior plan: [`.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md`](.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md).
 
 **Before any implementation:** inspect the actual checkout and existing certification evidence.
 
