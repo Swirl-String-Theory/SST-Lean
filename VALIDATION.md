@@ -1,5 +1,21 @@
 # SST-Lean validation
 
+## RC8 Story 10 · Independent numerical diagnostics
+
+The reference CPU binary64 suite accepted all Story 10 diagnostics against
+Story 9. Duffy integration of the spatial Biot–Savart kernel and the
+profile-averaged Gauss route agree across eight signed helicity cases.
+The independent pair sweep covered 204 cases. Cartesian curl recovery,
+velocity divergence, Stokes circulation, strand current and the far-field
+energy tail passed their numerical checks. The unchanged historical RC7
+runner passed 1,620 field and 204 phase cases.
+
+Windows certification passed G0–G6, replayed 107 modules
+and passed 161 Python regressions. G7–G9, Story 10 Linux certification,
+cache bootstrap, Intel Arc SYCL DD32, CUDA and C++ are NOT_RUN.
+[Story evidence](Integration/RC8_Story10.md) ·
+[CPU report](.lake/release-runs/rc8-story10-20261216/RC8_STORY10_CPU_ACCEPTED.json) · [Windows certificate](.lake/release-runs/rc8-story10-20261216/windows-final/CERTIFICATE.json)
+
 ## RC8 Story 9 · Exact finite-core helicity
 
 The final pinned Windows certification passed G0–G6 for B1–B5. The kernel

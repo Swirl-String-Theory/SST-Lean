@@ -4,13 +4,13 @@ overview: Independent spatial and strand-pair numerical validation.
 todos:
 - id: cpu
   content: Independent CPU diagnostics and near-singular controls
-  status: pending
+  status: completed
 - id: helicity
   content: Two independent helicity routes with refinement
-  status: pending
+  status: completed
 - id: lanes
   content: Record actual platform evidence and failures
-  status: pending
+  status: completed
 isProject: true
 ---
 
@@ -29,3 +29,7 @@ Parent: [epic.plan.md](epic.plan.md).
 **Lanes:** preserve separate reference CPU and Intel Arc SYCL DD32 GPU validation lanes; `GPU NOT_RUN ≠ GPU PASS`.
 
 Numerical preparation may occur after explicit RC8 EXECUTE; acceptance requires actual appropriate formal endpoints and independently computed observables. Preserve separate formal and numerical statuses. No GPU or Workbench edits in this Lean campaign.
+
+## Execution result
+
+The reference CPU lane is complete. See [Story 10 evidence](../../../Integration/RC8_Story10.md) for the numerical and certification records.
