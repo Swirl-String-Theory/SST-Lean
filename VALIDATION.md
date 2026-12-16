@@ -1,5 +1,44 @@
 # SST-Lean validation
 
+## RC9 Story 01 · T054–T080 registry reconciliation
+
+The source snapshot combined the tracked RC8 closure parent
+`de863aa33640a39469f7ffe3afc965e428258c49` with the Story 01 reconciliation
+and the Story 20 decision. The pinned Windows run used
+`python -B Verification/certify.py` with a fresh project build and a private
+copy of the pinned Lake dependencies. Windows copied a few dependency script
+symlinks as regular files. Their pinned symlinks were restored in the isolated
+dependency copies, and the tracked dependency checkouts matched their locked
+revisions. The report binds 264 LF-normalized
+certifier inputs. The initial kernel replay exhausted available memory.
+The first retry passed kernel replay with `LEAN_NUM_THREADS=3` and stopped
+when the scratch export’s line endings changed the exact-byte Ruban fixture
+hash. The final run restored the fixture directly from the parent Git blob
+and used `LEAN_NUM_THREADS=4`.
+[Initial attempt](.lake/release-runs/rc9-story01-20261216/windows-attempt1/certify.log) · [First retry](.lake/release-runs/rc9-story01-20261216/windows-attempt2/certify.log)
+
+| Gate | Result |
+|---|---|
+| G0 | PASS · Registry, Canon and pinned source contents |
+| G1 | PASS · Constant inventory |
+| G2 | PASS · Pinned Lean build and replay of 107 kernel modules |
+| G3–G4 | PASS · Axiom and placeholder audit of 1630 declarations |
+| G5 | PASS · Existing dependency audit execution. Calibrated routes remain TARGET_DEPENDENT and independent routes remain UNRESOLVED. |
+| G6 | PASS · Lean boundary examples and 161 Python regressions |
+| G7–G9 | NOT_RUN · Independent review, Workbench parity and empirical validation |
+| Other lanes | NOT_RUN · Linux/WSL, GPU, optional bridge and Comparator, T060 official G5 integration |
+
+Windows certificate SHA-256 `c1ed3c460d6b7bdba5a678dc1ff7e9f70d1a324fcb291ab5adb50a1eec177520`.
+[Certificate](.lake/release-runs/rc9-story01-20261216/windows/CERTIFICATE.json) · [Run log](.lake/release-runs/rc9-story01-20261216/windows/certify.log) ·
+[Axiom audit](.lake/release-runs/rc9-story01-20261216/windows/axiom-audit.json) ·
+[Kernel replay](.lake/release-runs/rc9-story01-20261216/windows/kernel-replay.log)
+
+All five RC8 archives match Checkpoint B by SHA-256. The RC8
+release-directory verifier reproduced the SOURCE export-index mismatch,
+so the format gate stays open. The accepted RC6.5.2 directory passed
+verification and its pointer hash matches the intake. Scientific status
+remains `EXPLORATORY_NOT_CERTIFIED` with `RELEASE_QUALIFIED=false`.
+
 ## RC8 Story 11 · Checkpoint B + series package (ALLOCATED_SERIES_PACKAGE)
 
 Checkpoint B froze Story 10 commit `784d0100` on the KEEP_VERIFIED RC7+ITG parent,
@@ -841,7 +880,11 @@ and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
 [Acceptance](Releases/v0.3.1/RC6.2/ACCEPTANCE.json) ·
 [Export index](Releases/v0.3.1/RC6.2/EXPORT_INDEX.json)
 
-## Scheduled proof positions
+## Historical scheduled proof positions
+
+These positions record the checkpoint before the RC8 ITG overlay. The later
+T054 general native-ribbon identification and T055–T059 proofs appear in the
+RC8 entries above.
 
 - Last ID first treated with a Lean proof or proof part is `SST_T054`,
   following `SST_T053`. The analytic thin limit is proved. The general
@@ -853,9 +896,10 @@ and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
 
 Historical roadmap continuum **T054–T080** is scheduled under RC9
 ([`.cursor/plans/epic_rc9_electron_closure/epic.plan.md`](.cursor/plans/epic_rc9_electron_closure/epic.plan.md)):
-P1 reconciles T054–T060; P2/P3 carry **T061–T080** (endpoint T080). RC9 is
-`PLAN_ONLY` until explicit EXECUTE. These numbers are roadmap references, not
-silent `THEOREM_REGISTRY.json` allocation.
+P1 reconciles T054–T060. P2/P3 carry **T061–T080**, with T080 as the endpoint.
+Story 01 reconciled all 27 roadmap references under the recorded owner decision.
+The six registered families retain their existing scopes and open obligations.
+[Reconciliation](Integration/THEOREM_REGISTRY_RECONCILIATION.json) · [Owner decision](Integration/Decisions/RC9_EXECUTE.json)
 
 Registry status: `SST_T054`–`SST_T059` are registered theorem families.
 `SST_T060` is the RC8 Story 4 supplementary ITG dependency audit (research

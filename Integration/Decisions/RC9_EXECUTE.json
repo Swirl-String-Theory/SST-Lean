@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "RC9_EXECUTE",
+  "decision_date": "2026-12-16",
+  "owner_reply_exact": "EXECUTE",
+  "authorization": "RC9_EXECUTE",
+  "decision_context": "The owner replied to the RC9 automation while Story 20 authorization for Story 01 was the outstanding gate.",
+  "automation_thread_id": "01a2809d-7d9d-73e3-8921-62e6dd983b33",
+  "execution_chat_id": "01a2809e-6934-77b0-a732-746ca29655df",
+  "authorized_story": "story01",
+  "decision_recording_story": "story20",
+  "parent_commit": "de863aa33640a39469f7ffe3afc965e428258c49",
+  "continuum": {
+    "first": "T054",
+    "last": "T080",
+    "coverage_confirmed": true,
+    "story_count": 21,
+    "p2_p3_mandatory": true
+  },
+  "story00_intake": ".lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md",
+  "story00_intake_sha256": "9334175f1c02632a44f4b9e89ddc236b88a592ceac09492224c402da1de95f7b",
+  "accepted_baseline": "v0.3.1-RC6.5.2",
+  "rc8_directory_verification": "OPEN_SOURCE_INDEX_MISMATCH",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "release_qualified": false,
+  "scope": "Registry reconciliation and gate recording. Git commit authorization comes from the explicit automation workflow.",
+  "excluded": [
+    "Story 02 and later implementation",
+    "Lean changes",
+    "registry allocation",
+    "Canon changes",
+    "frozen archive changes",
+    "release allocation",
+    "publication",
+    "push"
+  ]
+}

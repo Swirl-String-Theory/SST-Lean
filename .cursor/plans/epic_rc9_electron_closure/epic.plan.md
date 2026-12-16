@@ -1,13 +1,13 @@
 ---
 name: Epic RC9 Electron Closure
-overview: "RC9 fused Electron Closure roadmap through T080: reconcile ITG T054–T060, then research contracts for T061–T080 with D0–D9/TC/L-lemmas. PLAN_ONLY until explicit RC9 EXECUTE; no silent registry allocation."
+overview: "RC9 fused Electron Closure roadmap through T080: reconcile ITG T054–T060, then research contracts for T061–T080 with D0–D9/TC/L-lemmas. Story 01 executed under the recorded owner decision. Later tranches require separate authorization."
 todos:
   - id: story00
     content: RC9 intake and preservation audit
     status: pending
   - id: story01
     content: Registry reconciliation T054–T080
-    status: pending
+    status: completed
   - id: story02
     content: Claim registries and theorem-to-derivation matrix
     status: pending
@@ -64,7 +64,7 @@ todos:
     status: pending
   - id: story20
     content: RC9 EXECUTE gate
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -76,9 +76,9 @@ This epic fuses:
 
 - Historical research contract [electron_closure.plan.md](../electron_closure.plan.md) (v0.2.1; D0–D9, TC00–TC10, L01–L11)
 - Addendum §§24–35 (P0–P4 theorem governance through T080)
-- Live SST-Lean facts: RC7 parent, RC8 KEEP_VERIFIED overlay, [VALIDATION.md](../../VALIDATION.md), [THEOREM_REGISTRY.json](../../THEOREM_REGISTRY.json)
+- Live SST-Lean facts: RC7 parent, RC8 KEEP_VERIFIED overlay, [VALIDATION.md](../../../VALIDATION.md), [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json)
 
-**Status:** `PLAN_ONLY` until explicit owner `RC9 EXECUTE`. Scientific status remains `EXPLORATORY / NOT CERTIFIED`. `RELEASE_QUALIFIED=false`.
+**Status:** Story 01 complete under owner `RC9 EXECUTE`. Scientific status remains `EXPLORATORY / NOT CERTIFIED`. `RELEASE_QUALIFIED=false`.
 
 **Continuum:** roadmap coverage is **T054 through T080 inclusive**. P1 reconciles what RC8 already did (T054–T060). P2/P3 are mandatory continuum for **T061–T080**. Endpoint of Electron Closure in this epic is **T080 FalsifiablePredictions**.
 
@@ -105,7 +105,7 @@ Distinguish at all times:
 - No auto-implement, Canon change, commit/push, or production falsifier campaigns from planning alone
 - Prefer reuse of existing Lean families (e.g. T015 Biot–Savart, T036 Ruban) over duplicate T061–T062 when overlap is exact
 - RC8 epic is **COMPLETE**; series package under [`Releases/v0.3.1/RC8/`](../../Releases/v0.3.1/RC8/) / [`RC8.zip`](../../Releases/v0.3.1/RC8.zip). Closed plan: [✅epic_rc8_itg_biot_savart_helicity](../✅done/✅epic_rc8_itg_biot_savart_helicity/✅epic.plan.md)
-- KEEP_VERIFIED ITG overlay retained: [RC8_KEEP_VERIFIED_EXECUTE.json](../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)
+- KEEP_VERIFIED ITG overlay retained: [RC8_KEEP_VERIFIED_EXECUTE.json](../../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)
 - Parent mathematical package for RC9 handoff: allocated `v0.3.1-RC8` (CURRENT pointer still `v0.3.1-RC6.5.2` until a later baseline promotion)
 
 ## Continuum T054–T080
@@ -170,7 +170,7 @@ flowchart TD
 ## Story index
 
 0. [ ] [RC9 intake and preservation audit](story00_rc9_intake_preservation.plan.md)
-1. [ ] [Registry reconciliation T054–T080](story01_registry_reconciliation.plan.md)
+1. [x] [Registry reconciliation T054–T080](✅story01_registry_reconciliation.plan.md)
 2. [ ] [Claim registries and theorem-to-derivation matrix](story02_claim_registries_and_matrix.plan.md)
 3. [ ] [ITG T054–T059 reconcile](story03_itg_t054_t059_reconcile.plan.md)
 4. [ ] [T060 diagnostics boundary](story04_t060_diagnostics_boundary.plan.md)
@@ -189,7 +189,7 @@ flowchart TD
 17. [ ] [T079–T080 joint and falsifiers](story17_t079_t080_joint_and_falsifiers.plan.md)
 18. [ ] [Lean L01–L11 candidates](story18_lean_l01_l11_candidates.plan.md)
 19. [ ] [P4 extended SST deferred](story19_p4_extended_sst_deferred.plan.md)
-20. [ ] [RC9 EXECUTE gate](story20_rc9_execute_gate.plan.md)
+20. [x] [RC9 EXECUTE gate](✅story20_rc9_execute_gate.plan.md)
 
 ## Shared scientific guardrails
 
@@ -211,5 +211,9 @@ flowchart TD
 | Series | RC9 (planned) |
 | Parent math | RC7 immutable + RC8 KEEP_VERIFIED overlay |
 | Planning write | 2026-12-16 |
-| EXECUTE | NOT_AUTHORIZED |
-| Commits | none (planning only) |
+| EXECUTE | [Owner decision](../../../Integration/Decisions/RC9_EXECUTE.json) authorizes Story 01. |
+| Continuum confirmed | T054–T080 inclusive. All 21 story plans checked. P2 and P3 remain mandatory through T080 FalsifiablePredictions. |
+| Story 00 evidence | [Intake report](../../../.lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md) |
+| Story 01 acceptance | [Reconciliation](../../../Integration/THEOREM_REGISTRY_RECONCILIATION.json) · 27 rows · Windows G0–G6 PASS |
+| RC8 directory verification | OPEN. The SOURCE archive record differs from the export index. |
+| Commit | Story 01 and Story 20 decision recorded together in Git history. |

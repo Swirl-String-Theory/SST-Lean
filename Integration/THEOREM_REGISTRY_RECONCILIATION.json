@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "story": "RC9 Story 01",
+  "source_commit": "de863aa33640a39469f7ffe3afc965e428258c49",
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "release_qualified": false,
+  "sources": {
+    "THEOREM_REGISTRY.json": "0d4ed299669be40d0b8e2e60cb3c76d08037fd4ee612f37dfe8821dc53650c7a",
+    "Integration/RC8_Story4_T060.json": "37e09d7e96154fc04ed0599d9b29449cbe9d8850c95af58fd08e1dae27eecf35",
+    "Integration/ITG_T054_T060_ProofSpec.md": "3ea2ec1e6820296f25d4ebab7dc9281c083a483596132b2b9cb20d842840044a"
+  },
+  "rows": [
+    {
+      "historical_id": "T054",
+      "historical_family_name": "RubanIntrinsicTwist",
+      "live_registry_id": "SST_T054",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [],
+      "roadmap_domains": [
+        "D0",
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 31,
+      "inventory_paths": [
+        "SST/FiniteCore/RubanIntrinsicTwist.lean",
+        "SST/FiniteCore/TorusCenterline.lean",
+        "SST/FiniteCore/TorusRibbon.lean"
+      ],
+      "registry_scope": "The T054 scalar angular integral tends to -q as b tends to zero from above. TorusCenterline gives the regular closed embedding and oriented frame for coprime winding frequencies. TorusRibbon constructs the actual unit-interval native ribbon, proves its continuous integrable density and identifies its scale-invariant twist with the angular integral. A smooth frame rotation with endpoint increment 2*pi*m adds m to actual ribbon twist."
+    },
+    {
+      "historical_id": "T055",
+      "historical_family_name": "TorusTwistAsymptotics",
+      "live_registry_id": "SST_T055",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [],
+      "roadmap_domains": [
+        "D0",
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 14,
+      "inventory_paths": [
+        "SST/FiniteCore/TorusTwistAsymptotics.lean"
+      ],
+      "registry_scope": "Fourth-degree expansion of the T054 scalar torus twist, with an explicit uniform sixth-order remainder. The proof uses the actual sixth derivative, Lagrange Taylor remainder, angular half-turn symmetry and exact cosine moments."
+    },
+    {
+      "historical_id": "T056",
+      "historical_family_name": "GeneralTorusLinking",
+      "live_registry_id": "SST_T056",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [
+        "Prove an explicit positive safe width for the actual rotated-normal push-offs over the full periodic parameter circle. Control the nearby chords uniformly in the base point and separate nonlocal pairs across the angular seam.",
+        "Prove actual oriented meridian linking +1 for the general torus centerline at a justified width and construct a disjoint winding homotopy or an equivalent Gauss-integral decomposition.",
+        "Deduce the actual twisted ribbon self-linking m - p*q at the certified width."
+      ],
+      "roadmap_domains": [
+        "D0",
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 7,
+      "inventory_paths": [
+        "SST/FiniteCore/TorusNativeLinking.lean"
+      ],
+      "registry_scope": "Actual Gauss linking for the outward native torus ribbon. Distinct minor radii separate the curves, and a collapse followed by a covered Hopf integral gives signed self-linking -p*q. A punctured parameter neighborhood also avoids the whole normal plane at each regular base point."
+    },
+    {
+      "historical_id": "T057",
+      "historical_family_name": "PoloidalGearSelection",
+      "live_registry_id": "SST_T057",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [],
+      "roadmap_domains": [
+        "D3",
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 14,
+      "inventory_paths": [
+        "SST/FiniteCore/TorusPoloidalSymmetry.lean"
+      ],
+      "registry_scope": "Poloidal equivariance of the centerline and native frame, angular and arclength phase increments, exact sector compatibility for a cyclic profile stabilizer, and conditional quadratic minimizer characterization on the winding lattice."
+    },
+    {
+      "historical_id": "T058",
+      "historical_family_name": "GyromagneticClosure",
+      "live_registry_id": "SST_T058",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [
+        "Construct a physical charge current, full spin/angular momentum and electromagnetic realization with independently justified coupling and show the signed collinear relation for that realization."
+      ],
+      "roadmap_domains": [
+        "D8"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 5,
+      "inventory_paths": [
+        "SST/FiniteCore/CurrentMoment.lean"
+      ],
+      "registry_scope": "Classical three-dimensional Bochner cross moments of charge current and momentum density. Proportional current forces g = 1 in the signed collinear moment relation; the correction-current cross moment characterizes a general g under that relation."
+    },
+    {
+      "historical_id": "T059",
+      "historical_family_name": "GeometricAlphaAnomaly",
+      "live_registry_id": "SST_T059",
+      "live_status": "registered",
+      "formal_proof_status": "PROOF_DECLARED",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [
+        "Derive a radius or response law independently of the fine-structure or anomaly targets and justify any correspondence between the scalar geometry diagnostic and a physical g."
+      ],
+      "roadmap_domains": [
+        "D7",
+        "D8"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "declaration_count": 3,
+      "inventory_paths": [
+        "SST/FiniteCore/TorusAnomalyCoefficients.lean"
+      ],
+      "registry_scope": "Conditional scalar (3,2) geometric response from T055 and exact rational comparison with the QED benchmark supplied by the proof specification."
+    },
+    {
+      "historical_id": "T060",
+      "historical_family_name": "SupplementaryITGDiagnostics",
+      "live_registry_id": null,
+      "live_status": "research_ledger",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P1",
+      "open_obligations": [
+        "Construct actual ITG observable graphs with target-specific route contracts.",
+        "Establish source-bound provenance for inputs, aliases, calibration, parameter and model-selection events, and retrospective exposure.",
+        "Integrate the supplementary diagnostic into the official G5 schema with historical readback under separate authorization.",
+        "Obtain independent G7–G9 evidence. Missing declared paths do not establish provenance independence."
+      ],
+      "roadmap_domains": [
+        "D8",
+        "D9"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story04_t060_diagnostics_boundary.plan.md",
+      "declaration_count": 0,
+      "historical_draft_name": "IndependentElectronAnomaly",
+      "ledger_path": "Integration/RC8_Story4_T060.json",
+      "ledger_id": "SST_T060",
+      "software_status": "SUPPLEMENTARY_DIAGNOSTIC_EXECUTED",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+      "provenance_independence": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "official_g5_integration": "NOT_RUN"
+    },
+    {
+      "historical_id": "T061",
+      "historical_family_name": "EulerVorticityRealization",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [
+        "SST_T036",
+        "SST_T047",
+        "SST_T049"
+      ],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D1.0"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "primary_d_gate": "D1.0",
+      "overlap_warning": "Reuse RC7 finite-core vorticity and the RC8 Story 7 P0 field certificate within their hypotheses. Review the gap to a material Euler solution under Story 05 before considering allocation.",
+      "overlap_evidence": [
+        "SST/FiniteCore/RubanFiniteCoreFieldCertificate.lean",
+        "Integration/RC8_Story7.md"
+      ]
+    },
+    {
+      "historical_id": "T062",
+      "historical_family_name": "FiniteCoreBiotSavart",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [
+        "SST_T015",
+        "SST_T036"
+      ],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D1.0"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "primary_d_gate": "D1.0",
+      "overlap_warning": "Reuse SST_T015 for RC8 A1–A7 whole-space velocity and B1–B5 coherent-strand helicity and SST_T036 for the certified field input. Review remaining scope under Story 05 before considering allocation.",
+      "overlap_evidence": [
+        "Integration/RC8_Story8.md",
+        "Integration/RC8_Story9.md"
+      ]
+    },
+    {
+      "historical_id": "T063",
+      "historical_family_name": "MaterialTwistTransport",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "primary_d_gate": "D4"
+    },
+    {
+      "historical_id": "T064",
+      "historical_family_name": "VortexRelativeEquilibrium",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D1.0"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "primary_d_gate": "D1.0"
+    },
+    {
+      "historical_id": "T065",
+      "historical_family_name": "VortexStability",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D1.0"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "primary_d_gate": "D1.0"
+    },
+    {
+      "historical_id": "T066",
+      "historical_family_name": "IndependentCirculation",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D2",
+        "D4"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "primary_d_gate": "D2"
+    },
+    {
+      "historical_id": "T067",
+      "historical_family_name": "IndependentCoreRadius",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D2"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "primary_d_gate": "D2"
+    },
+    {
+      "historical_id": "T068",
+      "historical_family_name": "IndependentSwirlSpeed",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D2",
+        "D3"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "primary_d_gate": "D2"
+    },
+    {
+      "historical_id": "T069",
+      "historical_family_name": "InertialMass",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story09_t069_inertial_mass.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D1"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story09_t069_inertial_mass.plan.md",
+      "primary_d_gate": "D1"
+    },
+    {
+      "historical_id": "T070",
+      "historical_family_name": "ElectronRestEnergy",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P2",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story12_t070_rest_energy.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D5"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story12_t070_rest_energy.plan.md",
+      "primary_d_gate": "D5"
+    },
+    {
+      "historical_id": "T071",
+      "historical_family_name": "EffectiveElectricCharge",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D7"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "primary_d_gate": "D7"
+    },
+    {
+      "historical_id": "T072",
+      "historical_family_name": "CoulombInteraction",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D7"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "primary_d_gate": "D7"
+    },
+    {
+      "historical_id": "T073",
+      "historical_family_name": "ElectromagneticFieldBridge",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D7"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "primary_d_gate": "D7"
+    },
+    {
+      "historical_id": "T074",
+      "historical_family_name": "IndependentFineStructure",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D7",
+        "D9"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "primary_d_gate": "D7"
+    },
+    {
+      "historical_id": "T075",
+      "historical_family_name": "SpinorConfigurationSpace",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D6"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "primary_d_gate": "D6"
+    },
+    {
+      "historical_id": "T076",
+      "historical_family_name": "SpinHalf",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D6"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "primary_d_gate": "D6"
+    },
+    {
+      "historical_id": "T077",
+      "historical_family_name": "FermionicExchange",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D6"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "primary_d_gate": "D6"
+    },
+    {
+      "historical_id": "T078",
+      "historical_family_name": "ElectronMagneticMoment",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story16_t078_magnetic_moment.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D8"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story16_t078_magnetic_moment.plan.md",
+      "primary_d_gate": "D8"
+    },
+    {
+      "historical_id": "T079",
+      "historical_family_name": "JointElectronClosure",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D9"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md",
+      "primary_d_gate": "D9"
+    },
+    {
+      "historical_id": "T080",
+      "historical_family_name": "FalsifiablePredictions",
+      "live_registry_id": null,
+      "live_status": "unallocated_candidate",
+      "formal_proof_status": "N/A",
+      "overlap_existing_families": [],
+      "wave": "P3",
+      "open_obligations": [
+        ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md#work"
+      ],
+      "roadmap_domains": [
+        "D9"
+      ],
+      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md",
+      "primary_d_gate": "D9"
+    }
+  ]
+}
