@@ -1,5 +1,45 @@
 # SST-Lean validation
 
+## RC8 Story 11 · Checkpoint B + series package (ALLOCATED_SERIES_PACKAGE)
+
+Checkpoint B froze Story 10 commit `784d0100` on the KEEP_VERIFIED RC7+ITG parent,
+certified G0–G6 on Windows and Linux against SOURCE fingerprint
+`8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d`, and packaged
+the five official archive kinds under research identity `v0.3.1-RC8-CHECKPOINT-B`.
+Owner later authorized series packaging of `v0.3.1-RC8` into
+[`Releases/v0.3.1/RC8/`](Releases/v0.3.1/RC8/) and convenience bundle
+[`Releases/v0.3.1/RC8.zip`](Releases/v0.3.1/RC8.zip)
+(`39f64ea2e23df3a44e1ee49c337f0ef404a335324222f99a178ac6216c3f4991`).
+Component archive digests remain byte-identical to Checkpoint B.
+`CURRENT_RELEASE.json` remains `v0.3.1-RC6.5.2` (`WORKING_BASELINE_ACCEPTED=false`).
+
+Windows certificate `d0aeeb1e…` and Linux certificate `45e665a4…` agree on gates,
+theorems, kernel modules, LF source digests and formal-integrity counts
+(59 IDs, 107 modules, 1630 declarations, 161 Python tests). Official numerical
+export PASS includes `rc8_finite_core`. Isolated SOURCE/REVIEW regressions: 161/161.
+GPU and G7–G9 remain `NOT_RUN`. Scientific status remains
+`EXPLORATORY_NOT_CERTIFIED`; `RELEASE_QUALIFIED=false`;
+`release_allocation=ALLOCATED_SERIES_PACKAGE`.
+[Story ledger](Integration/RC8_Story11.md) ·
+[Candidate](Integration/ReleaseCandidates/RC8.json) ·
+[Receipt](.lake/release-runs/rc8-story11-20261216/CHECKPOINT_B_RECEIPT.json) ·
+[Seal](.lake/release-runs/rc8-story11-20261216/CHECKPOINT_B_SEAL.json)
+(`4cda541d41cad31b99f852c12a29e5dfd43e9e7948881b2be5c8fe7e6abeb07e`).
+
+## RC8 Story 9 · Exact finite-core helicity
+
+The final pinned Windows certification passed G0–G6 for B1–B5. The kernel
+replayed 107 modules, the registry and axiom checks covered 1,630 declarations,
+and 161 Python regressions passed. The actual RC7 vorticity and Story 8
+Biot–Savart velocity realize whole-space helicity Γ²(m−6) under a common
+smooth integer-winding phase, including native, angular and equal-arclength
+instances with any real circulation.
+
+G7–G9, GPU, cache bootstrap and Story 9 Linux certification are `NOT_RUN`.
+Scientific status remains `EXPLORATORY_NOT_CERTIFIED`.
+[Story evidence](Integration/RC8_Story9.md) ·
+[Final Windows certificate](.lake/release-runs/rc8-story9-20261216/windows-final/CERTIFICATE.json) (`2ead3342e326d5f471b880a23993d3016011fbb05e29fe92a7eabd38c7dd13d6`).
+
 ## RC8 Story 10 · Independent numerical diagnostics
 
 The reference CPU binary64 suite accepted all Story 10 diagnostics against
@@ -16,19 +56,29 @@ cache bootstrap, Intel Arc SYCL DD32, CUDA and C++ are NOT_RUN.
 [Story evidence](Integration/RC8_Story10.md) ·
 [CPU report](.lake/release-runs/rc8-story10-20261216/RC8_STORY10_CPU_ACCEPTED.json) · [Windows certificate](.lake/release-runs/rc8-story10-20261216/windows-final/CERTIFICATE.json)
 
-## RC8 Story 9 · Exact finite-core helicity
+## RC8 combined source through Story 8
 
-The final pinned Windows certification passed G0–G6 for B1–B5. The kernel
-replayed 107 modules, the registry and axiom checks covered 1,630 declarations,
-and 161 Python regressions passed. The actual RC7 vorticity and Story 8
-Biot–Savart velocity realize whole-space helicity Γ²(m−6) under a common
-smooth integer-winding phase, including native, angular and equal-arclength
-instances with any real circulation.
+The recorded `KEEP_VERIFIED` decision and `RC8 EXECUTE` authorization bind
+the ITG proof modules from Checkpoint A. The 320-file frozen combined source
+retains these modules byte for byte and includes the authorized Story 7
+and Story 8 modules. All 75 retained Checkpoint A declarations are present
+with the same axioms. The source fingerprint is
+`93b66970e993dd3c52574241b1f87a716900073c7b967b959f39f451d60c2c1f`.
 
-G7–G9, GPU, cache bootstrap and Story 9 Linux certification are `NOT_RUN`.
-Scientific status remains `EXPLORATORY_NOT_CERTIFIED`.
-[Story evidence](Integration/RC8_Story9.md) ·
-[Final Windows certificate](.lake/release-runs/rc8-story9-20261216/windows-final/CERTIFICATE.json) (`2ead3342e326d5f471b880a23993d3016011fbb05e29fe92a7eabd38c7dd13d6`).
+On 2026-12-16 fresh certification from the reconstructed source passed on
+WSL Ubuntu 24.04. It matches Cursor's Story 8 Windows certificate on 255
+normalized proof and verification inputs, the theorem and axiom inventory,
+and the gate results. The historical Windows inventory also included the
+generated pytest cache README. Both runs replayed 103 Lean modules,
+audited 1,607 registered declarations and passed 161 Python regressions.
+The fresh Linux T060 audit and all six CPU checks over 70 cases passed.
+G7–G9 and GPU validation remain `NOT_RUN`. Release allocation is
+`NOT_ALLOCATED`. Story 9 is now complete for the strand-current and
+finite-core helicity formal witnesses.
+[Combined receipt](.lake/release-runs/rc8-combined-through-story8-20261216/RC8_COMBINED_RECEIPT.json) ·
+[Frozen combined source](.lake/release-runs/rc8-combined-through-story8-20261216/RC8_COMBINED_SOURCE.zip) ·
+[Linux certificate](.lake/release-runs/rc8-combined-through-story8-20261216/linux/CERTIFICATE.json) ·
+[Windows certificate](.lake/release-runs/rc8-story8-biot-savart-20261216/windows/CERTIFICATE.json)
 
 ## RC8 Story 8 · A1–A7 whole-space Biot–Savart velocity
 
@@ -52,9 +102,10 @@ On 2026-12-16 Story 8 constructed the locked whole-space velocity
 - The Story 7 field certificate instantiates every block. The certified
   velocity satisfies `ThinTube.vorticity (lift u) = ω`.
 
-Strand current, `SelfRealization` and finite-core helicity remain open for
-Story 9. Compact support of `u`, Euler stationarity and physical closure are
-not claimed. Scientific status stays `EXPLORATORY_NOT_CERTIFIED` with
+Story 9 later completed the strand-current `RepresentsCurrent`, coherent
+`SelfRealization` witness and exact finite-core helicity `Γ²(m−6)` endpoints.
+Compact support of `u`, Euler stationarity and physical closure remain outside
+scope. Scientific status stays `EXPLORATORY_NOT_CERTIFIED` with
 `RELEASE_QUALIFIED=false`.
 [Story 8 ledger](Integration/RC8_Story8.md)
 
@@ -797,6 +848,56 @@ and offline reconstruction were `NOT_RUN`. Working-baseline acceptance is
   geometric identification remains open.
 - Last improvement ID is `SST_T036`, following `SST_T040`. The previous
   scheduled run discharged the native analytic Ruban twist integral.
+
+## T054–T080 · Family allocation (Electron Closure roadmap)
+
+Historical roadmap continuum **T054–T080** is scheduled under RC9
+([`.cursor/plans/epic_rc9_electron_closure/epic.plan.md`](.cursor/plans/epic_rc9_electron_closure/epic.plan.md)):
+P1 reconciles T054–T060; P2/P3 carry **T061–T080** (endpoint T080). RC9 is
+`PLAN_ONLY` until explicit EXECUTE. These numbers are roadmap references, not
+silent `THEOREM_REGISTRY.json` allocation.
+
+Registry status: `SST_T054`–`SST_T059` are registered theorem families.
+`SST_T060` is the RC8 Story 4 supplementary ITG dependency audit (research
+ledger; not a separate Lean family named `IndependentElectronAnomaly`).
+`SST_T061`–`SST_T080` remain proposed Electron Closure families and are not
+yet in `THEOREM_REGISTRY.json`. Roadmap column uses Electron Closure domains
+D0–D9; `D1.0` is the kinematic finite-core / Biot–Savart carrier tranche.
+
+| Familie | Onderzoeksdoel | Roadmap |
+|--------|--------|--------|
+| T054 RubanIntrinsicTwist | Exacte twistintegraal | D0, D4 |
+| T055 TorusTwistAsymptotics | Asymptotiek en restterm | D0, D4 |
+| T056 GeneralTorusLinking | Algemene torusknopen | D0, D4 |
+| T057 PoloidalGearSelection | Dynamische modeselectie | D3, D4 |
+| T058 GyromagneticClosure | Gyromagnetische koppeling | D8 |
+| T059 GeometricAlphaAnomaly | Geometrische kandidaatcorrectie | D7, D8 |
+| T060 SupplementaryITGDiagnostics | Onafhankelijke anomalie-/provenance-audit | D8, D9 |
+| T061 EulerVorticityRealization | Vorticiteitsrealisatie | D1.0 |
+| T062 FiniteCoreBiotSavart | Zelfgeïnduceerde snelheid | D1.0 |
+| T063 MaterialTwistTransport | Materiële twistdynamica | D4 |
+| T064 VortexRelativeEquilibrium | Dynamische carrier | D1.0 |
+| T065 VortexStability | Operationele stabiliteit | D1.0 |
+| T066 IndependentCirculation | Circulatieselectie | D2, D4 |
+| T067 IndependentCoreRadius | Onafhankelijke lengteschaal | D2 |
+| T068 IndependentSwirlSpeed | Onafhankelijke snelheid | D2, D3 |
+| T069 InertialMass | Energie–impuls-Hessiaan | D1 |
+| T070 ElectronRestEnergy | Rustenergie | D5 |
+| T071 EffectiveElectricCharge | Lading | D7 |
+| T072 CoulombInteraction | Elektrostatische limiet | D7 |
+| T073 ElectromagneticFieldBridge | EM-veldidentificatie | D7 |
+| T074 IndependentFineStructure | Onafhankelijke α | D7, D9 |
+| T075 SpinorConfigurationSpace | Configuratieruimte | D6 |
+| T076 SpinHalf | Spinrepresentatie | D6 |
+| T077 FermionicExchange | Uitwisselingsstatistiek | D6 |
+| T078 ElectronMagneticMoment | Magnetisch moment | D8 |
+| T079 JointElectronClosure | Gecombineerde closure | D9 |
+| T080 FalsifiablePredictions | Empirische toetsing | D9 |
+
+The earlier Electron Closure draft name `IndependentElectronAnomaly` for T060
+was not registered as a Lean family; RC8 Story 4 assigned `SST_T060` to the
+multitarget dependency audit instead. [Story 4 ledger](Integration/RC8_Story4_T060.json) ·
+[ITG proof spec](Integration/ITG_T054_T060_ProofSpec.md)
 
 ## T054 · Thin limit of the torus twist integral
 

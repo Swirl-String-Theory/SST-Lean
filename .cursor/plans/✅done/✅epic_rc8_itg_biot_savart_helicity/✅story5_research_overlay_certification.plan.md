@@ -22,7 +22,7 @@ isProject: true
 
 # Story 5 — Research overlay certification (no release allocation)
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative. After the current authorized proof attempts. T054/T055 are required for an ACCEPTED priority tranche; if unresolved, freeze and certify the sound subset as PARTIAL. Stories 3–4 may remain PARTIAL. A failed gate does not prevent an honest partial receipt.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative. After the current authorized proof attempts. T054/T055 are required for an ACCEPTED priority tranche; if unresolved, freeze and certify the sound subset as PARTIAL. Stories 3–4 may remain PARTIAL. A failed gate does not prevent an honest partial receipt.
 
 ## Goal
 

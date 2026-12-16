@@ -1,0 +1,58 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "WORKING_BASELINE_ACCEPTED": false,
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "bytes": 248931,
+      "file": "SST-Lean_v0.3.1-RC8_CERTIFICATION_EVIDENCE.zip",
+      "members": 14,
+      "sha256": "f057aaed785fe4b0bcaba5aeb3cf508519292be911eedc886bb8b8c52e4c3c18"
+    },
+    "COMPLETE": {
+      "bytes": 2155664,
+      "file": "SST-Lean_v0.3.1-RC8_COMPLETE.zip",
+      "members": 9,
+      "sha256": "8f4077d6520f775e15ff6f32fb5c15d6f5b89ba79a968852db0a02c8d7e33a75"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "bytes": 192647,
+      "file": "SST-Lean_v0.3.1-RC8_NUMERICAL_EVIDENCE.zip",
+      "members": 25,
+      "sha256": "7d995f7b8d33b10057c266454f530284df520bf60df9e490c6f7d0812cb5ec53"
+    },
+    "REVIEW": {
+      "bytes": 2191637,
+      "file": "SST-Lean_v0.3.1-RC8_REVIEW.zip",
+      "members": 372,
+      "sha256": "3d2045a258943efa9afaab0715f8599caa601a113b0a1130083b60576099eb2d"
+    },
+    "SOURCE": {
+      "bytes": 1747386,
+      "file": "SST-Lean_v0.3.1-RC8_SOURCE.zip",
+      "members": 329,
+      "sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7"
+    }
+  },
+  "certificate_sha256": {
+    "Linux": "45e665a4891c114969cd491e18b9bbf66c690b884a5fcf5648d12c7d1d398b49",
+    "Windows": "d0aeeb1e1c8e06aefa97cca81689789b47753dff182e7a78cffb234d87f0ea64"
+  },
+  "declarations": 1630,
+  "kernel_modules": 107,
+  "kind": "mathematical_research_package",
+  "mathematical_sha256": "d2775cc753a7248293c92df3501edbcf431022a00a2e996b1aa298fa5795080e",
+  "parent": "v0.3.1-RC7",
+  "promoted_from": {
+    "evidence_dir": ".lake/release-runs/rc8-story11-20261216",
+    "identity": "v0.3.1-RC8-CHECKPOINT-B",
+    "receipt_sha256": "4cda541d41cad31b99f852c12a29e5dfd43e9e7948881b2be5c8fe7e6abeb07e"
+  },
+  "python_tests": {
+    "review": 161,
+    "source": 161
+  },
+  "release": "v0.3.1-RC8",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "source_sha256": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d"
+}

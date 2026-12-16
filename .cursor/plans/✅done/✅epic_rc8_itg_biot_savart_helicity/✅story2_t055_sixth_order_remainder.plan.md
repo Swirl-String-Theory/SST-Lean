@@ -22,7 +22,7 @@ isProject: true
 
 # Story 2 — T055 asymptotics with explicit sixth-order remainder (priority)
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative. After Story 0 and availability of the scalar integral; prioritize Story 1 first. If its actual Ribbon bridge is blocked, the scalar Taylor theorem may still be proved, but the geometric identification stays OPEN. No scientific closure follows from either.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative. After Story 0 and availability of the scalar integral; prioritize Story 1 first. If its actual Ribbon bridge is blocked, the scalar Taylor theorem may still be proved, but the geometric identification stays OPEN. No scientific closure follows from either.
 
 ## Goal
 

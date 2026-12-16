@@ -1,28 +1,10 @@
 {
-  "schema_version": 1,
-  "record_id": "RC8_KEEP_VERIFIED_EXECUTE",
-  "decision_date": "2026-12-16",
-  "owner_decision": "KEEP_VERIFIED",
+  "RELEASE_QUALIFIED": false,
+  "accepted_series_pointer_observed": "v0.3.1-RC6.5.2",
   "authorization": "RC8_EXECUTE",
-  "authorization_text": "Owner decision KEEP_VERIFIED and authorization RC8 EXECUTE recorded in the active SST-Lean worktree. Retain the exact source-bound, kernel-verified ITG proofs from Checkpoint A. Proceed sequentially through Stories 7–11 after combined RC7+ITG certification.",
-  "prior_records": {
-    "historical_itg_plan_only": "Integration/Decisions/ITG_PLAN_ONLY.json",
-    "post_rc7_itg_research": "Integration/Decisions/ITG_POST_RC7_EXECUTE.json",
-    "route_b_keep": "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json"
-  },
+  "authorization_text": "Owner decision KEEP_VERIFIED and authorization RC8 EXECUTE recorded in the active SST-Lean worktree. Retain the exact source-bound, kernel-verified ITG proofs from Checkpoint A. Proceed sequentially through Stories 7\u201311 after combined RC7+ITG certification.",
   "checkpoint_a": {
-    "kind": "ITG_CHECKPOINT_A_RESEARCH_RECEIPT",
-    "receipt_path": ".lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_RECEIPT.json",
-    "seal_path": ".lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_SEAL.json",
-    "receipt_sha256": "a8cbe9645f0c5278e8b316186b1b9d7b389a81530ad78db444bdb2d46258801c",
     "evidence_archive_sha256": "1b0e6a5fd8d2b5b880635d1b6467691817f51d981818b0aa0a70dc8c9f5b5035",
-    "parent": "v0.3.1-RC7",
-    "parent_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
-    "parent_source_fingerprint": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303",
-    "overlay_source_fingerprint": "7669798d3f4781853c10ac46ac5afa63ced4bf1a2f646ad9f9ace94e7a4ac636",
-    "mathematical_fingerprint": "7061119aaf6a9b7e3063de7b19fda94fa3e2b2d552fdd842ebc1ca23b7a9e5a1",
-    "windows_certificate_sha256": "605a219decf65c86b362d6c7d5e3718b9890cb57c087afa0950f5f082a094e20",
-    "linux_certificate_sha256": "cb9090b40edfa1ea099a55a791b02ec1932a8bfdd96c3a981ea8d3f31fa40eee",
     "kernel_checked_research_families": [
       "SST_T054",
       "SST_T055",
@@ -31,30 +13,32 @@
       "SST_T058",
       "SST_T059"
     ],
+    "kind": "ITG_CHECKPOINT_A_RESEARCH_RECEIPT",
+    "linux_certificate_sha256": "cb9090b40edfa1ea099a55a791b02ec1932a8bfdd96c3a981ea8d3f31fa40eee",
+    "mathematical_fingerprint": "7061119aaf6a9b7e3063de7b19fda94fa3e2b2d552fdd842ebc1ca23b7a9e5a1",
     "open_research_retained": [
       "SST_T056 rotated-ribbon safe width, oriented meridian and self-linking",
       "SST_T058 spin and electromagnetic realization",
       "SST_T059 independent radius law and physical response",
       "SST_T060 actual ITG graphs, independent provenance and G5 schema integration"
-    ]
-  },
-  "source_scope": {
-    "mode": "KEEP_VERIFIED",
-    "mathematical_parent": "v0.3.1-RC7",
-    "retain": "Exact Checkpoint A source-bound ITG overlay proofs (T036 recovered endpoint; T054–T059 kernel-checked subset; T060 supplementary diagnostics)",
-    "exclude_from_PASS": [
-      "uncompiled WIP",
-      "ledger-only open obligations",
-      "blind RESEARCH_PATCH application"
     ],
-    "preserve": [
-      "all RC7 declarations and finite-core endpoints",
-      "Route B KEEP decision",
-      "pinned Lean/Mathlib toolchain",
-      "immutable RC7 archives"
-    ]
+    "overlay_source_fingerprint": "7669798d3f4781853c10ac46ac5afa63ced4bf1a2f646ad9f9ace94e7a4ac636",
+    "parent": "v0.3.1-RC7",
+    "parent_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
+    "parent_source_fingerprint": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303",
+    "receipt_path": ".lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_RECEIPT.json",
+    "receipt_sha256": "a8cbe9645f0c5278e8b316186b1b9d7b389a81530ad78db444bdb2d46258801c",
+    "seal_path": ".lake/release-runs/rc8-story5-itg-overlay-20261216/CHECKPOINT_A_SEAL.json",
+    "windows_certificate_sha256": "605a219decf65c86b362d6c7d5e3718b9890cb57c087afa0950f5f082a094e20"
   },
-  "accepted_series_pointer_observed": "v0.3.1-RC6.5.2",
+  "decision_date": "2026-12-16",
+  "owner_decision": "KEEP_VERIFIED",
+  "prior_records": {
+    "historical_itg_plan_only": "Integration/Decisions/ITG_PLAN_ONLY.json",
+    "post_rc7_itg_research": "Integration/Decisions/ITG_POST_RC7_EXECUTE.json",
+    "route_b_keep": "Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json"
+  },
+  "publication_authorized": false,
   "rc8_implementation_authorized": true,
   "rc8_stories_authorized": [
     "story6",
@@ -64,10 +48,8 @@
     "story10",
     "story11"
   ],
-  "release_allocation_authorized": false,
-  "publication_authorized": false,
-  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
-  "RELEASE_QUALIFIED": false,
+  "record_id": "RC8_KEEP_VERIFIED_EXECUTE",
+  "release_allocation_authorized": true,
   "restrictions": [
     "No Git commit or push from this authorization alone",
     "No sorry/admit/custom axioms or uncompiled production proof stubs",
@@ -78,5 +60,33 @@
     "No PASS for unexecuted platform or GPU validation",
     "Preserve G7-G9 unless new independent evidence exists",
     "Final release allocation requires separate explicit authorization"
-  ]
+  ],
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "series_package_allocation": {
+    "WORKING_BASELINE_ACCEPTED": false,
+    "allocated_utc": "2026-12-16T15:50:54.785958+00:00",
+    "bundle_zip": "Releases/v0.3.1/RC8.zip",
+    "current_release_unchanged": "v0.3.1-RC6.5.2",
+    "directory": "Releases/v0.3.1/RC8",
+    "note": "Series package placed for RC8 epic closure / RC9 handoff. Official WORKING_BASELINE pointer advance remains separately authorized.",
+    "release": "v0.3.1-RC8",
+    "status": "ALLOCATED_SERIES_PACKAGE"
+  },
+  "source_scope": {
+    "exclude_from_PASS": [
+      "uncompiled WIP",
+      "ledger-only open obligations",
+      "blind RESEARCH_PATCH application"
+    ],
+    "mathematical_parent": "v0.3.1-RC7",
+    "mode": "KEEP_VERIFIED",
+    "preserve": [
+      "all RC7 declarations and finite-core endpoints",
+      "Route B KEEP decision",
+      "pinned Lean/Mathlib toolchain",
+      "immutable RC7 archives"
+    ],
+    "retain": "Exact Checkpoint A source-bound ITG overlay proofs (T036 recovered endpoint; T054\u2013T059 kernel-checked subset; T060 supplementary diagnostics)"
+  }
 }

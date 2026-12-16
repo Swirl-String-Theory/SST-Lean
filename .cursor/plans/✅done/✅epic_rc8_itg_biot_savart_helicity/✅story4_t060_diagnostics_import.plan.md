@@ -19,7 +19,7 @@ isProject: true
 
 # Story 4 — T060 diagnostics and numerical import
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative.
 
 ## Goal
 

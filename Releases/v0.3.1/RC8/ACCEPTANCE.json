@@ -1,0 +1,87 @@
+{
+  "ARCHIVE_INTEGRITY": "PASS",
+  "AXIOM_AUDIT": "PASS",
+  "EULERBRIDGE_VERIFICATION": "NOT_RUN",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
+  "LEAN_BUILD": "PASS",
+  "NUMERICAL_VALIDATION": "PASS",
+  "PLATFORM_CERTIFICATION": {
+    "Darwin": "NOT_RUN",
+    "Linux": "PASS",
+    "Windows": "PASS"
+  },
+  "PYTHON_TESTS": {
+    "review": 161,
+    "source": 161
+  },
+  "REGISTRY_AUDIT": "PASS",
+  "RELEASE_QUALIFIED": false,
+  "SCIENTIFIC_VALIDATION": "NOT_RUN",
+  "SOURCE_INTEGRITY": "PASS",
+  "UPSTREAM_COMPARATOR": "NOT_RUN",
+  "WORKING_BASELINE_ACCEPTED": false,
+  "g7_g8_g9": "NOT_RUN",
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "gpu": "NOT_RUN",
+  "issued_utc": "2026-12-16T15:05:37+00:00",
+  "offline_reconstruction": "NOT_RUN",
+  "packaging_note": "Outer series package identity v0.3.1-RC8 promoted from verified v0.3.1-RC8-CHECKPOINT-B research archives (byte-identical component zips). CURRENT_RELEASE.json is intentionally unchanged.",
+  "release": "v0.3.1-RC8",
+  "release_allocation": "ALLOCATED_SERIES_PACKAGE",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "RC7 mathematical parent with exact Checkpoint A ITG overlay retained, plus authorized Stories 7\u201310 (P0, A1\u2013A7, B1\u2013B5, N) through Story 10 commit",
+  "source_archive_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "source_sha256": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+  "working_baseline_pointer_advanced": false
+}

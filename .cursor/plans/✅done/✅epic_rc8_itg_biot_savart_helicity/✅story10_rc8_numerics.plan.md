@@ -14,7 +14,7 @@ todos:
 isProject: true
 ---
 
-Parent: [epic.plan.md](epic.plan.md).
+Parent: [✅epic.plan.md](✅epic.plan.md).
 
 ## Story N — Numerical validation (Lean-repo CPU; no Workbench edits)
 

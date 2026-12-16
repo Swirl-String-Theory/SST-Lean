@@ -17,7 +17,7 @@ isProject: true
 
 # Story 6 — Scope and execution gate
 
-Parent: [epic.plan.md](epic.plan.md). Stop after checkpoint A; do not infer RC8 implementation authorization from plan consolidation.
+Parent: [✅epic.plan.md](✅epic.plan.md). Stop after checkpoint A; do not infer RC8 implementation authorization from plan consolidation.
 
 ## Owner decision (2026-12-16)
 

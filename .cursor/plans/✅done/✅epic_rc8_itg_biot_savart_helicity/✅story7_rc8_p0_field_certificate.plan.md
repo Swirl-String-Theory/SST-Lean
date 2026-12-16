@@ -17,7 +17,7 @@ todos:
 isProject: true
 ---
 
-Parent: [epic.plan.md](epic.plan.md). Start only after Story 6.
+Parent: [✅epic.plan.md](✅epic.plan.md). Start only after Story 6.
 
 ## P0 — RC7 interface closure (field certificate)
 

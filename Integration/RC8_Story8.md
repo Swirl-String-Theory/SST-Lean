@@ -87,12 +87,12 @@ Story 7 certificate:
 
 | Item | Owner |
 |---|---|
-| Strand current `RepresentsCurrent`, `SelfRealization` witness and coherent-ribbon homotopies for the RC7 field | Story 9 (B1–B5) |
-| Exact finite-core helicity `H = Γ²(m − 6)` | Story 9 (B4–B5); remains forbidden until then |
+| Strand current `RepresentsCurrent`, `SelfRealization` witness and coherent-ribbon homotopies for the RC7 field | Complete in Story 9 (B1–B5) |
+| Exact finite-core helicity `H = Γ²(m − 6)` | Complete in Story 9 (B4–B5) |
 | Euler stationarity, Electron Closure, any physical closure | Not in scope (explicit non-claims) |
 | Compact support of `u` | Not claimed (false in general); decay only |
 | Circulation around loops other than the RC7 normal cross-section boundary of radius `aStar` | Not claimed |
-| Independent numerical diagnostics of the near-singular quadrature | Story 10 |
+| Independent numerical diagnostics of the near-singular quadrature | Complete for the reference CPU lane in Story 10 |
 
 The T015 registry entry records the Story 9 obligation explicitly.
 

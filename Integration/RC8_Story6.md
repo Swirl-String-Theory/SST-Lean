@@ -96,3 +96,15 @@ inventory are documentation and authorization records only.
 
 Stories 7 → 11 under `RC8_KEEP_VERIFIED_EXECUTE` (P0, A1–A7, B1–B5, N,
 Checkpoint B). Final release allocation still requires separate authorization.
+
+## Combined-source verification through Story 8
+
+On 2026-12-16 the exact Checkpoint A proof modules were reconstructed with
+the authorized Story 7 P0 field certificate and Story 8 A1–A7 Biot–Savart
+additions. All 75 retained Checkpoint A declarations were located in the new
+certificates with the same axioms. The fresh WSL Ubuntu 24.04 run and Cursor's
+Windows run agree on 255 normalized proof and verification inputs, 103 Lean
+modules and 1,607 registered declarations. The Windows report additionally
+bound one generated pytest cache README. Both runs passed 161 Python tests.
+[Combined receipt](../.lake/release-runs/rc8-combined-through-story8-20261216/RC8_COMBINED_RECEIPT.json) ·
+[Linux certificate](../.lake/release-runs/rc8-combined-through-story8-20261216/linux/CERTIFICATE.json)

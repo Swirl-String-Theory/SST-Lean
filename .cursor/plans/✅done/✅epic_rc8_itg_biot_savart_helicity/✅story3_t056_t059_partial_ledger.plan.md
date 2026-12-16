@@ -19,7 +19,7 @@ isProject: true
 
 # Story 3 — T056–T059 PARTIAL ledger
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative. After Story 2 for T059 coefficient dependence; T056–T058 may proceed in parallel as ledger-first work.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative. After Story 2 for T059 coefficient dependence; T056–T058 may proceed in parallel as ledger-first work.
 
 ## Goal
 

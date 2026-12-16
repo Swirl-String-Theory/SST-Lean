@@ -20,7 +20,7 @@ todos:
 isProject: true
 ---
 
-Parent: [epic.plan.md](epic.plan.md).
+Parent: [✅epic.plan.md](✅epic.plan.md).
 
 ## Story B — Exact finite-core helicity via T015
 

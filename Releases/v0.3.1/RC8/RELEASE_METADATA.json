@@ -1,0 +1,17 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "WORKING_BASELINE_ACCEPTED": false,
+  "checkpoint_b_receipt_sha256": "4cda541d41cad31b99f852c12a29e5dfd43e9e7948881b2be5c8fe7e6abeb07e",
+  "current_release_unchanged": "v0.3.1-RC6.5.2",
+  "issued_utc": "2026-12-16T15:50:54.785033+00:00",
+  "kind": "mathematical_research_package",
+  "mathematical_sha256": "d2775cc753a7248293c92df3501edbcf431022a00a2e996b1aa298fa5795080e",
+  "parent": "v0.3.1-RC7",
+  "promoted_from": "v0.3.1-RC8-CHECKPOINT-B",
+  "release": "v0.3.1-RC8",
+  "release_allocation": "ALLOCATED_SERIES_PACKAGE",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "RC7 mathematical parent with exact Checkpoint A ITG overlay retained, plus authorized Stories 7\u201310 (P0, A1\u2013A7, B1\u2013B5, N) through Story 10 commit 784d0100",
+  "source_sha256": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d"
+}

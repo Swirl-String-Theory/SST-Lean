@@ -19,7 +19,7 @@ isProject: true
 
 # Story 0 — Handoff intake and decision unlock
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative.
 
 ## Goal
 

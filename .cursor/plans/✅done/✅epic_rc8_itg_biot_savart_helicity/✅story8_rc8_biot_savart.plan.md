@@ -26,7 +26,7 @@ todos:
 isProject: true
 ---
 
-Parent: [epic.plan.md](epic.plan.md). Start after P0.
+Parent: [✅epic.plan.md](✅epic.plan.md). Start after P0.
 
 ## Story A — Whole-space Biot–Savart velocity
 

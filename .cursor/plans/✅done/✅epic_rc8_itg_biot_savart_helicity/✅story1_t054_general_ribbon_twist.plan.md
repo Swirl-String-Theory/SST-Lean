@@ -22,7 +22,7 @@ isProject: true
 
 # Story 1 — T054 general native ribbon twist (priority)
 
-Parent: [epic.plan.md](epic.plan.md). Unified source-scope and authorization rules are normative. After Story 0 source intake and integration audit. No general tubular reach required for this Ribbon result.
+Parent: [✅epic.plan.md](✅epic.plan.md). Unified source-scope and authorization rules are normative. After Story 0 source intake and integration audit. No general tubular reach required for this Ribbon result.
 
 ## Goal
 

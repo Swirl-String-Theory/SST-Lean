@@ -1,0 +1,120 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "WORKING_BASELINE_ACCEPTED": false,
+  "accepted_series_pointer_observed": "v0.3.1-RC6.5.2",
+  "archives": {
+    "CERTIFICATION_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC8-CHECKPOINT-B_CERTIFICATION_EVIDENCE.zip",
+      "members": 14,
+      "sha256": "f057aaed785fe4b0bcaba5aeb3cf508519292be911eedc886bb8b8c52e4c3c18"
+    },
+    "COMPLETE": {
+      "file": "SST-Lean_v0.3.1-RC8-CHECKPOINT-B_COMPLETE.zip",
+      "members": 9,
+      "sha256": "8f4077d6520f775e15ff6f32fb5c15d6f5b89ba79a968852db0a02c8d7e33a75"
+    },
+    "NUMERICAL_EVIDENCE": {
+      "file": "SST-Lean_v0.3.1-RC8-CHECKPOINT-B_NUMERICAL_EVIDENCE.zip",
+      "members": 25,
+      "sha256": "7d995f7b8d33b10057c266454f530284df520bf60df9e490c6f7d0812cb5ec53"
+    },
+    "REVIEW": {
+      "file": "SST-Lean_v0.3.1-RC8-CHECKPOINT-B_REVIEW.zip",
+      "members": 372,
+      "sha256": "3d2045a258943efa9afaab0715f8599caa601a113b0a1130083b60576099eb2d"
+    },
+    "SOURCE": {
+      "file": "SST-Lean_v0.3.1-RC8-CHECKPOINT-B_SOURCE.zip",
+      "members": 329,
+      "sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7"
+    }
+  },
+  "checkpoint_a_receipt_sha256": "a8cbe9645f0c5278e8b316186b1b9d7b389a81530ad78db444bdb2d46258801c",
+  "checkpoint_a_source_fingerprint": "7669798d3f4781853c10ac46ac5afa63ced4bf1a2f646ad9f9ace94e7a4ac636",
+  "checkpoint_b_source_fingerprint": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+  "commit_read_only": "784d0100d29bc16bc288e72cb34bf5a71b54acc0",
+  "current_release_sha256": "b1f5082147c6c8993fe3a4486e01013b601292abedababa2ae508ae2a696ebce",
+  "delta_archive_sha256": "c551a9e6ce9701e48f8620e112ebfad65d15bf9772c3d083e1ebe08071b5ccba",
+  "g7_g8_g9": "NOT_RUN",
+  "gpu": "NOT_RUN",
+  "isolated_python_tests": {
+    "review": 161,
+    "source": 161
+  },
+  "issued_utc": "2026-12-16T15:06:03+00:00",
+  "kind": "RC8_CHECKPOINT_B_RESEARCH_RECEIPT",
+  "mathematical_fingerprint": "d2775cc753a7248293c92df3501edbcf431022a00a2e996b1aa298fa5795080e",
+  "next_gate": "Owner must separately authorize allocate/freeze of v0.3.1-RC8 before official series publication; independent scientific review required.",
+  "numerical_status": {
+    "cuda": "NOT_RUN",
+    "intel_arc": "NOT_RUN",
+    "runs": [
+      "hopf",
+      "rc8_finite_core",
+      "ruban",
+      "ruban_finite_core",
+      "ruban_reach",
+      "ruban_story1",
+      "ruban_tubular"
+    ],
+    "status": "PASS"
+  },
+  "packaged_source_archive_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "parent": "v0.3.1-RC7",
+  "parent_archive_sha256": "e355aaeb919a742ae7a741f9b61014b6e43cb4497347a25bea00d7eb30e3f64e",
+  "parent_source_fingerprint": "7a72bc8d2998ee79daf871f34fa84cf31c978c5a36666a721473df07fab3d303",
+  "platform_certification": {
+    "linux": {
+      "bound_file_count": 260,
+      "certificate_sha256": "45e665a4891c114969cd491e18b9bbf66c690b884a5fcf5648d12c7d1d398b49",
+      "declarations": 1630,
+      "evidence_sha256": {
+        "CERTIFICATE.json": "45e665a4891c114969cd491e18b9bbf66c690b884a5fcf5648d12c7d1d398b49",
+        "EXECUTION.json": "1dd1c5c0825fb5dfc8b94b11b508170936f6092503b11654238b3a771aa11aed",
+        "axiom-audit.json": "85b28da490c12476bf32cdb9c4bc1b2059f80e3f75aa26cba6987aa64aa062b6",
+        "certify.log": "4ddd706367a42ea4750e0aff7b9744cbc7ec15b8bf1c790b924b2165d2dff7fb",
+        "kernel-replay.log": "b197c9ed58bf9d2b72181a01414a3953902627a41acce2bb85bfd623a7e87ad2"
+      },
+      "execution_status": "PASS",
+      "host_label": "linux",
+      "kernel_replay_sha256": "b197c9ed58bf9d2b72181a01414a3953902627a41acce2bb85bfd623a7e87ad2",
+      "modules": 107,
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "python_tests": 161,
+      "raw_axiom_audit_sha256": "85b28da490c12476bf32cdb9c4bc1b2059f80e3f75aa26cba6987aa64aa062b6",
+      "registry_ids": 59,
+      "source_fingerprint": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+      "unclassified": 0
+    },
+    "windows": {
+      "bound_file_count": 260,
+      "certificate_sha256": "d0aeeb1e1c8e06aefa97cca81689789b47753dff182e7a78cffb234d87f0ea64",
+      "declarations": 1630,
+      "evidence_sha256": {
+        "CERTIFICATE.json": "d0aeeb1e1c8e06aefa97cca81689789b47753dff182e7a78cffb234d87f0ea64",
+        "EXECUTION.json": "552af091d43d560f622cbb4a54d6b068c5c42425416eef3c230070bd26e65346",
+        "axiom-audit.json": "c5db62a38cbb592f4b2007cd458525e6c8d3f2a79578b3b3656ea1fc9c70c4f1",
+        "certify.log": "349e10f35486f457aa5f2555feb303ae23773f194f5bb6690e8a9fad072480dd",
+        "kernel-replay.log": "f6bc23ffdaacf2fa9dae7713923b980c86596deac4284a213a285a1f9fa33d28"
+      },
+      "execution_status": "PASS",
+      "host_label": "windows",
+      "kernel_replay_sha256": "f6bc23ffdaacf2fa9dae7713923b980c86596deac4284a213a285a1f9fa33d28",
+      "modules": 107,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python_tests": 161,
+      "raw_axiom_audit_sha256": "c5db62a38cbb592f4b2007cd458525e6c8d3f2a79578b3b3656ea1fc9c70c4f1",
+      "registry_ids": 59,
+      "source_fingerprint": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+      "unclassified": 0
+    }
+  },
+  "release_allocation": "NOT_ALLOCATED",
+  "release_history_sha256": "5aa2bedb2dab66d5942f0051ee3a5663b8f95b79e32b4885b8d6b516293980d4",
+  "release_packaging_identity": "v0.3.1-RC8-CHECKPOINT-B",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "source_archive_sha256": "56e0899e37c9c70d9e4c91f4865ce4a81eb742dda0722baa53940ddbf03c2a8b",
+  "source_files": 327,
+  "story_11": "CHECKPOINT_B_CERTIFIED_NOT_ALLOCATED"
+}

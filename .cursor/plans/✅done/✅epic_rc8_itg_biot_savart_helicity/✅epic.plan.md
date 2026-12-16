@@ -38,7 +38,7 @@ todos:
   status: completed
 - id: story11
   content: 'Checkpoint B: authorized RC8 freeze/certification'
-  status: pending
+  status: completed
 isProject: true
 ---
 
@@ -67,9 +67,9 @@ This plan consolidates the two user-supplied Epics and six ITG story files. It s
 6. [x] [Explicit source-scope and RC8 execution gate](✅story6_itg_rc8_scope_gate.plan.md)
 7. [x] [P0 global field and measure adapters](✅story7_rc8_p0_field_certificate.plan.md)
 8. [x] [A1–A7 whole-space Biot–Savart](✅story8_rc8_biot_savart.plan.md)
-9. [x] [B1–B5 exact finite-core helicity](story9_rc8_coherent_strands_helicity.plan.md)
-10. [x] [N independent numerical diagnostics](story10_rc8_numerics.plan.md)
-11. [ ] [Checkpoint B: authorized RC8 freeze/certification](story11_rc8_release_certification.plan.md)
+9. [x] [B1–B5 exact finite-core helicity](✅story9_rc8_coherent_strands_helicity.plan.md)
+10. [x] [N independent numerical diagnostics](✅story10_rc8_numerics.plan.md)
+11. [x] [Checkpoint B: authorized RC8 freeze/certification](✅story11_rc8_release_certification.plan.md)
 
 ```mermaid
 flowchart TD
@@ -96,7 +96,7 @@ This is the administrative order, not a false mathematical dependency: scalar T0
 
 Checkpoint A: separate reconstructable source overlay + source-bound full certification against RC7. Prior historical RC6.5.2 PASS does not certify RC7. No release allocation. Preserve all exact RC7 finite-core endpoints and existing family/declaration inventory. Authorize T054–T060 only, subject to registry schema; no further families. T060 software diagnostics are not formal theorem evidence or official G5 schema promotion. T056–T059 deserve actual bounded proof attempts; ledger-only entries are fallback, not success.
 
-Checkpoint transition: STOP for owner choice KEEP_VERIFIED (recommended) or ISOLATE_ITG, and explicit RC8 EXECUTE. On KEEP_VERIFIED, RC8 remains a successor of RC7 with an explicitly authorized exact overlay included, then full new combined certification. On ISOLATE_ITG, preserve overlay separately and use verified clean RC7 source scope. Do not require all ITG obligations to close before an independently authorized RC8 campaign. No simultaneous uncertified ITG/Biot–Savart edits in the certification source. See [Story 6](story6_itg_rc8_scope_gate.plan.md).
+Checkpoint transition: STOP for owner choice KEEP_VERIFIED (recommended) or ISOLATE_ITG, and explicit RC8 EXECUTE. On KEEP_VERIFIED, RC8 remains a successor of RC7 with an explicitly authorized exact overlay included, then full new combined certification. On ISOLATE_ITG, preserve overlay separately and use verified clean RC7 source scope. Do not require all ITG obligations to close before an independently authorized RC8 campaign. No simultaneous uncertified ITG/Biot–Savart edits in the certification source. See [Story 6](✅story6_itg_rc8_scope_gate.plan.md).
 
 Checkpoint B: RC8 extends existing T011–T016, T026–T028, T036, T049 as appropriate; no additional family allocations. Acceptance P0, A1–A7, actual B1–B5 and N. Final freeze requires explicit release allocation and exclusive series lock. Distinguish mathematical baseline acceptance, actual platform evidence and physical qualification.
 
@@ -114,7 +114,7 @@ No sorry/admit/custom axioms; no uncompiled production proof stubs. No changes t
 
 ## Execution status
 
-Stories 0–10 are complete. Story 3 proof outcome remains `PARTIAL` on rotated-ribbon T056 obligations.
+Stories 0–11 are complete. Story 3 proof outcome remains `PARTIAL` on rotated-ribbon T056 obligations.
 Story 6 owner decision is `KEEP_VERIFIED` with `RC8 EXECUTE`
 ([`Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json`](../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)).
 Story 7 P0 field certificate certify PASS (`f9704c1820a940710b3f98038f8e19f188d7349c360d0dcff25ae243908f595e`).
@@ -124,4 +124,11 @@ A6 circulation `Γ`, under `SST_T015` ([ledger](../../Integration/RC8_Story8.md)
 `RELEASE_QUALIFIED=false`; series pointer unchanged (RC6.5.2); G7–G9/GPU `NOT_RUN`.
 Story 9 establishes H = Γ²(m−6) for the coherent RC7 field and Story 8 velocity. [Story 9 evidence](../../../Integration/RC8_Story9.md).
 Story 10 passed the reference CPU lane, including independent spatial and profile-averaged helicity routes. [Story 10 evidence](../../../Integration/RC8_Story10.md).
-**Current next step:** Story 11 — Checkpoint B release freeze/certification, pending separate allocation authorization.
+Story 11 sealed Checkpoint B as research packaging `v0.3.1-RC8-CHECKPOINT-B` with dual-platform G0–G6 PASS,
+then allocated the series package `v0.3.1-RC8` under [`Releases/v0.3.1/RC8/`](../../../Releases/v0.3.1/RC8/) and
+[`Releases/v0.3.1/RC8.zip`](../../../Releases/v0.3.1/RC8.zip) (`39f64ea2…`). Component digests remain byte-identical
+to Checkpoint B. `CURRENT_RELEASE` remains `v0.3.1-RC6.5.2` (`WORKING_BASELINE_ACCEPTED=false`).
+[Candidate](../../../Integration/ReleaseCandidates/RC8.json) · [Story 11 evidence](../../../Integration/RC8_Story11.md).
+**Epic status:** COMPLETE / closed for RC9 handoff. Next owner campaigns: RC9 Electron Closure
+([`epic_rc9_electron_closure`](../../epic_rc9_electron_closure/epic.plan.md)); later separate authorization for a
+true WORKING_BASELINE / “echte release” promotion.
