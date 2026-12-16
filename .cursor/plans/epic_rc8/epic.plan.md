@@ -32,7 +32,7 @@ todos:
   status: completed
 - id: story9
   content: B1–B5 exact finite-core helicity
-  status: pending
+  status: completed
 - id: story10
   content: N independent numerical diagnostics
   status: pending
@@ -67,7 +67,7 @@ This plan consolidates the two user-supplied Epics and six ITG story files. It s
 6. [x] [Explicit source-scope and RC8 execution gate](✅story6_itg_rc8_scope_gate.plan.md)
 7. [x] [P0 global field and measure adapters](✅story7_rc8_p0_field_certificate.plan.md)
 8. [x] [A1–A7 whole-space Biot–Savart](✅story8_rc8_biot_savart.plan.md)
-9. [ ] [B1–B5 exact finite-core helicity](story9_rc8_coherent_strands_helicity.plan.md)
+9. [x] [B1–B5 exact finite-core helicity](story9_rc8_coherent_strands_helicity.plan.md)
 10. [ ] [N independent numerical diagnostics](story10_rc8_numerics.plan.md)
 11. [ ] [Checkpoint B: authorized RC8 freeze/certification](story11_rc8_release_certification.plan.md)
 
@@ -114,7 +114,7 @@ No sorry/admit/custom axioms; no uncompiled production proof stubs. No changes t
 
 ## Execution status
 
-Stories 0–8 are complete. Story 3 proof outcome remains `PARTIAL` on rotated-ribbon T056 obligations.
+Stories 0–9 are complete. Story 3 proof outcome remains `PARTIAL` on rotated-ribbon T056 obligations.
 Story 6 owner decision is `KEEP_VERIFIED` with `RC8 EXECUTE`
 ([`Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json`](../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)).
 Story 7 P0 field certificate certify PASS (`f9704c1820a940710b3f98038f8e19f188d7349c360d0dcff25ae243908f595e`).
@@ -122,4 +122,5 @@ Story 8 proves A1–A7 for the whole-space Biot–Savart velocity, including A4 
 A6 circulation `Γ`, under `SST_T015` ([ledger](../../Integration/RC8_Story8.md)); certify PASS
 (`9852a3cf78dfdd9f582a430d276f06a39c8a03b017b3daeea12a254f9df27b7f`).
 `RELEASE_QUALIFIED=false`; series pointer unchanged (RC6.5.2); G7–G9/GPU `NOT_RUN`.
-**Current next step:** Story 9 — B1–B5 exact finite-core helicity. Stories 10–11 remain pending.
+Story 9 establishes H = Γ²(m−6) for the coherent RC7 field and Story 8 velocity. [Story 9 evidence](../../../Integration/RC8_Story9.md).
+**Current next step:** Story 10 — Independent numerical diagnostics. Story 11 remains pending.

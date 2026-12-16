@@ -1,6 +1,31 @@
 {
   "schema_version": 1,
   "exclusions": {
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.congr_simp": {
+      "module": "SST.FiniteCore.RubanStrandCurrent",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for finite-core field certificate construction."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 reference ribbon construction."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+    },
+    "SST.ThinTube.Tube.mk.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+    },
+    "SST.ThinTube.Tube.strand.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+    },
     "SST.CanonV0836.Constant.boltzmann.sizeOf_spec": {
       "module": "SST.Constants.CanonV0836",
       "kind": "generated",

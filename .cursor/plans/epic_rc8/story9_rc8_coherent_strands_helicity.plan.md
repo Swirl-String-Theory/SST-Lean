@@ -4,19 +4,19 @@ overview: Construct actual T015 witnesses and exact finite-core helicity.
 todos:
 - id: b1
   content: Concrete Tube/Profile and atomlessness
-  status: pending
+  status: completed
 - id: b2
   content: Strand-current representation
-  status: pending
+  status: completed
 - id: b3
   content: Pairwise linking and coherence
-  status: pending
+  status: completed
 - id: b4
   content: Absolute integrability and SelfRealization
-  status: pending
+  status: completed
 - id: b5
   content: Exact helicity
-  status: pending
+  status: completed
 isProject: true
 ---
 
@@ -84,3 +84,7 @@ for the **actual** RC7 ω and Story A velocity, under coherent integer-winding c
 ## Dependency refinement
 
 B1 and the geometric part of B3 depend on P0 and RC7 geometry, not on A4. They may be worked on sequentially if A4 is blocked, with explicit partial evidence; this is not acceptance of A or B5. B2 separates the raw current identity (CoV) from the actual velocity/curl adapter (A4). B4/B5 require the actual velocity and T015 hypotheses. Use dimensionally correct label scaling (unit disk label times aStar; density normalization changes accordingly). A.E. pairwise linking uses atomlessness for diagonal measure zero, and actual disjoint homotopies on open-time domains. Both strands oriented increasing t, signed Γ enters twice; Γ=0 is a trivial field case.
+
+## Execution result
+
+B1–B5 complete. See the [Story 9 evidence](../../../Integration/RC8_Story9.md) and its final Windows certificate.

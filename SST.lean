@@ -71,6 +71,10 @@ import SST.FiniteCore.BiotSavartVelocity
 import SST.FiniteCore.BiotSavartCirculation
 import SST.FiniteCore.RubanFiniteCoreWinding
 import SST.FiniteCore.RubanFiniteCoreLinking
+import SST.FiniteCore.RubanCoherentStrands
+import SST.FiniteCore.RubanStrandProfile
+import SST.FiniteCore.RubanStrandVolume
+import SST.FiniteCore.RubanStrandCurrent
 import SST.FiniteCore.RubanFiniteCoreFrameField
 import SST.FiniteCore.ExteriorHarmonic
 import SST.FiniteCore.BEMScaleCovariance

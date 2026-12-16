@@ -1110,9 +1110,32 @@
         "SST.FiniteCore.rubanTorusNormal_cross_binormal",
         "SST.FiniteCore.rubanTubularMap_polar",
         "SST.FiniteCore.hasDerivAt_rubanCrossSectionLoop",
-        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_boundary_circulation_eq_Gamma"
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_boundary_circulation_eq_Gamma",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_position_eq_phasePath",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_position_ne_of_distinct_labels",
+        "SST.FiniteCore.rubanStrandProfile_measure_singleton",
+        "SST.FiniteCore.rubanStrandProfile_ae_third_eq_zero",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_linking_eq_axis_and_thirdDifference",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_linking_eq_winding_sub_six",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_weighted_tangent_eq_omega",
+        "SST.FiniteCore.rubanFiniteCore_integral_support_eq",
+        "SST.FiniteCore.rubanFiniteCore_integral_rotation_eq",
+        "SST.FiniteCore.rubanStrandPlanarDensity_continuous",
+        "SST.FiniteCore.rubanStrandLabel_norm_sq",
+        "SST.FiniteCore.rubanStrandProfile_integral_samples",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_coherentRibbon",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_selfLinking_eq_winding_sub_six",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_current_identity",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_representsCurrent",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_spatial_density_bound",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_velocity_eq_induced",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_selfRealization",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_total_helicity",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_native",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_angular",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_arclength"
       ],
-      "scope": "Exact same-tube Gauss interaction and finite-width and thin-tube self-helicity for coherently framed realized tubes, with an absolute integrability criterion. RC8 Story 8 constructs the whole-space Biot–Savart velocity u(x)=(1/4π)∫ω(y)×(x−y)/‖x−y‖³dy of a compactly supported field (biotSavartVelocity), equal to the filament kernel integral and to the Newtonian convolution K⋆ω, and proves A1 absolute integrability, A2 smoothness with derivatives on the source, A3 div u=0, A4 curl u=ω for divergence-free C¹_c ω via the weak identities curl K=0 and div K=δ₀ (Plummer regularization, whole-space integration by parts, dominated convergence and the exact normalization ∫η₁=1), A5 O(‖x‖⁻²) and, for div ω=0, O(‖x‖⁻³) decay, finite kinetic energy and zero total vorticity, A6 a polar Stokes identity giving circulation Γ around every RC7 normal cross-section, and A7 linearity and positive homothetic scaling. The RC7 field certificate instantiates all of A1–A7",
+      "scope": "Exact same-tube Gauss interaction and finite-width and thin-tube self-helicity for coherently framed realized tubes, with an absolute integrability criterion. RC8 Story 8 constructs the whole-space Biot–Savart velocity u(x)=(1/4π)∫ω(y)×(x−y)/‖x−y‖³dy of a compactly supported field (biotSavartVelocity), equal to the filament kernel integral and to the Newtonian convolution K⋆ω, and proves A1 absolute integrability, A2 smoothness with derivatives on the source, A3 div u=0, A4 curl u=ω for divergence-free C¹_c ω via the weak identities curl K=0 and div K=δ₀ (Plummer regularization, whole-space integration by parts, dominated convergence and the exact normalization ∫η₁=1), A5 O(‖x‖⁻²) and, for div ω=0, O(‖x‖⁻³) decay, finite kinetic energy and zero total vorticity, A6 a polar Stokes identity giving circulation Γ around every RC7 normal cross-section, and A7 linearity and positive homothetic scaling. The RC7 field certificate instantiates all of A1–A7. Story 9 B1 constructs its coherent strand tube and normalized atomless RC7 profile, and proves disjointness and Gauss linking m−6 for distinct supported planar labels across the parameter circle. It constructs the common coherent ribbon, proves the signed strand-current identity and bounded spatial density, and identifies the strand-induced velocity with the actual Story 8 velocity on almost all samples. The resulting whole-space finite-core helicity is Γ²(m−6) for the RC7 field with a coherent integer-winding phase, including native, angular and equal-arclength instances",
       "canon": [
         "circulation_integral",
         "circulation_quantum",
@@ -1135,12 +1158,12 @@
         "The material and Euler corollaries use the T009 and T010 hypotheses, and the circular, clock and horn corollaries use their respective normalizations",
         "Story 8 A1, A2, A5 decay O(‖x‖⁻²) and energy, and A7 additivity assume a continuous (A2: C^n) compactly supported vorticity on Euclidean three-space; A3 assumes C¹ with compact support",
         "Story 8 A4, the O(‖x‖⁻³) decay and zero total vorticity additionally assume the classical Cartesian divergence rubanFiniteCore_div_x ω = 0 everywhere",
-        "Story 8 A6 applies the polar Stokes identity on the flat RC7 normal disk of radius aStar with the Ruban frame orientation N×B=T and the RC7 V5 flux identity"
+        "Story 8 A6 applies the polar Stokes identity on the flat RC7 normal disk of radius aStar with the Ruban frame orientation N×B=T and the RC7 V5 flux identity",
+        "The Story 9 endpoint uses the certified Ruban tube, the normalized RC7 radial bump and a common smooth active phase with integer increment 2πm per period. Circulation is any real Γ"
       ],
       "unresolved_obligations": [
         "Construct the current and same-tube Biot–Savart realization and disjoint strand deformations for further classes of smooth vortex tubes",
-        "Apply the general T014 near-diagonal estimate once available to obtain the writhe–twist form for general smooth ribbons",
-        "Story 8 supplies the actual velocity and curl recovery but not the strand current RepresentsCurrent, the SelfRealization witness or the coherent-ribbon homotopies for the RC7 finite-core field (RC8 Story 9, B1–B5); finite-core helicity remains unclaimed"
+        "Apply the general T014 near-diagonal estimate once available to obtain the writhe–twist form for general smooth ribbons"
       ],
       "related_theorems": [
         "SST_T001",
@@ -1292,7 +1315,30 @@
         "SST.FiniteCore.rubanTorusNormal_cross_binormal": "substantive_proof",
         "SST.FiniteCore.rubanTubularMap_polar": "identity",
         "SST.FiniteCore.hasDerivAt_rubanCrossSectionLoop": "substantive_proof",
-        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_boundary_circulation_eq_Gamma": "substantive_proof"
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_boundary_circulation_eq_Gamma": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_position_eq_phasePath": "identity",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_position_ne_of_distinct_labels": "substantive_proof",
+        "SST.FiniteCore.rubanStrandProfile_measure_singleton": "substantive_proof",
+        "SST.FiniteCore.rubanStrandProfile_ae_third_eq_zero": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_linking_eq_axis_and_thirdDifference": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_linking_eq_winding_sub_six": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_weighted_tangent_eq_omega": "identity",
+        "SST.FiniteCore.rubanFiniteCore_integral_support_eq": "substantive_proof",
+        "SST.FiniteCore.rubanFiniteCore_integral_rotation_eq": "substantive_proof",
+        "SST.FiniteCore.rubanStrandPlanarDensity_continuous": "substantive_proof",
+        "SST.FiniteCore.rubanStrandLabel_norm_sq": "identity",
+        "SST.FiniteCore.rubanStrandProfile_integral_samples": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_coherentRibbon": "constructive_witness",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_selfLinking_eq_winding_sub_six": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_current_identity": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_representsCurrent": "constructive_witness",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_spatial_density_bound": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_velocity_eq_induced": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_selfRealization": "constructive_witness",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_total_helicity": "substantive_proof",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_native": "substantive_proof",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_angular": "substantive_proof",
+        "SST.FiniteCore.rubanFiniteCore_total_helicity_arclength": "substantive_proof"
       }
     },
     {

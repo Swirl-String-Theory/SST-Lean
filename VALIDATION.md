@@ -1,5 +1,19 @@
 # SST-Lean validation
 
+## RC8 Story 9 · Exact finite-core helicity
+
+The final pinned Windows certification passed G0–G6 for B1–B5. The kernel
+replayed 107 modules, the registry and axiom checks covered 1,630 declarations,
+and 161 Python regressions passed. The actual RC7 vorticity and Story 8
+Biot–Savart velocity realize whole-space helicity Γ²(m−6) under a common
+smooth integer-winding phase, including native, angular and equal-arclength
+instances with any real circulation.
+
+G7–G9, GPU, cache bootstrap and Story 9 Linux certification are `NOT_RUN`.
+Scientific status remains `EXPLORATORY_NOT_CERTIFIED`.
+[Story evidence](Integration/RC8_Story9.md) ·
+[Final Windows certificate](.lake/release-runs/rc8-story9-20261216/windows-final/CERTIFICATE.json) (`2ead3342e326d5f471b880a23993d3016011fbb05e29fe92a7eabd38c7dd13d6`).
+
 ## RC8 Story 8 · A1–A7 whole-space Biot–Savart velocity
 
 On 2026-12-16 Story 8 constructed the locked whole-space velocity
