@@ -63,6 +63,7 @@ The provisional source baseline is SST Canon v0.8.36. The project pins Lean and 
 - **SST_T057.** Poloidal equivariance of the centerline and native frame, phase increments and conditional quadratic minimizer characterization on cyclic profile stabilizers. [Lean proof](SST/FiniteCore/TorusPoloidalSymmetry.lean)
 - **SST_T058.** Classical three-dimensional Bochner cross moments of charge current and momentum density; proportional current forces `g = 1` in the signed collinear relation. [Lean proof](SST/FiniteCore/CurrentMoment.lean) · [Moments](SST/FiniteCore/BiotSavartMoments.lean)
 - **SST_T059.** Conditional scalar `(3,2)` geometric response from T055 and exact rational comparison with the QED benchmark supplied by the proof specification. [Lean proof](SST/FiniteCore/TorusAnomalyCoefficients.lean)
+- **SST_T081.** Hand-rolled Minkowski product on `ℝ⁴` (signature `(−,+,+,+)`), light-cone invariance for form-preserving linear maps, standard `x`-boosts, time-dilation γ-identity and collinear velocity composition. Allocated after the T060–T080 contract band (those IDs remain unallocated Electron Closure contracts). [Lean proof](SST/Relativity/Minkowski.lean)
 
 ### Electron Closure roadmap claims (T060–T080)
 

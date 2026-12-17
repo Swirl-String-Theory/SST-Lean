@@ -6150,6 +6150,80 @@
         "SST_T055",
         "SST_T058"
       ]
+    },
+    {
+      "id": "SST_T081",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Hand-rolled Minkowski product on Fin 4 → R with signature (-,+,+,+); PreservesMinkowski light-cone invariance; standard x-boost form preservation and linearity; lorentzGamma time-dilation identity; collinear composeBoost with |compose|<1 and boost composition equality. Does not allocate Electron Closure contract IDs T060-T080. GR/variational/Jacobson routes remain OPEN.",
+      "canon": [
+        "swirl_clock"
+      ],
+      "inventory": "SST/Relativity/Minkowski.lean",
+      "declarations": [
+        "SST.Relativity.minkowskiInner",
+        "SST.Relativity.minkowskiInner_symm",
+        "SST.Relativity.minkowskiInner_add_left",
+        "SST.Relativity.minkowskiInner_smul_left",
+        "SST.Relativity.IsNull",
+        "SST.Relativity.PreservesMinkowski",
+        "SST.Relativity.preservesMinkowski_null",
+        "SST.Relativity.lorentzGamma",
+        "SST.Relativity.lorentzGamma_pos",
+        "SST.Relativity.lorentzGamma_sq",
+        "SST.Relativity.lorentzGamma_mul_sqrt",
+        "SST.Relativity.boost",
+        "SST.Relativity.boost_add",
+        "SST.Relativity.boost_smul",
+        "SST.Relativity.boost_preserves_minkowskiInner",
+        "SST.Relativity.boost_preservesMinkowski",
+        "SST.Relativity.composeBoost",
+        "SST.Relativity.composeBoost_abs_lt_one",
+        "SST.Relativity.lorentzGamma_compose",
+        "SST.Relativity.boost_compose_eq",
+        "SST.Relativity.boost_preserves_null"
+      ],
+      "declaration_kinds": {
+        "SST.Relativity.minkowskiInner": "identity",
+        "SST.Relativity.minkowskiInner_symm": "identity",
+        "SST.Relativity.minkowskiInner_add_left": "identity",
+        "SST.Relativity.minkowskiInner_smul_left": "identity",
+        "SST.Relativity.IsNull": "identity",
+        "SST.Relativity.PreservesMinkowski": "identity",
+        "SST.Relativity.preservesMinkowski_null": "substantive_proof",
+        "SST.Relativity.lorentzGamma": "identity",
+        "SST.Relativity.lorentzGamma_pos": "substantive_proof",
+        "SST.Relativity.lorentzGamma_sq": "substantive_proof",
+        "SST.Relativity.lorentzGamma_mul_sqrt": "substantive_proof",
+        "SST.Relativity.boost": "identity",
+        "SST.Relativity.boost_add": "substantive_proof",
+        "SST.Relativity.boost_smul": "substantive_proof",
+        "SST.Relativity.boost_preserves_minkowskiInner": "substantive_proof",
+        "SST.Relativity.boost_preservesMinkowski": "substantive_proof",
+        "SST.Relativity.composeBoost": "identity",
+        "SST.Relativity.composeBoost_abs_lt_one": "substantive_proof",
+        "SST.Relativity.lorentzGamma_compose": "substantive_proof",
+        "SST.Relativity.boost_compose_eq": "substantive_proof",
+        "SST.Relativity.boost_preserves_null": "substantive_proof"
+      },
+      "assumptions": [
+        "Boost theorems require |β| < 1 (and products of such parameters for composition).",
+        "Abstract cone invariance requires an explicit PreservesMinkowski hypothesis.",
+        "No claim that SST swirl-clock physics equals special-relativistic proper time without further identification work."
+      ],
+      "unresolved_obligations": [
+        "Lorentz group generation beyond collinear boosts (rotations, full O(1,3)).",
+        "GR / Christoffel / contracted Bianchi identities on R^4.",
+        "Variational / Jacobson thermodynamic routes (mathlib Lorentzian geometry missing)."
+      ],
+      "related_theorems": [
+        "SST_T004"
+      ],
+      "notes": [
+        "Allocated as SST_T081 after the Electron Closure contract band T060-T080; those historical IDs remain unallocated_candidate / research_ledger."
+      ]
     }
   ]
 }

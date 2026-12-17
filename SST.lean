@@ -85,6 +85,7 @@ import SST.FiniteCore.SteklovNormalization
 import SST.FiniteCore.MadelungDecomposition
 import SST.FiniteCore.RadialGP
 import SST.FiniteCore.MatchedEnergy
+import SST.Relativity.Minkowski
 import SST.FiniteCore.RouteB.BoundaryOperators
 import SST.FiniteCore.RouteB.RelativeRTOperator
 import SST.FiniteCore.RouteB.PrincipalSymbolMinusTwo
