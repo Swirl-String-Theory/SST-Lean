@@ -1,0 +1,169 @@
+{
+  "claims": [
+    {
+      "id": "T054",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T055",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T056",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T057",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T058",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T059",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T060",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T061",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T062",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T063",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T064",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T065",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T066",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T067",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T068",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T069",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T070",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T071",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T072",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T073",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T074",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T075",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T076",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T077",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T078",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T079",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    },
+    {
+      "id": "T080",
+      "kind": "physical_claim",
+      "note": "Geometry/formal PASS does not imply physical PASS",
+      "status": "NOT_VALIDATED"
+    }
+  ],
+  "policy": "Kernel-checked geometry is not physical validation",
+  "schema_version": 1,
+  "story": "RC9 Story 02"
+}

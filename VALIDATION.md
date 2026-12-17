@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 02 · Claim registries and theorem-to-derivation matrix
+
+Skeleton Formal/Physical claim registries and the fourteen-column `THEOREM_TO_DERIVATION_MATRIX` cover T054–T080 plus D0–D9 / TC00–TC10 / L01–L11 overlays. No physical validation claims. No registry allocation.
+[Matrix](Integration/THEOREM_TO_DERIVATION_MATRIX.json) · [Formal](Integration/FORMAL_CLAIM_REGISTRY.json) · [Physical](Integration/PHYSICAL_CLAIM_REGISTRY.json).
+
 ## RC9 Story 00 · Intake and preservation audit
 
 Whole-epic `RC9 EXECUTE` is in force. Story 00 freezes the intake inventory and

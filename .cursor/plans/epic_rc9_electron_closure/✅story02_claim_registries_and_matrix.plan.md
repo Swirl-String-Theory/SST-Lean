@@ -4,10 +4,10 @@ overview: Skeleton Formal/Physical claim registries and theorem-to-derivation ma
 todos:
   - id: matrix-columns
     content: Freeze §31 fourteen-column matrix header
-    status: pending
+    status: completed
   - id: rows-t054-t080
     content: Ensure matrix rows exist for T054–T080 plus D/TC overlays
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -55,10 +55,10 @@ Planning-only: schemas and row lists; fill evidence only when later stories exec
 
 ## Work
 
-- [ ] Draft CSV/MD header for `THEOREM_TO_DERIVATION_MATRIX` (artifact path reserved under `Integration/` on EXECUTE)
-- [ ] Seed one stub row per T054–T080 pointing at owning story
-- [ ] Separate formal vs physical claim registries so geometry PASS ≠ physical PASS
-- [ ] Cross-link D1.0 / D1a–D1d / TC00–TC10 / ITG evidence
+- [x] Draft CSV/MD header for `THEOREM_TO_DERIVATION_MATRIX` (artifact path reserved under `Integration/` on EXECUTE)
+- [x] Seed one stub row per T054–T080 pointing at owning story
+- [x] Separate formal vs physical claim registries so geometry PASS ≠ physical PASS
+- [x] Cross-link D1.0 / D1a–D1d / TC00–TC10 / ITG evidence
 
 ## Acceptance
 
@@ -75,5 +75,5 @@ Planning-only: schemas and row lists; fill evidence only when later stories exec
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

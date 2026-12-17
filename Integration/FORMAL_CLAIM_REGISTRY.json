@@ -1,0 +1,195 @@
+{
+  "claims": [
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T054",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T054",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T055",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T055",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T056",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T056",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T057",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T057",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T058",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T058",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "T059",
+      "kind": "formal_claim",
+      "live_registry_id": "SST_T059",
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T060",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T061",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T062",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T063",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T064",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T065",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T066",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T067",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T068",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T069",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T070",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T071",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T072",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T073",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T074",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T075",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T076",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T077",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T078",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T079",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    },
+    {
+      "formal_proof_status": "N/A",
+      "id": "T080",
+      "kind": "formal_claim",
+      "live_registry_id": null,
+      "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+    }
+  ],
+  "schema_version": 1,
+  "story": "RC9 Story 02"
+}

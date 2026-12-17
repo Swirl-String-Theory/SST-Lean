@@ -10,7 +10,7 @@ todos:
     status: completed
   - id: story02
     content: Claim registries and theorem-to-derivation matrix
-    status: pending
+    status: completed
   - id: story03
     content: ITG T054–T059 reconcile KEEP_VERIFIED
     status: pending
@@ -172,7 +172,7 @@ flowchart TD
 
 0. [x] [RC9 intake and preservation audit](✅story00_rc9_intake_preservation.plan.md)
 1. [x] [Registry reconciliation T054–T080](✅story01_registry_reconciliation.plan.md)
-2. [ ] [Claim registries and theorem-to-derivation matrix](story02_claim_registries_and_matrix.plan.md)
+2. [x] [Claim registries and theorem-to-derivation matrix](✅story02_claim_registries_and_matrix.plan.md)
 3. [ ] [ITG T054–T059 reconcile](story03_itg_t054_t059_reconcile.plan.md)
 4. [ ] [T060 diagnostics boundary](story04_t060_diagnostics_boundary.plan.md)
 5. [ ] [RC8 field foundations bridge](story05_rc8_field_foundations_bridge.plan.md)
