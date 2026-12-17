@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 19 · P4 extended SST deferred
+
+Extended SST domains inventoried as DEFERRED after T080. No new theorem IDs in this story.
+[Deferred](Integration/DEFERRED_RESEARCH.md).
+
 ## RC9 Story 18 · Lean L01–L11 candidates
 
 L01–L11 tracked as OPEN candidates. Lean implementation NOT_STARTED. No registry write.

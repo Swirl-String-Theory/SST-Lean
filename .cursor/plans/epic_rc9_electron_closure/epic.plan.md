@@ -61,7 +61,7 @@ todos:
     status: completed
   - id: story19
     content: P4 extended SST deferred
-    status: pending
+    status: completed
   - id: story20
     content: RC9 EXECUTE gate (open until Stories 00–19 close-out)
     status: pending
@@ -189,7 +189,7 @@ flowchart TD
 16. [x] [T078 magnetic moment](✅story16_t078_magnetic_moment.plan.md)
 17. [x] [T079–T080 joint and falsifiers](✅story17_t079_t080_joint_and_falsifiers.plan.md)
 18. [x] [Lean L01–L11 candidates](✅story18_lean_l01_l11_candidates.plan.md)
-19. [ ] [P4 extended SST deferred](story19_p4_extended_sst_deferred.plan.md)
+19. [x] [P4 extended SST deferred](✅story19_p4_extended_sst_deferred.plan.md)
 20. [ ] [RC9 EXECUTE gate](story20_rc9_execute_gate.plan.md) — opening auth recorded; close-out at end of epic
 
 ## Shared scientific guardrails

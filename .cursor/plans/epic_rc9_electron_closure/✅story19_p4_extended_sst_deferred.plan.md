@@ -4,10 +4,10 @@ overview: Deferred extended SST domains beyond Electron Closure; inventory cross
 todos:
   - id: deferred-table
     content: Capture §30 domain table as DEFERRED
-    status: pending
+    status: completed
   - id: cross-cutting
     content: Inventory §29 names; check fit under existing families
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -53,5 +53,5 @@ HamiltonianVortexDynamics; SymplecticReduction; IndependentActionScale; EulerNor
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
