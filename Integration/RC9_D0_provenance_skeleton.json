@@ -1,0 +1,23 @@
+{
+  "circularity_C1_C6": "REGISTER_RESERVED",
+  "d1_readiness": {
+    "allowed_inputs": [
+      "geometry seeds",
+      "independent scale measurements when supplied"
+    ],
+    "forbidden_inputs": [
+      "closure-defined density used to predict the same mass"
+    ],
+    "status": "NOT_READY_FOR_PHYSICAL_PASS"
+  },
+  "gates": {
+    "D0": "OPEN_CONTRACT",
+    "TC00": "UNRESOLVED_UNTIL_HISTORY",
+    "TC01": "OPEN_CONTRACT",
+    "TC02": "OPEN_CONTRACT"
+  },
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "story": "RC9 Story 06"
+}

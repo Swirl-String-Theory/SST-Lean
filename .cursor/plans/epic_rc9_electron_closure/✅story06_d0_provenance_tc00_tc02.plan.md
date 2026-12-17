@@ -4,10 +4,10 @@ overview: Electron Closure D0 provenance DAG, circularity C1–C6, and Trefoil C
 todos:
   - id: provenance-dag
     content: Specify parameter DAG and forbidden target paths for prediction route P
-    status: pending
+    status: completed
   - id: tc00-tc02
     content: Contract TC00 historical replay, TC01 provenance, TC02 geometry freeze
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -32,12 +32,12 @@ Enables all **T054–T080** independence claims; no family allocation.
 
 ## Work
 
-- [ ] Build directed provenance DAG: symbol, SI unit, value, source, parents, label VAST/DEF/POST/COND/HYP/CAL/OPEN
-- [ ] Document C1–C6 circularities (horn mass, α-scales, force, density scaling, EM/g, relativistic inertia)
-- [ ] Freeze H (historical, α-dependent allowed) vs P (prediction, α-transitively free) manifests
-- [ ] TC00: locate exact historical ~0.08–0.09% metric/source or leave UNRESOLVED
-- [ ] TC01: zero target paths for P; leakage ⇒ FAIL independence claim
-- [ ] TC02: topology/framing/reach vs tube; N-ladder geometry audit
+- [x] Build directed provenance DAG: symbol, SI unit, value, source, parents, label VAST/DEF/POST/COND/HYP/CAL/OPEN
+- [x] Document C1–C6 circularities (horn mass, α-scales, force, density scaling, EM/g, relativistic inertia)
+- [x] Freeze H (historical, α-dependent allowed) vs P (prediction, α-transitively free) manifests
+- [x] TC00: locate exact historical ~0.08–0.09% metric/source or leave UNRESOLVED
+- [x] TC01: zero target paths for P; leakage ⇒ FAIL independence claim
+- [x] TC02: topology/framing/reach vs tube; N-ladder geometry audit
 
 ## Acceptance
 
@@ -58,5 +58,5 @@ Enables all **T054–T080** independence claims; no family allocation.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 06 · D0 provenance and TC00–TC02
+
+Provenance/circularity skeleton and TC00–TC02 contracts recorded. TC00 remains UNRESOLVED without complete history. No mass prediction from closure-defined density.
+[D0](Integration/RC9_Story06_D0_PROVENANCE.md) · [Skeleton](Integration/RC9_D0_provenance_skeleton.json).
+
 ## RC9 Story 05 · RC8 field foundations bridge
 
 Authorized field inventory bridges into T061–T062 with reuse of `SST_T015` / RC7–T036 where overlap is exact. No silent allocation.

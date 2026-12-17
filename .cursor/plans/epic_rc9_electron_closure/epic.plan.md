@@ -22,7 +22,7 @@ todos:
     status: completed
   - id: story06
     content: D0 provenance and TC00–TC02
-    status: pending
+    status: completed
   - id: story07
     content: T061–T065 carrier dynamics D1.0
     status: pending
@@ -176,7 +176,7 @@ flowchart TD
 3. [x] [ITG T054–T059 reconcile](✅story03_itg_t054_t059_reconcile.plan.md)
 4. [x] [T060 diagnostics boundary](✅story04_t060_diagnostics_boundary.plan.md)
 5. [x] [RC8 field foundations bridge](✅story05_rc8_field_foundations_bridge.plan.md)
-6. [ ] [D0 provenance TC00–TC02](story06_d0_provenance_tc00_tc02.plan.md)
+6. [x] [D0 provenance TC00–TC02](✅story06_d0_provenance_tc00_tc02.plan.md)
 7. [ ] [T061–T065 carrier dynamics](story07_t061_t065_carrier_dynamics.plan.md)
 8. [ ] [T066–T068 independent scales](story08_t066_t068_independent_scales.plan.md)
 9. [ ] [T069 inertial mass](story09_t069_inertial_mass.plan.md)
