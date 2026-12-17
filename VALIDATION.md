@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 10 · D3 causal propagation
+
+Causal propagation contract recorded. D3 prep is not a relativistic electron proof.
+[D3](Integration/RC9_Story10_D3.md).
+
 ## RC9 Story 09 · T069 inertial mass / D1
 
 D1 research contract only. Workbench lanes NOT_RUN. Physical PASS not claimed.

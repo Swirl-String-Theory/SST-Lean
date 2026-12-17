@@ -4,10 +4,10 @@ overview: EC D3 causal mode, well-posed propagation, dispersion, c-compatibility
 todos:
   - id: d3-hypotheses
     content: List constitutive hypotheses required before D3 opens
-    status: pending
+    status: completed
   - id: falsifiers
     content: Define anisotropy and low-frequency limit checks
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -31,10 +31,10 @@ No dedicated historical T-ID; prerequisite for **T068, T073**, and absolute mass
 
 ## Work
 
-- [ ] State when D3 is authorized (missing dynamic term localized)
-- [ ] Require well-posed IVP/BVP statement and units
-- [ ] Dispersion relation; anisotropy check; low-frequency limit
-- [ ] Forbid patching Lorentz factor onto energy to force Hessian
+- [x] State when D3 is authorized (missing dynamic term localized)
+- [x] Require well-posed IVP/BVP statement and units
+- [x] Dispersion relation; anisotropy check; low-frequency limit
+- [x] Forbid patching Lorentz factor onto energy to force Hessian
 
 ## Acceptance
 
@@ -50,5 +50,5 @@ No dedicated historical T-ID; prerequisite for **T068, T073**, and absolute mass
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

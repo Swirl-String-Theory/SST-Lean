@@ -34,7 +34,7 @@ todos:
     status: completed
   - id: story10
     content: D3 causal propagation
-    status: pending
+    status: completed
   - id: story11
     content: D4 symplectic action
     status: pending
@@ -180,7 +180,7 @@ flowchart TD
 7. [x] [T061–T065 carrier dynamics](✅story07_t061_t065_carrier_dynamics.plan.md)
 8. [x] [T066–T068 independent scales](✅story08_t066_t068_independent_scales.plan.md)
 9. [x] [T069 inertial mass](✅story09_t069_inertial_mass.plan.md)
-10. [ ] [D3 causal propagation](story10_d3_causal_propagation.plan.md)
+10. [x] [D3 causal propagation](✅story10_d3_causal_propagation.plan.md)
 11. [ ] [D4 symplectic action](story11_d4_symplectic_action.plan.md)
 12. [ ] [T070 rest energy](story12_t070_rest_energy.plan.md)
 13. [ ] [Trefoil Closure TC03–TC10](story13_trefoil_closure_tc03_tc10.plan.md)
