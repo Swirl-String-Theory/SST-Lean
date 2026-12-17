@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 08 · Independent scales T066–T068
+
+Independent scale contracts with residual freedoms listed. Absolute mass and α prediction deferred to later stories.
+[Contracts](Integration/RC9_T066_T068_CONTRACTS.json).
+
 ## RC9 Story 07 · T061–T065 carrier dynamics
 
 Per-ID research contracts with T062 marked REUSE `SST_T015`. No registry writes in this tranche.

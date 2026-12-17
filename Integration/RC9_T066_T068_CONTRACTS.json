@@ -1,0 +1,42 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "contracts": [
+    {
+      "id": "T066",
+      "links": [
+        "TC07/Story13"
+      ],
+      "name": "IndependentCirculation",
+      "residual_freedoms": [
+        "overall scale conventions"
+      ]
+    },
+    {
+      "id": "T067",
+      "links": [
+        "D5/T070"
+      ],
+      "name": "IndependentCoreRadius",
+      "residual_freedoms": [
+        "profile shape within class"
+      ]
+    },
+    {
+      "id": "T068",
+      "links": [
+        "D3/Story10"
+      ],
+      "name": "IndependentSwirlSpeed",
+      "residual_freedoms": [
+        "frame choice"
+      ]
+    }
+  ],
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "non_claims": [
+    "absolute mass",
+    "EM alpha identification"
+  ],
+  "schema_version": 1,
+  "story": "RC9 Story 08"
+}

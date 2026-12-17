@@ -4,10 +4,10 @@ overview: Independent selection contracts for Gamma, r_c, and swirl speed; dimen
 todos:
   - id: identifiability
     content: Dimensional identifiability analysis for Gamma, r_c, v
-    status: pending
+    status: completed
   - id: d2-gate
     content: Map EC D2 gate criteria and stop rules
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -41,10 +41,10 @@ An identity such as Γ = 2π r_c |v| does **not** by itself select all three qua
 
 ## Work
 
-- [ ] Rank test / SVD plan for absolute response observables vs free parameters
-- [ ] Forbid m_e / e / ħ / α fits on the independent route
-- [ ] Separate horn-envelope r_c from local a_core
-- [ ] Document which dimensionless combos can follow from Euler+topology vs which need extra physics
+- [x] Rank test / SVD plan for absolute response observables vs free parameters
+- [x] Forbid m_e / e / ħ / α fits on the independent route
+- [x] Separate horn-envelope r_c from local a_core
+- [x] Document which dimensionless combos can follow from Euler+topology vs which need extra physics
 
 ## Acceptance
 
@@ -61,5 +61,5 @@ An identity such as Γ = 2π r_c |v| does **not** by itself select all three qua
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
