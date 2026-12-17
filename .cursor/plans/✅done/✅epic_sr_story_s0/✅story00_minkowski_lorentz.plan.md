@@ -43,4 +43,4 @@ On `Fin 4 → ℝ` with signature `(−,+,+,+)`:
 ## Trace
 
 - Epic: [epic.plan.md](epic.plan.md)
-- Commit: pending (story summary commit after verify)
+- Commit: `a60da9ab` — Add SST_T081 Minkowski SR Story S0 scaffolding.

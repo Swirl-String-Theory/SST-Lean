@@ -26,7 +26,7 @@ isProject: true
 
 - Parent decision: owner plan `RC10 publish, then SR Story S0` (chat execute).
 - Verify: `lake build SST.Relativity.Minkowski` PASS; `Verification.test_minkowski_sr_s0` 5/5 PASS.
-- Commit: pending story summary.
+- Commit: `a60da9ab` — Add SST_T081 Minkowski SR Story S0 scaffolding.
 
 ## Out of scope
 
