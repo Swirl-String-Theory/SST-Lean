@@ -1,5 +1,15 @@
 # SST-Lean validation
 
+## RC9 Story 00 · Intake and preservation audit
+
+Whole-epic `RC9 EXECUTE` is in force. Story 00 freezes the intake inventory and
+delivers [`Integration/ROADMAP_PRESERVATION_AUDIT.md`](Integration/ROADMAP_PRESERVATION_AUDIT.md)
+without registry, Canon, or certification promotion. RC8 official directory
+`--verify-only` remains OPEN (index/manifest mismatch); Checkpoint B research
+digests remain PASS. GPU / G7–G9 `NOT_RUN`.
+[Intake](.lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md) ·
+[Preservation audit](Integration/ROADMAP_PRESERVATION_AUDIT.md).
+
 ## RC9 Story 01 · T054–T080 registry reconciliation
 
 The source snapshot combined the tracked RC8 closure parent

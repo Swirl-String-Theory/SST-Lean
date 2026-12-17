@@ -1,10 +1,10 @@
 ---
 name: Epic RC9 Electron Closure
-overview: "RC9 fused Electron Closure roadmap through T080: reconcile ITG T054–T060, then research contracts for T061–T080 with D0–D9/TC/L-lemmas. Story 01 executed under the recorded owner decision. Later tranches require separate authorization."
+overview: "RC9 fused Electron Closure roadmap through T080: reconcile ITG T054–T060, then research contracts for T061–T080 with D0–D9/TC/L-lemmas. Whole-epic RC9 EXECUTE: sequential Stories 00–20 without owner re-approval between stories; commit after each completed story."
 todos:
   - id: story00
     content: RC9 intake and preservation audit
-    status: pending
+    status: completed
   - id: story01
     content: Registry reconciliation T054–T080
     status: completed
@@ -63,8 +63,8 @@ todos:
     content: P4 extended SST deferred
     status: pending
   - id: story20
-    content: RC9 EXECUTE gate
-    status: completed
+    content: RC9 EXECUTE gate (open until Stories 00–19 close-out)
+    status: pending
 isProject: true
 ---
 
@@ -78,7 +78,7 @@ This epic fuses:
 - Addendum §§24–35 (P0–P4 theorem governance through T080)
 - Live SST-Lean facts: RC7 parent, RC8 KEEP_VERIFIED overlay, [VALIDATION.md](../../../VALIDATION.md), [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json)
 
-**Status:** Story 01 complete under owner `RC9 EXECUTE`. Scientific status remains `EXPLORATORY / NOT CERTIFIED`. `RELEASE_QUALIFIED=false`.
+**Status:** Whole-epic owner `RC9 EXECUTE` (amended 2026-12-17) is in force. Story 01 complete. Story 20 opening auth is recorded but Story 20 itself stays **open** until Stories 00–19 close-out. Remaining stories run sequentially under the same authorization. Scientific status remains `EXPLORATORY / NOT CERTIFIED`. `RELEASE_QUALIFIED=false`.
 
 **Continuum:** roadmap coverage is **T054 through T080 inclusive**. P1 reconciles what RC8 already did (T054–T060). P2/P3 are mandatory continuum for **T061–T080**. Endpoint of Electron Closure in this epic is **T080 FalsifiablePredictions**.
 
@@ -102,7 +102,8 @@ Distinguish at all times:
 ## Locked decisions
 
 - Folder: `.cursor/plans/epic_rc9_electron_closure/`
-- No auto-implement, Canon change, commit/push, or production falsifier campaigns from planning alone
+- Whole-epic EXECUTE: [RC9_EXECUTE.json](../../../Integration/Decisions/RC9_EXECUTE.json) — Stories 00–20 sequential; **no** owner re-approval between stories; **commit after each** completed story (push still excluded)
+- Pause only on real blockers: failing certify/CI, inventing PASS, Canon pin change, release/CURRENT advance, push/publish, or a new scientific policy choice not already in this epic
 - Prefer reuse of existing Lean families (e.g. T015 Biot–Savart, T036 Ruban) over duplicate T061–T062 when overlap is exact
 - RC8 epic is **COMPLETE**; series package under [`Releases/v0.3.1/RC8/`](../../Releases/v0.3.1/RC8/) / [`RC8.zip`](../../Releases/v0.3.1/RC8.zip). Closed plan: [✅epic_rc8_itg_biot_savart_helicity](../✅done/✅epic_rc8_itg_biot_savart_helicity/✅epic.plan.md)
 - KEEP_VERIFIED ITG overlay retained: [RC8_KEEP_VERIFIED_EXECUTE.json](../../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)
@@ -169,7 +170,7 @@ flowchart TD
 
 ## Story index
 
-0. [ ] [RC9 intake and preservation audit](story00_rc9_intake_preservation.plan.md)
+0. [x] [RC9 intake and preservation audit](✅story00_rc9_intake_preservation.plan.md)
 1. [x] [Registry reconciliation T054–T080](✅story01_registry_reconciliation.plan.md)
 2. [ ] [Claim registries and theorem-to-derivation matrix](story02_claim_registries_and_matrix.plan.md)
 3. [ ] [ITG T054–T059 reconcile](story03_itg_t054_t059_reconcile.plan.md)
@@ -189,7 +190,7 @@ flowchart TD
 17. [ ] [T079–T080 joint and falsifiers](story17_t079_t080_joint_and_falsifiers.plan.md)
 18. [ ] [Lean L01–L11 candidates](story18_lean_l01_l11_candidates.plan.md)
 19. [ ] [P4 extended SST deferred](story19_p4_extended_sst_deferred.plan.md)
-20. [x] [RC9 EXECUTE gate](✅story20_rc9_execute_gate.plan.md)
+20. [ ] [RC9 EXECUTE gate](story20_rc9_execute_gate.plan.md) — opening auth recorded; close-out at end of epic
 
 ## Shared scientific guardrails
 
@@ -211,9 +212,11 @@ flowchart TD
 | Series | RC9 (planned) |
 | Parent math | RC7 immutable + RC8 KEEP_VERIFIED overlay |
 | Planning write | 2026-12-16 |
-| EXECUTE | [Owner decision](../../../Integration/Decisions/RC9_EXECUTE.json) authorizes Story 01. |
+| EXECUTE | [Owner decision](../../../Integration/Decisions/RC9_EXECUTE.json) — **whole epic** Stories 00–20; sequential; commit after each story; no inter-story owner gate. |
 | Continuum confirmed | T054–T080 inclusive. All 21 story plans checked. P2 and P3 remain mandatory through T080 FalsifiablePredictions. |
 | Story 00 evidence | [Intake report](../../../.lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md) |
 | Story 01 acceptance | [Reconciliation](../../../Integration/THEOREM_REGISTRY_RECONCILIATION.json) · 27 rows · Windows G0–G6 PASS |
 | RC8 directory verification | OPEN. The SOURCE archive record differs from the export index. |
-| Commit | Story 01 and Story 20 decision recorded together in Git history. |
+| Commit policy | Standing: one git commit per completed story (summary subject + bullets). Push / release / Canon still excluded. |
+| Story 20 | OPEN. Opening EXECUTE is recorded; do not treat Story 20 as complete until Stories 00–19 close-out. |
+| Commit | Story 01 opening decision recorded in Git history; amendment 2026-12-17 broadens to whole-epic EXECUTE. |

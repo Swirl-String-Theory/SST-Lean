@@ -4,16 +4,16 @@ overview: Inventory live registry, Checkpoint A, Story 6, RC7/RC8 certificates; 
 todos:
   - id: inventory-sources
     content: List live registry, Checkpoint A, KEEP_VERIFIED, RC7/RC8 cert paths and fingerprints
-    status: pending
+    status: completed
   - id: preservation-outline
     content: Outline ROADMAP_PRESERVATION_AUDIT.md fields without inventing PASS
-    status: pending
+    status: completed
 isProject: true
 ---
 
 # Story 0 — RC9 intake and preservation audit
 
-Parent: [epic.plan.md](epic.plan.md). RC9 remains `PLAN_ONLY` until Story 20 / owner EXECUTE.
+Parent: [epic.plan.md](epic.plan.md). Whole-epic owner `RC9 EXECUTE` is in force ([RC9_EXECUTE.json](../../../Integration/Decisions/RC9_EXECUTE.json)); this intake story remains executable under that authorization.
 
 ## Goal
 
@@ -34,10 +34,10 @@ Tracking scaffold for **T054–T080** (no allocation).
 
 ## Work
 
-- [ ] Record live family count and last registered ID (`SST_T054`–`SST_T059` present; T060 ledger-only)
-- [ ] Bind Checkpoint A receipt/seal paths and Story 6 KEEP_VERIFIED decision digests
-- [ ] Note RC8 Stories 7–8 cert hashes from VALIDATION; Stories 9–11 still pending under epic_rc8
-- [ ] Outline future deliverable `ROADMAP_PRESERVATION_AUDIT.md` (which EC/addendum sections mapped; what is KEEP; what is OPEN)
+- [x] Record live family count and last registered ID (`SST_T054`–`SST_T059` present; T060 ledger-only)
+- [x] Bind Checkpoint A receipt/seal paths and Story 6 KEEP_VERIFIED decision digests
+- [x] Note RC8 Stories 7–8 cert hashes from VALIDATION; Stories 9–11 still pending under epic_rc8
+- [x] Outline future deliverable `ROADMAP_PRESERVATION_AUDIT.md` (which EC/addendum sections mapped; what is KEEP; what is OPEN)
 
 ## Acceptance
 
@@ -47,8 +47,9 @@ Tracking scaffold for **T054–T080** (no allocation).
 
 ## Non-goals
 
-- No Lean edits, registry writes, commits, or RC9 EXECUTE
+- No Lean edits or registry writes in this intake story
 - No ChatGPT Space page creation (§33)
+- Git commit after this story completes is authorized by whole-epic EXECUTE (push still excluded)
 
 ## Stop rules
 
@@ -58,5 +59,5 @@ Missing fingerprint → leave `UNRESOLVED` for that item; do not invent PASS.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | pending_this_turn |
