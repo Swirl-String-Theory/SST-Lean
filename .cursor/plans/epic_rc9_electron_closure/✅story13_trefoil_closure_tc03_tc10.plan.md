@@ -4,10 +4,10 @@ overview: Workbench-heavy Trefoil Closure campaign contract for TC03–TC10 supp
 todos:
   - id: tc-table
     content: Freeze TC03–TC10 pass/fail/blocked criteria from EC §9.6
-    status: pending
+    status: completed
   - id: lanes
     content: Require separate reference and GPU lane status rules
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -44,10 +44,10 @@ Supports continuum **T066–T074, T079–T080**; no direct allocation.
 
 ## Work
 
-- [ ] Copy operational PASS/FAIL/BLOCKED/UNRESOLVED meanings from EC
-- [ ] Forbid α as selection criterion for M_max, soft modes, operators, or b
-- [ ] Blind prediction hash freeze before reveal (TC09/D9)
-- [ ] Deliverable list: manifests, spectrum, convergence, gate_report, blind/reveal
+- [x] Copy operational PASS/FAIL/BLOCKED/UNRESOLVED meanings from EC
+- [x] Forbid α as selection criterion for M_max, soft modes, operators, or b
+- [x] Blind prediction hash freeze before reveal (TC09/D9)
+- [x] Deliverable list: manifests, spectrum, convergence, gate_report, blind/reveal
 
 ## Acceptance
 
@@ -64,5 +64,5 @@ Supports continuum **T066–T074, T079–T080**; no direct allocation.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

@@ -1,0 +1,17 @@
+{
+  "gates": {
+    "TC03": "NOT_RUN",
+    "TC04": "NOT_RUN",
+    "TC05": "NOT_RUN",
+    "TC06": "NOT_RUN",
+    "TC07": "NOT_RUN",
+    "TC08": "NOT_RUN",
+    "TC09": "NOT_RUN",
+    "TC10": "NOT_RUN"
+  },
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "policy": "Unexecuted lanes remain BLOCKED/NOT_RUN; no physical alpha PASS from small numerical deviation",
+  "schema_version": 1,
+  "story": "RC9 Story 13",
+  "workbench": "NOT_RUN"
+}
