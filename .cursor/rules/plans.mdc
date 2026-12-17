@@ -1,5 +1,5 @@
 ---
-description: Plan location, progress checkoffs, epic/stories, execute prompt
+description: Plan location, HARD GATE for todo checkoffs + ✅ rename, epic/stories, execute
 alwaysApply: true
 ---
 
@@ -9,13 +9,30 @@ alwaysApply: true
 
 Save plans in `{project root}/.cursor/plans/` for the repo being edited.
 
-## Progress during execution
+## HARD GATE (non-negotiable)
 
-Plan file edits during execution are **allowed for progress only**:
+Plan progress hygiene is part of **Done**. Code/tests/CI green is **not** sufficient.
 
-- Mark frontmatter todos `in_progress` → `completed`
-- Check off completed steps (`- [x]`), including verify/CI/build once run
-- Fill in Trace (plan ↔ PR ↔ commit)
+**While executing** (every finished item, before the next):
+
+1. Frontmatter todo: `in_progress` → `completed`
+2. Matching markdown step: `- [ ]` → `- [x]` (including verify/CI/build once run)
+3. Trace updated (plan ↔ PR ↔ commit) when applicable
+4. Epic index: check off the finished story and update Trace
+
+**When a plan or epic is fully complete** (all todos/checkboxes done, verify gate passed):
+
+1. Rename the plan file with a leading `✅`
+2. For an epic: also rename the **folder** with a leading `✅`
+3. Move under `.cursor/plans/✅done/` when that convention exists
+4. Fix in-repo links to the new path
+
+**Stop rules — no excuses, no bypass:**
+
+- Do **not** say the work is done, stop, or start the next story until the checkoffs above are written to the plan file.
+- Do **not** leave a finished plan without the `✅` rename.
+- “Don’t edit the plan” / “todos already in the UI” / “I’ll rename later” / “only code mattered” are **not** waivers. If the user forbids plan-file edits, say you are **blocked on the hard gate** and ask for an exception explicitly — do not silently skip.
+- Cursor `stop` hooks enforce this: unfinished checkoffs or missing `✅` rename will auto-continue the agent until fixed (up to loop limit).
 
 Do **not** rewrite plan scope or steps unless the user asks to iterate the plan.
 
@@ -27,12 +44,25 @@ When a plan would be large (many phases, multiple PRs, or more than one reviewab
 2. **Stories** — separate sub-plans under `.cursor/plans/` (one file per story).
 3. Execute stories **one at a time**. After each story:
    - Run that story’s lint/test/CI gate (repo project rules or `package.json` / CI scripts). Paste failures; never claim green without output.
-   - Create a **commit** that follows the repo’s `.cursor/rules/git-commits.mdc` when present (JIRA key via hook only — do not put it in the message text; never `Co-authored-by`; short subject + optional bullets; verify `git log -1 --format=%B`). If that file is missing, follow the Committing section in `git-safety-pr` user rules. Only commit when the user asks (or when they already asked for a commit per story).
+   - Create a **commit** that follows the repo’s `.cursor/rules/git-commits.mdc` when present (JIRA key via hook only — do not put it in the message text; never `Co-authored-by`; short subject + optional bullets summarizing the story; verify `git log -1 --format=%B`). If that file is missing, follow the Committing section in `git-safety-pr` user rules.
    - Check off the story in the Epic-Plan and update Trace (story path + commit SHA).
-4. Do not start the next story until verify passes and both the story plan and Epic-Plan show progress.
+   - `✅`-rename that story plan before starting the next story (HARD GATE).
+4. Do not start the next story until verify passes and the story plan + Epic-Plan show the checkoffs.
+5. When the whole epic is done: `✅`-prefix epic folder + epic plan file, then archive under `✅done/` if that convention exists.
+
+### Whole-epic EXECUTE (decision JSON)
+
+When the epic’s owner decision record grants **whole-epic** / `authorized_stories: "all"` (example: SST-Lean [`Integration/Decisions/RC9_EXECUTE.json`](../../Integration/Decisions/RC9_EXECUTE.json)):
+
+- Do **not** stop for owner re-approval between stories (“may I continue?”).
+- After each story: verify → plan checkoffs / `✅` rename → **commit story summary** → continue the next pending story in index order.
+- If the decision sets `git_policy.commit_after_each_story: true`, that is standing commit authorization for those story commits (push still requires a separate ask unless the decision also authorizes push).
+- **Pause and ask** only on real blockers: failing certify/CI gate; missing fingerprint that would invent PASS; Canon pin change; release allocation / CURRENT advance; push/publish; or a new scientific policy choice not already in the epic.
+
+If the decision still names a single `authorized_story` (or excludes later stories), stop at that boundary and do not invent broader auth.
 
 ## Execute prompt (when user attaches a plan to implement)
 
 Implement the plan as specified.
 
-To-dos from the plan have already been created — do not create them again. Mark them `in_progress` as you work, starting with the first one. Don't stop until all to-dos are completed. Keep the plan file’s checkboxes and todo status in sync with reality.
+To-dos from the plan have already been created — do not create them again. Mark them `in_progress` as you work, starting with the first one. Don't stop until all to-dos are completed **and** the plan file reflects that **and** the Completion `✅` rename is done when fully complete. UI todos alone are not enough.

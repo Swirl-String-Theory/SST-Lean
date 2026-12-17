@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "record_id": "RC9_EXECUTE",
-  "decision_date": "2026-12-16",
-  "owner_reply_exact": "EXECUTE",
+  "decision_date": "2026-12-17",
+  "owner_reply_exact": "A ik geef goedkeuring voor de hele epic, na elke story een comit met samenvatting van de story..",
   "authorization": "RC9_EXECUTE",
-  "decision_context": "The owner replied to the RC9 automation while Story 20 authorization for Story 01 was the outstanding gate.",
+  "authorization_scope": "whole_epic",
+  "decision_context": "Owner amendment: broaden the 2026-12-16 Story-01-only EXECUTE to the full epic continuum. Sequential story execution without owner re-approval between stories; commit after each completed story.",
+  "amendment": {
+    "amended_on": "2026-12-17",
+    "supersedes": "Story-01-only authorization recorded 2026-12-16",
+    "prior_authorized_story": "story01",
+    "change": "Authorize entire epic_rc9_electron_closure (stories 00–20). Standing git commit after each story. No inter-story owner pause."
+  },
   "automation_thread_id": "01a2809d-7d9d-73e3-8921-62e6dd983b33",
   "execution_chat_id": "01a2809e-6934-77b0-a732-746ca29655df",
-  "authorized_story": "story01",
+  "authorized_epic": "epic_rc9_electron_closure",
+  "authorized_stories": "all",
+  "authorized_story_range": {
+    "first": "story00",
+    "last": "story20"
+  },
   "decision_recording_story": "story20",
   "parent_commit": "de863aa33640a39469f7ffe3afc965e428258c49",
   "continuum": {
@@ -17,21 +29,39 @@
     "story_count": 21,
     "p2_p3_mandatory": true
   },
+  "execution_policy": {
+    "mode": "sequential_one_story_at_a_time",
+    "owner_reapproval_between_stories": false,
+    "continue_after_story": true,
+    "pause_only_on": [
+      "failing_certify_or_ci_gate",
+      "missing_fingerprint_would_invent_PASS",
+      "Canon_pin_change",
+      "release_allocation_or_CURRENT_advance",
+      "push_or_publish",
+      "new_scientific_policy_choice_not_in_epic"
+    ]
+  },
+  "git_policy": {
+    "commit_after_each_story": true,
+    "commit_message": "short English subject plus bullets summarizing the completed story",
+    "push": false
+  },
   "story00_intake": ".lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md",
   "story00_intake_sha256": "9334175f1c02632a44f4b9e89ddc236b88a592ceac09492224c402da1de95f7b",
   "accepted_baseline": "v0.3.1-RC6.5.2",
   "rc8_directory_verification": "OPEN_SOURCE_INDEX_MISMATCH",
   "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
   "release_qualified": false,
-  "scope": "Registry reconciliation and gate recording. Git commit authorization comes from the explicit automation workflow.",
+  "scope": "Full RC9 epic continuum Stories 00–20 / T054–T080 research contracts as written. Registry writes allowed when a story’s acceptance requires allocation (no duplicate families). Standing per-story git commit. Scientific status remains exploratory / not certified.",
   "excluded": [
-    "Story 02 and later implementation",
-    "Lean changes",
-    "registry allocation",
-    "Canon changes",
+    "Canon changes without explicit owner ask",
     "frozen archive changes",
     "release allocation",
+    "CURRENT_RELEASE advance",
+    "RELEASE_QUALIFIED promotion",
     "publication",
+    "Zenodo mint or push",
     "push"
   ]
 }

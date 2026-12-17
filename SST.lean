@@ -39,6 +39,7 @@ import SST.FiniteCore.TorusCenterline
 import SST.FiniteCore.TorusRibbon
 import SST.FiniteCore.TorusTwistAsymptotics
 import SST.FiniteCore.TorusNativeLinking
+import SST.FiniteCore.TorusSelfLinkingIncrement
 import SST.FiniteCore.TorusPoloidalSymmetry
 import SST.FiniteCore.CurrentMoment
 import SST.FiniteCore.TorusAnomalyCoefficients
@@ -68,6 +69,8 @@ import SST.FiniteCore.RubanFiniteCoreCirculation
 import SST.FiniteCore.RubanFiniteCoreFieldCertificate
 import SST.FiniteCore.NewtonianKernel
 import SST.FiniteCore.BiotSavartVelocity
+import SST.FiniteCore.BiotSavartKineticEnergy
+import SST.FiniteCore.BiotSavartMoments
 import SST.FiniteCore.BiotSavartCirculation
 import SST.FiniteCore.RubanFiniteCoreWinding
 import SST.FiniteCore.RubanFiniteCoreLinking

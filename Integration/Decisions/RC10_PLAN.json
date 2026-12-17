@@ -1,0 +1,36 @@
+{
+  "authorization": "RC10_PLAN_AND_S0_AUDIT",
+  "authorization_scope": "phase0_audit_plus_epic_scaffold",
+  "authorized_now": [
+    "RC8 provenance audit deliverables",
+    "RC10 epic + story plan scaffold",
+    "RC9 CONTRACT_COMPLETE annotation"
+  ],
+  "current_release_advance": false,
+  "decision_date": "2026-12-17",
+  "excluded": [
+    "sorry",
+    "admit",
+    "unauthorized_axioms",
+    "automatic_commits",
+    "push",
+    "release_promotion",
+    "CURRENT_RELEASE advance",
+    "G7_G8_G9_PASS_invention"
+  ],
+  "g7_g8_g9": "DEFERRED_TO_v0.4.0",
+  "git_policy": {
+    "automatic_commits": false,
+    "commits_require_explicit_owner_ask": true,
+    "push": false
+  },
+  "math_baseline": "v0.3.1-RC8",
+  "placement": "RC10_new_epic_RC9_contract_baseline_only",
+  "proof_bar": "lean_kernel_plus_reproducible_numerical",
+  "record_id": "RC10_PLAN",
+  "release_qualified": false,
+  "s1_to_s9_lean_implementation": "AUTHORIZED_BY_RC10_EXECUTE",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "superseded_for_execution_by": "RC10_EXECUTE.json"
+}

@@ -1,3 +1,5 @@
+> **Schedule superseded (2026-12-16).** Active scheduling for this research contract lives under RC9: [`.cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md`](epic_rc9_electron_closure/epic.plan.md) (continuum **T054–T080**). This file remains the historical v0.2.1 source text; do not delete or shorten it. RC9 is `PLAN_ONLY` until explicit owner EXECUTE. No silent registry allocation.
+
 **Onderzoeksroadmap · 11 december 2026 · versie 0.2.1 · EXPLORATORY / NOT CERTIFIED**
 
 Doel: een elektronmodel binnen Swirl-String Theory (SST) afleiden zonder de te voorspellen elektronobservabelen via closure-inputs terug te voeren. Electron Closure omvat massa en inertie, elektrische lading en elektromagnetische koppeling, spin en statistiek, en magnetisch moment. Een numerieke overeenkomst met een eerder gekalibreerde grootheid is geen onafhankelijke voorspelling.

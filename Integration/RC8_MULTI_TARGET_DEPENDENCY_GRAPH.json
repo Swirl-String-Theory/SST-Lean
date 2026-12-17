@@ -1,0 +1,1176 @@
+{
+  "edges": [
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "compton_wavelength",
+      "theorem": "SST_T001"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T001"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T001"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T001"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T002"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T002"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T002"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "electron_mass",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "compton_wavelength",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T003"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T004"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T004"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T005"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T006"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T006"
+    },
+    {
+      "dependency_kind": "direct",
+      "note": "Named in calibrated reconstruction assumptions.",
+      "target": "alpha",
+      "theorem": "SST_T007"
+    },
+    {
+      "dependency_kind": "direct",
+      "note": "Named in calibrated reconstruction assumptions.",
+      "target": "electron_mass",
+      "theorem": "SST_T007"
+    },
+    {
+      "dependency_kind": "direct",
+      "note": "Named in calibrated reconstruction assumptions.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T007"
+    },
+    {
+      "dependency_kind": "direct",
+      "note": "Named in calibrated reconstruction assumptions.",
+      "target": "swirl_speed",
+      "theorem": "SST_T007"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T007"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T008"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T009"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T009"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T010"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T011"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T012"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T013"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T013"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T015"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T015"
+    },
+    {
+      "dependency_kind": "indirect",
+      "note": "Circulation Γ appears as mathematical parameter, not fitted electron mass.",
+      "target": "circulation_scale",
+      "theorem": "SST_T015"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T016"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T017"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T017"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T017"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T018"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T018"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T018"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T019"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T019"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T019"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T019"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T020"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T020"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T020"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T020"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T021"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T021"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T023"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T023"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T023"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "electron_mass",
+      "theorem": "SST_T024"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T024"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T024"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T024"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T024"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T025"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T026"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T026"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T026"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T027"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T027"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T027"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T028"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T028"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T028"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T029"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T029"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T029"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T030"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T030"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T030"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T030"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T031"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T031"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T031"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T032"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T032"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T032"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "electron_mass",
+      "theorem": "SST_T033"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T033"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T033"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T034"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T034"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T034"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T035"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T035"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T035"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T036"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T036"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T036"
+    },
+    {
+      "dependency_kind": "indirect",
+      "note": "Circulation Γ appears as mathematical parameter, not fitted electron mass.",
+      "target": "circulation_scale",
+      "theorem": "SST_T036"
+    },
+    {
+      "dependency_kind": "direct",
+      "note": "Alpha declared external calibration target.",
+      "target": "alpha",
+      "theorem": "SST_T037"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "sst_core_radius",
+      "theorem": "SST_T037"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T037"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T037"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T038"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T038"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T038"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T039"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T039"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T039"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T040"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T040"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T040"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T041"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T041"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T041"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T041"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T042"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T042"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T042"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T042"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T043"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T043"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T044"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T044"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T045"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T045"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T046"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T046"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T046"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T046"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T047"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T048"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T049"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T050"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T050"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T051"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T051"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T051"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "alpha",
+      "theorem": "SST_T052"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T052"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T052"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T052"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T053"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "swirl_speed",
+      "theorem": "SST_T053"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T053"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "circulation_scale",
+      "theorem": "SST_T053"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T054"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T054"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T055"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T056"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T056"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T057"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "elementary_charge",
+      "theorem": "SST_T058"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "gyromagnetic_g",
+      "theorem": "SST_T058"
+    },
+    {
+      "dependency_kind": "indirect_or_lexical",
+      "note": "Keyword present in scope/assumptions; chain not fully resolved → not INDEPENDENT_VERIFIED.",
+      "target": "core_density",
+      "theorem": "SST_T058"
+    },
+    {
+      "dependency_kind": "historical_calibration_or_comparator",
+      "note": "QED benchmark / x=α/π amplitude law exposure.",
+      "target": "alpha",
+      "theorem": "SST_T059"
+    },
+    {
+      "dependency_kind": "historical_calibration_or_comparator",
+      "note": "QED benchmark / x=α/π amplitude law exposure.",
+      "target": "electron_anomaly",
+      "theorem": "SST_T059"
+    }
+  ],
+  "issued_utc": "2026-12-17T00:48:55Z",
+  "nodes": [
+    {
+      "id": "SST_T001",
+      "proposed": "MIXED"
+    },
+    {
+      "id": "SST_T002",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T003",
+      "proposed": "MIXED"
+    },
+    {
+      "id": "SST_T004",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T005",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T006",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T007",
+      "proposed": "TARGET_DEPENDENT"
+    },
+    {
+      "id": "SST_T008",
+      "proposed": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SST_T009",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T010",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T011",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T012",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T013",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T014",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T015",
+      "proposed": "INDEPENDENT_CANDIDATE"
+    },
+    {
+      "id": "SST_T016",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T017",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T018",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T019",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T020",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T021",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T022",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T023",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T024",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T025",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T026",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T027",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T028",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T029",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T030",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T031",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T032",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T033",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T034",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T035",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T036",
+      "proposed": "INDEPENDENT_CANDIDATE"
+    },
+    {
+      "id": "SST_T037",
+      "proposed": "TARGET_DEPENDENT"
+    },
+    {
+      "id": "SST_T038",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T039",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T040",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T041",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T042",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T043",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T044",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T045",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T046",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T047",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T048",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T049",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T050",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T051",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T052",
+      "proposed": "UNRESOLVED"
+    },
+    {
+      "id": "SST_T053",
+      "proposed": "CONDITIONAL"
+    },
+    {
+      "id": "SST_T054",
+      "proposed": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SST_T055",
+      "proposed": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SST_T056",
+      "proposed": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SST_T057",
+      "proposed": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SST_T058",
+      "proposed": "INDEPENDENT_CANDIDATE"
+    },
+    {
+      "id": "SST_T059",
+      "proposed": "MIXED"
+    }
+  ],
+  "schema_version": 1,
+  "targets": [
+    "alpha",
+    "electron_mass",
+    "elementary_charge",
+    "gyromagnetic_g",
+    "electron_anomaly",
+    "bohr_radius",
+    "classical_electron_radius",
+    "compton_wavelength",
+    "sst_core_radius",
+    "swirl_speed",
+    "core_density",
+    "circulation_scale"
+  ]
+}

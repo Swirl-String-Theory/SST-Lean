@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INTEGRATION = ROOT / "Integration"
-PLANS = ROOT / ".cursor" / "plans" / "epic_rc9_electron_closure"
+PLANS = ROOT / ".cursor" / "plans" / "✅done" / "✅epic_rc9_electron_closure"
 RECON = json.loads((INTEGRATION / "THEOREM_REGISTRY_RECONCILIATION.json").read_text(encoding="utf-8"))
 
 COLUMNS = [

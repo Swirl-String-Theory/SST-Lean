@@ -1,0 +1,575 @@
+{
+  "issued_utc": "2026-12-17T00:48:55Z",
+  "note": "Mathematical opens only; not G7–G9 empirical gates.",
+  "rows": [
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T012",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Construct the required area and degree data for general disjoint embedded curves",
+        "Canonical sphere area measure for nontrivial Hopf GaussDegreeData",
+        "Nontrivial measurable sheet decomposition of the Hopf Gauss map",
+        "Sheet-wise absolute-Jacobian change of area for the Hopf Gauss map",
+        "Global a.e. signed regular-fiber count constancy for the Hopf Gauss map",
+        "Regular-value degree and pullback-integral bridge for the Hopf configuration",
+        "Full nontrivial Hopf GaussDegreeData inhabitant (not merely conditional on data)"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T014",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "At positive ribbon width control the actual-kernel error relative to the signed profile by uniform geometric Taylor and denominator estimates, unwrap the displaced edge across the periodic seam, and justify the two-scale integral bound",
+        "Establish a sufficiently small interval of disjoint widths for the general ribbon class or keep disjointness as an explicit geometric input"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T015",
+      "priority": true,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Construct the current and same-tube Biot–Savart realization and disjoint strand deformations for further classes of smooth vortex tubes",
+        "Apply the general T014 near-diagonal estimate once available to obtain the writhe–twist form for general smooth ribbons"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T016",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Establish the T011 and T015 realizations for each component in a concrete vortex link",
+        "Use the general T012 and T014 results once available to remove the explicit degree and writhe–twist identifications"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T018",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Establish a usable upper curl or enstrophy bound for any concrete finite-core geometry and check the uniform bound and energy limit before applying the T016 thin-tube corollary"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T019",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Supply the T023 geometric constants and bound the discretization error for a concrete trefoil scan",
+        "Justify the model core profile, the geometric clearance and the kinetic energy approximation error for a concrete trefoil"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T023",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "P1 CPU reference A-fits on unit circle / Ruban / Boocher are recorded under Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs; high-resolution mesh-convergence and Gilbert Fourier ladder remain open",
+        "T036 pins Ruban geometry estimates; a smooth filament realization discharging Separated remains open",
+        "T035 absolute |R| envelope is available; a hard-cutoff |R'| bound remains open (use T034 minimizer route when only |R| is known)"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T024",
+      "priority": true,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "T035 packages the |R'| hypothesis for targetFree_continuum_shift but does not discharge a hard-cutoff Biot–Savart derivative bound; smoothed cutoff or free-boundary analysis remains open",
+        "T036 supplies a pinned Ruban geometry certificate interface; discrete-to-smooth filament identification remains open",
+        "Establish independent numerical provenance for Γ and v before promoting an absolute radius claim (toward T033)"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T026",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Construct the smooth tubular exterior divergence theorem and harmonic cohomology basis for a concrete embedded knot complement in ℝ³"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T027",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "P1 BEM smoke reports L_cert and M_max for Gilbert 3:1:1 without promoting N_RT; mesh-convergence production grids remain open"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T028",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Concrete spectrum for a knot complement",
+        "Certified heat-kernel versus principal-symbol error for Route-B BEM"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T029",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Treatment of nodal sets and vortex-line singularities"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T030",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Full existence/regularity for singular cores",
+        "Matching to exterior harmonic data deferred to T032"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T032",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Concrete modulus for trefoil/horn geometry"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T033",
+      "priority": true,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Concrete independent numerical sources for Gamma, v, E",
+        "Empirical closure against electron mass remains G9 NOT_RUN",
+        "INDEPENDENT_PROVENANCE_VERIFIED remains unreachable for RC2"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T034",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Physical radius claims still require independent Γ and v provenance",
+        "Continuum stationarity via |R'| remains T035",
+        "Instantiating BS continuumLogRemainder as R(y) via a(y) remains conditional"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T035",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Construct a concrete uniform |R'| ≤ ε for BSFilament with hard chord cutoff, or replace the cutoff by an explicitly named smoothed model and prove the bound",
+        "Tighten Ruban oscillation/derivative bounds per Integration/T035_RemainderBoundResearchSpec.md"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T036",
+      "priority": true,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Discharge DiscreteToSmoothFilamentGap for the Ruban seed (Hausdorff, tangent, parametrization, curvature, global separation)",
+        "Promote the closed topological circle embedding to a smooth embedding in local quotient charts",
+        "Establish the conditions for the general geometric writhe–twist decomposition.",
+        "Construct a full embedded smooth tubular chart through the axis with transverse injectivity",
+        "The exact metric reach value of the analytic Ruban centerline for 0.150≤b≤0.156 remains open; only the certified lower bound reach(X_b) ≥ rubanReachCandidate R0 (≈ 0.140385 R0) is kernel-checked (RubanReach.rubanReach_ge_certifiedRadius), not the exact reach value.",
+        "Controls (unknot / figure-eight / mirror) remain documented reference only in this tranche",
+        "The general T014 hLocal remainder estimate remains an independent obligation"
+      ]
+    },
+    {
+      "formal_proof_status": "UNRESOLVED",
+      "id": "SST_T037",
+      "priority": true,
+      "provenance_independence": "TARGET_DEPENDENT",
+      "unresolved_obligations": [
+        "Supply alpha-free geometry/spectral inputs for independent and Route-B candidate routes",
+        "Route B T038–T045 supply finite/planar operator algebra; physical alpha identification remains out of scope for this family"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T038",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Realize higher spherical modes and general curved-boundary single-layer / DtN operators beyond the exact constant-density spherical trace",
+        "Discrete BEM matrix approximation error relative to continuum operators"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T039",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Continuum relative R-T / Steklov spectral theory on a knot boundary",
+        "Physical identification of discrete relative spectra with Route-B N_RT"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T040",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Justified continuum boundary identification between knot and reference geometries",
+        "Retention or cancellation of order -2 for actual BEM pair-subtracted operators beyond the finite model"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T041",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Kernel-to-multiplier derivation on curved knot boundaries",
+        "Transfer of planar q_{-2} to discrete BEM spectra"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T042",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Physical derivation or refutation of N_RT = M L_cert^2 on knot BEM spectra",
+        "Continuum heat-kernel vs principal-symbol error beyond the abstract counterexample"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T043",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Physical counting of admissible pressure modes on a concrete finite-core geometry",
+        "Promotion of 16*pi/3 beyond the stated conditional reduction is forbidden"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T044",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Geometry/quadrature/cutoff/model-discrepancy numerical envelopes from production campaigns",
+        "Physical identification of budget F with electromagnetic observables"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T045",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Long-range interaction theorem identifying the dimensionless candidate with electromagnetic alpha",
+        "Derived non-overlapping energy/observable decomposition authorizing any merged correction"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T047",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Workbench Closure v0.1.2 twist_sector.py curvature co-rotation correction (external; not patched in RC2)"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T049",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Global exterior d omega = 0 for continuum vorticity two-form on a general 3-manifold",
+        "Axis smoothness from off-axis closedness alone",
+        "Transfer of B007 tube-reach certificates to Gilbert or Ruban filament geometries",
+        "Identification of discrete BEM flux with continuum two-form flux without a chart"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T050",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Identification of the discrete pressure-phase Hessian with the continuum Euler pressure Poisson operator on a twisted finite-core geometry",
+        "Full mirror action on a tubular domain with boundary conditions"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T051",
+      "priority": false,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Mode-counting identification mapping B001 discrete sectors onto continuum spherical harmonics without model selection",
+        "Energy identification with Route-B N_RT / alpha (forbidden in this tranche)"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T052",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Any default claim that w_perp = 1",
+        "Identification of k with physical vortex twist q",
+        "Promotion into Fine Structure / alpha routes"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T053",
+      "priority": false,
+      "provenance_independence": "NOT_ASSESSED",
+      "unresolved_obligations": [
+        "Triple Gear mechanical-to-Euler locking bridge",
+        "Physical identification of any single winding number as universally selected"
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T056",
+      "priority": true,
+      "provenance_independence": "NOT_APPLICABLE",
+      "unresolved_obligations": [
+        "Prove an explicit positive safe width for the actual rotated-normal push-offs over the full periodic parameter circle. Control the nearby chords uniformly in the base point and separate nonlocal pairs across the angular seam.",
+        "Prove actual oriented meridian linking +1 for the general torus centerline at a justified width and construct a disjoint winding homotopy or an equivalent Gauss-integral decomposition.",
+        "Deduce the actual twisted ribbon self-linking m - p*q at the certified width."
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T058",
+      "priority": true,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Construct a physical charge current, full spin/angular momentum and electromagnetic realization with independently justified coupling and show the signed collinear relation for that realization."
+      ]
+    },
+    {
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T059",
+      "priority": true,
+      "provenance_independence": "UNRESOLVED",
+      "unresolved_obligations": [
+        "Derive a radius or response law independently of the fine-structure or anomaly targets and justify any correspondence between the scalar geometry diagnostic and a physical g."
+      ]
+    },
+    {
+      "id": "SST_T056",
+      "open_obligations": [
+        "Prove an explicit positive safe width for the actual rotated-normal push-offs over the full periodic parameter circle. Control the nearby chords uniformly in the base point and separate nonlocal pairs across the angular seam.",
+        "Prove actual oriented meridian linking +1 for the general torus centerline at a justified width and construct a disjoint winding homotopy or an equivalent Gauss-integral decomposition.",
+        "Deduce the actual twisted ribbon self-linking m - p*q at the certified width."
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "SST_T058",
+      "open_obligations": [
+        "Construct a physical charge current, full spin/angular momentum and electromagnetic realization with independently justified coupling and show the signed collinear relation for that realization."
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "SST_T059",
+      "open_obligations": [
+        "Derive a radius or response law independently of the fine-structure or anomaly targets and justify any correspondence between the scalar geometry diagnostic and a physical g."
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T060",
+      "open_obligations": [
+        "Construct actual ITG observable graphs with target-specific route contracts.",
+        "Establish source-bound provenance for inputs, aliases, calibration, parameter and model-selection events, and retrospective exposure.",
+        "Integrate the supplementary diagnostic into the official G5 schema with historical readback under separate authorization.",
+        "Obtain independent G7–G9 evidence. Missing declared paths do not establish provenance independence."
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T061",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T062",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T063",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T064",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T065",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T066",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T067",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T068",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T069",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T070",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T071",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T072",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T073",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T074",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T075",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T076",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T077",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T078",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T079",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    },
+    {
+      "id": "T080",
+      "open_obligations": [
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md#work"
+      ],
+      "priority": true,
+      "source": "THEOREM_REGISTRY_RECONCILIATION.json"
+    }
+  ],
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+}

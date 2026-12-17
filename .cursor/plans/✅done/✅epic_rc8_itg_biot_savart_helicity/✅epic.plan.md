@@ -130,5 +130,5 @@ then allocated the series package `v0.3.1-RC8` under [`Releases/v0.3.1/RC8/`](..
 to Checkpoint B. `CURRENT_RELEASE` remains `v0.3.1-RC6.5.2` (`WORKING_BASELINE_ACCEPTED=false`).
 [Candidate](../../../Integration/ReleaseCandidates/RC8.json) · [Story 11 evidence](../../../Integration/RC8_Story11.md).
 **Epic status:** COMPLETE / closed for RC9 handoff. Next owner campaigns: RC9 Electron Closure
-([`epic_rc9_electron_closure`](../../epic_rc9_electron_closure/epic.plan.md)); later separate authorization for a
+([`✅epic_rc9_electron_closure`](../✅epic_rc9_electron_closure/✅epic.plan.md)); later separate authorization for a
 true WORKING_BASELINE / “echte release” promotion.

@@ -1,0 +1,182 @@
+{
+  "application_status": "PROPOSED_NOT_APPLIED",
+  "families": [
+    {
+      "calibrated_token_hit_total": 0,
+      "declaration_count_registry": 174,
+      "declarations_missing_in_lean_scan": [],
+      "declarations_sampled": 40,
+      "file_audits": [
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.FiniteCore.NewtonianKernel",
+            "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+            "SST.Vorticity.ThinTubeHelicity",
+            "Mathlib.Analysis.Calculus.ContDiff.Convolution"
+          ],
+          "path": "SST/FiniteCore/BiotSavartVelocity.lean"
+        },
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.Vorticity.Ribbon",
+            "SST.Vorticity.CoreFrequency",
+            "SST.ElectronClosure.HornMass",
+            "SST.Constants.CanonV0836",
+            "SST.SwirlClock.CircularKinematics",
+            "SST.SwirlClock.WeakSwirl",
+            "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+            "Mathlib.MeasureTheory.Group.Prod"
+          ],
+          "path": "SST/Vorticity/SelfHelicity.lean"
+        }
+      ],
+      "lean_audit_status": "NO_CALIBRATED_TOKENS_IN_SAMPLED_SOURCES",
+      "live_provenance": "NOT_ASSESSED",
+      "note": "Absence of calibrated tokens in sampled declaration sources supports continued INDEPENDENT_CANDIDATE / REGISTRY_ONLY *proposal* only; does not certify physical independence or apply provenance to the registry.",
+      "proposed_provenance": "INDEPENDENT_CANDIDATE",
+      "rationale_excerpt": "Biot–Savart A1–A7 and exact finite-core helicity are kinematic/topological under stated hypotheses; no electron-mass/α calibration in core statements. Physical electron identification CONDITIONAL/NOT_ASSESSED→candidate only.",
+      "source_files": [
+        "SST/FiniteCore/BiotSavartVelocity.lean",
+        "SST/Vorticity/SelfHelicity.lean"
+      ],
+      "theorem_id": "SST_T015"
+    },
+    {
+      "calibrated_token_hit_total": 0,
+      "declaration_count_registry": 771,
+      "declarations_missing_in_lean_scan": [
+        "SST.FiniteCore.RubanFiniteCoreGeometry.aStar_lt_reach",
+        "SST.FiniteCore.RubanFiniteCoreGeometry.a_lt_reach",
+        "SST.FiniteCore.RubanFiniteCoreGeometry.a_pos",
+        "SST.FiniteCore.RubanFiniteCoreGeometry.hb0",
+        "SST.FiniteCore.RubanFiniteCoreGeometry.hb1",
+        "SST.FiniteCore.RubanFiniteCoreGeometry.supportDisk_subset_tubeDisk"
+      ],
+      "declarations_sampled": 40,
+      "file_audits": [
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "Mathlib.Analysis.InnerProductSpace.PiL2",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+            "Mathlib.Data.Real.Basic",
+            "Mathlib.Topology.Instances.AddCircle.Real",
+            "SST.FiniteCore.BiotSavartAsymptotics",
+            "SST.Vorticity.Ribbon"
+          ],
+          "path": "SST/FiniteCore/RubanAnalytic.lean"
+        },
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.FiniteCore.RubanFiniteCoreCirculation",
+            "SST.FiniteCore.RubanTwistedRibbon",
+            "SST.Vorticity.Helicity"
+          ],
+          "path": "SST/FiniteCore/RubanFiniteCoreFieldCertificate.lean"
+        },
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.FiniteCore.RubanTubularCertificate",
+            "SST.FiniteCore.RubanTubularSmooth",
+            "SST.FiniteCore.RubanAnalytic"
+          ],
+          "path": "SST/FiniteCore/RubanFiniteCoreGeometry.lean"
+        },
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.FiniteCore.ContinuumRemainder",
+            "SST.FiniteCore.BEMScaleCovariance"
+          ],
+          "path": "SST/FiniteCore/RubanGeometry.lean"
+        },
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+            "Mathlib.LinearAlgebra.Matrix.Notation",
+            "Mathlib.Analysis.Calculus.FDeriv.Comp",
+            "Mathlib.Analysis.Calculus.FDeriv.Prod",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+            "SST.FiniteCore.RubanTubularMap",
+            "SST.FiniteCore.RubanTubularDifferential",
+            "SST.FiniteCore.RubanTubularDeterminant",
+            "SST.FiniteCore.RubanTwistedRibbon",
+            "SST.FiniteCore.RubanReach",
+            "SST.FiniteCore.TwistClosure.CircularTubeFrame"
+          ],
+          "path": "SST/FiniteCore/RubanTubularCovariance.lean"
+        }
+      ],
+      "lean_audit_status": "NO_CALIBRATED_TOKENS_IN_SAMPLED_SOURCES",
+      "live_provenance": "NOT_ASSESSED",
+      "note": "Absence of calibrated tokens in sampled declaration sources supports continued INDEPENDENT_CANDIDATE / REGISTRY_ONLY *proposal* only; does not certify physical independence or apply provenance to the registry.",
+      "proposed_provenance": "INDEPENDENT_CANDIDATE",
+      "rationale_excerpt": "Ruban finite-core geometry/field certificate is geometric; seed/reference pins are research provenance, not electron-target fits. Physical promotion CONDITIONAL.",
+      "source_files": [
+        "SST/FiniteCore/RubanAnalytic.lean",
+        "SST/FiniteCore/RubanFiniteCoreFieldCertificate.lean",
+        "SST/FiniteCore/RubanFiniteCoreGeometry.lean",
+        "SST/FiniteCore/RubanGeometry.lean",
+        "SST/FiniteCore/RubanTubularCovariance.lean"
+      ],
+      "theorem_id": "SST_T036"
+    },
+    {
+      "calibrated_token_hit_total": 0,
+      "declaration_count_registry": 7,
+      "declarations_missing_in_lean_scan": [],
+      "declarations_sampled": 7,
+      "file_audits": [
+        {
+          "calibrated_token_hits": [],
+          "hit_count": 0,
+          "imports": [
+            "SST.FiniteCore.RubanTwistedRibbon",
+            "SST.FiniteCore.BiotSavartMoments",
+            "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+          ],
+          "path": "SST/FiniteCore/CurrentMoment.lean"
+        }
+      ],
+      "lean_audit_status": "NO_CALIBRATED_TOKENS_IN_SAMPLED_SOURCES",
+      "live_provenance": "UNRESOLVED",
+      "note": "Absence of calibrated tokens in sampled declaration sources supports continued INDEPENDENT_CANDIDATE / REGISTRY_ONLY *proposal* only; does not certify physical independence or apply provenance to the registry.",
+      "proposed_provenance": "INDEPENDENT_CANDIDATE",
+      "rationale_excerpt": "Classical moment algebra (g=1 no-go under proportional current) has no m_e/α fit in the statement. Physical EM/spin realization remains UNRESOLVED / PHYSICAL_UNRESOLVED.",
+      "source_files": [
+        "SST/FiniteCore/CurrentMoment.lean"
+      ],
+      "theorem_id": "SST_T058"
+    }
+  ],
+  "issued_utc": "2026-12-17T12:49:14Z",
+  "obligation_id": "PO-PROV-LEAN-DEP",
+  "schema_version": 1,
+  "scope": {
+    "global_blocker": false,
+    "method": "Locate registry declarations in SST/**/*.lean; scan those files for calibrated-constant token patterns; record imports. Not a kernel audit.",
+    "proposed_classes": [
+      "INDEPENDENT_CANDIDATE",
+      "REGISTRY_ONLY"
+    ]
+  },
+  "summary": {
+    "families_audited": 3,
+    "families_no_calibrated_tokens": 3,
+    "families_unresolved_sources": 0,
+    "families_with_calibrated_tokens": 0
+  }
+}

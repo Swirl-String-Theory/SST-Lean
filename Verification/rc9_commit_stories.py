@@ -8,9 +8,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EPIC = ROOT / ".cursor" / "plans" / "epic_rc9_electron_closure" / "epic.plan.md"
+EPIC = ROOT / ".cursor" / "plans" / "✅done" / "✅epic_rc9_electron_closure" / "epic.plan.md"
 VALIDATION = ROOT / "VALIDATION.md"
-PLANS = ROOT / ".cursor" / "plans" / "epic_rc9_electron_closure"
+PLANS = ROOT / ".cursor" / "plans" / "✅done" / "✅epic_rc9_electron_closure"
 
 STORIES = {
     "02": {
@@ -26,8 +26,8 @@ STORIES = {
             "Integration/PHYSICAL_CLAIM_REGISTRY.json",
             "Integration/RC9_Story02.md",
             "Verification/rc9_story_deliverables.py",
-            ".cursor/plans/epic_rc9_electron_closure/story02_claim_registries_and_matrix.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story02_claim_registries_and_matrix.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story02_claim_registries_and_matrix.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story02_claim_registries_and_matrix.plan.md",
         ],
         "validation": (
             "## RC9 Story 02 · Claim registries and theorem-to-derivation matrix\n\n"
@@ -50,8 +50,8 @@ STORIES = {
         ],
         "files": [
             "Integration/RC9_Story03_ITG_RECONCILE.md",
-            ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
         ],
         "validation": (
             "## RC9 Story 03 · ITG T054–T059 KEEP_VERIFIED reconcile\n\n"
@@ -72,8 +72,8 @@ STORIES = {
         ],
         "files": [
             "Integration/RC9_Story04_T060_BOUNDARY.md",
-            ".cursor/plans/epic_rc9_electron_closure/story04_t060_diagnostics_boundary.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story04_t060_diagnostics_boundary.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story04_t060_diagnostics_boundary.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story04_t060_diagnostics_boundary.plan.md",
         ],
         "validation": (
             "## RC9 Story 04 · T060 diagnostics boundary\n\n"
@@ -94,8 +94,8 @@ STORIES = {
         ],
         "files": [
             "Integration/RC9_Story05_FIELD_BRIDGE.md",
-            ".cursor/plans/epic_rc9_electron_closure/story05_rc8_field_foundations_bridge.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story05_rc8_field_foundations_bridge.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story05_rc8_field_foundations_bridge.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story05_rc8_field_foundations_bridge.plan.md",
         ],
         "validation": (
             "## RC9 Story 05 · RC8 field foundations bridge\n\n"
@@ -116,8 +116,8 @@ STORIES = {
         "files": [
             "Integration/RC9_D0_provenance_skeleton.json",
             "Integration/RC9_Story06_D0_PROVENANCE.md",
-            ".cursor/plans/epic_rc9_electron_closure/story06_d0_provenance_tc00_tc02.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story06_d0_provenance_tc00_tc02.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story06_d0_provenance_tc00_tc02.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story06_d0_provenance_tc00_tc02.plan.md",
         ],
         "validation": (
             "## RC9 Story 06 · D0 provenance and TC00–TC02\n\n"
@@ -140,8 +140,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T061_T065_CONTRACTS.json",
             "Integration/RC9_Story07_T061_T065.md",
-            ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
         ],
         "validation": (
             "## RC9 Story 07 · T061–T065 carrier dynamics\n\n"
@@ -162,8 +162,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T066_T068_CONTRACTS.json",
             "Integration/RC9_Story08_T066_T068.md",
-            ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
         ],
         "validation": (
             "## RC9 Story 08 · Independent scales T066–T068\n\n"
@@ -184,8 +184,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T069_CONTRACT.json",
             "Integration/RC9_Story09_T069_D1.md",
-            ".cursor/plans/epic_rc9_electron_closure/story09_t069_inertial_mass.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md",
         ],
         "validation": (
             "## RC9 Story 09 · T069 inertial mass / D1\n\n"
@@ -204,8 +204,8 @@ STORIES = {
         ],
         "files": [
             "Integration/RC9_Story10_D3.md",
-            ".cursor/plans/epic_rc9_electron_closure/story10_d3_causal_propagation.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story10_d3_causal_propagation.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story10_d3_causal_propagation.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story10_d3_causal_propagation.plan.md",
         ],
         "validation": (
             "## RC9 Story 10 · D3 causal propagation\n\n"
@@ -225,8 +225,8 @@ STORIES = {
         ],
         "files": [
             "Integration/RC9_Story11_D4.md",
-            ".cursor/plans/epic_rc9_electron_closure/story11_d4_symplectic_action.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story11_d4_symplectic_action.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story11_d4_symplectic_action.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story11_d4_symplectic_action.plan.md",
         ],
         "validation": (
             "## RC9 Story 11 · D4 symplectic action\n\n"
@@ -246,8 +246,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T070_CONTRACT.json",
             "Integration/RC9_Story12_T070_D5.md",
-            ".cursor/plans/epic_rc9_electron_closure/story12_t070_rest_energy.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md",
         ],
         "validation": (
             "## RC9 Story 12 · T070 rest energy / D5\n\n"
@@ -268,8 +268,8 @@ STORIES = {
         "files": [
             "Integration/RC9_TC03_TC10_GATE_TABLE.json",
             "Integration/RC9_Story13_TC03_TC10.md",
-            ".cursor/plans/epic_rc9_electron_closure/story13_trefoil_closure_tc03_tc10.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story13_trefoil_closure_tc03_tc10.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story13_trefoil_closure_tc03_tc10.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story13_trefoil_closure_tc03_tc10.plan.md",
         ],
         "validation": (
             "## RC9 Story 13 · Trefoil Closure TC03–TC10\n\n"
@@ -290,8 +290,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T071_T074_CONTRACTS.json",
             "Integration/RC9_Story14_T071_T074.md",
-            ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
         ],
         "validation": (
             "## RC9 Story 14 · EM closure T071–T074\n\n"
@@ -312,8 +312,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T075_T077_CONTRACTS.json",
             "Integration/RC9_Story15_T075_T077.md",
-            ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
         ],
         "validation": (
             "## RC9 Story 15 · Spin T075–T077\n\n"
@@ -334,8 +334,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T078_CONTRACT.json",
             "Integration/RC9_Story16_T078_D8.md",
-            ".cursor/plans/epic_rc9_electron_closure/story16_t078_magnetic_moment.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md",
         ],
         "validation": (
             "## RC9 Story 16 · T078 magnetic moment\n\n"
@@ -356,8 +356,8 @@ STORIES = {
         "files": [
             "Integration/RC9_T079_T080_CONTRACTS.json",
             "Integration/RC9_Story17_T079_T080.md",
-            ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md",
         ],
         "validation": (
             "## RC9 Story 17 · T079–T080 joint closure and falsifiers\n\n"
@@ -378,8 +378,8 @@ STORIES = {
         "files": [
             "Integration/RC9_L01_L11_CANDIDATES.json",
             "Integration/RC9_Story18_L01_L11.md",
-            ".cursor/plans/epic_rc9_electron_closure/story18_lean_l01_l11_candidates.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story18_lean_l01_l11_candidates.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story18_lean_l01_l11_candidates.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story18_lean_l01_l11_candidates.plan.md",
         ],
         "validation": (
             "## RC9 Story 18 · Lean L01–L11 candidates\n\n"
@@ -400,8 +400,8 @@ STORIES = {
         "files": [
             "Integration/DEFERRED_RESEARCH.md",
             "Integration/RC9_Story19_P4_DEFERRED.md",
-            ".cursor/plans/epic_rc9_electron_closure/story19_p4_extended_sst_deferred.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story19_p4_extended_sst_deferred.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story19_p4_extended_sst_deferred.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story19_p4_extended_sst_deferred.plan.md",
         ],
         "validation": (
             "## RC9 Story 19 · P4 extended SST deferred\n\n"
@@ -467,7 +467,7 @@ def commit_story(num: str) -> None:
     # stage story files that exist (deleted old plan + new ✅ plan)
     paths = [
         "VALIDATION.md",
-        ".cursor/plans/epic_rc9_electron_closure/epic.plan.md",
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md",
         *meta["files"],
     ]
     existing = []
@@ -601,10 +601,10 @@ def close_story20() -> None:
             "VALIDATION.md",
             "Integration/RC9_Story20_CLOSEOUT.md",
             "Verification/rc9_commit_stories.py",
-            ".cursor/plans/epic_rc9_electron_closure/epic.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅epic.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/story20_rc9_execute_gate.plan.md",
-            ".cursor/plans/epic_rc9_electron_closure/✅story20_rc9_execute_gate.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story20_rc9_execute_gate.plan.md",
+            ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story20_rc9_execute_gate.plan.md",
         ]
     )
     msg = (

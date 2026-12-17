@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "detail": "Autonomous proof research mode; start S1 immediately after policy write",
+      "event": "RC10_EXECUTE_authorized",
+      "utc": "2026-12-17T01:10:11Z"
+    },
+    {
+      "detail": "Seven audit deliverables present; SOURCE zip matches packaged 09e8; discrepancy EXPLAINED_OPEN_FOR_EXPORTER",
+      "event": "S0_verified",
+      "utc": "2026-12-17T01:10:11Z"
+    },
+    {
+      "checkpoint": ".lake/rc10-checkpoints/20261217-s1-energy-moments",
+      "detail": "RC8 Checkpoint B original delta reconstructs exactly. RC8 packaged SOURCE differs in its manifests. RC9 remains the contract baseline. The new isolated proof snapshot passed G0–G6 on Linux.",
+      "event": "RC10_S1_S3_S4_S5_S6_CHECKPOINT",
+      "source_fingerprint": "284c608c2c098aadd14f8782907c8a7debe40009347ff602327e20f672a3461b",
+      "utc": "2026-12-17T01:30:00.678861+00:00"
+    },
+    {
+      "checkpoint": ".lake/rc10-checkpoints/20261217-s2-normal-width",
+      "detail": "Certified the common disjoint width, fixed-winding phase and width invariance, the exact zero-winding link, and its conditional T015 helicity bridge. Isolated the remaining meridian sign and winding decomposition.",
+      "event": "RC10_S2_S3_NORMAL_WIDTH_CHECKPOINT",
+      "source_fingerprint": "6e1571033bea71fda3e1981f09378e1b96efc240dd0918276be5830ff3e2500b",
+      "utc": "2026-12-17T02:22:26.480819+00:00"
+    },
+    {
+      "detail": "PROPOSED_NOT_APPLIED; OPO reconciled; T056/T014 queued; continue S1 Lean",
+      "event": "S0_provisional_intake_accepted",
+      "utc": "2026-12-17T12:47:46Z"
+    }
+  ],
+  "issued_utc": "2026-12-17T01:10:11Z",
+  "schema_version": 1
+}

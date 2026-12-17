@@ -10,7 +10,8 @@ from unittest.mock import patch
 
 from DependencyAudit.audit import audit
 from certification_report import (
-    CHECKS, claims, formal_integrity_counts, new_report, validate_report, write_report,
+    ALLOWED_DECLARATION_KINDS, CHECKS, claims, formal_integrity_counts, new_report,
+    validate_report, write_report,
 )
 from certify import check_axioms, check_environment_coverage, check_registry, read_json, validate_parity_cases
 
@@ -444,6 +445,24 @@ class FormalIntegrityCountTests(unittest.TestCase):
         self.assertEqual(counts["UNCLASSIFIED"], 0)
         self.assertTrue(counts["proof_substance_statistics_complete"])
         self.assertEqual(counts["unresolved_theorem_families"], 1)
+
+    def test_definition_kind_is_counted(self):
+        theorems = [{
+            "id": "SST_T999",
+            "formal_proof_status": "VERIFIED",
+            "declarations": ["SST.foo", "SST.bar"],
+            "declaration_kinds": {
+                "SST.foo": "definition",
+                "SST.bar": "substantive_proof",
+            },
+            "unresolved_obligations": [],
+        }]
+        counts = formal_integrity_counts(theorems)
+        self.assertEqual(counts["definitions"], 1)
+        self.assertEqual(counts["substantive_proofs"], 1)
+        self.assertEqual(counts["UNCLASSIFIED"], 0)
+        self.assertTrue(counts["proof_substance_statistics_complete"])
+        self.assertIn("definition", ALLOWED_DECLARATION_KINDS)
 
 
 class ReportTests(unittest.TestCase):

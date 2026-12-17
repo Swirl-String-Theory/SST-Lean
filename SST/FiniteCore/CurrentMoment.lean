@@ -1,4 +1,5 @@
 import SST.FiniteCore.RubanTwistedRibbon
+import SST.FiniteCore.BiotSavartMoments
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-! T058: classical charge-current and momentum-density moments. -/
@@ -97,6 +98,38 @@ theorem currentCorrectionMoment_criterion {μ : Measure EulerSpace3} {j p : Eule
   rw [smul_right_inj hHalf, sub_eq_iff_eq_add, ← add_smul]
   have hCoeff : (Q / M * (g - 1) + Q / M) = g * (Q / M) := by ring
   rw [hCoeff]
+
+/-- A geometric candidate for the correction current comes from the actual
+finite-core vorticity with an externally specified amplitude. -/
+def rubanVorticityCurrentCorrection (c : RubanFiniteCoreFieldCertificate) (κ : ℝ) :
+    EulerSpace3 → EulerSpace3 := fun x => κ • c.omega x
+
+/-- The compact Ruban source gives an absolutely integrable cross moment
+for the candidate correction. -/
+theorem integrable_rubanVorticityCorrectionMoment (c : RubanFiniteCoreFieldCertificate) (κ : ℝ) :
+    Integrable fun x => euclidCross x (rubanVorticityCurrentCorrection c κ x) := by
+  simp_rw [rubanVorticityCurrentCorrection, euclidCross_smul_right]
+  exact (integrable_hydrodynamicImpulseDensity c.omega_contDiff.continuous
+    c.omega_hasCompactSupport).smul κ
+
+/-- The geometric candidate yields the signed T058 moment relation precisely
+when its cross moment supplies the required correction. -/
+theorem rubanVorticityCurrentCorrection_criterion (c : RubanFiniteCoreFieldCertificate)
+    (κ : ℝ) {p : EulerSpace3 → EulerSpace3} {M Q g : ℝ} (hM : 0 < M)
+    (hp : Integrable fun x => euclidCross x (p x)) :
+    magneticCurrentMoment volume (fun x => (Q / M) • p x + rubanVorticityCurrentCorrection c κ x) =
+        (g * Q / (2 * M)) • momentumAngularMoment volume p ↔
+      currentCrossMoment volume (rubanVorticityCurrentCorrection c κ) =
+        ((Q / M) * (g - 1)) • momentumAngularMoment volume p := by
+  let j := fun x => (Q / M) • p x + rubanVorticityCurrentCorrection c κ x
+  have hj : Integrable fun x => euclidCross x (j x) := by
+    simp_rw [j, euclidCross_add_right, euclidCross_smul_right]
+    exact (hp.smul (Q / M)).add (integrable_rubanVorticityCorrectionMoment c κ)
+  have hcorr : (fun x => j x - (Q / M) • p x) = rubanVorticityCurrentCorrection c κ := by
+    funext x
+    simp [j]
+  change magneticCurrentMoment volume j = _ ↔ _
+  rw [currentCorrectionMoment_criterion hM hj hp, hcorr]
 
 end
 end SST.FiniteCore

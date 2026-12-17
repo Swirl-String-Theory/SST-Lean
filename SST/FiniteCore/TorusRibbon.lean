@@ -187,7 +187,7 @@ theorem torusNativeRibbon_twist_scale_invariant {p q : ℕ} (hpq : p.Coprime q) 
       (torusNativeRibbon hpq hq hR1 hb₀ hb).twist := by
   rw [torusNativeRibbon_twist_eq_integral, torusNativeRibbon_twist_eq_integral]
 
-private theorem torusBinormal_periodic (p q : ℕ) (R0 b : ℝ) :
+theorem torusBinormal_periodic (p q : ℕ) (R0 b : ℝ) :
     Function.Periodic (torusNativeBinormal p q R0 b) (2 * Real.pi) := by
   intro t
   have hVelocity : torusCenterlineVelocity p q R0 b (t + 2 * Real.pi) =
@@ -204,7 +204,7 @@ private theorem torusBinormal_periodic (p q : ℕ) (R0 b : ℝ) :
   simp only [torusNativeBinormal, torusUnitTangent, hVelocity, hSpeed,
     torusNativeNormal_periodic p q t]
 
-private theorem torusBinormal_smooth {q R0 b : ℝ} (hR0 : 0 < R0) (hq : q ≠ 0) (hb₀ : b ≠ 0)
+theorem torusBinormal_smooth {q R0 b : ℝ} (hR0 : 0 < R0) (hq : q ≠ 0) (hb₀ : b ≠ 0)
     (p : ℝ) : ContDiff ℝ ∞ (torusNativeBinormal p q R0 b) := by
   have hVelocity : ContDiff ℝ ∞ (torusCenterlineVelocity p q R0 b) := by
     rw [← funext (fun t => (hasDerivAt_torusCenterline p q R0 b t).deriv)]
@@ -241,6 +241,28 @@ noncomputable def torusFramedRibbon {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 
   · intro t
     exact rotatedNormal_orthogonal_tangent (torusUnitTangent_inner_normal p q R0 b t)
       (inner_left_euclidCross_self _ _)
+
+private theorem torusRibbonWithNormal_congr {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1)
+    {N₀ N₁ : ℝ → EulerSpace3} {hEnds₀ : N₀ 0 = N₀ (2 * Real.pi)}
+    {hEnds₁ : N₁ 0 = N₁ (2 * Real.pi)} {hSmooth₀ : ContDiff ℝ ∞ N₀}
+    {hSmooth₁ : ContDiff ℝ ∞ N₁} {hUnit₀ : ∀ t, ‖N₀ t‖ = 1} {hUnit₁ : ∀ t, ‖N₁ t‖ = 1}
+    {hOrth₀ : ∀ t, ⟪torusUnitTangent p q R0 b t, N₀ t⟫_ℝ = 0}
+    {hOrth₁ : ∀ t, ⟪torusUnitTangent p q R0 b t, N₁ t⟫_ℝ = 0} (h : N₀ = N₁) :
+    torusRibbonWithNormal hpq hq hR0 hb₀ hb hEnds₀ hSmooth₀ hUnit₀ hOrth₀ =
+      torusRibbonWithNormal hpq hq hR0 hb₀ hb hEnds₁ hSmooth₁ hUnit₁ hOrth₁ := by
+  subst N₁
+  rfl
+
+/-- The phase-zero ribbon has the actual native outward normal. -/
+theorem torusFramedRibbon_zero_eq_native {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1) :
+    torusFramedRibbon hpq hq hR0 hb₀ hb (χ := fun _ => 0) contDiff_const (m := 0) (by simp) =
+      torusNativeRibbon hpq hq hR0 hb₀ hb := by
+  dsimp only [torusFramedRibbon, torusNativeRibbon]
+  apply torusRibbonWithNormal_congr
+  funext t
+  simp [torusPhaseNormal, rotatedNormal]
 
 private theorem torusPhaseNormal_triple {q R0 b : ℝ} (hR0 : 0 < R0) (hq : q ≠ 0) (hb₀ : b ≠ 0)
     (p : ℝ) {χ : ℝ → ℝ} (t : ℝ) (hχ : DifferentiableAt ℝ χ t) :

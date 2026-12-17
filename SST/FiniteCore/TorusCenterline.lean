@@ -19,22 +19,37 @@ noncomputable def torusCenterline (p q R0 b t : ℝ) : EulerSpace3 :=
     (R0 * ρ * Real.sin (p * t)) • e1 +
     (R0 * b * Real.sin (q * t)) • e2
 
-private theorem torusCenterline_x (p q R0 b t : ℝ) :
+theorem torusCenterline_apply_zero (p q R0 b t : ℝ) :
     torusCenterline p q R0 b t 0 =
       R0 * ((1 + b * Real.cos (q * t)) * Real.cos (p * t)) := by
   simp [torusCenterline, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
   ring
 
-private theorem torusCenterline_y (p q R0 b t : ℝ) :
+theorem torusCenterline_apply_one (p q R0 b t : ℝ) :
     torusCenterline p q R0 b t 1 =
       R0 * ((1 + b * Real.cos (q * t)) * Real.sin (p * t)) := by
   simp [torusCenterline, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
   ring
 
-private theorem torusCenterline_z (p q R0 b t : ℝ) :
+theorem torusCenterline_apply_two (p q R0 b t : ℝ) :
     torusCenterline p q R0 b t 2 = R0 * (b * Real.sin (q * t)) := by
   simp [torusCenterline, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
   ring
+
+-- Legacy private aliases for in-module proofs that used the old names.
+private theorem torusCenterline_x (p q R0 b t : ℝ) :
+    torusCenterline p q R0 b t 0 =
+      R0 * ((1 + b * Real.cos (q * t)) * Real.cos (p * t)) :=
+  torusCenterline_apply_zero p q R0 b t
+
+private theorem torusCenterline_y (p q R0 b t : ℝ) :
+    torusCenterline p q R0 b t 1 =
+      R0 * ((1 + b * Real.cos (q * t)) * Real.sin (p * t)) :=
+  torusCenterline_apply_one p q R0 b t
+
+private theorem torusCenterline_z (p q R0 b t : ℝ) :
+    torusCenterline p q R0 b t 2 = R0 * (b * Real.sin (q * t)) :=
+  torusCenterline_apply_two p q R0 b t
 
 /-- At windings two and three the general formula is the A008 Ruban centerline. -/
 theorem torusCenterline_two_three (R0 b : ℝ) :
@@ -215,6 +230,29 @@ noncomputable def torusMeridional (p q t : ℝ) : EulerSpace3 :=
 noncomputable def torusAzimuth (p t : ℝ) : EulerSpace3 :=
   (-Real.sin (p * t)) • e0 + Real.cos (p * t) • e1
 
+theorem torusAzimuth_apply_zero (p t : ℝ) :
+    torusAzimuth p t 0 = -Real.sin (p * t) := by
+  simp [torusAzimuth, e0, e1, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusAzimuth_apply_one (p t : ℝ) :
+    torusAzimuth p t 1 = Real.cos (p * t) := by
+  simp [torusAzimuth, e0, e1, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusAzimuth_apply_two (p t : ℝ) : torusAzimuth p t 2 = 0 := by
+  simp [torusAzimuth, e0, e1, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusMeridional_apply_zero (p q t : ℝ) :
+    torusMeridional p q t 0 = -Real.sin (q * t) * Real.cos (p * t) := by
+  simp [torusMeridional, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusMeridional_apply_one (p q t : ℝ) :
+    torusMeridional p q t 1 = -Real.sin (q * t) * Real.sin (p * t) := by
+  simp [torusMeridional, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusMeridional_apply_two (p q t : ℝ) :
+    torusMeridional p q t 2 = Real.cos (q * t) := by
+  simp [torusMeridional, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
 /-- The scale-free speed in the angular parametrization. -/
 noncomputable def torusCenterlineSpeed (p q b t : ℝ) : ℝ :=
   Real.sqrt (torusCenterlineSpeedSq p q b t)
@@ -242,6 +280,18 @@ theorem torusNativeNormal_periodic (p q : ℕ) :
 theorem torusNativeNormal_smooth (p q : ℝ) : ContDiff ℝ ∞ (torusNativeNormal p q) := by
   unfold torusNativeNormal
   fun_prop
+
+theorem torusNativeNormal_apply_zero (p q t : ℝ) :
+    torusNativeNormal p q t 0 = Real.cos (q * t) * Real.cos (p * t) := by
+  simp [torusNativeNormal, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusNativeNormal_apply_one (p q t : ℝ) :
+    torusNativeNormal p q t 1 = Real.cos (q * t) * Real.sin (p * t) := by
+  simp [torusNativeNormal, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
+
+theorem torusNativeNormal_apply_two (p q t : ℝ) :
+    torusNativeNormal p q t 2 = Real.sin (q * t) := by
+  simp [torusNativeNormal, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply]
 
 theorem norm_torusNativeNormal (p q t : ℝ) : ‖torusNativeNormal p q t‖ = 1 := by
   apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp

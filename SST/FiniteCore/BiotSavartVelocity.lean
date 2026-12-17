@@ -853,6 +853,22 @@ theorem velocity_curl_eq_omega :
       Helicity.components (rubanFiniteCoreTimeIndependentLift c.omega) :=
   biotSavartVelocity_curl_eq c.omega_contDiff_one c.omega_hasCompactSupport c.omega_div_x_eq_zero
 
+/-- A nonzero component of `curl(u × ω)` rules out a smooth stationary Euler
+pressure for the actual Ruban finite-core velocity at that point. -/
+theorem velocity_stationaryEuler_obstruction {p : Helicity.ScalarField}
+    {times : Set ℝ} {domain : Set EulerSpace3} (hTimes : IsOpen times)
+    (hp : ContDiffOn ℝ 2 p (times ×ˢ domain)) {q : Helicity.SpaceTime}
+    (hq : q ∈ times ×ˢ domain) (i : Fin 3)
+    (hNonzero : Helicity.curl (Helicity.cross
+      (Helicity.components (rubanFiniteCoreTimeIndependentLift c.velocity))
+      (Helicity.components (rubanFiniteCoreTimeIndependentLift c.omega))) i q ≠ 0) :
+    ¬ IncompressibleEulerOn (rubanFiniteCoreTimeIndependentLift c.velocity) p times domain := by
+  intro hEuler
+  apply hNonzero
+  rw [← c.velocity_curl_eq_omega]
+  exact Helicity.stationary_curl_cross_vorticity_eq_zero
+    (c.velocity_contDiff.of_le (by simp)) hTimes hEuler hp hq i
+
 theorem velocity_vorticity_eq_omega (t : ℝ) (x : EulerSpace3) :
     ThinTube.vorticity (rubanFiniteCoreTimeIndependentLift c.velocity) (t, x) = c.omega x :=
   biotSavartVelocity_vorticity c.omega_contDiff_one c.omega_hasCompactSupport

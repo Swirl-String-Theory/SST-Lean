@@ -1,5 +1,7 @@
 import SST.FiniteCore.RubanMeridionalTools
+import SST.FiniteCore.RubanMeridionalFlatten
 import SST.FiniteCore.TorusRibbon
+import SST.Vorticity.SelfHelicity
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -87,6 +89,224 @@ private theorem torusVelocity_continuous (p q R0 b : ℝ) :
     Continuous (torusCenterlineVelocity p q R0 b) := by
   unfold torusCenterlineVelocity
   fun_prop
+
+/-- A fixed regular embedded torus winding admits one positive width for
+all nonzero normal displacements. The width is uniform in the label and
+the normal direction. -/
+theorem torusCenterline_uniform_normal_separation {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1) :
+    ∃ ε₀ > 0, ∀ (s t : ℝ) (n : EulerSpace3),
+      ⟪n, torusCenterlineVelocity p q R0 b t⟫_ℝ = 0 →
+      0 < ‖n‖ → ‖n‖ < ε₀ →
+      torusCenterline p q R0 b s ≠ torusCenterline p q R0 b t + n := by
+  let C := torusCenterline p q R0 b
+  let V := torusCenterlineVelocity p q R0 b
+  have hC (t : ℝ) : HasDerivAt C (V t) t := hasDerivAt_torusCenterline p q R0 b t
+  have hCc : Continuous C := continuous_iff_continuousAt.mpr fun t => (hC t).continuousAt
+  have hV : Continuous V := torusVelocity_continuous p q R0 b
+  have hVne (t : ℝ) : V t ≠ 0 := by
+    rw [← (hC t).deriv]
+    exact torusCenterline_deriv_ne_zero (Nat.cast_ne_zero.mpr hq) hR0.ne' hb₀ p t
+  have hPeriod : Function.Periodic C (2 * Real.pi) := torusCenterline_periodic p q R0 b
+  have hVPeriod : Function.Periodic V (2 * Real.pi) := by
+    intro t
+    rw [← (hC (t + 2 * Real.pi)).deriv, ← (hC t).deriv, ← deriv_comp_add_const,
+      funext hPeriod]
+  have hPair : Function.Periodic (fun t => (C t, V t)) (2 * Real.pi) := by
+    intro t
+    change (C (t + 2 * Real.pi), V (t + 2 * Real.pi)) = (C t, V t)
+    rw [hPeriod t, hVPeriod t]
+  have hπ := Real.pi_pos
+  have h0 : (0 : ℝ) ∈ Icc 0 (2 * Real.pi) := ⟨le_rfl, by positivity⟩
+  obtain ⟨tmin, htmin, hmin⟩ :=
+    (isCompact_Icc : IsCompact (Icc (0 : ℝ) (2 * Real.pi))).exists_isMinOn
+      ⟨0, h0⟩ hV.norm.continuousOn
+  let vmin := ‖V tmin‖
+  have hvmin : 0 < vmin := norm_pos_iff.mpr (hVne tmin)
+  have hnear : UniformContinuousOn V (Icc (-Real.pi) (3 * Real.pi)) :=
+    isCompact_Icc.uniformContinuousOn_of_continuous hV.continuousOn
+  obtain ⟨η, hη, hηV⟩ := Metric.uniformContinuousOn_iff.mp hnear vmin hvmin
+  let δ := min (η / 2) Real.pi
+  have hδ : 0 < δ := lt_min (by positivity) hπ
+  have hδπ : δ ≤ Real.pi := min_le_right _ _
+  have hδη : δ < η := (min_le_left _ _).trans_lt (by linarith)
+  -- The tangent projection is strictly increasing on a uniform neighborhood.
+  have hMonotone (t : ℝ) (ht : t ∈ Icc 0 (2 * Real.pi)) :
+      StrictMonoOn (fun u => ⟪C u, V t⟫_ℝ) (Icc (t - δ) (t + δ)) := by
+    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (hCc.inner continuous_const).continuousOn
+    intro u hu
+    have huI := interior_subset hu
+    have htWide : t ∈ Icc (-Real.pi) (3 * Real.pi) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have huWide : u ∈ Icc (-Real.pi) (3 * Real.pi) :=
+      ⟨by linarith [ht.1, huI.1], by linarith [ht.2, huI.2]⟩
+    have hdist : dist t u < η := by
+      rw [Real.dist_eq, abs_lt]
+      constructor <;> linarith [huI.1, huI.2]
+    have hdiff : ‖V t - V u‖ < ‖V t‖ :=
+      (by simpa only [dist_eq_norm] using hηV t htWide u huWide hdist :
+        ‖V t - V u‖ < vmin).trans_le (hmin ht)
+    have herr := (real_inner_le_norm (V t - V u) (V t)).trans_lt
+      (mul_lt_mul_of_pos_right hdiff (norm_pos_iff.mpr (hVne t)))
+    rw [inner_sub_left, real_inner_self_eq_norm_sq, pow_two] at herr
+    rw [((hC u).inner ℝ (hasDerivAt_const u (V t))).deriv, inner_zero_right, zero_add]
+    linarith
+  -- Away from that neighborhood, compactness gives a positive chord bound.
+  let K := Icc (0 : ℝ) (2 * Real.pi) ×ˢ
+    (Icc (-Real.pi) Real.pi ∩ {d | δ ≤ |d|})
+  let chord (z : ℝ × ℝ) := ‖C (z.1 + z.2) - C z.1‖
+  have hK : IsCompact K := isCompact_Icc.prod
+    (isCompact_Icc.inter_right (isClosed_le continuous_const continuous_abs))
+  have hKne : K.Nonempty := ⟨(0, Real.pi), h0,
+    ⟨by linarith, le_rfl⟩, by simpa [abs_of_pos hπ] using hδπ⟩
+  have hChord : Continuous chord :=
+    ((hCc.comp (continuous_fst.add continuous_snd)).sub (hCc.comp continuous_fst)).norm
+  obtain ⟨z, hz, hzmin⟩ := hK.exists_isMinOn hKne hChord.continuousOn
+  have hzpos : 0 < chord z := by
+    apply norm_pos_iff.mpr
+    intro hzero
+    obtain ⟨k, hk⟩ := torusCenterline_period_multiple hpq hR0 hb₀ hb (sub_eq_zero.mp hzero)
+    have hcos : Real.cos z.2 = 1 := (Real.cos_eq_one_iff _).mpr ⟨k, by linarith⟩
+    have hd0 := (Real.cos_eq_one_iff_of_lt_of_lt
+      (by linarith [hz.2.1.1]) (by linarith [hz.2.1.2])).mp hcos
+    have hδzero : δ ≤ 0 := by simpa [hd0] using hz.2.2
+    exact hδ.not_ge hδzero
+  refine ⟨chord z, hzpos, ?_⟩
+  intro s t n hn hnp hnsmall heq
+  obtain ⟨t', ht', htEq⟩ := exists_rep_Ioc_at hPair 0 t
+  obtain ⟨s', hs', hsEq⟩ := exists_rep_Ioc_at hPeriod (t' - Real.pi) s
+  have hCeq : C t' = C t := congrArg Prod.fst htEq
+  have hVeq : V t' = V t := congrArg Prod.snd htEq
+  have heq' : C s' = C t' + n := by rwa [hsEq, hCeq]
+  have htI : t' ∈ Icc 0 (2 * Real.pi) := ⟨ht'.1.le, by simpa using ht'.2⟩
+  by_cases hd : |s' - t'| ≤ δ
+  · have hsI : s' ∈ Icc (t' - δ) (t' + δ) :=
+      ⟨by linarith [(abs_le.mp hd).1], by linarith [(abs_le.mp hd).2]⟩
+    have htI' : t' ∈ Icc (t' - δ) (t' + δ) := ⟨by linarith, by linarith⟩
+    have hproj : ⟪C s', V t'⟫_ℝ = ⟪C t', V t'⟫_ℝ := by
+      rw [heq', inner_add_left, hVeq, hn, add_zero]
+    have hst := (hMonotone t' htI).injOn hsI htI' hproj
+    have hn0 : n = 0 := add_left_cancel (by simpa [hst] using heq'.symm : C t' + n = C t' + 0)
+    simp [hn0] at hnp
+  · have hk : (t', s' - t') ∈ K :=
+      ⟨htI, ⟨by linarith [hs'.1], by linarith [hs'.2]⟩, (lt_of_not_ge hd).le⟩
+    have hle : chord z ≤ ‖n‖ := (hzmin hk).trans_eq (by simp [chord, heq'])
+    exact (not_lt_of_ge hle) hnsmall
+
+/-- One positive interval of widths separates all smooth phase-framed torus
+ribbons with this axis from their push-offs, uniformly in the winding. -/
+theorem torus_rotated_ribbon_safe_width {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1) :
+    ∃ a > 0, ∀ {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) {m : ℤ}
+      (hEnds : χ (2 * Real.pi) = χ 0 + (m : ℝ) * (2 * Real.pi)),
+      let R := torusFramedRibbon hpq hq hR0 hb₀ hb hχ hEnds
+      DisjointCoreMotion (fun _ => R.core) R.pushOff (Ioo 0 a) := by
+  obtain ⟨a, ha, hsep⟩ := torusCenterline_uniform_normal_separation hpq hq hR0 hb₀ hb
+  refine ⟨a, ha, ?_⟩
+  intro χ hχ m hEnds
+  let R := torusFramedRibbon hpq hq hR0 hb₀ hb hχ hEnds
+  change DisjointCoreMotion (fun _ => R.core) R.pushOff (Ioo 0 a)
+  intro ε hε
+  refine Set.disjoint_left.mpr ?_
+  rintro _ ⟨s, _, rfl⟩ ⟨t, ht, heq⟩
+  let t' := 2 * Real.pi * t
+  let N := torusPhaseNormal p q R0 b χ t'
+  have hUnit : ‖N‖ = 1 := R.unit t ht
+  have hOrth := R.orthogonal t ht
+  change ⟪(2 * Real.pi) • deriv (torusCenterline p q R0 b) t', N⟫_ℝ = 0 at hOrth
+  rw [(hasDerivAt_torusCenterline p q R0 b t').deriv, real_inner_smul_left] at hOrth
+  have hTurn : (2 * Real.pi : ℝ) ≠ 0 := by positivity
+  have hNV : ⟪N, torusCenterlineVelocity p q R0 b t'⟫_ℝ = 0 := by
+    rw [real_inner_comm]
+    exact (mul_eq_zero.mp hOrth).resolve_left hTurn
+  have hNorm : ‖ε • N‖ = ε := by rw [norm_smul, Real.norm_of_nonneg hε.1.le, hUnit, mul_one]
+  exact hsep ((2 * Real.pi) * s) t' (ε • N)
+    (by rw [real_inner_smul_left, hNV, mul_zero])
+    (by simpa only [hNorm] using hε.1) (by simpa only [hNorm] using hε.2) heq.symm
+
+private theorem torusFramedRibbon_congr_phase {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1)
+    {χ₀ χ₁ : ℝ → ℝ} (hχ₀ : ContDiff ℝ ∞ χ₀) (hχ₁ : ContDiff ℝ ∞ χ₁) {m : ℤ}
+    (hEnd₀ : χ₀ (2 * Real.pi) = χ₀ 0 + (m : ℝ) * (2 * Real.pi))
+    (hEnd₁ : χ₁ (2 * Real.pi) = χ₁ 0 + (m : ℝ) * (2 * Real.pi)) (h : χ₀ = χ₁) :
+    torusFramedRibbon hpq hq hR0 hb₀ hb hχ₀ hEnd₀ =
+      torusFramedRibbon hpq hq hR0 hb₀ hb hχ₁ hEnd₁ := by
+  subst χ₁
+  rfl
+
+private theorem ribbon_selfLinking_eq_of_phase_and_width (R : ℝ → Ribbon) {a ε₀ ε₁ : ℝ}
+    (hCore : ContDiff ℝ 2 (coreMotion fun u => (R u).core))
+    (hNormal : ContDiff ℝ 2 (coreMotion fun u => (R u).normal))
+    (hSafe : ∀ u, DisjointCoreMotion (fun _ => (R u).core) (R u).pushOff (Ioo 0 a))
+    (hε₀ : ε₀ ∈ Ioo 0 a) (hε₁ : ε₁ ∈ Ioo 0 a) :
+    (R 1).selfLinking ε₁ = (R 0).selfLinking ε₀ := by
+  have hEdge : ContDiff ℝ 2 (coreMotion fun u => (R u).pushOff ε₀) :=
+    hCore.add (hNormal.const_smul ε₀)
+  have hDisjoint : DisjointCoreMotion (fun u => (R u).core) (fun u => (R u).pushOff ε₀) univ :=
+    fun u _ => hSafe u ε₀ hε₀
+  have hPhase : (R 1).selfLinking ε₀ = (R 0).selfLinking ε₀ :=
+    gaussLinking_eq_of_smooth_deformation (C := fun u => (R u).core) (D := fun u => (R u).pushOff ε₀)
+      (times := univ) (labels₁ := univ) (labels₂ := univ)
+      isOpen_univ isPreconnected_univ isOpen_univ isOpen_univ (subset_univ _) (subset_univ _)
+      hCore.contDiffOn hEdge.contDiffOn hDisjoint (mem_univ 0) (mem_univ 1)
+  have hSlice : ContDiff ℝ 2 (fun s : ℝ => ((1 : ℝ), s)) :=
+    contDiff_const.prodMk contDiff_id
+  have hWidth := Ribbon.selfLinking_eq_of_widths (R 1) isOpen_Ioo (convex_Ioo 0 a).isPreconnected
+    (hCore.comp hSlice) (hNormal.comp hSlice) (hSafe 1) hε₀ hε₁
+  exact hWidth.trans hPhase
+
+private theorem torusFramedRibbon_motion_smooth {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0)
+    {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1)
+    {ψ : ℝ → ℝ → ℝ} (hψ : ∀ u, ContDiff ℝ ∞ (ψ u)) {m : ℤ}
+    (hEnds : ∀ u, ψ u (2 * Real.pi) = ψ u 0 + (m : ℝ) * (2 * Real.pi))
+    (hJoint : ContDiff ℝ 2 (fun z : ℝ × ℝ => ψ z.1 (2 * Real.pi * z.2))) :
+    let R u := torusFramedRibbon hpq hq hR0 hb₀ hb (hψ u) (hEnds u)
+    ContDiff ℝ 2 (coreMotion fun u => (R u).core) ∧
+      ContDiff ℝ 2 (coreMotion fun u => (R u).normal) := by
+  let arg (z : ℝ × ℝ) := 2 * Real.pi * z.2
+  have hArg : ContDiff ℝ 2 arg := contDiff_const.mul contDiff_snd
+  refine ⟨?_, ?_⟩
+  · change ContDiff ℝ 2 (fun z => torusCenterline p q R0 b (arg z))
+    exact ((torusCenterline_smooth p q R0 b).of_le (by simp)).comp hArg
+  · change ContDiff ℝ 2 (fun z : ℝ × ℝ => torusPhaseNormal p q R0 b (ψ z.1) (arg z))
+    unfold torusPhaseNormal rotatedNormal
+    exact (hJoint.cos.smul (((torusNativeNormal_smooth p q).of_le (by simp)).comp hArg)).add
+      (hJoint.sin.smul (((torusBinormal_smooth hR0 (Nat.cast_ne_zero.mpr hq) hb₀ p).of_le
+        (by simp)).comp hArg))
+
+/-- At sufficiently small widths, changing a smooth phase within the same
+integer winding and changing the width both preserve actual Gauss linking. -/
+theorem torusFramedRibbon_selfLinking_eq_of_same_winding {p q : ℕ}
+    (hpq : p.Coprime q) (hq : q ≠ 0) {R0 b : ℝ} (hR0 : 0 < R0) (hb₀ : b ≠ 0) (hb : |b| < 1) :
+    ∃ a > 0, ∀ {χ₀ χ₁ : ℝ → ℝ} (hχ₀ : ContDiff ℝ ∞ χ₀) (hχ₁ : ContDiff ℝ ∞ χ₁)
+      {m : ℤ} (hEnd₀ : χ₀ (2 * Real.pi) = χ₀ 0 + (m : ℝ) * (2 * Real.pi))
+      (hEnd₁ : χ₁ (2 * Real.pi) = χ₁ 0 + (m : ℝ) * (2 * Real.pi))
+      {ε₀ ε₁ : ℝ} (_ : ε₀ ∈ Ioo 0 a) (_ : ε₁ ∈ Ioo 0 a),
+      (torusFramedRibbon hpq hq hR0 hb₀ hb hχ₁ hEnd₁).selfLinking ε₁ =
+        (torusFramedRibbon hpq hq hR0 hb₀ hb hχ₀ hEnd₀).selfLinking ε₀ := by
+  obtain ⟨a, ha, hSafe⟩ := torus_rotated_ribbon_safe_width hpq hq hR0 hb₀ hb
+  refine ⟨a, ha, ?_⟩
+  intro χ₀ χ₁ hχ₀ hχ₁ m hEnd₀ hEnd₁ ε₀ ε₁ hε₀ hε₁
+  let ψ (u t : ℝ) := (1 - u) * χ₀ t + u * χ₁ t
+  have hψ (u : ℝ) : ContDiff ℝ ∞ (ψ u) :=
+    (contDiff_const.mul hχ₀).add (contDiff_const.mul hχ₁)
+  have hψEnds (u : ℝ) : ψ u (2 * Real.pi) = ψ u 0 + (m : ℝ) * (2 * Real.pi) := by
+    simp only [ψ, hEnd₀, hEnd₁]
+    ring
+  let R (u : ℝ) := torusFramedRibbon hpq hq hR0 hb₀ hb (hψ u) (hψEnds u)
+  have hArg : ContDiff ℝ 2 (fun z : ℝ × ℝ => (2 * Real.pi) * z.2) := contDiff_const.mul contDiff_snd
+  have hψComp : ContDiff ℝ 2 (fun z : ℝ × ℝ => ψ z.1 ((2 * Real.pi) * z.2)) := by
+    unfold ψ
+    exact ((contDiff_const.sub contDiff_fst).mul ((hχ₀.of_le (by simp)).comp hArg)).add
+      (contDiff_fst.mul ((hχ₁.of_le (by simp)).comp hArg))
+  obtain ⟨hCore, hNormal⟩ := torusFramedRibbon_motion_smooth hpq hq hR0 hb₀ hb hψ hψEnds hψComp
+  have hEq : (R 1).selfLinking ε₁ = (R 0).selfLinking ε₀ :=
+    ribbon_selfLinking_eq_of_phase_and_width R hCore hNormal (fun u => hSafe (hψ u) (hψEnds u)) hε₀ hε₁
+  have hR₀ : R 0 = torusFramedRibbon hpq hq hR0 hb₀ hb hχ₀ hEnd₀ :=
+    torusFramedRibbon_congr_phase hpq hq hR0 hb₀ hb _ _ _ _ (by funext t; simp [ψ])
+  have hR₁ : R 1 = torusFramedRibbon hpq hq hR0 hb₀ hb hχ₁ hEnd₁ :=
+    torusFramedRibbon_congr_phase hpq hq hR0 hb₀ hb _ _ _ _ (by funext t; simp [ψ])
+  rw [hR₀, hR₁] at hEq
+  exact hEq
 
 /-- The angular core retains the actual parametrization at zero amplitude. -/
 def torusAngularCore (p q : ℕ) (R0 b : ℝ) : Core :=
@@ -560,6 +780,44 @@ theorem torusNativeRibbon_selfLinking_eq_neg_mul {p q : ℕ} (hpq : p.Coprime q)
   exact (torusNativeRibbon_selfLinking_eq_collapsed hpq hq hR0 hb hb1 hε hWidth).trans
     ((collapsed_linking_eq_unit p q hR0 hB).trans
       ((collapsedUnit_linking_eq_hopfCovered p q).trans (covered_linking p q)))
+
+/-- Every smooth zero-winding phase has the actual native Gauss value at
+all sufficiently small widths, even when the phase varies along the axis. -/
+theorem torusFramedRibbon_selfLinking_eq_neg_mul_of_zero_winding
+    {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0) {R0 b : ℝ}
+    (hR0 : 0 < R0) (hb : 0 < b) (hb₁ : b < 1) :
+    ∃ a > 0, ∀ {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hEnd : χ (2 * Real.pi) = χ 0)
+      {ε : ℝ} (_ : ε ∈ Ioo 0 a),
+      (torusFramedRibbon hpq hq hR0 hb.ne' (by rwa [abs_of_pos hb]) hχ (m := 0)
+        (by simpa using hEnd)).selfLinking ε = -(p : ℝ) * (q : ℝ) := by
+  have hbAbs : |b| < 1 := by rwa [abs_of_pos hb]
+  obtain ⟨a, ha, hCompare⟩ := torusFramedRibbon_selfLinking_eq_of_same_winding hpq hq hR0 hb.ne' hbAbs
+  refine ⟨min a (R0 * (1 - b)), lt_min ha (mul_pos hR0 (sub_pos.mpr hb₁)), ?_⟩
+  intro χ hχ hEnd ε hε
+  have hεa : ε ∈ Ioo 0 a := ⟨hε.1, hε.2.trans_le (min_le_left _ _)⟩
+  have heq := hCompare (χ₀ := fun _ => 0) (χ₁ := χ) contDiff_const hχ (m := 0)
+    (by simp) (by simpa using hEnd) hεa hεa
+  rw [torusFramedRibbon_zero_eq_native] at heq
+  exact heq.trans (torusNativeRibbon_selfLinking_eq_neg_mul hpq hq hR0 hb hb₁ hε.1
+    (hε.2.trans_le (min_le_right _ _)))
+
+/-- A separately realized coherent torus tube with a zero-winding phase
+has helicity `-Γ²pq` at sufficiently small reference ribbon widths. -/
+theorem torus_total_helicity_eq_neg_mul_of_zero_winding
+    {p q : ℕ} (hpq : p.Coprime q) (hq : q ≠ 0) {R0 b : ℝ}
+    (hR0 : 0 < R0) (hb : 0 < b) (hb₁ : b < 1) :
+    ∃ a > 0, ∀ {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hEnd : χ (2 * Real.pi) = χ 0)
+      {u : Velocity} {region : Set Helicity.Coordinates} {t : ℝ} {T : Tube} {P : Profile}
+      {Γ ε width : ℝ} (_ : width ∈ Ioo 0 a),
+      SelfRealization u region t T P Γ ε → (∀ x : Space, P.measure {x} = 0) →
+      CoherentRibbon T P
+        (torusFramedRibbon hpq hq hR0 hb.ne' (by rwa [abs_of_pos hb]) hχ (m := 0)
+          (by simpa using hEnd)) ε width →
+      Helicity.total u region t = Γ ^ 2 * (-(p : ℝ) * (q : ℝ)) := by
+  obtain ⟨a, ha, hLink⟩ := torusFramedRibbon_selfLinking_eq_neg_mul_of_zero_winding hpq hq hR0 hb hb₁
+  refine ⟨a, ha, ?_⟩
+  intro χ hχ hEnd u region t T P Γ ε width hw hReal hP hCoherent
+  rw [total_eq_ribbonSelfHelicity hReal hP hCoherent, hLink hχ hEnd hw]
 
 end
 end SST.FiniteCore

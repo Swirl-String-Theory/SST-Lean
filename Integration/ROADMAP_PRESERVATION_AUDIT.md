@@ -16,7 +16,7 @@ evidence. It does **not** invent PASS, allocate families, or promote physical st
 |---|---|---|
 | `.cursor/plans/electron_closure.plan.md` | Historical EC v0.2.1 contract (D0–D9, TC, L) | Keep full text; schedule superseded by RC9 epic |
 | `.cursor/plans/T060-T080.plan.md` | Historical P2/P3 T061–T080 draft | Keep full text; absorbed by Stories 05–17 |
-| `.cursor/plans/epic_rc9_electron_closure/` | Active epic + 21 story contracts | Keep all story plans |
+| `.cursor/plans/✅done/✅epic_rc9_electron_closure/` | Active epic + 21 story contracts | Keep all story plans |
 | `.cursor/plans/✅done/✅epic_rc8_itg_biot_savart_helicity/` | Closed RC8 epic | KEEP |
 | `THEOREM_REGISTRY.json` | Live families through `SST_T059` | Schema 3; 59 IDs |
 | `VALIDATION.md` | Certification narrative | KEEP |

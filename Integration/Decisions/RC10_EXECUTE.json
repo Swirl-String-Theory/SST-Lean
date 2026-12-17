@@ -1,0 +1,96 @@
+{
+  "amendments_binding": [
+    "per_obligation_dependencies",
+    "S2_does_not_block_T23_energy_winding",
+    "S6_reuse_T058_no_duplicate",
+    "S4_separate_linear_hydro_angular_moments",
+    "interim_builds_kernel_registry_axiom_S9_final",
+    "hashed_checkpoints_not_auto_commits"
+  ],
+  "authorization": "RC10_EXECUTE",
+  "authorization_scope": "autonomous_proof_research_S0_S9",
+  "autonomous_decision_policy": {
+    "blocked_story": "block_dependents_only_continue_independents",
+    "certify_fail": "fix_and_retry_interim",
+    "counterexample": "FALSIFIED_analyze_impact",
+    "cpu_pass_gpu_missing": "CPU_PASS_GPU_NOT_RUN",
+    "g7_g9_missing": "deferred_not_rc10_blocker",
+    "lean_fail": "analyze_try_alternate_mathlib_supporting_lemmas_split",
+    "lean_success": "register_endpoint_run_numeric_continue",
+    "new_theorem_id": "overlap_check_then_candidate_proposal_only",
+    "numeric_fail": "diagnose_keep_failures_no_posthoc_threshold",
+    "physical_prereq_missing": "conditional_theorem_PHYSICAL_UNRESOLVED",
+    "t056_fail": "keep_certified_T23",
+    "target_dependent": "seek_independent_else_UNRESOLVED",
+    "too_general": "restricted_variant_keep_original_obligation_PARTIAL"
+  },
+  "current_release_advance": false,
+  "decision_date": "2026-12-17",
+  "excluded": [
+    "sorry",
+    "admit",
+    "unauthorized_axioms",
+    "automatic_commits",
+    "push",
+    "release_promotion",
+    "CURRENT_RELEASE advance",
+    "G7_G8_G9_PASS_invention",
+    "unauthorized_theorem_id_allocation",
+    "FORMAL_COMPLETE_without_kernel_endpoints"
+  ],
+  "g7_g8_g9": "DEFERRED_TO_v0.4.0",
+  "git_policy": {
+    "automatic_commits": false,
+    "checkpoint_receipts": ".lake/rc10-checkpoints/",
+    "missing_commit_permission_is_not_blocker": true,
+    "push": false
+  },
+  "mode": "autonomous_proof_research",
+  "owner_approval": "APPROVED — RC10_EXECUTE S0–S9 AUTONOMOUS",
+  "owner_reapproval_between_stories": false,
+  "proof_bar": "lean_kernel_plus_reproducible_numerical",
+  "record_id": "RC10_EXECUTE",
+  "release_qualified": false,
+  "s0_verification": {
+    "fingerprint_report": "Integration/RC8_SOURCE_FINGERPRINT_REPORT.json",
+    "note": "CONTRACT_COMPLETE alone insufficient; artifacts + live zip match checked",
+    "required_artifacts_present": true,
+    "status": "VERIFIED"
+  },
+  "scheduler": {
+    "blocked_story_does_not_stop_epic": true,
+    "s2_does_not_block_t23_energy_winding": true,
+    "seed_order": [
+      "PO-S1-KE-01",
+      "PO-S1-KE-02",
+      "PO-S1-KE-03",
+      "PO-S1-KE-04",
+      "PO-S1-KE-05",
+      "PO-S4-MOM-01",
+      "PO-S6-G-01",
+      "PO-S2-SL-01",
+      "PO-S3-H-T23",
+      "PO-S3-H-GEN",
+      "PO-S5-EU-01",
+      "PO-S8-AN-01",
+      "PO-S7-SP-01",
+      "PO-S9-CERT-01"
+    ],
+    "select": "highest_priority_executable_with_prereqs",
+    "unit": "proof_obligation"
+  },
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "start_lean_immediately_after_policy_write": true,
+  "stop_only_for": [
+    "Canon_or_canonical_constant_change",
+    "new_physical_postulate_as_SST",
+    "unauthorized_axioms",
+    "destructive_edits_to_existing_proofs_or_historical_releases",
+    "CURRENT_RELEASE_or_release_promotion",
+    "unauthorized_commit_push_publish",
+    "baseline_integrity_failure",
+    "no_executable_authorized_obligations_remain"
+  ],
+  "supersedes": "RC10_PLAN.json for Lean S1–S9 execution"
+}

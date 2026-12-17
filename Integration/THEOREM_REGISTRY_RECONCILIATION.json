@@ -23,7 +23,7 @@
         "D0",
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 31,
       "inventory_paths": [
         "SST/FiniteCore/RubanIntrinsicTwist.lean",
@@ -45,7 +45,7 @@
         "D0",
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 14,
       "inventory_paths": [
         "SST/FiniteCore/TorusTwistAsymptotics.lean"
@@ -69,7 +69,7 @@
         "D0",
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 7,
       "inventory_paths": [
         "SST/FiniteCore/TorusNativeLinking.lean"
@@ -89,7 +89,7 @@
         "D3",
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 14,
       "inventory_paths": [
         "SST/FiniteCore/TorusPoloidalSymmetry.lean"
@@ -110,7 +110,7 @@
       "roadmap_domains": [
         "D8"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 5,
       "inventory_paths": [
         "SST/FiniteCore/CurrentMoment.lean"
@@ -132,7 +132,7 @@
         "D7",
         "D8"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story03_itg_t054_t059_reconcile.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story03_itg_t054_t059_reconcile.plan.md",
       "declaration_count": 3,
       "inventory_paths": [
         "SST/FiniteCore/TorusAnomalyCoefficients.lean"
@@ -157,7 +157,7 @@
         "D8",
         "D9"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story04_t060_diagnostics_boundary.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story04_t060_diagnostics_boundary.plan.md",
       "declaration_count": 0,
       "historical_draft_name": "IndependentElectronAnomaly",
       "ledger_path": "Integration/RC8_Story4_T060.json",
@@ -181,12 +181,12 @@
       ],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
       ],
       "roadmap_domains": [
         "D1.0"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
       "primary_d_gate": "D1.0",
       "overlap_warning": "Reuse RC7 finite-core vorticity and the RC8 Story 7 P0 field certificate within their hypotheses. Review the gap to a material Euler solution under Story 05 before considering allocation.",
       "overlap_evidence": [
@@ -206,12 +206,12 @@
       ],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
       ],
       "roadmap_domains": [
         "D1.0"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
       "primary_d_gate": "D1.0",
       "overlap_warning": "Reuse SST_T015 for RC8 A1–A7 whole-space velocity and B1–B5 coherent-strand helicity and SST_T036 for the certified field input. Review remaining scope under Story 05 before considering allocation.",
       "overlap_evidence": [
@@ -228,12 +228,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
       ],
       "roadmap_domains": [
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
       "primary_d_gate": "D4"
     },
     {
@@ -245,12 +245,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
       ],
       "roadmap_domains": [
         "D1.0"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
       "primary_d_gate": "D1.0"
     },
     {
@@ -262,12 +262,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md#work"
       ],
       "roadmap_domains": [
         "D1.0"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story07_t061_t065_carrier_dynamics.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story07_t061_t065_carrier_dynamics.plan.md",
       "primary_d_gate": "D1.0"
     },
     {
@@ -279,13 +279,13 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
       ],
       "roadmap_domains": [
         "D2",
         "D4"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
       "primary_d_gate": "D2"
     },
     {
@@ -297,12 +297,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
       ],
       "roadmap_domains": [
         "D2"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
       "primary_d_gate": "D2"
     },
     {
@@ -314,13 +314,13 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md#work"
       ],
       "roadmap_domains": [
         "D2",
         "D3"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story08_t066_t068_independent_scales.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story08_t066_t068_independent_scales.plan.md",
       "primary_d_gate": "D2"
     },
     {
@@ -332,12 +332,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story09_t069_inertial_mass.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md#work"
       ],
       "roadmap_domains": [
         "D1"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story09_t069_inertial_mass.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story09_t069_inertial_mass.plan.md",
       "primary_d_gate": "D1"
     },
     {
@@ -349,12 +349,12 @@
       "overlap_existing_families": [],
       "wave": "P2",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story12_t070_rest_energy.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md#work"
       ],
       "roadmap_domains": [
         "D5"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story12_t070_rest_energy.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story12_t070_rest_energy.plan.md",
       "primary_d_gate": "D5"
     },
     {
@@ -366,12 +366,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
       ],
       "roadmap_domains": [
         "D7"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
       "primary_d_gate": "D7"
     },
     {
@@ -383,12 +383,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
       ],
       "roadmap_domains": [
         "D7"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
       "primary_d_gate": "D7"
     },
     {
@@ -400,12 +400,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
       ],
       "roadmap_domains": [
         "D7"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
       "primary_d_gate": "D7"
     },
     {
@@ -417,13 +417,13 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md#work"
       ],
       "roadmap_domains": [
         "D7",
         "D9"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story14_t071_t074_em.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story14_t071_t074_em.plan.md",
       "primary_d_gate": "D7"
     },
     {
@@ -435,12 +435,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
       ],
       "roadmap_domains": [
         "D6"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
       "primary_d_gate": "D6"
     },
     {
@@ -452,12 +452,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
       ],
       "roadmap_domains": [
         "D6"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
       "primary_d_gate": "D6"
     },
     {
@@ -469,12 +469,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md#work"
       ],
       "roadmap_domains": [
         "D6"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story15_t075_t077_spin.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story15_t075_t077_spin.plan.md",
       "primary_d_gate": "D6"
     },
     {
@@ -486,12 +486,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story16_t078_magnetic_moment.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md#work"
       ],
       "roadmap_domains": [
         "D8"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story16_t078_magnetic_moment.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story16_t078_magnetic_moment.plan.md",
       "primary_d_gate": "D8"
     },
     {
@@ -503,12 +503,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md#work"
       ],
       "roadmap_domains": [
         "D9"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md",
       "primary_d_gate": "D9"
     },
     {
@@ -520,12 +520,12 @@
       "overlap_existing_families": [],
       "wave": "P3",
       "open_obligations": [
-        ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md#work"
+        ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md#work"
       ],
       "roadmap_domains": [
         "D9"
       ],
-      "story_ref": ".cursor/plans/epic_rc9_electron_closure/story17_t079_t080_joint_and_falsifiers.plan.md",
+      "story_ref": ".cursor/plans/✅done/✅epic_rc9_electron_closure/✅story17_t079_t080_joint_and_falsifiers.plan.md",
       "primary_d_gate": "D9"
     }
   ]

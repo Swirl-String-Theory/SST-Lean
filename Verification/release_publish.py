@@ -29,6 +29,11 @@ STORY3_LEDGER = "Integration/RC6.5.1_Story3.json"
 STORY3_CLOSURE_LEDGER = "Integration/RC6.5.2_Story3.json"
 RC7_STORY5_LEDGER = "Integration/RC7_Story5.json"
 RC7_NUMERICAL_SCRIPT = "Verification/rc7_finite_core_vorticity_numerical.py"
+RC8_NUMERICAL_SCRIPT = "Verification/rc8_story10_numerical.py"
+RC8_MODEL_MODULES = (
+    "BiotSavartCirculation", "BiotSavartVelocity", "NewtonianKernel", "RubanCoherentStrands",
+    "RubanFiniteCoreFieldCertificate", "RubanStrandCurrent", "RubanStrandProfile", "RubanStrandVolume",
+)
 STORY1_SCRIPT = "Verification/rc63_twist_meridian_sl_numerical.py"
 STORY2_SCRIPT = "Verification/rc64_ruban_reach_numerical.py"
 STORY3_SCRIPT = "Verification/rc65_ruban_tubular_numerical.py"
@@ -49,6 +54,8 @@ def numerical_programs(files):
         programs["ruban_tubular"] = STORY3_SCRIPT
     if RC7_STORY5_LEDGER in files:
         programs["ruban_finite_core"] = RC7_NUMERICAL_SCRIPT
+    if RC8_NUMERICAL_SCRIPT in files:
+        programs["rc8_finite_core"] = RC8_NUMERICAL_SCRIPT
     return programs
 
 
@@ -134,6 +141,10 @@ def verify_rc7_story5(source, certificates, acceptance):
 
 
 def diagnostic_model_sources(files, name):
+    if name == "rc8_finite_core":
+        paths = parse(files[RC7_STORY5_LEDGER])["model_sources"]
+        rc8_paths = [f"SST/FiniteCore/{name}.lean" for name in RC8_MODEL_MODULES]
+        return {path: sha(files[path]) for path in dict.fromkeys([*paths, *rc8_paths, RC7_NUMERICAL_SCRIPT])}
     ledger = {"ruban_story1": STORY1_LEDGER, "ruban_finite_core": RC7_STORY5_LEDGER}.get(name)
     if ledger is None:
         return None
@@ -160,6 +171,10 @@ def check_cpu_result(name, result):
         return
     if name == "ruban_finite_core":
         from rc7_finite_core_vorticity_numerical import validate_report
+        validate_report(result)
+        return
+    if name == "rc8_finite_core":
+        from rc8_story10_evidence import validate_report
         validate_report(result)
         return
     if name == "hopf":
@@ -549,6 +564,37 @@ def sizes(slots, source, cert, numeric):
     return report
 
 
+def check_publication_parent(series, receipt, source):
+    series_id, slug, _, kind = version_parts(receipt["release"])
+    spec_path = f"Integration/ReleaseCandidates/{slug}.json"
+    spec = parse(source[spec_path]) if spec_path in source else {}
+    baseline = spec.get("publication_baseline")
+    pointer_path = series / "CURRENT_RELEASE.json"
+    pointer = parse(pointer_path.read_bytes()) if pointer_path.exists() else {}
+    if baseline is None and (not pointer or pointer["release"] == receipt["parent"]):
+        return
+    keys = ("release", "source_sha256", "export_index_sha256")
+    if (kind != "mathematical" or not baseline or not pointer or spec["release"] != receipt["release"]
+            or spec["parent"] != receipt["parent"]
+            or baseline != {key: pointer[key] for key in keys}):
+        raise ValueError("Candidate parent is no longer the latest accepted working baseline")
+    _, baseline_dir, _, _ = version_parts(baseline["release"])
+    _, parent_dir, _, _ = version_parts(receipt["parent"])
+    accepted = series / baseline_dir
+    accepted_index = check_release(accepted)
+    if (accepted_index["release"] != baseline["release"]
+            or accepted_index["source_sha256"] != baseline["source_sha256"]
+            or sha((accepted / INDEX).read_bytes()) != baseline["export_index_sha256"]):
+        raise ValueError("Accepted publication baseline differs from its frozen pin")
+    parent = check_release(series / parent_dir)
+    if (not receipt["parent"].startswith(series_id + "-") or parent["release"] != receipt["parent"]
+            or parent["parent"] != baseline["release"]
+            or parent["source_sha256"] != spec["parent_source_fingerprint"]
+            or parent["archives"]["SOURCE"]["sha256"] != spec["parent_source_sha256"]
+            or not {"Windows", "Linux"} <= parent["certificate_sha256"].keys()):
+        raise ValueError("Intermediate mathematical parent differs from its frozen pin or lineage")
+
+
 def publish(candidate, evidence_dirs, series):
     receipt, source_zip, source = read_candidate(candidate)
     release = receipt["release"]
@@ -560,8 +606,7 @@ def publish(candidate, evidence_dirs, series):
         if destination.exists():
             raise FileExistsError(f"Release already exists: {destination}")
         pointer = series / "CURRENT_RELEASE.json"
-        if pointer.exists() and parse(pointer.read_bytes())["release"] != receipt["parent"]:
-            raise ValueError("Candidate parent is no longer the latest accepted working baseline")
+        check_publication_parent(series, receipt, source)
         with TemporaryDirectory(prefix=".release-stage-", dir=series) as temp:
             stage = Path(temp) / "release"
             stage.mkdir()

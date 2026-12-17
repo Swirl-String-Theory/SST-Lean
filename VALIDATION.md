@@ -1,5 +1,181 @@
 # SST-Lean validation
 
+## RC10 · Broken series package under `Releases/v0.3.1/RC10`
+
+Owner paused full certify after Windows G2 `kernel_replay` FAIL (`leanchecker`
+could not read Mathlib `.olean.private` on the shared Windows dependency cache).
+The frozen SOURCE (Lean proofs + registry) was packaged anyway as
+`ALLOCATED_SERIES_PACKAGE_BROKEN`.
+
+- Packaging status: `BROKEN_CERTIFICATION_INCOMPLETE`
+- Final certificate: `NOT_ISSUED`
+- Observed Windows attempt: registry/toolchain/cache/`lake build` PASS;
+  `kernel_replay` FAIL; remaining gates `NOT_RUN`
+- Linux dual-platform: `NOT_RUN`; G7–G9: `NOT_RUN`
+- `RELEASE_QUALIFIED=false`; `WORKING_BASELINE_ACCEPTED=false`
+- `CURRENT_RELEASE.json` unchanged (`v0.3.1-RC6.5.2`)
+- Scientific status: `EXPLORATORY_NOT_CERTIFIED`
+
+[Package](Releases/v0.3.1/RC10/) · [Bundle](Releases/v0.3.1/RC10.zip) ·
+[PACKAGING_STATUS](Releases/v0.3.1/RC10/PACKAGING_STATUS.json) ·
+[EXPORT_INDEX](Releases/v0.3.1/RC10/EXPORT_INDEX.json) ·
+[Candidate record](Integration/ReleaseCandidates/RC10.json)
+
+## RC10 S0 · Provisional provenance intake
+
+Audit accepted as research intake (not provenance certification). Proposed registry PROPOSED_NOT_APPLIED. OPO reconciled; T056/T014 queued. Unknown provenance does not block target-free symbolic math. S1 Lean kinetic-energy module under way.
+[Intake](Integration/RC10_S0_PROVISIONAL_INTAKE.md) · [OPO reconciled](Integration/RC10_OPO_RECONCILED.json).
+
+## RC10 · S2/S3 odd-q self-linking and helicity (`SL_m = m − pq`, `H = Γ²(m − pq)`)
+
+Odd-`q` route closed under spectral cosine gap, flatten compactness `δ`, and
+uniform normal separation. Build:
+`lake build SST.FiniteCore.TorusSelfLinkingIncrement` — PASS.
+
+- **Native longitude.** `torusLk_native_eq_neg_mul` via ribbon↔`torusLk` bridge
+  and `torusNativeRibbon_selfLinking_eq_neg_mul` (`−pq`).
+- **Winding increment.** `torusLk_twisted_eq_native_add_winding_mul_meridian`
+  (`PO-S2-INC-01`).
+- **Meridian +1.** `torusLk_meridian_eq_one` / `torusLk_meridian_path_eq_one`
+  (`PO-S2-MER-01`, odd `q`).
+- **Self-linking.** `torusLk_twisted_eq_m_sub_pq_odd` and
+  `torusWoundRibbon_selfLinking_eq_m_sub_pq_odd` (`PO-S2-SL-FINAL`).
+- **Helicity.** `torus_total_helicity_eq_m_sub_pq_odd` via T015 + wound SL
+  (`PO-S3-H-GEN`). Coherent-tube construction remains a hypothesis.
+
+Even-`q` meridian/NT remains open. Status: `EXPLORATORY_NOT_CERTIFIED`;
+`RELEASE_QUALIFIED=false`; G7–G9 `NOT_RUN` / deferred to v0.4.0.
+Combined G0–G6 replay for this delta: `NOT_RUN` (S9 interim pack only).
+
+[Lean](SST/FiniteCore/TorusSelfLinkingIncrement.lean) ·
+[SL receipt](.lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json) ·
+[H receipt](.lake/rc10-checkpoints/20261217-s3-h-gen-odd/SOURCE_RECEIPT.json) ·
+[S9 evidence](Integration/RC10_S9_EVIDENCE_PACK.md) ·
+[Queue](Integration/RC10_PROOF_OBLIGATION_QUEUE.json)
+
+## RC10 · S2 normal width and Gauss-linking invariance, with the S3 zero-winding bridge
+
+This checkpoint starts from the sealed first RC10 proof source on RC8
+Checkpoint B. The exact predecessor certificate and source archive were
+verified. The new source fingerprint is
+`6e1571033bea71fda3e1981f09378e1b96efc240dd0918276be5830ff3e2500b`.
+The mathematical fingerprint is
+`784e5ad45eee4c491d517a19a2193ca49ad7a6b38dcc0a0641b0977f0b630af4`.
+The source delta covers `TorusNativeLinking.lean`, `TorusRibbon.lean`, the
+theorem registry, and the optional CPU diagnostic.
+
+- **Uniform separation.** For coprime natural `p,q` with `q ≠ 0`, `R0 > 0`
+  and `0 < |b| < 1`, T056 supplies a positive separation width shared by
+  every base label and normal displacement direction. Strict monotonicity
+  of the tangent projection separates nearby parameters. Compactness gives
+  a positive chord bound away from the periodic diagonal. This establishes
+  centerline-to-offset separation. Global normal-disk injectivity and a
+  quantitative reach bound are separate geometric obligations.
+- **Gauss linking.** T013 preserves the actual Gauss integral when a smooth
+  phase varies within the same integer winding and the width remains in
+  the interval of separation. For `0 < b < 1`, the zero-winding phase can be
+  deformed to the native ribbon, so its exact value is `−pq`.
+- **Conditional helicity.** T015 combines this zero-winding link with an
+  actual `SelfRealization`, an atomless profile and a `CoherentRibbon`
+  witness. The resulting helicity is `−Γ²pq`. The signed meridian theorem
+  and the nonzero-winding increment are outstanding. They are tracked as
+  `PO-S2-MER-01` and `PO-S2-INC-01`.
+
+The Windows `lake build SST` and axiom and bidirectional registry audits
+passed. The frozen source passed G0–G6 on Linux/WSL, replaying 109 modules,
+auditing 1656 declarations, and passing 161 Python regressions. Its source
+fingerprint matched before and after the run. The seven registry additions
+include five substantive proofs, one identity and one conditional reduction.
+The smooth binormal result was already available privately. Splitting the
+dependent homotopy proof into smooth-motion and abstract ribbon lemmas
+resolved its Lean elaboration timeout. The checkpoint retains failed attempts.
+G5 audit execution passed with physical closure `UNRESOLVED`. G7–G9 were
+`NOT_RUN`. The research status is `EXPLORATORY_NOT_CERTIFIED` and
+`RELEASE_QUALIFIED=false`.
+
+The CPU binary64 diagnostic ran six `T(3,5)` cases at 512 and 1024 nodes
+using winding `0`, `1`, and `−2` at widths `0.065` and `0.085`. It passed
+with maximum fine-grid deviation `4.81e-7` from the candidate integer
+and maximum refinement change `2.82e-3`. A separate signed-meridian
+diagnostic on the frozen source checked two base labels and two widths.
+The maximum fine-grid deviation from `+1` was `3.17e-7`. This meridian
+result is numerical evidence and the exact theorem remains open.
+C++, Intel Arc, CUDA and EulerBridge were `NOT_RUN`.
+
+[Lean proofs](SST/FiniteCore/TorusNativeLinking.lean) ·
+[Run summary](.lake/rc10-checkpoints/20261217-s2-normal-width/RUN_SUMMARY.json) ·
+[Source receipt](.lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json) ·
+[Linking diagnostic](.lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json) ·
+[Meridian diagnostic](.lake/rc10-checkpoints/20261217-s2-normal-width/meridian-numerical.json)
+
+## RC10 · First proof checkpoint for S1, S3, S4, S5 and S6
+
+The original RC8 Checkpoint B delta was located in the historical run
+directory. It reconstructs the source fingerprint
+`8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d`
+and the mathematical fingerprint
+`d2775cc753a7248293c92df3501edbcf431022a00a2e996b1aa298fa5795080e`.
+The packaged RC8 SOURCE has identical project member bytes. Its archive
+manifest accounts for the two ZIP identities. Both historical certificates
+match the reconstructed source. The directory exporter still reports the RC8
+index discrepancy. RC9 is `CONTRACT_BASELINE_ONLY`.
+
+- **S1** proves energy-density integrability, nonnegativity and strict
+  positivity given a nonzero velocity value. Scaling the vorticity by `r`
+  multiplies energy by `r²`. Spatial dilation by positive `s` multiplies
+  energy by `s⁵` at fixed vorticity amplitude and by `s` when the amplitude
+  is scaled by `s⁻²` to preserve flux. The native Ruban example gives a
+  formal counterexample to identifying this energy with signed helicity.
+  [Energy proofs](SST/FiniteCore/BiotSavartKineticEnergy.lean)
+- **S3** reuses the certified `Γ²(m−6)` helicity theorem under the existing
+  coherent winding hypotheses. General `m−pq` requires the S2
+  rotated-ribbon and meridian results.
+- **S4** proves absolute integrability of both compact vorticity impulse
+  densities. The separate velocity moment theorems use global decay
+  envelopes of order four and five respectively. Carrier-specific decay
+  and boost inertia are open. [Moment proofs](SST/FiniteCore/BiotSavartMoments.lean)
+- **S5** proves that a nonzero `curl(u × ω)` component obstructs a `C²`
+  stationary Euler pressure for the actual Ruban finite-core velocity.
+  A certified residual witness or pressure construction remains open.
+  [Euler obstruction](SST/FiniteCore/BiotSavartVelocity.lean)
+- **S6** constructs a candidate correction current by scaling the certified
+  Ruban vorticity. Its cross moment is integrable and satisfies the signed
+  T058 criterion under the stated moment assumptions. Its physical
+  amplitude, moment collinearity and electromagnetic identification are
+  open. [Current moment proofs](SST/FiniteCore/CurrentMoment.lean)
+
+The frozen RC10 working source passed G0–G6 on Linux/WSL with 109 kernel
+modules, 1649 audited declarations in 59 families, and 161 Python
+regressions. The native Windows checkout also passed `lake build SST`.
+Earlier targeted compilation logs retain the corrected integral lemma name,
+decay-bound proof goal, and derivative-composition rewrite. The registry
+delta contains 12 substantive proofs, two
+conditional reductions and five supporting declarations. The source
+fingerprint before and after certification was
+`284c608c2c098aadd14f8782907c8a7debe40009347ff602327e20f672a3461b`.
+The mathematical fingerprint was
+`576127d07bda4c86ef889f68f3874cbbae1e16a506d65c537129ab1178778b4f`.
+
+The CPU binary64 energy smoke used an uncalibrated native Ruban field.
+Its finest energy estimate was `4.27949295053779` in normalized units.
+The final refinement difference was `4.4276%` against the preregistered
+`6%` limit. The largest relative scaling error was `2.22e-16` against the
+`2e-12` tolerance. Zero circulation gave zero energy. C++, Intel Arc,
+CUDA and EulerBridge were `NOT_RUN`. G5 audit execution passed with physical
+closure `UNRESOLVED`. G7–G9 were `NOT_RUN` and remain deferred to v0.4.0.
+The source is `EXPLORATORY_NOT_CERTIFIED` with `RELEASE_QUALIFIED=false`.
+The next executable obligation is the common S2 separation width for
+rotated normal push-offs.
+
+[Run summary](.lake/rc10-checkpoints/20261217-s1-energy-moments/RUN_SUMMARY.json) ·
+[Source receipt](.lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json) ·
+[Proof queue](Integration/RC10_PROOF_OBLIGATION_QUEUE.json)
+
+## RC10 S0 · RC8 provenance and circularity audit
+
+Phase-0 audit deliverables written under `Integration/RC8_*` and `Integration/RC9_INDEPENDENT_DERIVATION_ROADMAP.md`. RC9 annotated CONTRACT_BASELINE_ONLY. SOURCE discrepancy 56e0↔09e8 explained (delta missing; exporter verify-only still OPEN). G7–G9 NOT_RUN. EXPLORATORY_NOT_CERTIFIED. No Lean/release edits. No auto-commits.
+[Audit](Integration/RC8_PROVENANCE_AUDIT.md) · [Fingerprints](Integration/RC8_SOURCE_FINGERPRINT_REPORT.json) · [RC10 epic](.cursor/plans/✅done/✅epic_rc10_electron_closure_proof/✅epic.plan.md).
+
 ## RC9 Story 20 · EXECUTE gate close-out
 
 Stories 00–19 accepted. Story 20 close-out checklist complete. Scientific status remains EXPLORATORY / NOT CERTIFIED; RELEASE_QUALIFIED=false. No Canon/CURRENT/push.
@@ -1000,7 +1176,7 @@ RC8 entries above.
 ## T054–T080 · Family allocation (Electron Closure roadmap)
 
 Historical roadmap continuum **T054–T080** is scheduled under RC9
-([`.cursor/plans/epic_rc9_electron_closure/epic.plan.md`](.cursor/plans/epic_rc9_electron_closure/epic.plan.md)):
+([`.cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md`](.cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md)):
 P1 reconciles T054–T060. P2/P3 carry **T061–T080**, with T080 as the endpoint.
 Story 01 reconciled all 27 roadmap references under the recorded owner decision.
 The six registered families retain their existing scopes and open obligations.

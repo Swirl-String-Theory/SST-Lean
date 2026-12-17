@@ -1,0 +1,20 @@
+{
+  "acceptance_source_archive_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "checkpoint_b_source_fingerprint": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+  "discrepancy": {
+    "impact_on_rc10": "RC8 remains mathematical baseline for RC10. Before claiming new source-bound kernel certificates beyond RC8, either supply the missing delta archive to reconstruct 56e0→09e8 or pin proofs explicitly to packaged 09e8 / fingerprint 8ed26bc8.",
+    "status": "EXPLAINED_OPEN_FOR_EXPORTER",
+    "summary": "Two different SOURCE byte hashes appear in Checkpoint B receipt: source_archive_sha256=56e0899e… vs packaged_source_archive_sha256=09e8abcc…. The live Releases/v0.3.1/RC8/SST-Lean_v0.3.1-RC8_SOURCE.zip matches 09e8abcc… (EXPORT_INDEX, ACCEPTANCE, SHA256SUMS, packaged). The 56e0899e… hash is the pre-package/reconstructable SOURCE identity; delta_archive_sha256=c551a9e6… links the pair but the delta zip is not present in the allocated RC8 directory. Separately, exporter --verify-only remains OPEN because archive records lack manifest_sha256 (Integration/ROADMAP_PRESERVATION_AUDIT.md §6). Research SHA agreement with Checkpoint B component zips is PASS; do not invent exporter PASS."
+  },
+  "export_index_source_archive_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "export_index_source_content_fingerprint": "8ed26bc877bcdd4a46b7d7895ed19269fdbebd1cf91358b8cc97c58c9959e84d",
+  "issued_utc": "2026-12-17T00:48:55Z",
+  "live_source_zip_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "mathematical_fingerprint": "d2775cc753a7248293c92df3501edbcf431022a00a2e996b1aa298fa5795080e",
+  "receipt_delta_archive_sha256": "c551a9e6ce9701e48f8620e112ebfad65d15bf9772c3d083e1ebe08071b5ccba",
+  "receipt_packaged_source_archive_sha256": "09e8abccccf98f8e7f99e3d8b7dad394008c4b452a806e10c09eeae54da0bdf7",
+  "receipt_source_archive_sha256": "56e0899e37c9c70d9e4c91f4865ce4a81eb742dda0722baa53940ddbf03c2a8b",
+  "release_dir": "Releases/v0.3.1/RC8",
+  "zip_matches_export_index": true,
+  "zip_matches_packaged": true
+}

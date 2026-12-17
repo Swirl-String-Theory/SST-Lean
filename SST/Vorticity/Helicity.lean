@@ -271,6 +271,31 @@ private theorem curl_timeMomentum {u : SpaceTime → EulerSpace3} {p : ScalarFie
         simp only [curl, three_zero, three_one, three_two, Pi.sub_apply, hReplace]
     _ = curl N i q := curl_sub_grad hN hB i
 
+/-- A steady Euler velocity must have curl-free `u × curl u`. This gives
+a spatial obstruction to a smooth pressure for a time-independent lift. -/
+theorem stationary_curl_cross_vorticity_eq_zero {v : EulerSpace3 → EulerSpace3}
+    {p : ScalarField} {times : Set ℝ} {domain : Set EulerSpace3}
+    (hv : ContDiff ℝ 2 v) (hTimes : IsOpen times)
+    (hEuler : IncompressibleEulerOn (fun q => v q.2) p times domain)
+    (hp : ContDiffOn ℝ 2 p (times ×ˢ domain)) {q : SpaceTime}
+    (hq : q ∈ times ×ˢ domain) (i : Fin 3) :
+    curl (cross (components (fun z => v z.2)) (curl (components (fun z => v z.2)))) i q = 0 := by
+  let u : SpaceTime → EulerSpace3 := fun z => v z.2
+  have hu : ContDiff ℝ 2 u := hv.comp contDiff_snd
+  have hzero : (fun j => timePartial (components u j)) = 0 := by
+    funext j z
+    have hd : DifferentiableAt ℝ (fun x : EulerSpace3 => v x j) z.2 :=
+      (EuclideanSpace.proj (𝕜 := ℝ) j).differentiableAt.comp z.2
+        ((hv.differentiable (by norm_num)) z.2)
+    have hcomp := hd.hasFDerivAt.comp z hasFDerivAt_snd
+    change fderiv ℝ ((fun x : EulerSpace3 => v x j) ∘ Prod.snd) z timeDirection = 0
+    rw [hcomp.fderiv]
+    simp
+  change curl (cross (components u) (curl (components u))) i q = 0
+  rw [← curl_timeMomentum hTimes hEuler hu.contDiffOn hp hq,
+    time_curl (fun j => component_smooth hu.contDiffAt j), hzero]
+  rcases fin3_cases i with rfl | rfl | rfl <;> simp [curl, directional]
+
 private theorem flux_eq_rotational (u : SpaceTime → EulerSpace3) (p : ScalarField) (i : Fin 3) :
     flux u p i =
       (p + dot (components u) (components u) / 2) * curl (components u) i +

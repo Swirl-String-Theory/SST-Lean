@@ -1,0 +1,541 @@
+{
+  "application_status": "PROPOSED_NOT_APPLIED",
+  "entries": [
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T001",
+      "live": "MIXED",
+      "physical_applicability": "NOT_APPLICABLE",
+      "proposed": "MIXED",
+      "rationale": "Retain MIXED pending full multi-target chain audit."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T002",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T003",
+      "live": "MIXED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "MIXED",
+      "rationale": "Retain MIXED pending full multi-target chain audit."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T004",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T005",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T006",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T007",
+      "live": "TARGET_DEPENDENT",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "TARGET_DEPENDENT",
+      "rationale": "Assumptions explicitly use v_*=αc/2 and r_c=αℏ/(2 m_e c) and recover measured electron mass in calibrated chain."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T008",
+      "live": "NOT_APPLICABLE",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "NOT_APPLICABLE",
+      "rationale": "Registry marks N/A; retain pending deeper alias audit — proposed unchanged."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T009",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T010",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T011",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T012",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T013",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T014",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T015",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "INDEPENDENT_CANDIDATE",
+      "rationale": "Biot–Savart A1–A7 and exact finite-core helicity are kinematic/topological under stated hypotheses; no electron-mass/α calibration in core statements. Physical electron identification CONDITIONAL/NOT_ASSESSED→candidate only."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T016",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T017",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T018",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T019",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T020",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T021",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T022",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T023",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T024",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Target-free y*=1/(2π) under Option B specialization; model-selection independence from known electron scales not fully evidenced → keep UNRESOLVED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T025",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T026",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T027",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T028",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T029",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T030",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T031",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T032",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T033",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Independent mass route vocabulary exists but INDEPENDENT_PROVENANCE_VERIFIED reserved while Γ/v/E inventory missing."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T034",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T035",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T036",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "INDEPENDENT_CANDIDATE",
+      "rationale": "Ruban finite-core geometry/field certificate is geometric; seed/reference pins are research provenance, not electron-target fits. Physical promotion CONDITIONAL."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "UNRESOLVED",
+      "id": "SST_T037",
+      "live": "TARGET_DEPENDENT",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "TARGET_DEPENDENT",
+      "rationale": "Fine-structure / Route-B audit family; alpha treated as external calibration target; formal_proof_status UNRESOLVED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T038",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T039",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T040",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T041",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T042",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Keyword hits on physical quantities without complete independence chain."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T043",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T044",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T045",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T046",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T047",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T048",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T049",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T050",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T051",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Live registry UNRESOLVED; insufficient end-to-end independence evidence for upgrade."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T052",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "UNRESOLVED",
+      "rationale": "Keyword hits on physical quantities without complete independence chain."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T053",
+      "live": "NOT_ASSESSED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "CONDITIONAL",
+      "rationale": "No explicit α/m_e keywords in registry text, but absence of path ≠ independence. Propose CONDITIONAL (hypotheses-bound) rather than INDEPENDENT_VERIFIED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T054",
+      "live": "NOT_APPLICABLE",
+      "physical_applicability": "NOT_APPLICABLE",
+      "proposed": "NOT_APPLICABLE",
+      "rationale": "Pure geometric/topological torus/ribbon identities; no electron target in assumptions. N/A justified for physical-target independence. Formal opens (esp. T056) remain mathematical obligations, not circularity."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T055",
+      "live": "NOT_APPLICABLE",
+      "physical_applicability": "NOT_APPLICABLE",
+      "proposed": "NOT_APPLICABLE",
+      "rationale": "Pure geometric/topological torus/ribbon identities; no electron target in assumptions. N/A justified for physical-target independence. Formal opens (esp. T056) remain mathematical obligations, not circularity."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T056",
+      "live": "NOT_APPLICABLE",
+      "physical_applicability": "NOT_APPLICABLE",
+      "proposed": "NOT_APPLICABLE",
+      "rationale": "Pure geometric/topological torus/ribbon identities; no electron target in assumptions. N/A justified for physical-target independence. Formal opens (esp. T056) remain mathematical obligations, not circularity."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T057",
+      "live": "NOT_APPLICABLE",
+      "physical_applicability": "NOT_APPLICABLE",
+      "proposed": "NOT_APPLICABLE",
+      "rationale": "Pure geometric/topological torus/ribbon identities; no electron target in assumptions. N/A justified for physical-target independence. Formal opens (esp. T056) remain mathematical obligations, not circularity."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T058",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "INDEPENDENT_CANDIDATE",
+      "rationale": "Classical moment algebra (g=1 no-go under proportional current) has no m_e/α fit in the statement. Physical EM/spin realization remains UNRESOLVED / PHYSICAL_UNRESOLVED."
+    },
+    {
+      "empirical_status": "NOT_RUN",
+      "formal_proof_status": "PROOF_DECLARED",
+      "id": "SST_T059",
+      "live": "UNRESOLVED",
+      "physical_applicability": "CONDITIONAL",
+      "proposed": "MIXED",
+      "rationale": "Geometric twist expansion is mathematical; QED benchmark comparison and b²=(9/5)x hypothesis introduce target/comparator exposure. Do not claim independent anomaly prediction."
+    }
+  ],
+  "issued_utc": "2026-12-17T12:47:46Z",
+  "note": "Do not mutate THEOREM_REGISTRY.json provenance fields from this proposal. Classifications remain provisional until Lean-level dependency audit underpins them.",
+  "policy": "PROPOSED only — does not mutate THEOREM_REGISTRY.json",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED"
+}

@@ -161,7 +161,7 @@ def _declaration_name(entry):
 
 ALLOWED_DECLARATION_KINDS = frozenset({
     "substantive_proof", "conditional_reduction", "constructive_witness", "identity",
-    "hypothesis_echo", "alias", "metadata", "UNCLASSIFIED",
+    "hypothesis_echo", "alias", "metadata", "definition", "UNCLASSIFIED",
 })
 
 
@@ -209,6 +209,7 @@ def formal_integrity_counts(theorems):
         "hypothesis_echoes": kinds["hypothesis_echo"],
         "aliases": kinds["alias"],
         "metadata_statements": kinds["metadata"],
+        "definitions": kinds["definition"],
         "UNCLASSIFIED": unclassified,
         "proof_substance_statistics_complete": substance_complete,
         "note": (
