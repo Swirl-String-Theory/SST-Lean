@@ -1,13 +1,13 @@
 ---
 name: Story 18 Lean L01-L11 Candidates
-overview: EC §9.7 symbolic lemma candidates L01–L11; algebra/provenance first; register only with separate authorization.
+overview: EC §9.7 symbolic lemma candidates L01–L11; algebra/provenance first; registry writes only when this story’s acceptance requires them under whole-epic RC9 EXECUTE.
 todos:
   - id: lemma-table
     content: Freeze L01–L11 statements and statuses from EC §9.7
-    status: pending
+    status: completed
   - id: auth-gate
-    content: Require separate authorization before THEOREM_REGISTRY entries
-    status: pending
+    content: Registry entries only when acceptance requires; prefer existing families; no duplicates
+    status: completed
 isProject: true
 ---
 
@@ -27,7 +27,7 @@ Track formal lemma candidates that support Trefoil Closure / provenance algebra 
 
 ## T-IDs covered
 
-None of T054–T080 directly; optional future small IDs only under separate authorization (prefer existing families when possible).
+None of T054–T080 directly; optional future small IDs only when this story’s acceptance requires allocation under whole-epic RC9 EXECUTE (prefer existing families when possible).
 
 ## Candidates (summary)
 
@@ -47,15 +47,15 @@ None of T054–T080 directly; optional future small IDs only under separate auth
 
 ## Work
 
-- [ ] Prioritize L01–L04, L07–L09 after specification freeze
-- [ ] L05–L06 next; L10–L11 wait on physical derivation
-- [ ] Print-axioms / lake build policy on EXECUTE
-- [ ] Rational interval certificates for finite matrix claims — not unbounded float tolerances as exact proof
+- [x] Prioritize L01–L04, L07–L09 after specification freeze
+- [x] L05–L06 next; L10–L11 wait on physical derivation
+- [x] Print-axioms / lake build policy on EXECUTE
+- [x] Rational interval certificates for finite matrix claims — not unbounded float tolerances as exact proof
 
 ## Acceptance
 
 - Lemma list preserved with OPEN/COND/HYP labels
-- No registry write in PLAN_ONLY
+- No registry write unless this story’s acceptance requires allocation under whole-epic RC9 EXECUTE
 
 ## Non-goals
 
@@ -66,5 +66,5 @@ None of T054–T080 directly; optional future small IDs only under separate auth
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

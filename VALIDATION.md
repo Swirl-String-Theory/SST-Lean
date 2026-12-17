@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 18 · Lean L01–L11 candidates
+
+L01–L11 tracked as OPEN candidates. Lean implementation NOT_STARTED. No registry write.
+[Candidates](Integration/RC9_L01_L11_CANDIDATES.json).
+
 ## RC9 Story 17 · T079–T080 joint closure and falsifiers
 
 Joint closure / falsifier contracts through T080. Blind/reveal NOT_RUN. No CERTIFIED promotion.

@@ -1,0 +1,65 @@
+{
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "lean_implementation": "NOT_STARTED",
+  "lemmas": [
+    {
+      "id": "L01",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L02",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L03",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L04",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L05",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L06",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L07",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L08",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L09",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L10",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    },
+    {
+      "id": "L11",
+      "note": "EC §9.7 candidate; no sorry/admit on EXECUTE",
+      "status": "OPEN"
+    }
+  ],
+  "policy": "Algebra/provenance support for Trefoil Closure; not physical Electron Closure PASS",
+  "registry_writes": "NONE",
+  "schema_version": 1,
+  "story": "RC9 Story 18"
+}
