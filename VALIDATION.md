@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 03 · ITG T054–T059 KEEP_VERIFIED reconcile
+
+Written map from historical ITG claims to registered Lean families, including T056 opens. KEEP_VERIFIED retained. Explicit non-claims for T(p,q) transfer and physical EM/spin realization.
+[Reconcile](Integration/RC9_Story03_ITG_RECONCILE.md).
+
 ## RC9 Story 02 · Claim registries and theorem-to-derivation matrix
 
 Skeleton Formal/Physical claim registries and the fourteen-column `THEOREM_TO_DERIVATION_MATRIX` cover T054–T080 plus D0–D9 / TC00–TC10 / L01–L11 overlays. No physical validation claims. No registry allocation.

@@ -4,10 +4,10 @@ overview: Reconcile addendum §§25.1–25.4 with registered KEEP_VERIFIED ITG r
 todos:
   - id: map-registered
     content: Map T054–T059 registry scopes to addendum formulas
-    status: pending
+    status: completed
   - id: open-t056
     content: List T056 PARTIAL rotated-ribbon obligations
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -68,5 +68,5 @@ Classical g = 1 no-go / correction criterion (T058); conditional geometric anoma
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
