@@ -4,10 +4,10 @@ overview: EC D4 symplectic 2-form, modal pairs, action integral; named prerequis
 todos:
   - id: d4-contract
     content: Spec symplectic form and J action criteria
-    status: pending
+    status: completed
   - id: named-prereqs
     content: Inventory HamiltonianVortexDynamics / IndependentActionScale as names only
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -31,10 +31,10 @@ Prerequisite wave for **T063, T075–T077**; no new IDs.
 
 ## Work
 
-- [ ] Require explicit symplectic 2-form; nondegenerate modal pairs
-- [ ] J = (1/2π) ∮ p dq with convention stated; adiabatic retention within error budget
-- [ ] Quantization rule derived separately — not imposed to recover ħ
-- [ ] Check whether prerequisites fit existing families (T046–T052 twist closure, etc.) before any new ID
+- [x] Require explicit symplectic 2-form; nondegenerate modal pairs
+- [x] J = (1/2π) ∮ p dq with convention stated; adiabatic retention within error budget
+- [x] Quantization rule derived separately — not imposed to recover ħ
+- [x] Check whether prerequisites fit existing families (T046–T052 twist closure, etc.) before any new ID
 
 ## Acceptance
 
@@ -50,5 +50,5 @@ Prerequisite wave for **T063, T075–T077**; no new IDs.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

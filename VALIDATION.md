@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 11 · D4 symplectic action
+
+Symplectic action contract with named blockers. No silent T081+ allocation.
+[D4](Integration/RC9_Story11_D4.md).
+
 ## RC9 Story 10 · D3 causal propagation
 
 Causal propagation contract recorded. D3 prep is not a relativistic electron proof.
