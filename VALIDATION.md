@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 12 · T070 rest energy / D5
+
+Rest-energy gate remains BLOCKED on D1–D3 readiness. Calibrated horn reconstruction is rejected as an independent prediction.
+[Contract](Integration/RC9_T070_CONTRACT.json).
+
 ## RC9 Story 11 · D4 symplectic action
 
 Symplectic action contract with named blockers. No silent T081+ allocation.

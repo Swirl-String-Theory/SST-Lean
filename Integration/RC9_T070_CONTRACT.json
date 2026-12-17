@@ -1,0 +1,8 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "gate": "BLOCKED_ON_D1_D3",
+  "id": "T070",
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "schema_version": 1,
+  "story": "RC9 Story 12"
+}

@@ -4,10 +4,10 @@ overview: D5 / T070 independent rest energy; blocked on D1–D3; forbid horn-clo
 todos:
   - id: d5-blockers
     content: Restate D5 blockers and comparison to m_e
-    status: pending
+    status: completed
   - id: anti-circular
     content: Forbid E_horn identity as independent prediction
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -37,9 +37,9 @@ Research contract for **T070 ElectronRestEnergy**: independent total rest energy
 
 ## Work
 
-- [ ] State required inputs from D1 (M_I) and D2/D3 (absolute/causal scales)
-- [ ] Combined error budget policy vs CODATA m_e (comparison only)
-- [ ] Falsifiers: circular horn path; missing independence DAG
+- [x] State required inputs from D1 (M_I) and D2/D3 (absolute/causal scales)
+- [x] Combined error budget policy vs CODATA m_e (comparison only)
+- [x] Falsifiers: circular horn path; missing independence DAG
 
 ## Acceptance
 
@@ -55,5 +55,5 @@ Research contract for **T070 ElectronRestEnergy**: independent total rest energy
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
