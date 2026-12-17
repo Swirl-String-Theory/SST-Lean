@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 16 · T078 magnetic moment
+
+Magnetic-moment contract recorded with explicit non-claim from T059/T060 diagnostics alone.
+[Contract](Integration/RC9_T078_CONTRACT.json).
+
 ## RC9 Story 15 · Spin T075–T077
 
 Spin/statistics contracts recorded. No imposed ħ/2 derivation; blocked until D4 readiness.

@@ -52,7 +52,7 @@ todos:
     status: completed
   - id: story16
     content: T078 magnetic moment
-    status: pending
+    status: completed
   - id: story17
     content: T079–T080 joint closure and falsifiers
     status: pending
@@ -186,7 +186,7 @@ flowchart TD
 13. [x] [Trefoil Closure TC03–TC10](✅story13_trefoil_closure_tc03_tc10.plan.md)
 14. [x] [T071–T074 EM](✅story14_t071_t074_em.plan.md)
 15. [x] [T075–T077 spin](✅story15_t075_t077_spin.plan.md)
-16. [ ] [T078 magnetic moment](story16_t078_magnetic_moment.plan.md)
+16. [x] [T078 magnetic moment](✅story16_t078_magnetic_moment.plan.md)
 17. [ ] [T079–T080 joint and falsifiers](story17_t079_t080_joint_and_falsifiers.plan.md)
 18. [ ] [Lean L01–L11 candidates](story18_lean_l01_l11_candidates.plan.md)
 19. [ ] [P4 extended SST deferred](story19_p4_extended_sst_deferred.plan.md)

@@ -1,0 +1,11 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "id": "T078",
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "non_claim_from": [
+    "T059",
+    "T060"
+  ],
+  "schema_version": 1,
+  "story": "RC9 Story 16"
+}

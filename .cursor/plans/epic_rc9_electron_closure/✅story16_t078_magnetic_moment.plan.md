@@ -4,10 +4,10 @@ overview: T078 / D8 magnetic moment from physical current integral; integrate T0
 todos:
   - id: moment-integral
     content: Spec mu = 1/2 int x cross j with independent j, M, S
-    status: pending
+    status: completed
   - id: anomaly-split
     content: Separate leading g and a_e tests; use T058–T060 as inputs only
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -40,10 +40,10 @@ Historical family **T078 ElectronMagneticMoment**: magnetic moment and gyromagne
 
 ## Work
 
-- [ ] Integrate T058 hypotheses with realized j_Q, p_mech, M, S
-- [ ] Weak external test-field response protocol
-- [ ] Sign, g ≈ 2, and anomaly channels as separate gates
-- [ ] Map T059 discrepancy status as COND model comparison only
+- [x] Integrate T058 hypotheses with realized j_Q, p_mech, M, S
+- [x] Weak external test-field response protocol
+- [x] Sign, g ≈ 2, and anomaly channels as separate gates
+- [x] Map T059 discrepancy status as COND model comparison only
 
 ## Acceptance
 
@@ -59,5 +59,5 @@ Historical family **T078 ElectronMagneticMoment**: magnetic moment and gyromagne
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
