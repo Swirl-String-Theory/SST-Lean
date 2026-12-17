@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 20 · EXECUTE gate close-out
+
+Stories 00–19 accepted. Story 20 close-out checklist complete. Scientific status remains EXPLORATORY / NOT CERTIFIED; RELEASE_QUALIFIED=false. No Canon/CURRENT/push.
+[Close-out](Integration/RC9_Story20_CLOSEOUT.md) · [Decision](Integration/Decisions/RC9_EXECUTE.json).
+
 ## RC9 Story 19 · P4 extended SST deferred
 
 Extended SST domains inventoried as DEFERRED after T080. No new theorem IDs in this story.
