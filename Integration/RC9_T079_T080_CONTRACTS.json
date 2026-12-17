@@ -1,0 +1,12 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "blind_reveal": "NOT_RUN",
+  "ids": [
+    "T079",
+    "T080"
+  ],
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "physical_status": "NOT_VALIDATED",
+  "schema_version": 1,
+  "story": "RC9 Story 17"
+}

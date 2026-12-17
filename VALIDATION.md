@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 17 · T079–T080 joint closure and falsifiers
+
+Joint closure / falsifier contracts through T080. Blind/reveal NOT_RUN. No CERTIFIED promotion.
+[Contracts](Integration/RC9_T079_T080_CONTRACTS.json).
+
 ## RC9 Story 16 · T078 magnetic moment
 
 Magnetic-moment contract recorded with explicit non-claim from T059/T060 diagnostics alone.

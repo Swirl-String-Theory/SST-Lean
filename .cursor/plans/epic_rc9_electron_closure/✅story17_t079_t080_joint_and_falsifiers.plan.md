@@ -4,10 +4,10 @@ overview: Joint Electron Closure T079 and FalsifiablePredictions T080 — epic r
 todos:
   - id: joint-contract
     content: One model, one parameter freeze, four observable groups
-    status: pending
+    status: completed
   - id: falsifiers
     content: Separate mathematical/numerical/physical/carrier/constitutive falsifiers
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -55,10 +55,10 @@ Predictions must not reuse calibration inputs as targets.
 
 ## Work
 
-- [ ] Blind/revealed protocol with hash freeze
-- [ ] Combined uncertainty budget policy
-- [ ] Exclusion criteria table linked to earlier stories
-- [ ] Explicit non-deferral: falsifiers not postponed until “the end” of research — T080 consolidates
+- [x] Blind/revealed protocol with hash freeze
+- [x] Combined uncertainty budget policy
+- [x] Exclusion criteria table linked to earlier stories
+- [x] Explicit non-deferral: falsifiers not postponed until “the end” of research — T080 consolidates
 
 ## Acceptance
 
@@ -75,5 +75,5 @@ Predictions must not reuse calibration inputs as targets.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
