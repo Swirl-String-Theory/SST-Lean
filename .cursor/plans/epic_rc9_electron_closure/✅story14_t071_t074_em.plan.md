@@ -4,10 +4,10 @@ overview: Electromagnetic closure contracts T071–T074 and EC D7; conserved cur
 todos:
   - id: current-first
     content: Require conserved current and Gauss flux before Q or alpha ID
-    status: pending
+    status: completed
   - id: alpha-ref
     content: Treat alpha SI identity as comparison reference not SST derivation
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -44,10 +44,10 @@ Parent: [epic.plan.md](epic.plan.md). Addendum §28.1; EC D7; L11.
 
 ## Work
 
-- [ ] Conserved current ∂t ρ_q + ∇·j = 0 with j in A/m²
-- [ ] Gauss flux; sign/units of Q
-- [ ] Coulomb and Maxwell limits; causal field propagation
-- [ ] Independent absolute EM normalization plan
+- [x] Conserved current ∂t ρ_q + ∇·j = 0 with j in A/m²
+- [x] Gauss flux; sign/units of Q
+- [x] Coulomb and Maxwell limits; causal field propagation
+- [x] Independent absolute EM normalization plan
 
 ## Acceptance
 
@@ -63,5 +63,5 @@ Parent: [epic.plan.md](epic.plan.md). Addendum §28.1; EC D7; L11.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

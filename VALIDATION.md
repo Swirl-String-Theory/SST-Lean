@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 14 · EM closure T071–T074
+
+EM research contracts recorded. Conserved current precedes Q/α identification; calibrated α injection rejected.
+[Contracts](Integration/RC9_T071_T074_CONTRACTS.json).
+
 ## RC9 Story 13 · Trefoil Closure TC03–TC10
 
 Gate table seeded with all TC03–TC10 as NOT_RUN. No physical α PASS from numerical deviation alone.

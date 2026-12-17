@@ -46,7 +46,7 @@ todos:
     status: completed
   - id: story14
     content: T071–T074 electromagnetic closure
-    status: pending
+    status: completed
   - id: story15
     content: T075–T077 spin and statistics
     status: pending
@@ -184,7 +184,7 @@ flowchart TD
 11. [x] [D4 symplectic action](✅story11_d4_symplectic_action.plan.md)
 12. [x] [T070 rest energy](✅story12_t070_rest_energy.plan.md)
 13. [x] [Trefoil Closure TC03–TC10](✅story13_trefoil_closure_tc03_tc10.plan.md)
-14. [ ] [T071–T074 EM](story14_t071_t074_em.plan.md)
+14. [x] [T071–T074 EM](✅story14_t071_t074_em.plan.md)
 15. [ ] [T075–T077 spin](story15_t075_t077_spin.plan.md)
 16. [ ] [T078 magnetic moment](story16_t078_magnetic_moment.plan.md)
 17. [ ] [T079–T080 joint and falsifiers](story17_t079_t080_joint_and_falsifiers.plan.md)

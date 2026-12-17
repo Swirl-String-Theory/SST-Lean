@@ -1,0 +1,37 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "contracts": [
+    {
+      "id": "T071",
+      "name": "EffectiveElectricCharge",
+      "requires": [
+        "conserved current"
+      ]
+    },
+    {
+      "id": "T072",
+      "name": "CoulombInteraction",
+      "requires": [
+        "T071"
+      ]
+    },
+    {
+      "id": "T073",
+      "name": "ElectromagneticFieldBridge",
+      "requires": [
+        "D3",
+        "T071"
+      ]
+    },
+    {
+      "forbids": [
+        "calibrated alpha injection as prediction"
+      ],
+      "id": "T074",
+      "name": "IndependentFineStructure"
+    }
+  ],
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "schema_version": 1,
+  "story": "RC9 Story 14"
+}
