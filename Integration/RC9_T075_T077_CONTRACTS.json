@@ -1,0 +1,26 @@
+{
+  "allocation": "NOT_ALLOCATED",
+  "blockers": [
+    "D4 readiness (Story 11)"
+  ],
+  "contracts": [
+    {
+      "id": "T075",
+      "name": "SpinorConfigurationSpace"
+    },
+    {
+      "forbids": [
+        "imposed hbar/2 as derivation"
+      ],
+      "id": "T076",
+      "name": "SpinHalf"
+    },
+    {
+      "id": "T077",
+      "name": "FermionicExchange"
+    }
+  ],
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "schema_version": 1,
+  "story": "RC9 Story 15"
+}

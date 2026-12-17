@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 15 · Spin T075–T077
+
+Spin/statistics contracts recorded. No imposed ħ/2 derivation; blocked until D4 readiness.
+[Contracts](Integration/RC9_T075_T077_CONTRACTS.json).
+
 ## RC9 Story 14 · EM closure T071–T074
 
 EM research contracts recorded. Conserved current precedes Q/α identification; calibrated α injection rejected.

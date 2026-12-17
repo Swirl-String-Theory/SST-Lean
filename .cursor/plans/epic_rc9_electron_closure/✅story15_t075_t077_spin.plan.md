@@ -4,10 +4,10 @@ overview: Configuration space, spin-1/2 representation, and fermionic exchange �
 todos:
   - id: config-space
     content: Spec configuration space and rotation holonomy obligations
-    status: pending
+    status: completed
   - id: exchange
     content: Spec two-carrier exchange sector separately from spin Casimir
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -41,10 +41,10 @@ Parent: [epic.plan.md](epic.plan.md). Addendum §28.2; EC D6.
 
 ## Work
 
-- [ ] Config-space topology and 2π/4π holonomy plan
-- [ ] Spin operator / Casimir spectrum criteria
-- [ ] Two identical carriers exchange sector
-- [ ] List hypotheses that would still be POST/HYP after formal lemmas
+- [x] Config-space topology and 2π/4π holonomy plan
+- [x] Spin operator / Casimir spectrum criteria
+- [x] Two identical carriers exchange sector
+- [x] List hypotheses that would still be POST/HYP after formal lemmas
 
 ## Acceptance
 
@@ -60,5 +60,5 @@ Parent: [epic.plan.md](epic.plan.md). Addendum §28.2; EC D6.
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
