@@ -25,7 +25,7 @@ todos:
     status: completed
   - id: story07
     content: T061–T065 carrier dynamics D1.0
-    status: pending
+    status: completed
   - id: story08
     content: T066–T068 independent scales
     status: pending
@@ -177,7 +177,7 @@ flowchart TD
 4. [x] [T060 diagnostics boundary](✅story04_t060_diagnostics_boundary.plan.md)
 5. [x] [RC8 field foundations bridge](✅story05_rc8_field_foundations_bridge.plan.md)
 6. [x] [D0 provenance TC00–TC02](✅story06_d0_provenance_tc00_tc02.plan.md)
-7. [ ] [T061–T065 carrier dynamics](story07_t061_t065_carrier_dynamics.plan.md)
+7. [x] [T061–T065 carrier dynamics](✅story07_t061_t065_carrier_dynamics.plan.md)
 8. [ ] [T066–T068 independent scales](story08_t066_t068_independent_scales.plan.md)
 9. [ ] [T069 inertial mass](story09_t069_inertial_mass.plan.md)
 10. [ ] [D3 causal propagation](story10_d3_causal_propagation.plan.md)

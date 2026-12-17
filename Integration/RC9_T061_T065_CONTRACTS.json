@@ -1,0 +1,93 @@
+{
+  "contracts": [
+    {
+      "allocation": "NOT_ALLOCATED",
+      "claim": "EulerVorticityRealization",
+      "falsifiers": [
+        "Contradiction with certified T015/T036 lemmas",
+        "sorry/admit"
+      ],
+      "family_name": "EulerVorticityRealization",
+      "historical_id": "T061",
+      "hypotheses": "To be refined against RC7/RC8 modules",
+      "note": "Prefer reuse of RC7/T036 field; allocate only on GAP",
+      "overlap_decision": "REUSE_OR_GAP",
+      "prerequisites": [
+        "Story05 bridge",
+        "KEEP_VERIFIED ITG where relevant"
+      ]
+    },
+    {
+      "allocation": "NOT_ALLOCATED",
+      "claim": "FiniteCoreBiotSavart",
+      "falsifiers": [
+        "Contradiction with certified T015/T036 lemmas",
+        "sorry/admit"
+      ],
+      "family_name": "FiniteCoreBiotSavart",
+      "historical_id": "T062",
+      "hypotheses": "To be refined against RC7/RC8 modules",
+      "note": "Covered by SST_T015 A1–A7 — REUSE, do not allocate duplicate",
+      "overlap_decision": "REUSE_T015",
+      "prerequisites": [
+        "Story05 bridge",
+        "KEEP_VERIFIED ITG where relevant"
+      ]
+    },
+    {
+      "allocation": "NOT_ALLOCATED",
+      "claim": "MaterialTwistTransport",
+      "falsifiers": [
+        "Contradiction with certified T015/T036 lemmas",
+        "sorry/admit"
+      ],
+      "family_name": "MaterialTwistTransport",
+      "historical_id": "T063",
+      "hypotheses": "To be refined against RC7/RC8 modules",
+      "note": "Research contract; depends on ribbon/helicity",
+      "overlap_decision": "GAP_CANDIDATE",
+      "prerequisites": [
+        "Story05 bridge",
+        "KEEP_VERIFIED ITG where relevant"
+      ]
+    },
+    {
+      "allocation": "NOT_ALLOCATED",
+      "claim": "VortexRelativeEquilibrium",
+      "falsifiers": [
+        "Contradiction with certified T015/T036 lemmas",
+        "sorry/admit"
+      ],
+      "family_name": "VortexRelativeEquilibrium",
+      "historical_id": "T064",
+      "hypotheses": "To be refined against RC7/RC8 modules",
+      "note": "Research contract; no 3D regularity claim",
+      "overlap_decision": "GAP_CANDIDATE",
+      "prerequisites": [
+        "Story05 bridge",
+        "KEEP_VERIFIED ITG where relevant"
+      ]
+    },
+    {
+      "allocation": "NOT_ALLOCATED",
+      "claim": "VortexStability",
+      "falsifiers": [
+        "Contradiction with certified T015/T036 lemmas",
+        "sorry/admit"
+      ],
+      "family_name": "VortexStability",
+      "historical_id": "T065",
+      "hypotheses": "To be refined against RC7/RC8 modules",
+      "note": "Research contract; no automatic physical stability PASS",
+      "overlap_decision": "GAP_CANDIDATE",
+      "prerequisites": [
+        "Story05 bridge",
+        "KEEP_VERIFIED ITG where relevant"
+      ]
+    }
+  ],
+  "issued_utc": "2026-12-17T00:20:34Z",
+  "registry_writes": "NONE",
+  "schema_version": 1,
+  "story": "RC9 Story 07"
+}

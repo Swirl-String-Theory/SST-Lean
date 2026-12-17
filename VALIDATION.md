@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 07 · T061–T065 carrier dynamics
+
+Per-ID research contracts with T062 marked REUSE `SST_T015`. No registry writes in this tranche.
+[Contracts](Integration/RC9_T061_T065_CONTRACTS.json).
+
 ## RC9 Story 06 · D0 provenance and TC00–TC02
 
 Provenance/circularity skeleton and TC00–TC02 contracts recorded. TC00 remains UNRESOLVED without complete history. No mass prediction from closure-defined density.

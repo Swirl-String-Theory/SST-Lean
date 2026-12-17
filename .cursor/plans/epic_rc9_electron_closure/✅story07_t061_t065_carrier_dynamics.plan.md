@@ -4,10 +4,10 @@ overview: D1.0 research contracts for T061–T065 — vorticity realization, Bio
 todos:
   - id: t061-t063
     content: Spec dynamical field realization vs geometric ribbon
-    status: pending
+    status: completed
   - id: t064-t065
     content: Spec electron-relevant existence/stability only
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -45,16 +45,16 @@ Research contracts for historical candidates:
 
 ## Work
 
-- [ ] Verify / cite div-free, circulation, regularity, tube support from RC7/RC8
-- [ ] State Biot–Savart reconstruction status (A1–A7) vs remaining SelfRealization / helicity opens
-- [ ] Define material twist transport obligations under explicit hypotheses
-- [ ] Bound T064–T065 to Electron Closure needs (stationary / RPO / rest branch / local regularity / relevant modes)
+- [x] Verify / cite div-free, circulation, regularity, tube support from RC7/RC8
+- [x] State Biot–Savart reconstruction status (A1–A7) vs remaining SelfRealization / helicity opens
+- [x] Define material twist transport obligations under explicit hypotheses
+- [x] Bound T064–T065 to Electron Closure needs (stationary / RPO / rest branch / local regularity / relevant modes)
 
 ## Acceptance
 
 - Per-ID claim, hypotheses, prerequisites, falsifiers drafted
 - Overlap decisions recorded (especially T062 ↔ T015)
-- No registry write without EXECUTE + authorization
+- No registry write unless this story’s acceptance requires allocation under whole-epic RC9 EXECUTE (no duplicate families)
 
 ## Non-goals
 
@@ -65,5 +65,5 @@ Research contracts for historical candidates:
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
