@@ -4,10 +4,10 @@ overview: D1 / T069 translational inertia — energy-momentum Hessian pilot D1a�
 todos:
   - id: d1a-contract
     content: Freeze D1a fixed-state Hessian pilot acceptance criteria
-    status: pending
+    status: completed
   - id: scaling-audit
     content: Specify density rescaling lambda audit for Euler-only baseline
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -41,10 +41,10 @@ Derive (research → later implement) the constrained energy–momentum branch f
 
 ## Work
 
-- [ ] Fix tube/horn/circulation/profile/topology/domain; rest-branch status explicit
-- [ ] Write E_hyd, I_K dimensionless; state held invariants
-- [ ] Hessian construction and eigenvalue reporting plan
-- [ ] Decision tree after D1a (K≈I → D2; c-incompatible → D3 hypothesis; undecided → refine dominant error)
+- [x] Fix tube/horn/circulation/profile/topology/domain; rest-branch status explicit
+- [x] Write E_hyd, I_K dimensionless; state held invariants
+- [x] Hessian construction and eigenvalue reporting plan
+- [x] Decision tree after D1a (K≈I → D2; c-incompatible → D3 hypothesis; undecided → refine dominant error)
 
 ## Acceptance
 
@@ -54,11 +54,11 @@ Derive (research → later implement) the constrained energy–momentum branch f
 ## Non-goals
 
 - Absolute mass PASS (D5)
-- Registry allocation without EXECUTE authorization
+- Registry allocation outside this story’s acceptance / whole-epic RC9 EXECUTE
 
 ## Trace
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

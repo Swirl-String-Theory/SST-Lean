@@ -1,5 +1,10 @@
 # SST-Lean validation
 
+## RC9 Story 09 · T069 inertial mass / D1
+
+D1 research contract only. Workbench lanes NOT_RUN. Physical PASS not claimed.
+[Contract](Integration/RC9_T069_CONTRACT.json).
+
 ## RC9 Story 08 · Independent scales T066–T068
 
 Independent scale contracts with residual freedoms listed. Absolute mass and α prediction deferred to later stories.

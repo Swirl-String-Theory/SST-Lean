@@ -31,7 +31,7 @@ todos:
     status: completed
   - id: story09
     content: T069 inertial mass D1
-    status: pending
+    status: completed
   - id: story10
     content: D3 causal propagation
     status: pending
@@ -179,7 +179,7 @@ flowchart TD
 6. [x] [D0 provenance TC00–TC02](✅story06_d0_provenance_tc00_tc02.plan.md)
 7. [x] [T061–T065 carrier dynamics](✅story07_t061_t065_carrier_dynamics.plan.md)
 8. [x] [T066–T068 independent scales](✅story08_t066_t068_independent_scales.plan.md)
-9. [ ] [T069 inertial mass](story09_t069_inertial_mass.plan.md)
+9. [x] [T069 inertial mass](✅story09_t069_inertial_mass.plan.md)
 10. [ ] [D3 causal propagation](story10_d3_causal_propagation.plan.md)
 11. [ ] [D4 symplectic action](story11_d4_symplectic_action.plan.md)
 12. [ ] [T070 rest energy](story12_t070_rest_energy.plan.md)
