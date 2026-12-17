@@ -16,10 +16,10 @@ todos:
     status: completed
   - id: story04
     content: T060 diagnostics boundary and P2/P3 handoff
-    status: pending
+    status: completed
   - id: story05
     content: RC8 field foundations bridge into T061–T062
-    status: pending
+    status: completed
   - id: story06
     content: D0 provenance and TC00–TC02
     status: pending
@@ -174,8 +174,8 @@ flowchart TD
 1. [x] [Registry reconciliation T054–T080](✅story01_registry_reconciliation.plan.md)
 2. [x] [Claim registries and theorem-to-derivation matrix](✅story02_claim_registries_and_matrix.plan.md)
 3. [x] [ITG T054–T059 reconcile](✅story03_itg_t054_t059_reconcile.plan.md)
-4. [ ] [T060 diagnostics boundary](story04_t060_diagnostics_boundary.plan.md)
-5. [ ] [RC8 field foundations bridge](story05_rc8_field_foundations_bridge.plan.md)
+4. [x] [T060 diagnostics boundary](✅story04_t060_diagnostics_boundary.plan.md)
+5. [x] [RC8 field foundations bridge](✅story05_rc8_field_foundations_bridge.plan.md)
 6. [ ] [D0 provenance TC00–TC02](story06_d0_provenance_tc00_tc02.plan.md)
 7. [ ] [T061–T065 carrier dynamics](story07_t061_t065_carrier_dynamics.plan.md)
 8. [ ] [T066–T068 independent scales](story08_t066_t068_independent_scales.plan.md)

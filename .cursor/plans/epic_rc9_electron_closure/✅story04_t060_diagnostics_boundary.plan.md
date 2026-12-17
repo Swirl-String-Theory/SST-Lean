@@ -4,10 +4,10 @@ overview: Keep T060 as supplementary ITG diagnostics; record IndependentElectron
 todos:
   - id: ledger-status
     content: Confirm Story 4 ledger software_status and open obligations
-    status: pending
+    status: completed
   - id: handoff
     content: Document handoff of anomaly independence work into T071–T080 / D7–D9 stories
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -40,9 +40,9 @@ Freeze the boundary of `SST_T060`: supplementary multitarget dependency audit + 
 
 ## Work
 
-- [ ] Quote ledger fields: software_status, provenance_independence, official_g5_integration
-- [ ] List open obligations from Story 4 JSON
-- [ ] Explicit handoff matrix: diagnostic finding → owning P2/P3 story
+- [x] Quote ledger fields: software_status, provenance_independence, official_g5_integration
+- [x] List open obligations from Story 4 JSON
+- [x] Explicit handoff matrix: diagnostic finding → owning P2/P3 story
 
 ## Acceptance
 
@@ -59,5 +59,5 @@ Freeze the boundary of `SST_T060`: supplementary multitarget dependency audit + 
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |

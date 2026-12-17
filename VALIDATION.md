@@ -1,5 +1,15 @@
 # SST-Lean validation
 
+## RC9 Story 05 · RC8 field foundations bridge
+
+Authorized field inventory bridges into T061–T062 with reuse of `SST_T015` / RC7–T036 where overlap is exact. No silent allocation.
+[Bridge](Integration/RC9_Story05_FIELD_BRIDGE.md).
+
+## RC9 Story 04 · T060 diagnostics boundary
+
+T060 remains a supplementary research-ledger diagnostic. Epic continuum does not end at T060; handoff matrix points to Stories 08–17. Official G5 integration stays NOT_RUN.
+[Boundary](Integration/RC9_Story04_T060_BOUNDARY.md).
+
 ## RC9 Story 03 · ITG T054–T059 KEEP_VERIFIED reconcile
 
 Written map from historical ITG claims to registered Lean families, including T056 opens. KEEP_VERIFIED retained. Explicit non-claims for T(p,q) transfer and physical EM/spin realization.

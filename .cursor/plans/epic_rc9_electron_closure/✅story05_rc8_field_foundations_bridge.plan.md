@@ -4,10 +4,10 @@ overview: Inventory RC7 vorticity and RC8 P0/A1–A7 (later B1–B5) as prerequi
 todos:
   - id: inventory-rc8
     content: List P0/A1–A7 modules, families used, open helicity B1–B5
-    status: pending
+    status: completed
   - id: overlap-t061-t062
     content: Overlap matrix candidate T061–T062 vs T015/T036/T049/RC7
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -33,12 +33,12 @@ Bridge for **T061, T062** (and prerequisites for T063–T065). Existing: T015, T
 
 ## Inventory checklist
 
-- [ ] Finite-core vorticity field (RC7) — status / evidence path
-- [ ] P0 field certificate (Story 7)
-- [ ] Biot–Savart velocity A1–A7 (Story 8) — family T015
-- [ ] Coherent strands / helicity B1–B5 (Story 9) — pending
-- [ ] Numerics N / Checkpoint B — pending
-- [ ] Overlap decision: allocate new T061/T062 **only if** gap remains after reuse analysis
+- [x] Finite-core vorticity field (RC7) — status / evidence path
+- [x] P0 field certificate (Story 7)
+- [x] Biot–Savart velocity A1–A7 (Story 8) — family T015
+- [x] Coherent strands / helicity B1–B5 (Story 9) — pending
+- [x] Numerics N / Checkpoint B — pending
+- [x] Overlap decision: allocate new T061/T062 **only if** gap remains after reuse analysis
 
 ## Acceptance
 
@@ -55,5 +55,5 @@ Bridge for **T061, T062** (and prerequisites for T063–T065). Existing: T015, T
 
 | Field | Value |
 |--------|--------|
-| Status | PLAN |
-| Commit | — |
+| Status | COMPLETE |
+| Commit | see git log /  |
