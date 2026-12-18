@@ -1,7 +1,7 @@
-# RC10 broken package review notes
+# RC10 review notes
 
-- Packaging: `BROKEN_CERTIFICATION_INCOMPLETE`
-- Final certificate: NOT_ISSUED
-- Proofs: present in SOURCE
-- Certify: Windows FAIL retained; Linux NOT_RUN
-- CURRENT pointer: unchanged (`v0.3.1-RC6.5.2`)
+- Linux G0–G6: PASS
+- Windows/Darwin: NOT_RUN
+- G7–G9: NOT_RUN
+- WORKING_BASELINE / CURRENT: unchanged (`v0.3.1-RC6.5.2`)
+- Prior broken package: `RC10-BROKEN-CERTIFICATION_INCOMPLETE`

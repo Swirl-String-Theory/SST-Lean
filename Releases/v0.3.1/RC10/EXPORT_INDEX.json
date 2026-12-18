@@ -3,53 +3,50 @@
   "WORKING_BASELINE_ACCEPTED": false,
   "archives": {
     "CERTIFICATION_EVIDENCE": {
-      "bytes": 84925,
+      "bytes": 141935,
       "file": "SST-Lean_v0.3.1-RC10_CERTIFICATION_EVIDENCE.zip",
-      "members": 6,
-      "sha256": "aee685c8349c3b1d8faa813b53aa1055fd5ad625e57ae1a8b3e2f46c413cb80a"
+      "members": 8,
+      "sha256": "73fcf78552f01da50f52bb1986a1751062f2c8e024b07d4f30445ef89e0d4034"
     },
     "COMPLETE": {
-      "bytes": 1994924,
+      "bytes": 2075274,
       "file": "SST-Lean_v0.3.1-RC10_COMPLETE.zip",
-      "members": 11,
-      "sha256": "10a76a3699d3aa149c62226588c5800a6920a56364945382100960e1254cc302"
+      "members": 10,
+      "sha256": "6b2481279faf20f644834bf770ebbbc1907643dc2311e30cb9575d77c9d26152"
     },
     "NUMERICAL_EVIDENCE": {
-      "bytes": 16544,
+      "bytes": 16306,
       "file": "SST-Lean_v0.3.1-RC10_NUMERICAL_EVIDENCE.zip",
       "members": 5,
-      "sha256": "465def41b3353fa81d57cfe9ecb7d9b181a944593531c0832ab637f310d51fc6"
+      "sha256": "d1fefc4d21f395eb6e45f1609660a6aa12df691c311201da70fe3f69c36fda22"
     },
     "REVIEW": {
-      "bytes": 5052,
+      "bytes": 3847,
       "file": "SST-Lean_v0.3.1-RC10_REVIEW.zip",
-      "members": 8,
-      "sha256": "af34cc8bcdc17c285c3b18dc506c5e85456e739b82513385f403227fc4a1524d"
+      "members": 7,
+      "sha256": "ac0d44e25f15822c9ccc5e42f3f11d35f3f76387deab6b6917f3723b1adc22f1"
     },
     "SOURCE": {
-      "bytes": 1925228,
+      "bytes": 1952633,
       "file": "SST-Lean_v0.3.1-RC10_SOURCE.zip",
-      "sha256": "e48be3ec8c7054d1c653ed26c72bc9e8e9a3fd655283812bec7725f1ddd226df"
+      "sha256": "3d5cd7240b7c5599b31798f8428f189d062d2c14ad92f1d258a2b22659e64bbc"
     }
   },
-  "broken_reason": "Windows candidate certify stopped after G2 kernel_replay FAIL: leanchecker could not read Mathlib .olean.private under a shared dependency cache / Windows checkout. lake build reached PASS on the same attempt (registry/toolchain/cache also PASS). No final G0\u2013G6 PASS certificate is issued. Linux dual-platform certify was NOT_RUN. G7\u2013G9 remain deferred.",
   "certificate_sha256": {
-    "Darwin": "NOT_RUN",
-    "Linux": "NOT_RUN",
-    "Windows": "NOT_ISSUED_FAIL_ATTEMPT_ONLY"
+    "Linux": "b58116668a9f324df51567856812d3e4fa04e47df08dfc3968d21a5755d0bca0"
   },
-  "certification_status": "FAIL",
+  "certification_status": "PASS",
   "current_release_unchanged": "v0.3.1-RC6.5.2",
-  "failed_windows_certificate_sha256": "6004c437145f2c797ef55ce263a88deb385c75da4d4f64597feea12567a29290",
-  "final_certificate": "NOT_ISSUED",
-  "issued_utc": "2026-12-17T16:27:37.824664+00:00",
-  "kind": "mathematical_research_package_broken",
-  "packaging_status": "BROKEN_CERTIFICATION_INCOMPLETE",
+  "final_certificate": "LINUX_ONLY_ISSUED",
+  "issued_utc": "2026-12-18T00:49:58.406718+00:00",
+  "kernel_modules": 111,
+  "kind": "mathematical_research_package",
   "parent": "v0.3.1-RC8",
+  "prior_broken_package": "Releases/v0.3.1/RC10-BROKEN-CERTIFICATION_INCOMPLETE",
   "release": "v0.3.1-RC10",
-  "release_allocation": "ALLOCATED_SERIES_PACKAGE_BROKEN",
+  "release_allocation": "ALLOCATED_SERIES_PACKAGE",
   "schema_version": 1,
   "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
-  "source_archive_sha256": "e48be3ec8c7054d1c653ed26c72bc9e8e9a3fd655283812bec7725f1ddd226df",
-  "source_sha256": "571f321517b3116db1262404c1d0de9c59de7b23ba44425445d4f21aac8e49fc"
+  "source_archive_sha256": "3d5cd7240b7c5599b31798f8428f189d062d2c14ad92f1d258a2b22659e64bbc",
+  "source_sha256": "023080bc40c27a5c8b673372a39a1d7a7d8941d598bcc53446c7f555158d79e3"
 }

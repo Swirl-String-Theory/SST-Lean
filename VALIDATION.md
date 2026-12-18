@@ -1,25 +1,28 @@
 # SST-Lean validation
 
-## RC10 · Broken series package under `Releases/v0.3.1/RC10`
+## RC10 · Series package under `Releases/v0.3.1/RC10` (Linux G0–G6 PASS)
 
-Owner paused full certify after Windows G2 `kernel_replay` FAIL (`leanchecker`
-could not read Mathlib `.olean.private` on the shared Windows dependency cache).
-The frozen SOURCE (Lean proofs + registry) was packaged anyway as
-`ALLOCATED_SERIES_PACKAGE_BROKEN`.
+Linux/WSL certify PASS with `LEAN_NUM_THREADS=1` (111 kernel modules). Series
+package allocated under `Releases/v0.3.1/RC10/` (+ `RC10.zip`). Official
+dual-platform `assemble()`/`publish()` was not used (Windows certify
+`NOT_RUN` after earlier leanchecker olean-read failures). Prior broken
+attempt retained as `RC10-BROKEN-CERTIFICATION_INCOMPLETE`.
 
-- Packaging status: `BROKEN_CERTIFICATION_INCOMPLETE`
-- Final certificate: `NOT_ISSUED`
-- Observed Windows attempt: registry/toolchain/cache/`lake build` PASS;
-  `kernel_replay` FAIL; remaining gates `NOT_RUN`
-- Linux dual-platform: `NOT_RUN`; G7–G9: `NOT_RUN`
+- Allocation: `ALLOCATED_SERIES_PACKAGE`
+- Final certificate: `LINUX_ONLY_ISSUED` (Linux PASS; Windows/Darwin `NOT_RUN`)
+- G7–G9: `NOT_RUN` / deferred to v0.4.0
 - `RELEASE_QUALIFIED=false`; `WORKING_BASELINE_ACCEPTED=false`
 - `CURRENT_RELEASE.json` unchanged (`v0.3.1-RC6.5.2`)
 - Scientific status: `EXPLORATORY_NOT_CERTIFIED`
+- Supporting fixes in SOURCE: declaration kind `definition`; AxiomAudit
+  accepts registry defs; 128 support exclusions; `.github` instruction
+  allowlist for prepare
 
 [Package](Releases/v0.3.1/RC10/) · [Bundle](Releases/v0.3.1/RC10.zip) ·
-[PACKAGING_STATUS](Releases/v0.3.1/RC10/PACKAGING_STATUS.json) ·
 [EXPORT_INDEX](Releases/v0.3.1/RC10/EXPORT_INDEX.json) ·
-[Candidate record](Integration/ReleaseCandidates/RC10.json)
+[ACCEPTANCE](Releases/v0.3.1/RC10/ACCEPTANCE.json) ·
+[Candidate record](Integration/ReleaseCandidates/RC10.json) ·
+[Broken prior](Releases/v0.3.1/RC10-BROKEN-CERTIFICATION_INCOMPLETE/)
 
 ## RC10 S0 · Provisional provenance intake
 

@@ -1,0 +1,19 @@
+{
+  "RELEASE_QUALIFIED": false,
+  "WORKING_BASELINE_ACCEPTED": false,
+  "broken_reason": "Windows candidate certify stopped after G2 kernel_replay FAIL: leanchecker could not read Mathlib .olean.private under a shared dependency cache / Windows checkout. lake build reached PASS on the same attempt (registry/toolchain/cache also PASS). No final G0\u2013G6 PASS certificate is issued. Linux dual-platform certify was NOT_RUN. G7\u2013G9 remain deferred.",
+  "certification_status": "FAIL",
+  "current_release_unchanged": "v0.3.1-RC6.5.2",
+  "final_certificate": "NOT_ISSUED",
+  "issued_utc": "2026-12-17T16:27:37.824664+00:00",
+  "kind": "mathematical_research_package_broken",
+  "packaging_status": "BROKEN_CERTIFICATION_INCOMPLETE",
+  "parent": "v0.3.1-RC8",
+  "release": "v0.3.1-RC10",
+  "release_allocation": "ALLOCATED_SERIES_PACKAGE_BROKEN",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "scope": "RC10 Electron Closure Proof (odd-q SL_m=m-pq / H=Gamma^2(m-pq); EXPLORATORY_NOT_CERTIFIED; G7-G9 deferred)",
+  "source_archive_sha256": "e48be3ec8c7054d1c653ed26c72bc9e8e9a3fd655283812bec7725f1ddd226df",
+  "source_sha256": "571f321517b3116db1262404c1d0de9c59de7b23ba44425445d4f21aac8e49fc"
+}

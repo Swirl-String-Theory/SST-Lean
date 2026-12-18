@@ -1,30 +1,10 @@
 {
   "schema_version": 1,
   "exclusions": {
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.congr_simp": {
-      "module": "SST.FiniteCore.RubanStrandCurrent",
+    "AddCircle.openPartialHomeomorphCoe.congr_simp": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
       "kind": "generated",
-      "reason": "Lean-generated simp congruence lemma for finite-core field certificate construction."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon.congr_simp": {
-      "module": "SST.FiniteCore.RubanCoherentStrands",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence lemma for the RC8 reference ribbon construction."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube.congr_simp": {
-      "module": "SST.FiniteCore.RubanCoherentStrands",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
-    },
-    "SST.ThinTube.Tube.mk.congr_simp": {
-      "module": "SST.FiniteCore.RubanCoherentStrands",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
-    },
-    "SST.ThinTube.Tube.strand.congr_simp": {
-      "module": "SST.FiniteCore.RubanCoherentStrands",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+      "reason": "Lean-generated congruence lemma for the Mathlib AddCircle chart used by the concrete Ruban atlas."
     },
     "SST.CanonV0836.Constant.boltzmann.sizeOf_spec": {
       "module": "SST.Constants.CanonV0836",
@@ -951,6 +931,221 @@
       "kind": "support",
       "reason": "Spectral coefficient rewrite used in the T043 model calculation."
     },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.contDiff": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_eq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_pos": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hR0": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hadm": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hasFDeriv": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb0_ne": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_hi": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_lo": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_circle": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_period": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverseCoords_right": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_left": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_right": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.jacobian_gt": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.manifoldStatus_eq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.metricTube_open": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.inj": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.injEq": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.quotientDiffeo_not_claimed": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanEmbeddedTubularCertificate.range_eq_metricTube": {
+      "module": "SST.FiniteCore.RubanTubularCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ'per": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.congr_simp": {
+      "module": "SST.FiniteCore.RubanStrandCurrent",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for finite-core field certificate construction."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.inj": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.injEq": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 reference ribbon construction."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_R0": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_a": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_b": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hR0": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_lt_a": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_pos": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hadm": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb0_ne": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_hi": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_lo": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.inj": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.injEq": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
     "SST.FiniteCore.RubanGeometryCertificate.length_match": {
       "module": "SST.FiniteCore.RubanGeometry",
       "kind": "generated",
@@ -1025,6 +1220,56 @@
       "module": "SST.FiniteCore.RubanGeometry",
       "kind": "generated",
       "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_cover": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_transition": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_chart": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_lift": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.homeomorph_eq": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.inverse_chart": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.inj": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.injEq": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
+    },
+    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.quotient_cover": {
+      "module": "SST.FiniteCore.RubanTubularSmooth",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
     },
     "SST.FiniteCore.T023GeometryConstants.cutoff_pos": {
       "module": "SST.FiniteCore.RubanGeometry",
@@ -1156,6 +1401,116 @@
       "kind": "support",
       "reason": "Unfolds the positivity predicate for the T049 chart interface."
     },
+    "SST.FiniteCore.contDiff_torusContractResidual": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.contDiff_torusFlatCurve": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.contDiff_torusHomOuter": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.contDiff_torusNormalCircle_comp₂": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.contDiff_torusRotatedNormal": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusCircVel": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusContractResidualVel": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusFlatVel": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusHomOuterVel": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusNormalCircle": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.continuous_torusRotatedNormal": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.factTwoPiPos": {
+      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
+      "kind": "support",
+      "reason": "Positivity instance for the AddCircle period used by the global inverse."
+    },
+    "SST.FiniteCore.gaussLinking_torusCenterCore_smoothCore": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusCirc": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusContractResidual": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusFlatCurve": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusFlatX": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusFlatY": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusFlatZ": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.hasDerivAt_torusHomOuter": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.rubanFiniteCoreGlobalInverseReal.congr_simp": {
+      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
+      "kind": "generated",
+      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.sin_p_zero_outer_window": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
     "SST.FiniteCore.slNative_add": {
       "module": "SST.FiniteCore.RubanAnalytic",
       "kind": "support",
@@ -1165,6 +1520,521 @@
       "module": "SST.FiniteCore.RubanAnalytic",
       "kind": "support",
       "reason": "Alias for the registered T036 slNative_zero."
+    },
+    "SST.FiniteCore.tilt_torus_vz_neg": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusAzimuth_apply_one": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusAzimuth_apply_two": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusAzimuth_apply_zero": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusBinormal_periodic": {
+      "module": "SST.FiniteCore.TorusRibbon",
+      "kind": "support",
+      "reason": "Support lemma for torus ribbon framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterlineSpeedSq_pos_at_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterline_apply_one": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterline_apply_two": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterline_apply_zero": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterline_closed_core": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCenterline_ne_normalCircle": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCircCore_eq_circCore": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCircCore_meridian_linking_eq_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCircVel_eq_circVel_reparam": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCirc_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCirc_eq_circ_reparam": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusCirc_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractHi_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractLo_den_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractLo_lt_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractLo_lt_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractResidualVel_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractResidualVel_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractResidual_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractResidual_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContractResidual_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusContract_odd_hi_lt_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_axis_x": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_cos_add_mul": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_cos_of_two_p_dvd": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_cos_periodic": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_ne_meridEz": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_sin_eq_zero_params": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat0_two_p_dvd_of_odd": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatCurve_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatCurve_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatCurve_periodic": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatCurve_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatLoopAll_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatLoopResidual_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatVel_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatVel_periodic": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatX_at_neg_pi_div_p": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatX_at_pi_div_p": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatX_at_two_pi_sub_pi_div_p": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatY_at_pm_pi_div_p": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatY_at_two_pi_sub_pi_div_p": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatY_neg": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlatZ_neg": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlat_sine_bound": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlattenKappaJordan_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFlattenKappa_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusFramedRibbon.congr_simp": {
+      "module": "SST.FiniteCore.TorusRibbon",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence theorem for the phase-framed ribbon constructor."
+    },
+    "SST.FiniteCore.torusHomOuterKappa_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuterVel_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuterVel_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_odd_pt": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_one": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_rho_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_rho_pos_Icc": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusHomOuter_zero_pt": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusInnerAxisCos_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusKern_continuous": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusKern_integral_reparam": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusLk_family_eq": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridLeft_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridianDirY_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridianDirZ_lt_neg_half": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridianDirZ_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridional_apply_one": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridional_apply_two": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusMeridional_apply_zero": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeBinormal_apply_one_at_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeBinormal_apply_two_at_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeBinormal_apply_zero_at_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeNormal_apply_one": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeNormal_apply_two": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeNormal_apply_zero": {
+      "module": "SST.FiniteCore.TorusCenterline",
+      "kind": "support",
+      "reason": "Coordinate/support lemma for torus centerline framing; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNativeRibbon.congr_simp": {
+      "module": "SST.FiniteCore.TorusRibbon",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence theorem for the native ribbon constructor."
+    },
+    "SST.FiniteCore.torusNormalCircle_closed": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNormalCircle_comp_contDiff": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNormalCircle_line": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNormalCircle_periodic_phi": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNormalCircle_periodic_t": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusNormalCircle_phi_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusOuterC_add_outerR": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusOuterC_sub_outerR": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusOuterR_div_R0_bounds": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusOuterR_pos": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusOuter_two_three": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR1_contDiff": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR1_of_ge": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR1_two_pi": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR1_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR2_contDiff": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR2_of_le": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR2_two_pi": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusR2_zero": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torusRotatedNormal_eq_phase": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torus_deriv_periodic_of_periodic": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
+    },
+    "SST.FiniteCore.torus_integral_periodic_int_mul": {
+      "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
+      "kind": "support",
+      "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
     },
     "SST.Helicity.boxFace_translate": {
       "module": "SST.Vorticity.Helicity",
@@ -1285,6 +2155,41 @@
       "module": "SST.Dimensions.Mechanical",
       "kind": "generated",
       "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.Relativity.boost_apply_0": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.boost_apply_1": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.boost_apply_2": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.boost_apply_3": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.composeBoost_sq_identity": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.one_add_mul_pos_of_abs_lt_one": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
+    },
+    "SST.Relativity.one_sub_sq_pos_of_abs_lt_one": {
+      "module": "SST.Relativity.Minkowski",
+      "kind": "support",
+      "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
     },
     "SST.SIDimension.mk.inj": {
       "module": "SST.Dimensions.SI",
@@ -1866,6 +2771,11 @@
       "kind": "generated",
       "reason": "Lean-generated projection exposing a structure hypothesis."
     },
+    "SST.ThinTube.Tube.mk.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
+    },
     "SST.ThinTube.Tube.mk.inj": {
       "module": "SST.Vorticity.FilamentLinking",
       "kind": "generated",
@@ -1885,6 +2795,11 @@
       "module": "SST.Vorticity.FilamentLinking",
       "kind": "generated",
       "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.ThinTube.Tube.strand.congr_simp": {
+      "module": "SST.FiniteCore.RubanCoherentStrands",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the RC8 coherent strand construction."
     },
     "SST.ThinTube.Tube.strand_closed": {
       "module": "SST.Vorticity.FilamentLinking",
@@ -2000,281 +2915,6 @@
       "module": "SST.Vorticity.ThinTubeHelicity",
       "kind": "support",
       "reason": "Curl-linearity helper under the regularity used by T011 and T016."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.contDiff": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hR0": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hadm": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb0_ne": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_hi": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hb_lo": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_right": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.jacobian_gt": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.manifoldStatus_eq": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "AddCircle.openPartialHomeomorphCoe.congr_simp": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated congruence lemma for the Mathlib AddCircle chart used by the concrete Ruban atlas."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_cover": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.chart_transition": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_chart": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.forward_lift": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.homeomorph_eq": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.inverse_chart": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.inj": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.injEq": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.mk.sizeOf_spec": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanSmoothTubularDiffeomorphism.quotient_cover": {
-      "module": "SST.FiniteCore.RubanTubularSmooth",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.inj": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.injEq": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.mk.sizeOf_spec": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_eq": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.det_pos": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.hasFDeriv": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_circle": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.injective_period": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverseCoords_right": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.inverse_left": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.metricTube_open": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.quotientDiffeo_not_claimed": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanEmbeddedTubularCertificate.range_eq_metricTube": {
-      "module": "SST.FiniteCore.RubanTubularCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, or sizeOf theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_R0": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_a": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.certificate_b": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.hR0": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_lt_a": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.haStar_pos": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.hadm": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.hb0_ne": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_hi": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.hb_lo": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.inj": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.injEq": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreGeometry.mk.sizeOf_spec": {
-      "module": "SST.FiniteCore.RubanFiniteCoreGeometry",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ": {
-      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ'per": {
-      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.inj": {
-      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.injEq": {
-      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.mk.sizeOf_spec": {
-      "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.factTwoPiPos": {
-      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
-      "kind": "support",
-      "reason": "Positivity instance for the AddCircle period used by the global inverse."
-    },
-    "SST.FiniteCore.rubanFiniteCoreGlobalInverseReal.congr_simp": {
-      "module": "SST.FiniteCore.RubanFiniteCoreExtension",
-      "kind": "generated",
-      "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
-    },
-    "SST.FiniteCore.torusFramedRibbon.congr_simp": {
-      "module": "SST.FiniteCore.TorusRibbon",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence theorem for the phase-framed ribbon constructor."
-    },
-    "SST.FiniteCore.torusNativeRibbon.congr_simp": {
-      "module": "SST.FiniteCore.TorusRibbon",
-      "kind": "generated",
-      "reason": "Lean-generated simp congruence theorem for the native ribbon constructor."
     }
   }
 }

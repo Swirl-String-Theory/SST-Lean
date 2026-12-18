@@ -88,6 +88,9 @@ def check_source(files):
     allowed_hidden = {".gitignore", ".gitattributes", "EulerBridge/.gitignore", *legacy.HISTORICAL_FIXTURES}
     allowed_hidden.update(name for name in hidden if name.startswith(".github/workflows/")
                           and len(name.split("/")) == 3 and name.endswith((".yml", ".yaml")))
+    # Versioned agent/editor guidance under .github (see .cursor/rules/versioned-dotfolders).
+    allowed_hidden.update(name for name in hidden if name == ".github/copilot-instructions.md"
+                          or (name.startswith(".github/instructions/") and name.endswith(".md")))
     if hidden - allowed_hidden:
         raise ValueError(f"Unapproved hidden SOURCE paths: {sorted(hidden - allowed_hidden)}")
     legacy.check_fixtures(files)

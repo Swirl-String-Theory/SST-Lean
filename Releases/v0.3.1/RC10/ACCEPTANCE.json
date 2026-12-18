@@ -1,15 +1,15 @@
 {
   "ARCHIVE_INTEGRITY": "PASS",
-  "AXIOM_AUDIT": "NOT_RUN",
+  "AXIOM_AUDIT": "PASS",
   "EULERBRIDGE_VERIFICATION": "NOT_RUN",
-  "ISOLATED_PYTHON_REGRESSIONS": "NOT_RUN",
-  "KERNEL_REPLAY": "FAIL",
+  "ISOLATED_PYTHON_REGRESSIONS": "PASS",
+  "KERNEL_REPLAY": "PASS",
   "LEAN_BUILD": "PASS",
-  "NUMERICAL_VALIDATION": "NOT_RUN",
+  "NUMERICAL_VALIDATION": "PASS",
   "PLATFORM_CERTIFICATION": {
     "Darwin": "NOT_RUN",
-    "Linux": "NOT_RUN",
-    "Windows": "FAIL"
+    "Linux": "PASS",
+    "Windows": "NOT_RUN"
   },
   "REGISTRY_AUDIT": "PASS",
   "RELEASE_QUALIFIED": false,
@@ -17,19 +17,70 @@
   "SOURCE_INTEGRITY": "PASS",
   "UPSTREAM_COMPARATOR": "NOT_RUN",
   "WORKING_BASELINE_ACCEPTED": false,
-  "broken_reason": "Windows candidate certify stopped after G2 kernel_replay FAIL: leanchecker could not read Mathlib .olean.private under a shared dependency cache / Windows checkout. lake build reached PASS on the same attempt (registry/toolchain/cache also PASS). No final G0\u2013G6 PASS certificate is issued. Linux dual-platform certify was NOT_RUN. G7\u2013G9 remain deferred.",
-  "certification_status": "FAIL",
-  "final_certificate": "NOT_ISSUED",
+  "certification_status": "PASS",
+  "final_certificate": "LINUX_ONLY_ISSUED",
   "g7_g8_g9": "NOT_RUN",
-  "issued_utc": "2026-12-17T16:27:37.824664+00:00",
-  "packaging_note": "Broken RC10 series package under Releases/v0.3.1 for provenance. SOURCE includes the odd-q SL/H Lean proofs and registry. No final PASS certificate. CURRENT_RELEASE.json unchanged.",
-  "packaging_status": "BROKEN_CERTIFICATION_INCOMPLETE",
+  "gates": {
+    "G0": {
+      "status": "PASS"
+    },
+    "G1": {
+      "status": "PASS"
+    },
+    "G2": {
+      "status": "PASS"
+    },
+    "G3": {
+      "status": "PASS"
+    },
+    "G4": {
+      "status": "PASS"
+    },
+    "G5": {
+      "audit_execution": "PASS",
+      "calibrated_geometric_leading": "TARGET_DEPENDENT",
+      "canonical_alpha_route": "TARGET_DEPENDENT",
+      "canonical_mass_route": "TARGET_DEPENDENT",
+      "canonical_route_b_geometry": "TARGET_DEPENDENT",
+      "canonical_twist_route": "TARGET_DEPENDENT",
+      "fine_structure_audit_execution": "PASS",
+      "independent_alpha_route": "UNRESOLVED",
+      "independent_fine_structure": "UNRESOLVED",
+      "independent_mass_route": "UNRESOLVED",
+      "independent_route_b_candidate": "UNRESOLVED",
+      "independent_twist_route": "UNRESOLVED",
+      "physical_closure": "UNRESOLVED",
+      "route_b_audit_execution": "PASS",
+      "t045_audit_execution": "PASS",
+      "twisted_core_audit_execution": "PASS"
+    },
+    "G6": {
+      "status": "PASS"
+    },
+    "G7": {
+      "description": "Independent review",
+      "status": "NOT_RUN"
+    },
+    "G8": {
+      "description": "Workbench numerical parity",
+      "status": "NOT_RUN"
+    },
+    "G9": {
+      "description": "Empirical validation",
+      "status": "NOT_RUN"
+    }
+  },
+  "issued_utc": "2026-12-18T00:49:58.406718+00:00",
+  "kernel_modules": 111,
+  "linux_certificate_sha256": "b58116668a9f324df51567856812d3e4fa04e47df08dfc3968d21a5755d0bca0",
+  "packaging_note": "Series package from Linux G0\u2013G6 PASS. Dual-platform assemble()/publish() not used. CURRENT_RELEASE unchanged. Prior broken package retained.",
+  "prior_broken_package": "Releases/v0.3.1/RC10-BROKEN-CERTIFICATION_INCOMPLETE",
   "release": "v0.3.1-RC10",
-  "release_allocation": "ALLOCATED_SERIES_PACKAGE_BROKEN",
+  "release_allocation": "ALLOCATED_SERIES_PACKAGE",
   "schema_version": 1,
   "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
   "scope": "RC10 Electron Closure Proof (odd-q SL_m=m-pq / H=Gamma^2(m-pq); EXPLORATORY_NOT_CERTIFIED; G7-G9 deferred)",
-  "source_archive_sha256": "e48be3ec8c7054d1c653ed26c72bc9e8e9a3fd655283812bec7725f1ddd226df",
-  "source_sha256": "571f321517b3116db1262404c1d0de9c59de7b23ba44425445d4f21aac8e49fc",
+  "source_archive_sha256": "3d5cd7240b7c5599b31798f8428f189d062d2c14ad92f1d258a2b22659e64bbc",
+  "source_sha256": "023080bc40c27a5c8b673372a39a1d7a7d8941d598bcc53446c7f555158d79e3",
   "working_baseline_pointer_advanced": false
 }

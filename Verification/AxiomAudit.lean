@@ -43,19 +43,22 @@ run_cmd do
       let forbidden := axioms.filter fun axiomName => !(trustedAxioms.contains axiomName)
       unless forbidden.isEmpty do
         throwError "{info.name} depends on disallowed axioms {forbidden.toList}"
+      -- Registry may list theorems and definitions (kind `definition`); both need axiom evidence.
       if let .thmInfo _ := info then
         audited := audited.insert info.name axioms
         unless isPrivateName info.name || info.name.isInternalDetail do
           publicTheorems := publicTheorems.push (Json.mkObj [
             ("name", toJson info.name.toString), ("module", toJson moduleName.toString),
             ("projection", toJson (env.isProjectionFn info.name))])
+      else if let .defnInfo _ := info then
+        audited := audited.insert info.name axioms
 
   let mut declarations := #[]
   for entry in registry.theorems do
     for declaration in entry.declarations.getD #[] do
       let name := declaration.toName
       let some axioms := audited[name]?
-        | throwError "{entry.id} declaration {name} is missing or is not an SST theorem"
+        | throwError "{entry.id} declaration {name} is missing or is not an SST theorem/definition"
       declarations := declarations.push (Json.mkObj [
         ("theorem_id", toJson entry.id),
         ("name", toJson name.toString),
