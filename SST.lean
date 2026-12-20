@@ -40,6 +40,7 @@ import SST.FiniteCore.TorusRibbon
 import SST.FiniteCore.TorusTwistAsymptotics
 import SST.FiniteCore.TorusNativeLinking
 import SST.FiniteCore.TorusSelfLinkingIncrement
+import SST.FiniteCore.TorusMeridionalLinking
 import SST.FiniteCore.TorusPoloidalSymmetry
 import SST.FiniteCore.CurrentMoment
 import SST.FiniteCore.TorusAnomalyCoefficients
@@ -60,6 +61,7 @@ import SST.FiniteCore.RubanTubularInverse
 import SST.FiniteCore.RubanTubularSmooth
 import SST.FiniteCore.RubanTubularCertificate
 import SST.FiniteCore.RubanTubularCovariance
+import SST.FiniteCore.RubanTubularMetric
 import SST.FiniteCore.RubanFiniteCoreGeometry
 import SST.FiniteCore.RubanFiniteCoreProfile
 import SST.FiniteCore.RubanFiniteCoreFlux
@@ -78,6 +80,7 @@ import SST.FiniteCore.RubanCoherentStrands
 import SST.FiniteCore.RubanStrandProfile
 import SST.FiniteCore.RubanStrandVolume
 import SST.FiniteCore.RubanStrandCurrent
+import SST.FiniteCore.RubanVorticityRealization
 import SST.FiniteCore.RubanFiniteCoreFrameField
 import SST.FiniteCore.ExteriorHarmonic
 import SST.FiniteCore.BEMScaleCovariance

@@ -12,7 +12,7 @@
     },
     {
       "checkpoint": ".lake/rc10-checkpoints/20261217-s1-energy-moments",
-      "detail": "RC8 Checkpoint B original delta reconstructs exactly. RC8 packaged SOURCE differs in its manifests. RC9 remains the contract baseline. The new isolated proof snapshot passed G0–G6 on Linux.",
+      "detail": "RC8 Checkpoint B original delta reconstructs exactly. RC8 packaged SOURCE differs in its manifests. RC9 remains the contract baseline. The new isolated proof snapshot passed G0\u2013G6 on Linux.",
       "event": "RC10_S1_S3_S4_S5_S6_CHECKPOINT",
       "source_fingerprint": "284c608c2c098aadd14f8782907c8a7debe40009347ff602327e20f672a3461b",
       "utc": "2026-12-17T01:30:00.678861+00:00"
@@ -28,6 +28,14 @@
       "detail": "PROPOSED_NOT_APPLIED; OPO reconciled; T056/T014 queued; continue S1 Lean",
       "event": "S0_provisional_intake_accepted",
       "utc": "2026-12-17T12:47:46Z"
+    },
+    {
+      "event": "RC10_S2_S3_GENERAL_MERIDIAN_CHECKPOINT",
+      "utc": "2026-12-20T22:53:09.051952+00:00",
+      "checkpoint": ".lake/rc10-checkpoints/20261220-s2-general-meridian",
+      "source_fingerprint": "8f8dd43ccaa1d9a1b82bcb7610b5d61a83736fe594857a30c6b9d44a05e6bc35",
+      "certificate_sha256": "ed39b69b1512b3f2cc2d0d45b9e47c49519d983742c00708200b1a489b034061",
+      "detail": "Verified RC10 research SOURCE as parent. Direct circle homotopy bypassed the odd-only flattening strategy. Kernel, registry and axiom checks cover the signed meridian, wound ribbon and conditional helicity. Advance to T014 remainder."
     }
   ],
   "issued_utc": "2026-12-17T01:10:11Z",

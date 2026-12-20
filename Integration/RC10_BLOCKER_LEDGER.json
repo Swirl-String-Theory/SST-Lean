@@ -3,7 +3,7 @@
     {
       "attempted_alternatives": [],
       "blocking_obligations": [],
-      "checkpoint": ".lake/rc10-checkpoints/20261217-s3-h-gen-odd",
+      "checkpoint": ".lake/rc10-checkpoints/20261220-s2-general-meridian",
       "id": "BLK-S3-H-GEN",
       "independent_work_continues": [
         "PO-S3-H-T23",
@@ -12,21 +12,21 @@
         "PO-S6-*"
       ],
       "obligation": "PO-S3-H-GEN",
-      "reason": "Odd-q H=Γ²(m−pq) KERNEL_VERIFIED via T015+SL. Remaining: even-q if required; concrete coherent-tube construction is still a hypothesis."
+      "reason": "The conditional equation is verified for both parities. The explicit SelfRealization and CoherentRibbon witnesses for a concrete carrier remain to be constructed.",
+      "status": "PHYSICAL_UNRESOLVED"
     },
     {
       "attempted_alternatives": [
         "Inspected the native collapse proof and local normal-plane lemma. The next step is a compact-quotient uniformization argument.",
         "Strict tangent projection handles nearby labels. Compact separation handles the remaining pairs across the seam. Split the phase and width proofs after direct dependent elaboration timed out."
       ],
-      "blocking_obligations": [
-        "PO-S2-MER-01",
-        "PO-S2-INC-01"
-      ],
-      "checkpoint": ".lake/rc10-checkpoints/20261217-s2-normal-width",
+      "blocking_obligations": [],
+      "checkpoint": ".lake/rc10-checkpoints/20261220-s2-general-meridian",
       "id": "BLK-S2-ROTATED",
       "obligation": "PO-S2-SL-01",
-      "reason": "Uniform width and fixed-winding homotopy are verified. Nonzero winding requires signed meridian linking and the winding-increment decomposition."
+      "reason": "Uniform width and fixed-winding homotopy are verified. Nonzero winding requires signed meridian linking and the winding-increment decomposition.",
+      "status": "RESOLVED",
+      "resolution": "Direct disjoint circle homotopy removes the parity restriction. Signed link and the winding split give m-pq."
     },
     {
       "attempted_alternatives": [

@@ -1,5 +1,83 @@
 # SST-Lean validation
 
+## Ruban J1/J2 · Exact twisted tubular metric (T036)
+
+The actual Cartesian and polar chart differentials are identified in the
+rotated orthonormal frame. An angular longitudinal direction carries the
+speed factor, and its reciprocal converts the pullback to arclength units.
+Equal-arclength winding adds `2πm/L` to the connection with `L = R₀ ∫ v_b`.
+The Gram determinants are `K²` and `a²K²`. Positive definiteness holds
+exactly at `K ≠ 0` in Cartesian coordinates and `a ≠ 0 ∧ K ≠ 0` in polar
+coordinates. At the axis the Cartesian metric is the identity and the polar
+metric is `diag(1,1,0)`. These are local results with a smooth phase, positive
+scale and `0 ≤ b < 1`.
+
+- Linux G0–G6 PASS with 114 replayed kernel modules,
+  1781 registered declarations and 167 Python tests.
+- Windows `lake build SST`, axiom audit, bidirectional registry coverage and
+  four focused Lean boundary checks PASS. Full Windows certification was `NOT_RUN`.
+- The 26 T036 declarations comprise 19 theorems and seven definitions. The
+  module introduces none of the project-external trust axioms. The permitted
+  axioms are recorded per declaration in the Windows and Linux reports.
+- New numerical comparisons and G7–G9 were `NOT_RUN` in this tranche.
+  Scientific status `EXPLORATORY_NOT_CERTIFIED`, `RELEASE_QUALIFIED=false`.
+
+[Lean](SST/FiniteCore/RubanTubularMetric.lean) ·
+[Source receipt](.lake/rc10-checkpoints/ruban-j1-j2-metric/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/ruban-j1-j2-metric/linux/CERTIFICATE.json)
+
+## T061 · Certified Ruban finite-core realization (T015, T036 and T056)
+
+The T036 field vanishes exactly at zero circulation. Its T015 Biot–Savart
+velocity has positive whole-space kinetic energy exactly at nonzero
+circulation. For integer-increment phases the actual coherent strand ribbon
+has the same Gauss self-linking as the T056 `(2,3)` torus ribbon at sufficiently
+small reference width. The realized field has helicity `Γ²(m − 6)`.
+The material Euler versus kinematic distinction and input assumptions are
+recorded in [the T061 ledger](Integration/T061_FINITE_CORE_REALIZATION.md).
+
+- Linux G0–G6 PASS with 113 replayed kernel modules,
+  1755 registered declarations and 167 Python tests.
+- Windows `lake build SST`, axiom audit and bidirectional registry coverage PASS.
+  Full Windows certification was `NOT_RUN`.
+- RC7 CPU field regressions PASS across 1620 field cases and
+  204 phase checks. Maximum circulation quadrature error
+  8.47e-11. The zero-field diagnostic returned `0`.
+- The first frozen attempt passed kernel replay. Its broad simplifier generated
+  an extra dependent congruence lemma flagged by the reverse registry audit.
+  The final proof restricts normalization to scalar arithmetic, and the final
+  coverage audit passes with the parent exclusion list.
+- C++, Intel Arc, CUDA, EulerBridge and G7–G9 were `NOT_RUN` for this tranche.
+  Scientific status `EXPLORATORY_NOT_CERTIFIED`, `RELEASE_QUALIFIED=false`.
+
+[Lean](SST/FiniteCore/RubanVorticityRealization.lean) ·
+[Source receipt](.lake/rc10-checkpoints/t061-vorticity-realization/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/t061-vorticity-realization/linux/CERTIFICATE.json) ·
+[CPU report](.lake/rc10-checkpoints/t061-vorticity-realization/numerical.json)
+
+## RC10 · General torus meridian, wound self-linking and helicity
+
+The direct circle homotopy proves native meridian linking `+1` for positive
+coprime `p,q`, `R₀ > 0` and `0 < b < 1`. The width interval is existential.
+Combining the signed meridian with the existing winding split and native
+`−pq` gives `SL = m − pq` at a common width for every integer `m`. The T015
+consequence `H = Γ²(m − pq)` assumes `SelfRealization`, zero singleton profile
+mass and `CoherentRibbon`. Quantitative reach and concrete tube realization
+remain open.
+
+- Linux G0–G6 PASS for the frozen research source, including kernel replay of
+  112 modules, 1752 registered declarations and the axiom audit.
+- Windows `lake build SST`, axiom audit and reverse registry coverage PASS.
+  Full Windows certification was `NOT_RUN`.
+- CPU meridian quadrature PASS on six cases up to order 4096. Maximum
+  finest-grid absolute error versus `+1` was 3.77e-10 at tolerance 0.05.
+- The first Linux run reached kernel PASS. Reverse coverage flagged one
+  Lean-generated circle-core congruence lemma. The explicit generated entry
+  was added before freezing and rerunning the certificate.
+- C++, Intel Arc, CUDA, EulerBridge and G7–G9 were `NOT_RUN` in this tranche.
+  Scientific status remains `EXPLORATORY_NOT_CERTIFIED`, `RELEASE_QUALIFIED=false`.
+
+[Lean](SST/FiniteCore/TorusMeridionalLinking.lean) · [Receipt](.lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json) ·
+[Linux certificate](.lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json) · [CPU report](.lake/rc10-checkpoints/20261220-s2-general-meridian/numerical.json)
+
 ## RC10 · Series package under `Releases/v0.3.1/RC10` (Linux G0–G6 PASS)
 
 Linux/WSL certify PASS with `LEAN_NUM_THREADS=1` (111 kernel modules). Series

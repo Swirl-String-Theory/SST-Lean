@@ -1153,6 +1153,9 @@
         "SST.FiniteCore.rubanFiniteCore_total_helicity_native",
         "SST.FiniteCore.rubanFiniteCore_total_helicity_angular",
         "SST.FiniteCore.rubanFiniteCore_total_helicity_arclength",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.omega_eq_zero_iff_circulation_eq_zero",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.kineticEnergy_pos_iff_circulation_ne_zero",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_and_helicity_eq_torus_linking",
         "SST.FiniteCore.kineticEnergy",
         "SST.FiniteCore.kineticEnergy_densityScale",
         "SST.FiniteCore.dimensionlessKineticEnergy",
@@ -1187,7 +1190,8 @@
         "RC10 energy uses the square of the whole-space Biot\u2013Savart velocity. Compact continuous vorticity ensures integrability, and a nonzero velocity value ensures strict positivity. Positive spatial homothety gives s^5 at fixed vorticity amplitude and s at flux normalization s^(-2).",
         "Compact continuous vorticity ensures finiteness of the two hydrodynamic impulse densities. The conditional full-space velocity moment estimates use global inverse fourth- and fifth-power envelopes respectively.",
         "A steady Euler pressure on the certified finite-core lift would force curl(u \u00d7 omega) to vanish. The obstruction uses a spatially nonzero residual and a C\u00b2 pressure hypothesis.",
-        "The general zero-winding torus helicity corollary assumes an actual SelfRealization, an atomless profile and a CoherentRibbon witness at a sufficiently small reference ribbon width. The reference width and the tube thickness are distinct variables."
+        "The general zero-winding torus helicity corollary assumes an actual SelfRealization, an atomless profile and a CoherentRibbon witness at a sufficiently small reference ribbon width. The reference width and the tube thickness are distinct variables.",
+        "The T061 finite-core realization reuses the T036 certified Ruban tube. Its whole-space energy is positive exactly when circulation is nonzero. An integer-increment phase identifies the helicity with the actual T056 (2,3) ribbon linking on a common small-width interval. The T056 width and the support radius are separate."
       ],
       "unresolved_obligations": [
         "Construct the current and same-tube Biot\u2013Savart realization and disjoint strand deformations for further classes of smooth vortex tubes",
@@ -1210,7 +1214,8 @@
         "SST_T012",
         "SST_T013",
         "SST_T014",
-        "SST_T036"
+        "SST_T036",
+        "SST_T056"
       ],
       "declaration_kinds": {
         "SST.ThinTube.RibbonPairDeformation.linking_eq": "substantive_proof",
@@ -1386,6 +1391,9 @@
         "SST.FiniteCore.rubanFiniteCore_total_helicity_native": "substantive_proof",
         "SST.FiniteCore.rubanFiniteCore_total_helicity_angular": "substantive_proof",
         "SST.FiniteCore.rubanFiniteCore_total_helicity_arclength": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.omega_eq_zero_iff_circulation_eq_zero": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.kineticEnergy_pos_iff_circulation_ne_zero": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_and_helicity_eq_torus_linking": "substantive_proof",
         "SST.FiniteCore.kineticEnergy": "definition",
         "SST.FiniteCore.kineticEnergy_densityScale": "substantive_proof",
         "SST.FiniteCore.dimensionlessKineticEnergy": "definition",
@@ -3357,6 +3365,32 @@
         "SST.FiniteCore.rubanCoordRotationCLMMatrix_det",
         "SST.FiniteCore.rubanCoordRotationCLM_apply",
         "SST.FiniteCore.rubanCoordRotationCLM_comp_inverse",
+        "SST.FiniteCore.rubanRotatedFactor",
+        "SST.FiniteCore.rubanRotatedConnection",
+        "SST.FiniteCore.rubanRotatedConnection_arclength",
+        "SST.FiniteCore.rubanTubularMapRotated_fderiv_frame",
+        "SST.FiniteCore.rubanCartesianJacobian",
+        "SST.FiniteCore.rubanPolarJacobian",
+        "SST.FiniteCore.rubanCartesianJacobian_gram",
+        "SST.FiniteCore.rubanPolarJacobian_gram",
+        "SST.FiniteCore.rubanCartesianJacobian_det",
+        "SST.FiniteCore.rubanPolarJacobian_det",
+        "SST.FiniteCore.rubanCartesianGram_posDef_iff",
+        "SST.FiniteCore.rubanPolarGram_posDef_iff",
+        "SST.FiniteCore.rubanCartesianGram_det",
+        "SST.FiniteCore.rubanPolarGram_det",
+        "SST.FiniteCore.rubanCartesianMetric",
+        "SST.FiniteCore.rubanCartesianMetric_eq_gram",
+        "SST.FiniteCore.rubanTubularPolarMap",
+        "SST.FiniteCore.rubanTubularPolarMap_fderiv_frame",
+        "SST.FiniteCore.rubanPolarMetric",
+        "SST.FiniteCore.rubanPolarMetric_eq_gram",
+        "SST.FiniteCore.rubanCartesianMetric_det",
+        "SST.FiniteCore.rubanPolarMetric_det",
+        "SST.FiniteCore.rubanCartesianMetric_posDef_iff",
+        "SST.FiniteCore.rubanPolarMetric_posDef_iff",
+        "SST.FiniteCore.rubanCartesianMetric_axis",
+        "SST.FiniteCore.rubanPolarMetric_axis",
         "SST.FiniteCore.rubanCoordRotationCLM_eq_UV",
         "SST.FiniteCore.rubanCoordRotationU_contDiff",
         "SST.FiniteCore.rubanCoordRotationU_differentiableAt",
@@ -4130,6 +4164,32 @@
         "SST.FiniteCore.rubanCoordRotationCLMMatrix_det": "substantive_proof",
         "SST.FiniteCore.rubanCoordRotationCLM_apply": "identity",
         "SST.FiniteCore.rubanCoordRotationCLM_comp_inverse": "substantive_proof",
+        "SST.FiniteCore.rubanRotatedFactor": "definition",
+        "SST.FiniteCore.rubanRotatedConnection": "definition",
+        "SST.FiniteCore.rubanRotatedConnection_arclength": "substantive_proof",
+        "SST.FiniteCore.rubanTubularMapRotated_fderiv_frame": "substantive_proof",
+        "SST.FiniteCore.rubanCartesianJacobian": "definition",
+        "SST.FiniteCore.rubanPolarJacobian": "definition",
+        "SST.FiniteCore.rubanCartesianJacobian_gram": "identity",
+        "SST.FiniteCore.rubanPolarJacobian_gram": "identity",
+        "SST.FiniteCore.rubanCartesianJacobian_det": "identity",
+        "SST.FiniteCore.rubanPolarJacobian_det": "identity",
+        "SST.FiniteCore.rubanCartesianGram_posDef_iff": "substantive_proof",
+        "SST.FiniteCore.rubanPolarGram_posDef_iff": "substantive_proof",
+        "SST.FiniteCore.rubanCartesianGram_det": "identity",
+        "SST.FiniteCore.rubanPolarGram_det": "identity",
+        "SST.FiniteCore.rubanCartesianMetric": "definition",
+        "SST.FiniteCore.rubanCartesianMetric_eq_gram": "substantive_proof",
+        "SST.FiniteCore.rubanTubularPolarMap": "definition",
+        "SST.FiniteCore.rubanTubularPolarMap_fderiv_frame": "substantive_proof",
+        "SST.FiniteCore.rubanPolarMetric": "definition",
+        "SST.FiniteCore.rubanPolarMetric_eq_gram": "substantive_proof",
+        "SST.FiniteCore.rubanCartesianMetric_det": "identity",
+        "SST.FiniteCore.rubanPolarMetric_det": "identity",
+        "SST.FiniteCore.rubanCartesianMetric_posDef_iff": "substantive_proof",
+        "SST.FiniteCore.rubanPolarMetric_posDef_iff": "substantive_proof",
+        "SST.FiniteCore.rubanCartesianMetric_axis": "substantive_proof",
+        "SST.FiniteCore.rubanPolarMetric_axis": "substantive_proof",
         "SST.FiniteCore.rubanCoordRotationCLM_eq_UV": "substantive_proof",
         "SST.FiniteCore.rubanCoordRotationU_contDiff": "substantive_proof",
         "SST.FiniteCore.rubanCoordRotationU_differentiableAt": "alias",
@@ -5826,7 +5886,7 @@
       "physical_applicability": "NOT_APPLICABLE",
       "provenance_independence": "NOT_APPLICABLE",
       "empirical_status": "NOT_RUN",
-      "scope": "Actual Gauss linking for the outward native torus ribbon. A collapse followed by a covered Hopf integral gives signed self-linking -p*q. Uniform centerline-to-normal-offset separation gives a common positive interval of widths for all smooth phase ribbons. Linking is constant across this interval and among phases of the same integer winding, and equals -p*q for all zero-winding phases.",
+      "scope": "Actual Gauss linking for the outward native torus ribbon. A collapse followed by a covered Hopf integral gives signed self-linking -p*q. Uniform centerline-to-normal-offset separation gives a common positive interval of widths for smooth phase ribbons. The native meridian links once for positive coprime windings, giving wound self-linking m - p*q and the conditional T015 helicity formula at sufficiently small widths.",
       "canon": [
         "gauss_linking",
         "thin_tube_self_helicity"
@@ -5912,7 +5972,10 @@
         "SST.FiniteCore.torusLk_meridian_path_eq_one",
         "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
         "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd"
+        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd",
+        "SST.FiniteCore.torusMeridian_linking_eq_one",
+        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq",
+        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq"
       ],
       "declaration_kinds": {
         "SST.FiniteCore.torusNative_pushOff_position": "identity",
@@ -5994,7 +6057,10 @@
         "SST.FiniteCore.torusLk_meridian_path_eq_one": "substantive_proof",
         "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd": "substantive_proof",
         "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd": "substantive_proof",
-        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd": "substantive_proof"
+        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd": "substantive_proof",
+        "SST.FiniteCore.torusMeridian_linking_eq_one": "substantive_proof",
+        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq": "substantive_proof",
+        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq": "substantive_proof"
       },
       "assumptions": [
         "The native ribbon uses coprime natural windings with q nonzero, R0 > 0, 0 < b < 1 and 0 < epsilon < R0 * (1 - b).",
@@ -6003,17 +6069,17 @@
         "The winding-increment split assumes the same coprime winding hypotheses and an admissible safe width from torusCenterline_uniform_normal_separation.",
         "Flatten through \u03bc=0 is closed for general coprime (p,q). Odd-q tilt through -e_z requires \u03b5 below the spectral cosine gap and the speed-ratio room (q b)^2 < 3 (p(1+b))^2.",
         "Integration/ITG_T054_T060_ProofSpec.md, T056 specifies the outward and rotated push-off obligations.",
-        "Odd-q meridian linking +1 is closed under spectral cosine gap and flatten compactness \u03b4 (torusLk_meridian_eq_one). Even-q NT remains open.",
+        "The earlier odd-q meridian endpoint uses a spectral cosine gap and a flattening margin. The direct circle homotopy proves +1 for positive coprime p,q with R0 > 0 and 0 < b < 1 on an existential interval of meridian widths.",
         "Odd-q SL_m = m - pq is closed (torusLk_twisted_eq_m_sub_pq_odd / torusWoundRibbon_selfLinking_eq_m_sub_pq_odd) under the same gap, \u03b4, and uniform-separation width hypotheses.",
-        "Odd-q H = \u0393\u00b2(m - pq) follows from T015 plus wound SL (torus_total_helicity_eq_m_sub_pq_odd); coherent-tube construction remains a hypothesis."
+        "For either parity, a common width interval works for every integer m. T015 gives H = Gamma^2(m - pq) under SelfRealization, a nonatomic profile measure in the singleton sense, and CoherentRibbon."
       ],
       "unresolved_obligations": [
-        "Extract quantitative width estimates if needed. The uniform existential centerline-to-push-off result leaves global normal-disk injectivity and metric reach separate.",
-        "Extend meridian +1 (and thus SL_m = m - pq and H = \u0393\u00b2(m - pq)) to even q if required (NT/tilt spectral gap)."
+        "Extract quantitative width estimates if needed. The uniform existential centerline-to-push-off result leaves global normal-disk injectivity and metric reach separate."
       ],
       "related_theorems": [
         "SST_T012",
         "SST_T013",
+        "SST_T015",
         "SST_T036",
         "SST_T054"
       ]

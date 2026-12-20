@@ -1576,6 +1576,11 @@
       "kind": "support",
       "reason": "Support lemma for odd-q torus self-linking / helicity proofs; not a registered theorem endpoint."
     },
+    "SST.FiniteCore.torusCircCore.congr_simp": {
+      "module": "SST.FiniteCore.TorusMeridionalLinking",
+      "kind": "generated",
+      "reason": "Lean-generated congruence lemma for the dependent circle-core definition used in the periodic shift."
+    },
     "SST.FiniteCore.torusCircCore_eq_circCore": {
       "module": "SST.FiniteCore.TorusSelfLinkingIncrement",
       "kind": "support",

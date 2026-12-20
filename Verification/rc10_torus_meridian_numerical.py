@@ -16,7 +16,7 @@ import numpy as np
 from rc63_twist_meridian_sl_numerical import gauss_link
 
 
-SPECIMENS = ((2, 3), (3, 5), (4, 5))
+SPECIMENS = ((2, 3), (3, 5), (4, 5), (3, 2), (5, 4), (1, 8))
 R0, B = 1.0, 0.22
 ORDERS = (1024, 2048, 4096)
 EPS_FRAC = 0.6
