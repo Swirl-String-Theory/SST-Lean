@@ -4,3 +4,7 @@ import SSTEulerBridge
 #print axioms SSTEulerBridge.cauchyTransport_euler
 #print axioms SSTEulerBridge.sstCurl_eq_vectorCurl
 #print axioms SSTEulerBridge.cauchyTransport_sstCurl
+#print axioms SSTEulerBridge.rubanStrand_weightedTangent_euler
+#print axioms SSTEulerBridge.rubanRelativeEquilibrium_cauchyTransport
+#print axioms SSTEulerBridge.rubanRelativeEquilibrium_wholeSpace_L2_stability
+#print axioms SSTEulerBridge.rubanRelativeEquilibrium_materialVorticity_stability

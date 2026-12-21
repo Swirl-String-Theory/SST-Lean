@@ -1,0 +1,11 @@
+{
+  "kind": "mathematical",
+  "parent": "v0.3.1-RC6.3.1",
+  "release": "v0.3.1-RC6.4",
+  "schema_version": 1,
+  "scope": "Quantitative Ruban Reach (reach >= 0.140385 R0)",
+  "source_archive_sha256": "fcc0d1880f1e750abf398e7c498566d819504e8d10fcc7927cb8ba3d6a8ebf21",
+  "source_file": "SST-Lean_v0.3.1-RC6.4_SOURCE.zip",
+  "source_release": "v0.3.1-RC6.4",
+  "source_sha256": "cb02e354f6f6bc3214c577582003d972a68e8fd6f0bd254548192b84d22db679"
+}

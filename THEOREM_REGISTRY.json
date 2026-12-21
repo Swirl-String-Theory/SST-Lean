@@ -1145,6 +1145,19 @@
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_coherentRibbon",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_selfLinking_eq_winding_sub_six",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_current_identity",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentLabels",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentWeight",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentWeights_sum",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filament_closed",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_tendsto",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_gradient_eq_zero",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_kernel_tendsto",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian_not_mem_support",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filament_crosses_meridionalDisk_once",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilament_meridionalCirculation",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian_not_exact",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_representsCurrent",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_spatial_density_bound",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_velocity_eq_induced",
@@ -1160,9 +1173,23 @@
         "SST.FiniteCore.kineticEnergy_densityScale",
         "SST.FiniteCore.dimensionlessKineticEnergy",
         "SST.FiniteCore.dimensionlessKineticEnergy_eq",
-        "SST.FiniteCore.dimensionlessKineticEnergy_fluxNormalizedHomothety"
+        "SST.FiniteCore.dimensionlessKineticEnergy_fluxNormalizedHomothety",
+        "SST.FiniteCore.fluxNormalizedVorticity",
+        "SST.FiniteCore.biotSavartVelocity_translate",
+        "SST.FiniteCore.biotSavartVelocity_fluxNormalizedVorticity",
+        "SST.FiniteCore.biotSavartHelicity",
+        "SST.FiniteCore.integrable_biotSavartHelicity_density",
+        "SST.FiniteCore.biotSavartHelicity_fluxNormalizedVorticity",
+        "SST.FiniteCore.totalHelicity_eq_biotSavartHelicity",
+        "SST.FiniteCore.fluxNormalizedVorticity_contDiff",
+        "SST.FiniteCore.fluxNormalizedVorticity_hasCompactSupport",
+        "SST.FiniteCore.fluxNormalizedVorticity_div",
+        "SST.FiniteCore.totalHelicity_fluxNormalizedVorticity",
+        "SST.FiniteCore.kineticEnergy_translate",
+        "SST.FiniteCore.kineticEnergy_fluxNormalizedVorticity",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.similarVelocity_totalHelicity_eq_torus_linking"
       ],
-      "scope": "Exact same-tube Gauss interaction and finite-width and thin-tube self-helicity for coherently framed realized tubes, with an absolute integrability criterion. RC8 Story 8 constructs the whole-space Biot\u2013Savart velocity u(x)=(1/4\u03c0)\u222b\u03c9(y)\u00d7(x\u2212y)/\u2016x\u2212y\u2016\u00b3dy of a compactly supported field (biotSavartVelocity), equal to the filament kernel integral and to the Newtonian convolution K\u22c6\u03c9, and proves A1 absolute integrability, A2 smoothness with derivatives on the source, A3 div u=0, A4 curl u=\u03c9 for divergence-free C\u00b9_c \u03c9 via the weak identities curl K=0 and div K=\u03b4\u2080 (Plummer regularization, whole-space integration by parts, dominated convergence and the exact normalization \u222b\u03b7\u2081=1), A5 O(\u2016x\u2016\u207b\u00b2) and, for div \u03c9=0, O(\u2016x\u2016\u207b\u00b3) decay, finite kinetic energy and zero total vorticity, A6 a polar Stokes identity giving circulation \u0393 around every RC7 normal cross-section, and A7 linearity and positive homothetic scaling. The RC7 field certificate instantiates all of A1\u2013A7. Story 9 B1 constructs its coherent strand tube and normalized atomless RC7 profile, and proves disjointness and Gauss linking m\u22126 for distinct supported planar labels across the parameter circle. It constructs the common coherent ribbon, proves the signed strand-current identity and bounded spatial density, and identifies the strand-induced velocity with the actual Story 8 velocity on almost all samples. The resulting whole-space finite-core helicity is \u0393\u00b2(m\u22126) for the RC7 field with a coherent integer-winding phase, including native, angular and equal-arclength instances",
+      "scope": "Exact same-tube Gauss interaction and finite-width and thin-tube self-helicity for coherently framed realized tubes, with an absolute integrability criterion. RC8 Story 8 constructs the whole-space Biot\u2013Savart velocity u(x)=(1/4\u03c0)\u222b\u03c9(y)\u00d7(x\u2212y)/\u2016x\u2212y\u2016\u00b3dy of a compactly supported field (biotSavartVelocity), equal to the filament kernel integral and to the Newtonian convolution K\u22c6\u03c9, and proves A1 absolute integrability, A2 smoothness with derivatives on the source, A3 div u=0, A4 curl u=\u03c9 for divergence-free C\u00b9_c \u03c9 via the weak identities curl K=0 and div K=\u03b4\u2080 (Plummer regularization, whole-space integration by parts, dominated convergence and the exact normalization \u222b\u03b7\u2081=1), A5 O(\u2016x\u2016\u207b\u00b2) and, for div \u03c9=0, O(\u2016x\u2016\u207b\u00b3) decay, finite kinetic energy and zero total vorticity, A6 a polar Stokes identity giving circulation \u0393 around every RC7 normal cross-section, and A7 linearity and positive homothetic scaling. The RC7 field certificate instantiates all of A1\u2013A7. Story 9 B1 constructs its coherent strand tube and normalized atomless RC7 profile, and proves disjointness and Gauss linking m\u22126 for distinct supported planar labels across the parameter circle. It constructs the common coherent ribbon, proves the signed strand-current identity and bounded spatial density, and identifies the strand-induced velocity with the actual Story 8 velocity on almost all samples. The resulting whole-space finite-core helicity is \u0393\u00b2(m\u22126) for the RC7 field with a coherent integer-winding phase, including native, angular and equal-arclength instances. T062 proves exact translation and positive circulation-normalized dilation of velocity on all of Euclidean three-space, energy scaling by s and invariance of actual total helicity, including the T061 Ruban linking value.",
       "canon": [
         "circulation_integral",
         "circulation_quantum",
@@ -1191,13 +1218,16 @@
         "Compact continuous vorticity ensures finiteness of the two hydrodynamic impulse densities. The conditional full-space velocity moment estimates use global inverse fourth- and fifth-power envelopes respectively.",
         "A steady Euler pressure on the certified finite-core lift would force curl(u \u00d7 omega) to vanish. The obstruction uses a spatially nonzero residual and a C\u00b2 pressure hypothesis.",
         "The general zero-winding torus helicity corollary assumes an actual SelfRealization, an atomless profile and a CoherentRibbon witness at a sufficiently small reference ribbon width. The reference width and the tube thickness are distinct variables.",
-        "The T061 finite-core realization reuses the T036 certified Ruban tube. Its whole-space energy is positive exactly when circulation is nonzero. An integer-increment phase identifies the helicity with the actual T056 (2,3) ribbon linking on a common small-width interval. The T056 width and the support radius are separate."
+        "The T061 finite-core realization reuses the T036 certified Ruban tube. Its whole-space energy is positive exactly when circulation is nonzero. An integer-increment phase identifies the helicity with the actual T056 (2,3) ribbon linking on a common small-width interval. The T056 width and the support radius are separate.",
+        "T062 similarity covariance uses s > 0 and vorticity amplitude s^(-2). Compactly supported solenoidal C^1 vorticity identifies the helicity pairing with actual curl-based total helicity for both source fields.",
+        "Kivotides arXiv:2612.16623v1, VI A and C, motivates the static refinement of the certified Ruban tube with its fixed radial probability profile and phase increment 2πm. The convergence tests are continuous spatial vector fields. The meridional period uses the Ruban orientation and a radius strictly between aStar and the certified tube radius. Non-exactness requires nonzero signed circulation."
       ],
       "unresolved_obligations": [
         "Construct the current and same-tube Biot\u2013Savart realization and disjoint strand deformations for further classes of smooth vortex tubes",
         "Apply the general T014 near-diagonal estimate once available to obtain the writhe\u2013twist form for general smooth ribbons",
         "Establish sufficient carrier-specific decay or identify divergence of the absolute velocity moments. The conserved impulse and boost inertia require separate dynamical hypotheses.",
-        "Exhibit a certified nonzero Euler residual or construct a stationary pressure for a concrete winding. Material twist transport requires a compatible flow."
+        "Exhibit a certified nonzero Euler residual or construct a stationary pressure for a concrete winding. Material twist transport requires a compatible flow.",
+        "Whole-space div-curl uniqueness in a specified decay class and extension beyond compact regular vorticity remain open."
       ],
       "related_theorems": [
         "SST_T001",
@@ -1383,6 +1413,19 @@
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_coherentRibbon": "constructive_witness",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandRibbon_selfLinking_eq_winding_sub_six": "substantive_proof",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_current_identity": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentLabels": "definition",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentWeight": "definition",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filamentWeights_sum": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filament_closed": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent": "definition",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_tendsto": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_gradient_eq_zero": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent_kernel_tendsto": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian": "definition",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian_not_mem_support": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.filament_crosses_meridionalDisk_once": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilament_meridionalCirculation": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.meridian_not_exact": "substantive_proof",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_representsCurrent": "constructive_witness",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_spatial_density_bound": "substantive_proof",
         "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_velocity_eq_induced": "substantive_proof",
@@ -1398,7 +1441,21 @@
         "SST.FiniteCore.kineticEnergy_densityScale": "substantive_proof",
         "SST.FiniteCore.dimensionlessKineticEnergy": "definition",
         "SST.FiniteCore.dimensionlessKineticEnergy_eq": "substantive_proof",
-        "SST.FiniteCore.dimensionlessKineticEnergy_fluxNormalizedHomothety": "substantive_proof"
+        "SST.FiniteCore.dimensionlessKineticEnergy_fluxNormalizedHomothety": "substantive_proof",
+        "SST.FiniteCore.fluxNormalizedVorticity": "definition",
+        "SST.FiniteCore.biotSavartVelocity_translate": "substantive_proof",
+        "SST.FiniteCore.biotSavartVelocity_fluxNormalizedVorticity": "substantive_proof",
+        "SST.FiniteCore.biotSavartHelicity": "definition",
+        "SST.FiniteCore.integrable_biotSavartHelicity_density": "substantive_proof",
+        "SST.FiniteCore.biotSavartHelicity_fluxNormalizedVorticity": "substantive_proof",
+        "SST.FiniteCore.totalHelicity_eq_biotSavartHelicity": "substantive_proof",
+        "SST.FiniteCore.fluxNormalizedVorticity_contDiff": "substantive_proof",
+        "SST.FiniteCore.fluxNormalizedVorticity_hasCompactSupport": "substantive_proof",
+        "SST.FiniteCore.fluxNormalizedVorticity_div": "substantive_proof",
+        "SST.FiniteCore.totalHelicity_fluxNormalizedVorticity": "substantive_proof",
+        "SST.FiniteCore.kineticEnergy_translate": "substantive_proof",
+        "SST.FiniteCore.kineticEnergy_fluxNormalizedVorticity": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.similarVelocity_totalHelicity_eq_torus_linking": "substantive_proof"
       }
     },
     {
@@ -6218,12 +6275,226 @@
       ]
     },
     {
+      "id": "SST_T063",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.ThinTube.Core.pushForward",
+        "SST.ThinTube.gaussLinking_pushForward_eq",
+        "SST.ThinTube.Core.pushForward_weightedTangent",
+        "SST.ThinTube.Ribbon.twist_change_eq_neg_writhe_change",
+        "SST.ThinTube.Ribbon.twist_change_eq_of_pushForward",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_strand_contDiff",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialMeridian_circulation_eq_Gamma",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialStrands_linking_eq_winding_sub_six",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialStrandWeight_eq_similarInitialHelicity"
+      ],
+      "scope": "Material transport of Ruban strand linking and meridional circulation, with a comparison to initial total helicity and conditional twist-writhe exchange for endpoint normal ribbons. The optional EulerBridge endpoint instantiates the T049 Cauchy theorem on interior Ruban strand samples.",
+      "canon": [
+        "kelvin_circulation",
+        "helicity_invariance",
+        "gauss_linking",
+        "thin_tube_self_helicity"
+      ],
+      "assumptions": [
+        "Geometric transport uses jointly C2 motion on an open connected time strip, C1 spatial slices, the initial identity, injectivity, and initially disjoint C2 closed oriented lifts.",
+        "Kelvin requires smooth unforced incompressible Euler and a smooth material meridian initially equal to the certified Ruban cross-section boundary, with initial velocity equal to the actual Biot-Savart field.",
+        "The Ruban link uses two distinct supported planar labels and a coherent phase with increment 2*pi*m. T062 similarity preserves initial helicity at positive scale.",
+        "Twist-writhe exchange requires a final normal ribbon representing the advected curves and the T014 identities at the two endpoint widths.",
+        "The optional finite-interval endpoint has the T049 EulerBridge regularity, endpoint differentiability and field matching hypotheses, an interior profile sample, and the certified Ruban initial velocity."
+      ],
+      "unresolved_obligations": [
+        "Construct compatible Euler evolution and the material-loop witnesses for a concrete nonzero Ruban state.",
+        "Construct a later normal ribbon representing the actual advected edge (possibly by disjoint deformation) and discharge the applicable T014 hypotheses.",
+        "Identify the transported weight with later Euler volume helicity via an applicable conservation theorem or a later current realization.",
+        "Determine evolution of the local twist phase in a specified gauge. No winding selection, equilibrium or stability claim is established."
+      ],
+      "related_theorems": [
+        "SST_T009",
+        "SST_T010",
+        "SST_T013",
+        "SST_T014",
+        "SST_T015",
+        "SST_T036",
+        "SST_T049",
+        "SST_T056"
+      ],
+      "declaration_kinds": {
+        "SST.ThinTube.Core.pushForward": "definition",
+        "SST.ThinTube.gaussLinking_pushForward_eq": "substantive_proof",
+        "SST.ThinTube.Core.pushForward_weightedTangent": "substantive_proof",
+        "SST.ThinTube.Ribbon.twist_change_eq_neg_writhe_change": "conditional_reduction",
+        "SST.ThinTube.Ribbon.twist_change_eq_of_pushForward": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_strand_contDiff": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialMeridian_circulation_eq_Gamma": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialStrands_linking_eq_winding_sub_six": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.materialStrandWeight_eq_similarInitialHelicity": "substantive_proof"
+      },
+      "notes": [
+        "T061 and T062 designate the concrete Ruban realization and whole-space similarity endpoints under SST_T015.",
+        "Optional pinned verification: SSTEulerBridge.rubanStrand_weightedTangent_euler."
+      ]
+    },
+    {
+      "id": "SST_T064",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.FiniteCore.EulerRigidMotion.point",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint",
+        "SST.FiniteCore.EulerRigidMotion.velocity",
+        "SST.FiniteCore.EulerRigidMotion.bodyAcceleration",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm",
+        "SST.FiniteCore.EulerRigidMotion.translation",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint_point",
+        "SST.FiniteCore.EulerRigidMotion.point_bodyPoint",
+        "SST.FiniteCore.EulerRigidMotion.point_contDiff",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint_contDiff",
+        "SST.FiniteCore.EulerRigidMotion.velocity_contDiff",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm_contDiff",
+        "SST.FiniteCore.EulerRigidMotion.exists_bodyPressure_of_closed",
+        "SST.FiniteCore.EulerRigidMotion.velocity_div_eq",
+        "SST.FiniteCore.EulerRigidMotion.velocity_materialDerivative",
+        "SST.FiniteCore.EulerRigidMotion.euler_of_bodyPressure",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm_closed_of_euler",
+        "SST.FiniteCore.EulerRigidMotion.exists_eulerPressure_iff_closed",
+        "SST.FiniteCore.EulerRigidMotion.translation_bodyAcceleration",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEulerPressure_iff_closed",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEulerPressure_obstruction",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.translatingVelocity_eq_biotSavart",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.rigidStrands_linking_eq_winding_sub_six"
+      ],
+      "scope": "Whole-space relative equilibrium criterion for the prescribed rigid orbit of the actual Ruban Biot-Savart velocity. The body acceleration is Dv(v-b-By)+Bv. Symmetry of the body pressure-form derivative is equivalent to existence of a smooth Euler pressure, using a global convex Poincare primitive. Explicit uniform translations use the T062 translated vorticity. A rigid image of the T061 strand pair retains the T063 linking sector.",
+      "canon": [
+        "kelvin_circulation",
+        "helicity_invariance",
+        "gauss_linking"
+      ],
+      "assumptions": [
+        "Prescribed smooth rigid pose with spatial linear isometries, smooth inverse operators, constant body drift b and spin B, and the specified pose derivative laws.",
+        "Classical unforced incompressible Euler on all Cartesian three-space. The body field is globally smooth and solenoidal. Pressure is per unit mass.",
+        "The Ruban certificate supplies the T061/T062 Biot-Savart field. Preservation of the strand linking uses the initial identity pose, distinct supported planar labels and the coherent phase increment.",
+        "The optional T049 endpoint uses an identity initial pose, a finite-horizon SmoothTimeField agreeing with the rigid velocity, and the closed pressure form."
+      ],
+      "unresolved_obligations": [
+        "Select and verify a nonzero Ruban state and its drift and spin by proving pressure closedness or a certified nonzero residual.",
+        "Discharge compatibility with the finite-horizon time-field class for a concrete candidate.",
+        "A material normal-frame realization and stability under perturbations are independent obligations."
+      ],
+      "related_theorems": [
+        "SST_T009",
+        "SST_T010",
+        "SST_T013",
+        "SST_T015",
+        "SST_T036",
+        "SST_T049",
+        "SST_T050",
+        "SST_T063"
+      ],
+      "declaration_kinds": {
+        "SST.FiniteCore.EulerRigidMotion.point": "definition",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint": "definition",
+        "SST.FiniteCore.EulerRigidMotion.velocity": "definition",
+        "SST.FiniteCore.EulerRigidMotion.bodyAcceleration": "definition",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm": "definition",
+        "SST.FiniteCore.EulerRigidMotion.translation": "definition",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint_point": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.point_bodyPoint": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.point_contDiff": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.bodyPoint_contDiff": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.velocity_contDiff": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm_contDiff": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.exists_bodyPressure_of_closed": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.velocity_div_eq": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.velocity_materialDerivative": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.euler_of_bodyPressure": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.pressureForm_closed_of_euler": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.exists_eulerPressure_iff_closed": "substantive_proof",
+        "SST.FiniteCore.EulerRigidMotion.translation_bodyAcceleration": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEulerPressure_iff_closed": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEulerPressure_obstruction": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.translatingVelocity_eq_biotSavart": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.rigidStrands_linking_eq_winding_sub_six": "substantive_proof"
+      },
+      "notes": [
+        "T061 and T062 designate the concrete Ruban vorticity and whole-space field under SST_T015.",
+        "Optional pinned verification: SSTEulerBridge.rubanRelativeEquilibrium_cauchyTransport."
+      ]
+    },
+    {
+      "id": "SST_T065",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "NOT_ASSESSED",
+      "empirical_status": "NOT_RUN",
+      "declarations": [
+        "SST.EulerEnergy.relativeFlux",
+        "SST.EulerEnergy.relativeProduction",
+        "SST.EulerEnergy.relative_local_balance",
+        "SST.EulerEnergy.relativeEnergy_derivative_bound",
+        "SST.EulerEnergy.relativeEnergy_le_exp",
+        "SST.ThinTube.gaussLinking_eq_of_close_cores",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEnergy_stability",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.perturbedStrands_linking_eq_winding_sub_six",
+        "SST.FiniteCore.cauchyTransport_norm_sub_bound"
+      ],
+      "scope": "Finite-time velocity-error energy bound derived from the two Euler equations with zero integrated relative flux divergence on a compact region and bounded reference gradient. T064 supplies the reference pressure conditional on closedness. Rigorous positional stability of the T061/T063 strand linking under small displacements. The optional EulerBridge proves a whole-space ordinary Euler L2 estimate and a T049 Cauchy comparison at common initial labels.",
+      "canon": [
+        "kelvin_circulation",
+        "helicity_invariance",
+        "gauss_linking"
+      ],
+      "assumptions": [
+        "Two classical unforced incompressible Euler evolutions on the comparison interval, with explicit reference gradient bound.",
+        "The compact energy bound uses zero integrated relative flux divergence on a fixed compact region in the domain.",
+        "The Ruban reference pressure follows from the T064 closedness hypothesis for the T061/T062 velocity in the prescribed rigid orbit.",
+        "Linking needs closed oriented C2 cores, initial separation and displacement at most one quarter of that separation for each strand. The Ruban specialization uses the coherent integer-winding phase and distinct supported planar labels.",
+        "The whole-space comparison uses the ordinary smooth L2 Euler class, its Helmholtz conditions and exact matching of the reference velocity. The optional material comparison uses matching finite-horizon Cauchy flows and the T064 initial identity conditions."
+      ],
+      "unresolved_obligations": [
+        "Verify the T064 pressure criterion for a concrete nonzero Ruban state and build the corresponding compatible evolutions.",
+        "Discharge relative flux or whole-space ordinary Euler class assumptions for a specified class of perturbed states and obtain reference gradient estimates.",
+        "Bound label-derivative differences and strand displacements or frames for actual perturbed Euler flows in a stronger topology.",
+        "Establish uniform-in-time control modulo translations and rotations for nonlinear orbital stability."
+      ],
+      "related_theorems": [
+        "SST_T009",
+        "SST_T010",
+        "SST_T013",
+        "SST_T015",
+        "SST_T017",
+        "SST_T036",
+        "SST_T049",
+        "SST_T063",
+        "SST_T064"
+      ],
+      "declaration_kinds": {
+        "SST.EulerEnergy.relativeFlux": "definition",
+        "SST.EulerEnergy.relativeProduction": "definition",
+        "SST.EulerEnergy.relative_local_balance": "substantive_proof",
+        "SST.EulerEnergy.relativeEnergy_derivative_bound": "substantive_proof",
+        "SST.EulerEnergy.relativeEnergy_le_exp": "substantive_proof",
+        "SST.ThinTube.gaussLinking_eq_of_close_cores": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.relativeEnergy_stability": "substantive_proof",
+        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.perturbedStrands_linking_eq_winding_sub_six": "substantive_proof",
+        "SST.FiniteCore.cauchyTransport_norm_sub_bound": "substantive_proof"
+      },
+      "notes": [
+        "T061 and T062 designate the certified Ruban source and Biot-Savart field under SST_T015.",
+        "Optional pinned verification: SSTEulerBridge.rubanRelativeEquilibrium_wholeSpace_L2_stability and SSTEulerBridge.rubanRelativeEquilibrium_materialVorticity_stability."
+      ]
+    },
+    {
       "id": "SST_T081",
       "formal_proof_status": "PROOF_DECLARED",
       "physical_applicability": "CONDITIONAL",
       "provenance_independence": "NOT_ASSESSED",
       "empirical_status": "NOT_RUN",
-      "scope": "Hand-rolled Minkowski product on Fin 4 → R with signature (-,+,+,+); PreservesMinkowski light-cone invariance; standard x-boost form preservation and linearity; lorentzGamma time-dilation identity; collinear composeBoost with |compose|<1 and boost composition equality. Does not allocate Electron Closure contract IDs T060-T080. GR/variational/Jacobson routes remain OPEN.",
+      "scope": "Hand-rolled Minkowski product on Fin 4 → R with signature (-,+,+,+); PreservesMinkowski light-cone invariance; standard x-boost form preservation and linearity; lorentzGamma time-dilation identity; collinear composeBoost with |compose|<1 and boost composition equality. Rapidity parametrizes the same boosts, composes additively, and restricts to the oriented 1+1 plane. The scalar Swirl Clock formula equals the inverse Lorentz factor at v/c.",
       "canon": [
         "swirl_clock"
       ],
@@ -6249,7 +6520,32 @@
         "SST.Relativity.composeBoost_abs_lt_one",
         "SST.Relativity.lorentzGamma_compose",
         "SST.Relativity.boost_compose_eq",
-        "SST.Relativity.boost_preserves_null"
+        "SST.Relativity.boost_preserves_null",
+        "SST.Relativity.lorentzGamma_tanh",
+        "SST.Relativity.composeBoost_tanh",
+        "SST.Relativity.rapidityBoost",
+        "SST.Relativity.rapidityBoost_apply_0",
+        "SST.Relativity.rapidityBoost_apply_1",
+        "SST.Relativity.rapidityBoost_preservesMinkowski",
+        "SST.Relativity.rapidityBoost_comp",
+        "SST.Relativity.rapidityBoost_zero",
+        "SST.Relativity.rapidityBoost_left_inv",
+        "SST.Relativity.rapidityBoost_artanh",
+        "SST.Relativity.rapidityBoost_injective",
+        "SST.Relativity.BoostPlane",
+        "SST.Relativity.boostPlaneEmbedding",
+        "SST.Relativity.minkowskiPlaneInner",
+        "SST.Relativity.minkowskiPlaneInner_eq",
+        "SST.Relativity.boostPlane",
+        "SST.Relativity.boostPlane_eq",
+        "SST.Relativity.boostPlaneEmbedding_boostPlane",
+        "SST.Relativity.boostPlane_preserves_minkowskiInner",
+        "SST.Relativity.boostPlane_lightlike_iff",
+        "SST.Relativity.boostPlane_comp",
+        "SST.Relativity.boostPlane_zero",
+        "SST.Relativity.boostPlane_left_inv",
+        "SST.Relativity.swirlClock_eq_lorentzGamma_inv",
+        "SST.Relativity.lorentzGamma_mul_swirlClock"
       ],
       "declaration_kinds": {
         "SST.Relativity.minkowskiInner": "identity",
@@ -6272,7 +6568,32 @@
         "SST.Relativity.composeBoost_abs_lt_one": "substantive_proof",
         "SST.Relativity.lorentzGamma_compose": "substantive_proof",
         "SST.Relativity.boost_compose_eq": "substantive_proof",
-        "SST.Relativity.boost_preserves_null": "substantive_proof"
+        "SST.Relativity.boost_preserves_null": "substantive_proof",
+        "SST.Relativity.lorentzGamma_tanh": "substantive_proof",
+        "SST.Relativity.composeBoost_tanh": "substantive_proof",
+        "SST.Relativity.rapidityBoost": "definition",
+        "SST.Relativity.rapidityBoost_apply_0": "substantive_proof",
+        "SST.Relativity.rapidityBoost_apply_1": "substantive_proof",
+        "SST.Relativity.rapidityBoost_preservesMinkowski": "substantive_proof",
+        "SST.Relativity.rapidityBoost_comp": "substantive_proof",
+        "SST.Relativity.rapidityBoost_zero": "substantive_proof",
+        "SST.Relativity.rapidityBoost_left_inv": "substantive_proof",
+        "SST.Relativity.rapidityBoost_artanh": "substantive_proof",
+        "SST.Relativity.rapidityBoost_injective": "substantive_proof",
+        "SST.Relativity.BoostPlane": "definition",
+        "SST.Relativity.boostPlaneEmbedding": "definition",
+        "SST.Relativity.minkowskiPlaneInner": "definition",
+        "SST.Relativity.minkowskiPlaneInner_eq": "substantive_proof",
+        "SST.Relativity.boostPlane": "definition",
+        "SST.Relativity.boostPlane_eq": "substantive_proof",
+        "SST.Relativity.boostPlaneEmbedding_boostPlane": "substantive_proof",
+        "SST.Relativity.boostPlane_preserves_minkowskiInner": "substantive_proof",
+        "SST.Relativity.boostPlane_lightlike_iff": "substantive_proof",
+        "SST.Relativity.boostPlane_comp": "substantive_proof",
+        "SST.Relativity.boostPlane_zero": "substantive_proof",
+        "SST.Relativity.boostPlane_left_inv": "substantive_proof",
+        "SST.Relativity.swirlClock_eq_lorentzGamma_inv": "identity",
+        "SST.Relativity.lorentzGamma_mul_swirlClock": "substantive_proof"
       },
       "assumptions": [
         "Boost theorems require |β| < 1 (and products of such parameters for composition).",
@@ -6281,6 +6602,7 @@
       ],
       "unresolved_obligations": [
         "Lorentz group generation beyond collinear boosts (rotations, full O(1,3)).",
+        "General-worldline proper time and an explicit dimensionful spacetime boost using the Canon light speed.",
         "GR / Christoffel / contracted Bianchi identities on R^4.",
         "Variational / Jacobson thermodynamic routes (mathlib Lorentzian geometry missing)."
       ],

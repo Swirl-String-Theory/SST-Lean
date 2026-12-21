@@ -596,6 +596,51 @@
       "kind": "generated",
       "reason": "Lean-generated projection exposing a structure hypothesis."
     },
+    "SST.FiniteCore.EulerRigidMotion.inverse_smooth": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.EulerRigidMotion.mk.congr_simp": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.EulerRigidMotion.mk.inj": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.EulerRigidMotion.mk.injEq": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.EulerRigidMotion.mk.sizeOf_spec": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.EulerRigidMotion.origin_deriv": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.EulerRigidMotion.origin_smooth": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.EulerRigidMotion.rotation_deriv": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.FiniteCore.EulerRigidMotion.rotation_smooth": {
+      "module": "SST.FiniteCore.RelativeEquilibrium",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
     "SST.FiniteCore.GlobalRemainderDerivative.deriv_bound": {
       "module": "SST.FiniteCore.ContinuumRemainder",
       "kind": "generated",
@@ -1045,6 +1090,11 @@
       "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
       "kind": "generated",
       "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
+    },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent.congr_simp": {
+      "module": "SST.FiniteCore.RubanFilamentRefinement",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the finite filament current definition."
     },
     "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ'per": {
       "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",

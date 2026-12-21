@@ -114,6 +114,94 @@ theorem local_balance {u : SpaceTime → EulerSpace3} {p : ScalarField}
   rw [← spatial_directional, hGrad, ← add_assoc, ← hAdv, directional_density hu, hMom]
   exact neg_add_cancel _
 
+/-- Flux of the relative kinetic energy of a perturbed velocity `u` against
+the reference velocity `v`, with pressure difference `p-r`. -/
+def relativeFlux (u v : SpaceTime → EulerSpace3) (p r : ScalarField) : VectorField :=
+  fun i => density (u - v) * components u i + (p - r) * components (u - v) i
+
+/-- The reference strain contribution to the relative energy balance. -/
+def relativeProduction (u v : SpaceTime → EulerSpace3) (q : SpaceTime) : ℝ :=
+  ⟪(u - v) q, fderiv ℝ v q (0, (u - v) q)⟫_ℝ
+
+/-- Subtracting the two Euler momentum equations gives the balance of the
+actual squared velocity error. The pressure term is entirely a divergence. -/
+theorem relative_local_balance {u v : SpaceTime → EulerSpace3} {p r : ScalarField}
+    {times : Set ℝ} {domain : Set EulerSpace3} {q : SpaceTime}
+    (hTimes : IsOpen times) (huEuler : IncompressibleEulerOn u p times domain)
+    (hvEuler : IncompressibleEulerOn v r times domain) (hq : q ∈ times ×ˢ domain) :
+    timePartial (density (u - v)) q + div (relativeFlux u v p r) q =
+      -relativeProduction u v q := by
+  have hNear := (hTimes.prod huEuler.domain_open).mem_nhds hq
+  have huS := huEuler.velocity_smooth.contDiffAt hNear
+  have hvS := hvEuler.velocity_smooth.contDiffAt hNear
+  have hu := huS.differentiableAt one_ne_zero
+  have hv := hvS.differentiableAt one_ne_zero
+  have hw := hu.sub hv
+  have he := (density_smooth (huS.sub hvS)).differentiableAt one_ne_zero
+  have hP := ((huEuler.pressure_smooth.contDiffAt hNear).sub
+    (hvEuler.pressure_smooth.contDiffAt hNear)).differentiableAt one_ne_zero
+  have hField {a : SpaceTime → EulerSpace3} (ha : DifferentiableAt ℝ a q) (i : Fin 3) :
+      DifferentiableAt ℝ (components a i) q :=
+    (EuclideanSpace.proj (𝕜 := ℝ) i).differentiableAt.comp q ha
+  have hDivU : div (components u) q = 0 :=
+    (div_components_eq_trace hu).trans (huEuler.divergence_free q.1 hq.1 q.2 hq.2)
+  have hDivV : div (components v) q = 0 :=
+    (div_components_eq_trace hv).trans (hvEuler.divergence_free q.1 hq.1 q.2 hq.2)
+  have hDivW : div (components (u - v)) q = 0 := by
+    have hPart (i : Fin 3) :
+        spacePartial i (components (u - v) i) q =
+          spacePartial i (components u i) q - spacePartial i (components v i) q := by
+      change fderiv ℝ (components u i - components v i) q (spaceDirection i) = _
+      rw [fderiv_sub (hField hu i) (hField hv i)]
+      rfl
+    simp only [div, Pi.add_apply] at hDivU hDivV ⊢
+    rw [hPart 0, hPart 1, hPart 2]
+    linarith
+  have hFlux : div (relativeFlux u v p r) q =
+      directional (0, u q) (density (u - v)) q + directional (0, (u - v) q) (p - r) q := by
+    have hParts (i : Fin 3) :
+        spacePartial i ((density (u - v) * components u i) +
+          ((p - r) * components (u - v) i)) q =
+        spacePartial i (density (u - v) * components u i) q +
+          spacePartial i ((p - r) * components (u - v) i) q := by
+      let f : ScalarField := density (u - v) * components u i
+      let g : ScalarField := (p - r) * components (u - v) i
+      have hf : DifferentiableAt ℝ f q := he.mul (hField hu i)
+      have hg : DifferentiableAt ℝ g q := hP.mul (hField hw i)
+      exact congrArg (fun L : SpaceTime →L[ℝ] ℝ => L (spaceDirection i)) (fderiv_add hf hg)
+    have hSplit : div (relativeFlux u v p r) q =
+        div (fun i => density (u - v) * components u i) q +
+          div (fun i => (p - r) * components (u - v) i) q := by
+      simp only [relativeFlux, div, Pi.add_apply, hParts]
+      ring
+    rw [hSplit, Helicity.div_mul (f := density (u - v)) (v := components u) he (hField hu),
+      Helicity.div_mul (f := p - r) (v := components (u - v)) hP (hField hw),
+      hDivU, hDivW, mul_zero, mul_zero, add_zero, add_zero, spatial_directional, spatial_directional]
+    rfl
+  have hAdv : directional (1, u q) (density (u - v)) q =
+      timePartial (density (u - v)) q + directional (0, u q) (density (u - v)) q := by
+    conv_lhs => rw [show (1, u q) = timeDirection + (0, u q) from by simp]
+    exact map_add (fderiv ℝ (density (u - v)) q) _ _
+  have hDv : fderiv ℝ v q (1, u q) =
+      fderiv ℝ v q (1, v q) + fderiv ℝ v q (0, (u - v) q) := by
+    rw [← map_add]
+    congr 1
+    apply Prod.ext
+    · simp
+    · change u q = v q + (u q - v q)
+      abel
+  have hMomU := huEuler.momentum q.1 hq.1 q.2 hq.2 ((u - v) q)
+  have hMomV := hvEuler.momentum q.1 hq.1 q.2 hq.2 ((u - v) q)
+  rw [real_inner_comm] at hMomU hMomV
+  rw [hFlux, ← add_assoc, ← hAdv, directional_density hw]
+  unfold directional relativeProduction
+  rw [fderiv_sub hu hv, fderiv_sub
+    (huEuler.pressure_smooth.contDiffAt hNear).differentiableAt_one
+    (hvEuler.pressure_smooth.contDiffAt hNear).differentiableAt_one]
+  simp only [sub_apply, hDv, inner_sub_right, inner_add_right]
+  rw [hMomU, hMomV]
+  ring
+
 /-- On any fixed compact region, the energy derivative equals the negative
 volume integral of the energy flux divergence. -/
 theorem hasDerivAt_total {u : SpaceTime → EulerSpace3} {p : ScalarField}

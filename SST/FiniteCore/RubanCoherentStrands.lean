@@ -280,6 +280,21 @@ private theorem labelMotion_smooth (m : ℤ)
   exact (hC.comp ht).add ((((he 0).smul (hN.comp ht)).add
     ((he 1).smul (hB.comp ht))).const_smul ε)
 
+/-- Every fixed-label Ruban strand is a twice differentiable closed lift. -/
+theorem strandTube_strand_contDiff (m : ℤ)
+    (hχ : ∀ t, c.χ (t + 2 * Real.pi) = c.χ t + (m : ℝ) * (2 * Real.pi))
+    (ε : ℝ) {a : EulerSpace3} (ha : a ∈ Metric.closedBall 0 1) :
+    ContDiff ℝ 2 ((c.strandTube m hχ).strand ε ha).position := by
+  change ContDiff ℝ 2 (fun s : ℝ =>
+    rubanCenterline c.g.R0 c.g.b (2 * Real.pi * s) +
+      ε • (a 0 • c.strandNormal (2 * Real.pi * s) + a 1 • c.strandBinormal (2 * Real.pi * s)))
+  have ht : ContDiff ℝ 2 (fun s : ℝ => 2 * Real.pi * s) := contDiff_const.mul contDiff_id
+  have hC := (rubanCenterline_contDiff c.g.R0 c.g.b).of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)
+  have hN := c.strandNormal_smooth.of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)
+  have hB := c.strandBinormal_smooth.of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)
+  exact (hC.comp ht).add ((((hN.comp ht).const_smul (a 0)).add
+    ((hB.comp ht).const_smul (a 1))).const_smul ε)
+
 private theorem thirdDifference_norm_le_one {a b : EulerSpace3}
     (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) :
     ‖(1 / 3 : ℝ) • (b - a)‖ ≤ 1 := by

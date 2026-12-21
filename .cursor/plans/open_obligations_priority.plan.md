@@ -1,4 +1,42 @@
+---
+name: Open Obligations Priority
+overview: "Prioriteringstranche COMPLETE. P0 inventaris + P1 discrete BEM uitgevoerd; P2 T035 partial; P3–P5 backlog blijft open (G7/G9 NOT_RUN)."
+todos:
+  - id: write-priority-plan
+    content: Write open_obligations_priority.plan.md under SST-Lean/.cursor/plans/
+    status: completed
+  - id: update-roadmap-backlog
+    content: Align ROADMAP.md and LegacyTrefoilRecovery.md Phase-2 backlog with P0-P5 order
+    status: completed
+  - id: start-p0-inventory-spec
+    content: Specify IndependentMassProvenance.json schema fields for Gamma/v/E provenance inventory
+    status: completed
+  - id: p0-inventory-filled
+    content: Fill IndependentMassProvenance.json paths/digests (independent_route_ready remains false)
+    status: completed
+  - id: p1-discrete-bem
+    content: Execute discrete trefoil/BEM CPU campaign; artifacts under Integration/P1_*
+    status: completed
+  - id: p2-remainder-derivative
+    content: "T035 |R'| hard-cutoff / smoothed bound for continuum stationarity near 1/(2π)"
+    status: pending
+  - id: p3-tubular-exterior
+    content: Tubular exterior Green/DtN + knot-complement spectrum inputs (T026/T028)
+    status: pending
+  - id: p4-topology-remainder
+    content: General T012 fiber degree + T014 uniform seam remainder
+    status: pending
+  - id: p5-evidence-gates
+    content: G7 independent review; G8 parity as standard gate; G9 after independent inputs
+    status: pending
+isProject: false
+---
+
 # Prioritering open obligations
+
+> **Status (2026-12-21 audit):** Prioritering zelf + P0 inventaris + P1 campagne zijn gedaan.
+> Duplicate closed sketch: [✅open_obligations_priority_78453686.plan.md](✅done/✅open_obligations_priority_78453686.plan.md).
+> Live backlog mirror: [`ROADMAP.md` § Open obligations backlog](../../ROADMAP.md).
 
 ## Doel
 
@@ -19,41 +57,34 @@ flowchart TD
   T033n --> G9["G9 empirical route"]
 ```
 
-## Prioriteit (vast gekozen)
+## Prioriteit — voortgang
 
-### P0 — Onafhankelijke provenance-inventaris voor `Γ`, `v`, `E` (T033 / G9-blokker)
-- **Waarom eerst:** zonder dit blijft elke absolute straal/massa `UNRESOLVED`, ongeacht Lean.
-- **Werk:** catalogiseer kandidaatbronnen in SST-Workbench (Canon, A054-pilot, Route-B outputs, horn/χE-archieven); markeer per input `independent` vs `calibrated` vs `missing`; schrijf een machine-leesbare inventaris onder `SST-Lean/Integration/IndependentMassProvenance.json` gekoppeld aan `SST/ElectronClosure/IndependentMassScale.lean` en `Integration/ElectronMassDependencies.json`.
-- **Acceptatie:** elke vereiste T033-input heeft status + pad/SHA of expliciet `MISSING`; geen stilzwijgende `m_e`-injectie.
+### P0 — Provenance-inventaris `Γ`, `v`, `E`
+- [x] Machine-leesbare inventaris [`Integration/IndependentMassProvenance.json`](../../Integration/IndependentMassProvenance.json)
+- [x] Gekoppeld aan IndependentMassScale / ElectronMassDependencies
+- [ ] `independent_route_ready=true` (blijft false tot echte onafhankelijke `Γ`,`v`,`E`)
 
-### P1 — Discrete trefoil / BEM-numerieke campagne (T023-fit, T027/T028)
-- **Waarom:** voedt de open T023 mesh/fit-fout, Route-B `N_RT`, en geometrische constanten.
-- **Werk in SST-Workbench:** CPU-referentielaan op de reeds gespecificeerde fixtures in `Integration/LegacyTrefoilRecovery.md` (Gilbert-archief, Ruban 2048 A075, unit circle, Boocher `4_1`); freeze config-hash, backend, seeds; rapporteer `A`-fit vs `1/(4π)`, remainder-schatting, en BEM `M_max`/`L_cert` zonder wetenschappelijke promotie.
-- **Lean-kant:** geen nieuwe claims; alleen registry/`VALIDATION.md` bijwerken met `NOT_RUN` → uitgevoerde numerieke status en artifact-paden.
-- **Acceptatie:** reproduceerbare outputzip + summary JSON; geen claim dat `N_RT` fysisch is.
+### P1 — Discrete trefoil / BEM-campagne
+- [x] CPU-referentiecampagne + artifacts (`Integration/P1_DiscreteTrefoilCampaign_v0.1.0-outputs*`)
+- [x] `A`-fit / remainder proxies / `L_cert`/`M_max` gerapporteerd zonder `N_RT`-promotie
 
-### P2 → T035 — T023 remainder-afgeleide-grens (Lean; Phase A partial)
-- **Waarom:** `targetFree_continuum_shift` wacht op `sup |R'| ≤ ε` voor continuum-stationariteit nabij `1/(2π)`.
-- **Phase A gedaan:** T034 minimizer-route uit uniforme `|R|`; T035 noemt `continuumLogRemainder`, absolute envelope, en conditionele `|R'|`-packages; hard-cutoff afgeleide blijft open.
-- **T036:** Ruban SHA `127de915…` certificaat + Lean-interface; discrete-to-smooth gap expliciet.
-- **T037:** FineStructure dependency audit naast mass-gate; canonical α `TARGET_DEPENDENT`, candidate `UNRESOLVED`.
-- **Nog open (P2 rest):** concrete uniforme `|∂_a R|`-grens voor hard chord cutoff of named smoothed model.
-- **Acceptatie (rest):** geregistreerde stelling + certify; exacte stationariteit bij `1/(2π)` alleen als `ε = 0` of equivalent.
+### P2 → T035 — Remainder-afgeleide-grens
+- [x] T034 minimizer-route uit uniforme `|R|`
+- [x] T035 conditionele `|R'|`-packages / envelope
+- [ ] Concrete uniforme hard-cutoff / smoothed `|∂_a R|`-grens (P2 rest)
 
-### P3 — Glad buis-exterieur + knoopspectrum (T026/T028; Phase B blocked)
-- **Waarom:** til abstracte Green/DtN-hypotheses naar een concrete trefoil-complementsetting.
-- **Status:** blocked pending Phase A review; no T038–T045 spectral operator proofs in this tranche.
-- **Werk:** Lean-hypotheses/constructies voor tubular exterior divergence theorem; numeriek/analytisch spectrum-fragment voor `M_max` blijft conditioneel tot P1-data beschikbaar is.
-- **Acceptatie:** Green-identiteit zonder losse `B_tube+B_cut+B_inf`-hypothese op een modelbuis, of expliciet welke geometrie-input nog ontbreekt.
+### P3 — Glad buis-exterieur + knoopspectrum
+- [ ] Tubular exterior Green-identiteit zonder losse boundary-hypotheses
+- [ ] Concrete knoopspectrum-inputs voor T026/T028
 
-### P4 — Topologische rest (T012 algemeen, T014 Taylor-remainder)
-- **Waarom:** belangrijk voor v0.2.0-completeness, maar blokkeert T033/BEM-closure niet.
-- **Werk:** algemene regular-fiber graadformule; uniforme T014-seam remainder zoals in `ROADMAP.md`.
+### P4 — Topologische rest
+- [ ] Algemene T012 regular-fiber graadformule
+- [ ] Uniforme T014-seam remainder
 
 ### P5 — Evidence gates
-- **G8:** herhaal/documenteer de bestaande parity-suite als standaardgate (al deels PASS historisch).
-- **G7:** reviewpacket laten invullen (extern).
-- **G9:** pas na P0+P1 met onafhankelijke inputs.
+- [ ] G7 independent review
+- [x] G8 parity suite documenteerbaar / historisch deels PASS (niet opnieuw als PASS claimen zonder run)
+- [ ] G9 empirische route (na onafhankelijke P0+P1 inputs)
 
 ## Bewuste niet-doelen
 

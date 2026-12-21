@@ -1,5 +1,159 @@
 # SST-Lean validation
 
+## T015 · Finite Ruban filament refinement (Kivotides, Story 03)
+
+The Ruban certificate supplies the smooth compact vorticity and the closed
+strands with phase increment `2πm`. At each resolution the projected labels
+form a finite set and their weights are the original transverse probability
+masses multiplied by the signed `Γ`. Lean proves weak convergence on every
+continuous spatial test field to the existing whole-space current. The finite
+currents vanish on gradient tests, and the weak limit also gives pointwise
+convergence against each component of a fixed continuous convolution kernel.
+
+Each retained strand crosses a complete meridional disk once per half-open
+longitudinal period. For `aStar < r < a`, its boundary avoids the compact
+support. Polar Stokes and the zero-vorticity annulus identify the Biot–Savart
+period with the sum of all finite filament weights, exactly `Γ` at every
+resolution. Nonzero circulation obstructs an exact potential along this loop.
+The arguments apply to positive, negative and zero circulation. The results
+concern static current convergence and circulation. Singular-kernel limits,
+helicity convergence, and Euler dynamics of the refining assemblies remain
+separate obligations.
+
+- Windows `lake build +SST.FiniteCore.RubanFilamentRefinement` PASS (3121 jobs).
+- Windows `lake build SST` PASS (3205 jobs).
+- Direct Lean controls for positive, negative and zero circulation PASS.
+  The current limit, meridional circulation and non-exactness depend only on
+  `propext`, `Classical.choice` and `Quot.sound`.
+- First Windows certification replayed 120 modules successfully. Reverse
+  coverage flagged the generated `finiteFilamentCurrent.congr_simp` lemma.
+  The explicit generated-lemma entry is now in the existing exclusion
+  manifest.
+- Final online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167 Python
+  regression tests. Reverse coverage has zero unregistered public theorems,
+  stale exclusions, wrong-module exclusions or unsafe declarations.
+- G7 independent review, G8 Workbench numerical parity and G9 empirical
+  validation are `NOT_RUN`.
+
+[Implementation](SST/FiniteCore/RubanFilamentRefinement.lean) ·
+[Theorem registry](THEOREM_REGISTRY.json) ·
+[First certificate](.lake/certification/story03-kivotides/CERTIFICATE.json) ·
+[Final certificate](.lake/certification/story03-kivotides-final/CERTIFICATE.json) ·
+[Kivotides, arXiv v1, §VI A–C](https://arxiv.org/abs/2612.16623v1)
+
+## T065 · Finite-time stability of the Ruban vortex
+
+Lean derives the local relative velocity-energy balance and integrates
+it under explicit compact-region relative flux and gradient hypotheses.
+T064 supplies the Ruban reference pressure conditional on closedness.
+The whole-space optional Euler class provides the L² estimate and T049
+provides a separate material vorticity bound for two flows. Small positional
+perturbations also preserve the signed T061 Ruban strand linking.
+
+- Linux G0–G6 PASS for the frozen source archive with 119 replayed
+  kernel modules, 1861 registered declarations
+  and 167 Python tests. The new family registers seven theorems
+  and two definitions in the main project.
+- Windows `lake build SST` PASS. The separately pinned EulerBridge build,
+  kernel replay and axiom audit PASS, including both new comparison endpoints.
+  Upstream Comparator, full Windows certification and numerical validation
+  were `NOT_RUN`.
+- G7–G9 were `NOT_RUN`. Release qualification remains false. Concrete pressure
+  closure, compatibility of the flow classes and nonlinear orbital stability
+  remain open.
+
+[Hypotheses and open obligations](Integration/T065_VORTEX_STABILITY.md) ·
+[Source receipt](.lake/rc10-checkpoints/t065-vortex-stability/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/t065-vortex-stability/linux/CERTIFICATE.json)
+
+## T064 · Euler relative equilibrium of the Ruban carrier
+
+Lean computes the body acceleration of a rigid orbit and proves existence
+of a globally smooth Euler pressure exactly when the body pressure form
+is closed. The Ruban specialization uses the T061/T062 velocity. T063
+supplies the rigid strand-linking consequence. The optional EulerBridge
+applies T049 to a matching finite-horizon particle flow conditional on
+pressure closedness.
+
+- Linux G0–G6 PASS for the frozen source archive with 118 replayed
+  kernel modules, 1852 registered declarations
+  and 167 Python tests. The new T064 family registers seventeen
+  theorems and six definitions in the main project. The first audit identified
+  nine generated structure declarations. Their exact exclusions were recorded
+  and certification was rerun for the same mathematical fingerprint.
+- Windows `lake build SST` PASS. The separately pinned EulerBridge build,
+  kernel replay and axiom audit PASS, including the new Ruban endpoint.
+  Upstream Comparator, full Windows certification and numerical validation
+  were `NOT_RUN`.
+- G7–G9 were `NOT_RUN`. Release qualification remains false. Pressure
+  closedness for a concrete nonzero Ruban state remains open.
+
+[Hypotheses and open obligations](Integration/T064_RELATIVE_EQUILIBRIUM.md) ·
+[Source receipt](.lake/rc10-checkpoints/t064-relative-equilibrium/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/t064-relative-equilibrium/linux/CERTIFICATE.json)
+
+## T063 · Material transport of Ruban twist
+
+The geometric motion preserves Gauss linking of initially disjoint Ruban
+strands at `m−6`. Kelvin preserves the T062 initial meridional circulation.
+The twist–writhe exchange uses the two T014 endpoint identities and a final
+normal ribbon that represents the transported edge. The optional EulerBridge
+applies T049 to transport the signed local vorticity–tangent relation.
+
+- Linux G0–G6 PASS for the frozen source archive with 117 replayed
+  kernel modules, 1829 registered declarations
+  and 167 Python tests. The new T063 family registers eight
+  theorems and one definition in the main project.
+- Windows `lake build SST` PASS. The separately pinned EulerBridge build,
+  kernel replay and axiom audit PASS, including the new Ruban endpoint.
+  Upstream Comparator, full Windows certification and numerical validation
+  were `NOT_RUN`.
+- G7–G9 were `NOT_RUN`. Release qualification remains false.
+
+[Hypotheses and open obligations](Integration/T063_MATERIAL_TWIST_TRANSPORT.md) ·
+[Source receipt](.lake/rc10-checkpoints/t063-material-twist/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/t063-material-twist/linux/CERTIFICATE.json)
+
+## T062 · Whole-space Biot–Savart similarity under T015
+
+The existing T015 field is translated and dilated at the circulation
+normalization. Lean derives velocity and kinetic-energy scaling, preservation
+of compact support and smoothness, the divergence transformation and invariance
+of total helicity. With the T036 carrier and the T061 phase condition, the
+transformed field has the T056 `(2,3)` ribbon helicity `Γ²(m−6)`.
+
+- Linux G0–G6 PASS for the frozen source archive with 116 replayed kernel
+  modules, 1820 registered declarations and
+  167 Python tests. The 14 new T015 declarations are 12 theorems
+  and two definitions.
+- Windows `lake build SST` and three focused Lean examples PASS. Full
+  Windows certification, optional EulerBridge verification and numerical
+  validation were `NOT_RUN`.
+- G7–G9 were `NOT_RUN`. Release qualification remains false.
+
+[Hypotheses and open obligations](Integration/T062_WHOLE_SPACE_BIOT_SAVART.md) ·
+[Source receipt](.lake/rc10-checkpoints/t062-biot-savart/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/t062-biot-savart/linux/CERTIFICATE.json)
+
+## T081 · Collinear rapidity and the T004 Swirl Clock identity
+
+The imported SR_Boost sketch is integrated into the existing T081 family.
+Rapidity uses the 3+1 velocity boost at `β=tanh φ`. Its 1+1 restriction
+preserves the induced Minkowski form and light cone. Composition, identity,
+inverse and the inverse parametrization on `|β|<1` are certified. The scalar
+Swirl Clock equals the inverse Lorentz factor at `β=v/c`, with reciprocal
+cancellation when `c>0` and `|v|<c`.
+
+- Linux G0–G6 PASS with 115 replayed kernel modules,
+  1806 registered declarations and 167 Python tests.
+- Windows `lake build SST`, axiom audit, bidirectional registry coverage and
+  four focused Lean examples PASS. Full Windows certification was `NOT_RUN`.
+- Source sketch `SR_Boost.lean`, SHA-256
+  `65a4e34817e4e77846f78100470ffc9e78bab46ecc0fc6016ce2368b6cd5bf19`.
+  The 25 new T081 declarations are 20 theorems and five definitions.
+- The full Lorentz group, worldline proper time and dimensionful spacetime
+  boosts remain open. G7–G9 were `NOT_RUN` in this tranche.
+
+[Lean](SST/Relativity/Rapidity.lean) ·
+[Source receipt](.lake/rc10-checkpoints/sr-rapidity-boost/SOURCE_RECEIPT.json) · [Certificate](.lake/rc10-checkpoints/sr-rapidity-boost/linux/CERTIFICATE.json)
+
 ## Ruban J1/J2 · Exact twisted tubular metric (T036)
 
 The actual Cartesian and polar chart differentials are identified in the

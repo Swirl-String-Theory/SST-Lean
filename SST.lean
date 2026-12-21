@@ -80,7 +80,12 @@ import SST.FiniteCore.RubanCoherentStrands
 import SST.FiniteCore.RubanStrandProfile
 import SST.FiniteCore.RubanStrandVolume
 import SST.FiniteCore.RubanStrandCurrent
+import SST.FiniteCore.RubanFilamentRefinement
 import SST.FiniteCore.RubanVorticityRealization
+import SST.FiniteCore.BiotSavartSimilarity
+import SST.FiniteCore.MaterialTwistTransport
+import SST.FiniteCore.RelativeEquilibrium
+import SST.FiniteCore.VortexStability
 import SST.FiniteCore.RubanFiniteCoreFrameField
 import SST.FiniteCore.ExteriorHarmonic
 import SST.FiniteCore.BEMScaleCovariance
@@ -89,6 +94,7 @@ import SST.FiniteCore.MadelungDecomposition
 import SST.FiniteCore.RadialGP
 import SST.FiniteCore.MatchedEnergy
 import SST.Relativity.Minkowski
+import SST.Relativity.Rapidity
 import SST.FiniteCore.RouteB.BoundaryOperators
 import SST.FiniteCore.RouteB.RelativeRTOperator
 import SST.FiniteCore.RouteB.PrincipalSymbolMinusTwo

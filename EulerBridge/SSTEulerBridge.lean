@@ -1,1 +1,4 @@
 import SSTEulerBridge.CauchyTransport
+import SSTEulerBridge.MaterialTwistTransport
+import SSTEulerBridge.RelativeEquilibrium
+import SSTEulerBridge.VortexStability

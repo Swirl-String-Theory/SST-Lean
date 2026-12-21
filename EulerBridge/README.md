@@ -42,6 +42,28 @@ The default SST Lake target binds only its own dependencies.
   differentiability, since SST's definition uses the spacetime
   Fréchet derivative.
 
+- `SSTEulerBridge.rubanStrand_weightedTangent_euler` instantiates the Cauchy
+  transport theorem on interior samples of a T061 Ruban strand. The initial
+  Euler velocity agrees with the certified Biot–Savart velocity. The same
+  label derivative pushes forward the vorticity and the strand tangent, so
+  the signed initial factor `G/J` still relates the two at time `t`.
+  [T063 scope and hypotheses](../Integration/T063_MATERIAL_TWIST_TRANSPORT.md)
+
+- `SSTEulerBridge.rubanRelativeEquilibrium_cauchyTransport` uses the T064
+  pressure criterion to supply the Euler hypothesis of T049 for a
+  pressure-closed rigid Ruban orbit. Under initial pose and finite-horizon
+  field matching hypotheses, the constructed particle flow transports the
+  actual T061 initial vorticity.
+  [T064 scope and hypotheses](../Integration/T064_RELATIVE_EQUILIBRIUM.md)
+
+- `SSTEulerBridge.rubanRelativeEquilibrium_wholeSpace_L2_stability`
+  reuses the ordinary Euler whole-space estimate on the velocity error
+  when the reference solution agrees with the T064 Ruban orbit.
+  `SSTEulerBridge.rubanRelativeEquilibrium_materialVorticity_stability`
+  compares the actual curls along two T049 particle flows with the
+  same initial label. Its bounds use the label derivatives explicitly.
+  [T065 scope and hypotheses](../Integration/T065_VORTEX_STABILITY.md)
+
 T036's initial Ruban geometry, embeddedness and reach and T049's global
 axis chart and discrete-to-continuum flux remain separate obligations.
 

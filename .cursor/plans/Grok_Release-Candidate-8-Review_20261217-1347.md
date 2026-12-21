@@ -1,3 +1,5 @@
+> **Plan hygiene (2026-12-21):** RC8 review below is accepted evidence. Proposed RC9 stories (S0–S8) were executed as research contracts / RC10 proof stories — see checkoffs at the end of this file. Not a Lean execution plan; do not treat G7–G9 as PASS.
+
 > From: https://grok.com/c/eac487d0-75e0-4271-95fd-7bbfb781d734?rid=98ce4407-c577-4a5e-89de-6161715585fd
 
 # you asked
@@ -576,6 +578,31 @@ met $c_2$ berekend uit geometrie alleen. Vergelijking met QED is dan een **toets
 ### Slotopmerking
 RC8 levert een **rigoureuze kinematische en topologische kern** (Biot–Savart, exacte heliciteit Γ²(m−6), g=1-no-go, conditionele anomaliecoëfficiënten).  
 RC9 moet daar **nieuwe wiskunde** bovenop zetten: energie, algemene knopen, niet-proportionele stromen, en dynamische obstructies/constructies — steeds met scherp onderscheid tussen bewezen, kandidaat, en interpretatie.
+
+---
+
+## Follow-up checkoffs (2026-12-21)
+
+### RC8 review / package
+- [x] RC8 Checkpoint B series package accepted as research packaging (`EXPLORATORY_NOT_CERTIFIED`)
+- [x] Stories 7–10 + Story 11 packaging recorded under [`Releases/v0.3.1/RC8/`](../../Releases/v0.3.1/RC8/)
+- [ ] G7 independent review
+- [ ] G8 Workbench numerical parity (as formal gate)
+- [ ] G9 empirical validation
+- [ ] GPU / CUDA / Intel Arc / SYCL executed (`NOT_RUN` blijft)
+
+### Proposed RC9 epic stories → delivered under RC9/RC10
+- [x] **RC9-S0** Baseline-binding & obligation ledger → RC9 Story00 + RC10 S0 provenance
+- [x] **RC9-S1** Kinetic energy & scaling (A1) → RC10 S1 (`KERNEL_VERIFIED` + numerical)
+- [x] **RC9-S2** General torus self-linking (E1) → RC10 S2 (**PARTIAL**: odd-q; even-q open)
+- [x] **RC9-S3** Heliciteit-generalisatie → RC10 S3 (**PARTIAL**: T(2,3)+odd-q)
+- [x] **RC9-S4** Current-correction & g-criterion → RC10 S6 (**PARTIAL**: physical coupling open)
+- [x] **RC9-S5** Angular momentum finiteness → RC10 S4 (**PARTIAL**: boost deferred)
+- [x] **RC9-S6** Stationary Euler obstruction/test → RC10 S5 (**PARTIAL**)
+- [x] **RC9-S7** Anomaly coefficient independence → RC10 S8 (independence **UNRESOLVED**)
+- [x] **RC9-S8** Research packaging → RC9 Stories 00–20 contracts + RC10 S9 evidence pack
+
+Authoritative closed plans: [✅epic_rc9_electron_closure](✅done/✅epic_rc9_electron_closure/✅epic.plan.md), [✅epic_rc10_electron_closure_proof](✅done/✅epic_rc10_electron_closure_proof/✅epic.plan.md). Original RC8 PLAN_ONLY sketch (now checked off): [✅epic_rc8_biot-savart_helicity_dc295d02.plan.md](✅done/✅epic_rc8_biot-savart_helicity_dc295d02.plan.md).
 
 ---
 Powered by [AI Exporter](https://saveai.net)
