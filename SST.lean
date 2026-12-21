@@ -80,6 +80,7 @@ import SST.FiniteCore.RubanCoherentStrands
 import SST.FiniteCore.RubanStrandProfile
 import SST.FiniteCore.RubanStrandVolume
 import SST.FiniteCore.RubanStrandCurrent
+import SST.FiniteCore.RubanFilamentRefinement
 import SST.FiniteCore.RubanVorticityRealization
 import SST.FiniteCore.RubanFiniteCoreFrameField
 import SST.FiniteCore.ExteriorHarmonic

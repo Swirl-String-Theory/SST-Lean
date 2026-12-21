@@ -1046,6 +1046,11 @@
       "kind": "generated",
       "reason": "Lean-generated structure projection, constructor injectivity, sizeOf or congruence theorem."
     },
+    "SST.FiniteCore.RubanFiniteCoreFieldCertificate.finiteFilamentCurrent.congr_simp": {
+      "module": "SST.FiniteCore.RubanFilamentRefinement",
+      "kind": "generated",
+      "reason": "Lean-generated simp congruence lemma for the finite filament current definition."
+    },
     "SST.FiniteCore.RubanFiniteCoreFieldCertificate.hχ'per": {
       "module": "SST.FiniteCore.RubanFiniteCoreFieldCertificate",
       "kind": "generated",

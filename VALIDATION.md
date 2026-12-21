@@ -1,5 +1,105 @@
 # SST-Lean validation
 
+## Euler vortex literature epic · delivery scope
+
+The dated Windows records below describe the original story runs on the
+combined working tree. This branch delivers the literature epic on its
+own, with focused Story 01, 02 and 04 checks in the certification runner.
+
+## Draft-tube instability benchmark · Story 04
+
+The v1 contract pins the reference linear onset, the fixed-Re geometry scan
+and the extrapolated 3D time series reported by Gesla, Pitaval and Yim.
+It defines acceptance criteria for future outlet, mesh, domain-extension and
+mode-tracking comparisons. The arXiv v1 PDF matches the supplied SHA-256 pin.
+[Benchmark contract](Verification/DraftTubeBenchmarkContract.md)
+
+- `lake env lean -DwarningAsError=true Verification/DraftTubeBenchmark.lean`
+  PASS on Windows with Lean 4.34.0-rc2 and `LEAN_NUM_THREADS=2`. Lean checked
+  the printed reference secant and rounding, the case-specific Reynolds and
+  frequency comparisons, the FFT sample spacing, and deductions from
+  explicit growth and outlet enclosures. The checked endpoints used only
+  `propext`, `Classical.choice` and `Quot.sound`.
+  [Lean module](Verification/DraftTubeBenchmark.lean) ·
+  Axiom output (`.lake/certification/story04-draft-tube-windows/story04-axioms.log`)
+- Online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167
+  regression tests. The standalone benchmark module was typechecked
+  separately from the production library replay.
+  Certificate (`.lake/certification/story04-draft-tube-windows/CERTIFICATE.json`)
+- G7 independent review, G8 Workbench numerical parity, G9 empirical
+  validation and independent FreeFEM++ or OpenFOAM reproduction are
+  `NOT_RUN`. The decimal checks concern the reported values. A sign
+  certificate for a solver result still requires a justified enclosure.
+
+## Planar vortex literature · Stories 01 and 02
+
+- Story 01 resumes the dyadic identities and inverse-square witness under
+  `Verification/` and adds a conditional continuation argument from an
+  explicit restart hypothesis. The contour and singular-integral estimates
+  remain analytic obligations. [SolerDyadic.lean](Verification/SolerDyadic.lean)
+- Story 02 adds a centred three-vortex example with effective strengths
+  `(4, -3, 12)` and the two deterministic burst branches. Independent exact
+  rational substitution checked all three velocities and the common
+  self-similar coefficient `-6/5 + (17/5)i`. The probabilistic results
+  remain outside this tranche. [ThreeVortexCollapse.lean](Verification/ThreeVortexCollapse.lean)
+- On the Windows rerun, both targeted `lake env lean -DwarningAsError=true`
+  checks passed sequentially with Lean 4.34.0-rc2 and `LEAN_NUM_THREADS=2`.
+  The checked endpoints in both modules use only `propext`,
+  `Classical.choice` and `Quot.sound`.
+- `lake build` and the standalone Lean boundary examples passed. The
+  standalone Python suite passed all 167 tests with Python 3.13.11 and
+  the repository-pinned NumPy 2.5.3.
+- Earlier attempts were blocked first at `lean.exe` and then at
+  `leanchecker.exe` by Windows Code Integrity error 4551.
+- Final online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167 Python
+  regression tests. G7–G9 are `NOT_RUN`. The two literature proofs live in
+  `Verification/` and were checked separately with warnings treated as errors.
+  Final certificate (`.lake/certification/stories01-02-windows-final/CERTIFICATE.json`)
+
+## T015 · Finite Ruban filament refinement (Kivotides, Story 03)
+
+The Ruban certificate supplies the smooth compact vorticity and the closed
+strands with phase increment `2πm`. At each resolution the projected labels
+form a finite set and their weights are the original transverse probability
+masses multiplied by the signed `Γ`. Lean proves weak convergence on every
+continuous spatial test field to the existing whole-space current. The finite
+currents vanish on gradient tests, and the weak limit also gives pointwise
+convergence against each component of a fixed continuous convolution kernel.
+
+Each retained strand crosses a complete meridional disk once per half-open
+longitudinal period. For `aStar < r < a`, its boundary avoids the compact
+support. Polar Stokes and the zero-vorticity annulus identify the Biot–Savart
+period with the sum of all finite filament weights, exactly `Γ` at every
+resolution. Nonzero circulation obstructs an exact potential along this loop.
+The arguments apply to positive, negative and zero circulation. The results
+concern static current convergence and circulation. Singular-kernel limits,
+helicity convergence, and Euler dynamics of the refining assemblies remain
+separate obligations.
+
+- Windows `lake build +SST.FiniteCore.RubanFilamentRefinement` PASS (3121 jobs).
+- Windows `lake build SST` PASS (3205 jobs).
+- Direct Lean controls for positive, negative and zero circulation PASS.
+  The current limit, meridional circulation and non-exactness depend only on
+  `propext`, `Classical.choice` and `Quot.sound`.
+- First Windows certification replayed 120 modules successfully. Reverse
+  coverage flagged the generated `finiteFilamentCurrent.congr_simp` lemma.
+  The explicit generated-lemma entry is now in the existing exclusion
+  manifest.
+- Final online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167 Python
+  regression tests. Reverse coverage has zero unregistered public theorems,
+  stale exclusions, wrong-module exclusions or unsafe declarations.
+- G7 independent review, G8 Workbench numerical parity and G9 empirical
+  validation are `NOT_RUN`.
+
+[Implementation](SST/FiniteCore/RubanFilamentRefinement.lean) ·
+[Theorem registry](THEOREM_REGISTRY.json) ·
+First certificate (`.lake/certification/story03-kivotides/CERTIFICATE.json`) ·
+Final certificate (`.lake/certification/story03-kivotides-final/CERTIFICATE.json`) ·
+[Kivotides, arXiv v1, §VI A–C](https://arxiv.org/abs/2612.16623v1)
+
 ## Ruban J1/J2 · Exact twisted tubular metric (T036)
 
 The actual Cartesian and polar chart differentials are identified in the
