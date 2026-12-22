@@ -1,5 +1,163 @@
 # SST-Lean validation
 
+## RC10 Ruban P1A / P2 / P3 / P4A / P4B · Autonomous continuation
+
+- **P1A (`Verification/AntipodalObstruction.lean`):**
+  `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
+  `7DC89DD66DC8B17FFC06BFFEE36CFB3108913A770428752D47790B070C89BFB6`). All 12
+  audited public endpoints depend only on `[propext, Classical.choice, Quot.sound]`.
+  Interval-to-Lean evidence binding, rounding, `Z` enclosure, and Hardy–Littlewood
+  tail audited in [RC10_P1A_OBSTRUCTION_AUDIT.md](Integration/RC10_P1A_OBSTRUCTION_AUDIT.md).
+- **P2 (`Verification/TorusTubularCertificates.lean` + comparative topology):**
+  `lake env lean -DwarningAsError=true Verification/TorusTubularCertificates.lean`
+  **PASS** (exit `0`, SHA-256
+  `378D4C99CD1EBC0248CB9CB30CAE9B7BF60A03C55AB7C14A3A4115D6EDC6E8F1`). All 11
+  audited endpoints (`torusOutwardNormal_norm`, `torusUnitTangent_norm`,
+  `torusUnitTangent_orthogonal_normal`, `torusTubularJacobian_ge`, `cert_T32`,
+  `cert_T25`, `torusPiolaOmegaParam_zero_control`,
+  `torusPiolaOmegaParam_eq_zero_outside`, `torusPiola_div_param_eq_zero`,
+  `T32_selfLinking_and_helicity`, `T25_selfLinking_and_helicity`) depend only on
+  `[propext, Classical.choice, Quot.sound]`. Connects Story P2 (`T(3,2)` and
+  `T(2,5)`) to `T056`, `T049`, and `T015` (with `Γ = 0` and `m = pq` controls);
+  global metric reach (`IsUniqueNearestPt`) remains open.
+  Comparative topology run `deno run --allow-run Verification/rc10_p2_topology_witness.mjs`
+  **PASS** (exit `0`, `94.42 s`, `s_cut = 125/128`,
+  output [RC10_P2_TOPOLOGY_WITNESS.json](Integration/RC10_P2_TOPOLOGY_WITNESS.json),
+  SHA-256 `AD77DDEFA49CDF38609404A85063BAC91AF643A148EF1FA3F0FFEA4740FC5409`).
+  Unknotted ring control (`aStar = 1/10`) certified **`OBSTRUCTED`**
+  (`[+0.000533, +0.072710]`); `T(2,3)` certified **`OBSTRUCTED`** in P1 fine run;
+  `T(3,2)` certified **`OBSTRUCTED`** in `1.8M`-box fine run
+  (`[-0.275631, -0.084526]`, [RC10_P2_T32_FINE_WITNESS.json](Integration/RC10_P2_T32_FINE_WITNESS.json),
+  SHA-256 `4500807F4FE69DE0BAA51D1988A8A5F3EB32E50B4DD131E28BCB7264C8F248FA`);
+  `T(2,5)`, `T(5,2)`, `T(3,4)`, `Hopf link`, and `Borromean rings` honestly
+  reported **`INCONCLUSIVE`**.
+  [P2 report & T001–T059 mapping](Integration/RC10_P2_COMPARATIVE_TOPOLOGY.md)
+- **P3 (Energy ordering, `Verification/rc10_p3_energy_ensembles.mjs`):**
+  `deno run` **PASS** (exit `0`, `0.53 s`, output
+  [RC10_P3_ENERGY_ENSEMBLES.json](Integration/RC10_P3_ENERGY_ENSEMBLES.json),
+  SHA-256 `29E8B6E430F76191E9219D4A0729B77DF38A36BE9F90DF8F353E8F8E71B71F5C`).
+  Evaluated fixed-radius, fixed-length (homothety), and helicity-normalized
+  ensembles plus `T(2,3)` winding sectors `m ∈ {-3, 0, 3, 6, 9, 12}`.
+  [P3 report](Integration/RC10_P3_ENERGY_ORDERING.md)
+- **P4A (`Verification/FreeBoundaryCorrection.lean` + `rc10_p4a_free_boundary_scan.mjs`):**
+  `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
+  `D9FA911C11814895615AC0CE1D3A61317D45921838AAAE9900C9A33C0C6E3F52`); all 10
+  audited endpoints (including `polarFourierRadius_area_eq`) depend only on
+  `[propext, Classical.choice, Quot.sound]`.
+  Exploratory `n = 2` scan **PASS** (`0.10 s`,
+  [RC10_P4A_FREE_BOUNDARY_SCAN.json](Integration/RC10_P4A_FREE_BOUNDARY_SCAN.json),
+  SHA-256 `921AF0F5436317D26BEA1F9FA81A34D9B9471C4B4C92991E186D0818D0D6AC34`):
+  frozen thresholds met via sign crossings on both unknotted ring (`ε ≈ -0.0078`)
+  and Ruban `T(2,3)` (`ε ≈ +0.012`).
+- **P4B (`Verification/VariationalEulerBridge.lean`):**
+  `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
+  `BAA93D601A7CEA080D08609FBE52AE6FC58D5311A5AE5F978CE8FFEF33C7E260`, with
+  `hydrodynamicAngularImpulse` corrected to `-(1/2) ∫ ‖x‖² ω`); all 5
+  audited endpoints depend only on `[propext, Classical.choice, Quot.sound]`.
+  [P4A/P4B report](Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md)
+- **Frozen baselines:** `git diff --stat -- SST/ lean-toolchain lake-manifest.json THEOREM_REGISTRY.json`
+  is empty. `python -B Verification/certify.py` and G7–G9 remain **NOT_RUN**.
+
+## RC10 Ruban P1 · Native carrier and pressure residual obstruction
+
+- `lake env lean -DwarningAsError=true Verification/RubanPressureResidual.lean`
+  **PASS** (exit `0`, zero warnings) on Windows with Lean 4.34.0-rc2
+  (`SHA-256: 1FEE0A52DF8375D231E896037BB1013A039DC07C174AA24D6207D1EE82CF70A8`).
+  Proved `spin_skew`, `spin_eq_cross`, the `zAxisRigidMotion` Lean constructor,
+  the Helmholtz curl identity (`pressureForm_antisymm_eq_helmholtz`), exterior
+  vanishing of all 12 original rows at `(0,0,0)`, `(1,0,0)`, `(0,1,1/8)`,
+  `(1/8,1/4,1/8)` (`observationPoint_residual_eq_zero`), support-boundary
+  tangency (`radialBoundaryTangency_of_pressure`), the two-point antipodal
+  normal strain obstruction for all `EulerRigidMotion` in `SE(3)`
+  (`no_rigidMotion_pressure_of_antipodal_strain`), and the support-tube
+  integral bridge (`carrier_velocity_coord_eq_periodDisk_integral`).
+- Axiom audit (`#print axioms`) on all 17 public P1 endpoints **PASS**:
+  every checked endpoint depends only on `[propext, Classical.choice, Quot.sound]`
+  (zero `sorryAx`, zero custom axioms).
+- Sealed T065 baseline check **PASS**: `git diff --stat -- SST/ lean-toolchain lake-manifest.json`
+  is empty; all 118 archived `SST/` modules, toolchain, and Mathlib manifest
+  remain untouched.
+- Validated interval witness `deno run --allow-run Verification/ruban_p1_interval_witness.mjs`
+  (`Deno 2.9.9`, `SHA-256: F8877D5EDAECA17BB90D96A54858004865BB9649290220CD1E157C42A9FFE56F`)
+  **PASS** (exit `0`, `118.72 s`), output archived at
+  [RC10_RUBAN_P1_INTERVAL_WITNESS.json](Integration/RC10_RUBAN_P1_INTERVAL_WITNESS.json)
+  (`SHA-256: 0E378C05B712061A90AB15DD2D35B2055EEB1D0DA7A0E3657929829EBF6F5D0C`).
+  Zero control `[0, 0]`; stationary witness `(π/3, π/2)` encloses
+  `[+0.802601, +1.310211]`; two independent fine (`900k` boxes) antipodal pairs
+  enclose normal strain `[-0.251628, -0.040917]` at `t = π/6` (nests inside
+  coarse `120k` run) and `[-0.244226, -0.030247]` at `t = π/4` (outer-shell
+  bound `5.78e-4`). All five motion classes (`stationary`,
+  `all_uniform_translations`, `bounded_z_rotation_class`, `all_z_axis_rotations`,
+  `all_SE3_EulerRigidMotion`) are **OBSTRUCTED** for the native circular-core
+  carrier.
+- `python -B Verification/certify.py` is **NOT_RUN** (Windows Python launcher
+  unavailable). G7–G9 remain **NOT_RUN** (deferred to v0.4.0).
+  [P1 evidence](Integration/RC10_RUBAN_P1_PRESSURE_RESIDUAL.md) ·
+  [Interval witness JSON](Integration/RC10_RUBAN_P1_INTERVAL_WITNESS.json)
+
+## RC10 Ruban P0 · Source-bound verification
+
+The P0 audit rehashed the T064 and T065 checkpoint seals and recomputed
+their source, mathematical and dependency-lock fingerprints. The archived
+Linux G0–G6 results and separate EulerBridge exit records were verified
+against the sealed evidence. T065 is the pinned research baseline.
+The current working tree differs from the T065 archive.
+`python -B Verification/certify.py` could not start through the Windows
+Python launcher and WSL returned access denied. Fresh G0–G6 execution for
+this audit is `NOT_RUN`. [P0 evidence](Integration/RC10_RUBAN_P0_SOURCE_BINDING.md)
+
+## Draft-tube instability benchmark · Story 04
+
+The v1 contract pins the reference linear onset, the fixed-Re geometry scan
+and the extrapolated 3D time series reported by Gesla, Pitaval and Yim.
+It defines acceptance criteria for future outlet, mesh, domain-extension and
+mode-tracking comparisons. The arXiv v1 PDF matches the supplied SHA-256 pin.
+[Benchmark contract](Verification/DraftTubeBenchmarkContract.md)
+
+- `lake env lean -DwarningAsError=true Verification/DraftTubeBenchmark.lean`
+  PASS on Windows with Lean 4.34.0-rc2 and `LEAN_NUM_THREADS=2`. Lean checked
+  the printed reference secant and rounding, the case-specific Reynolds and
+  frequency comparisons, the FFT sample spacing, and deductions from
+  explicit growth and outlet enclosures. The checked endpoints used only
+  `propext`, `Classical.choice` and `Quot.sound`.
+  [Lean module](Verification/DraftTubeBenchmark.lean) ·
+  [Axiom output](.lake/certification/story04-draft-tube-windows/story04-axioms.log)
+- Online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167
+  regression tests. The standalone benchmark module was typechecked
+  separately from the production library replay.
+  [Certificate](.lake/certification/story04-draft-tube-windows/CERTIFICATE.json)
+- G7 independent review, G8 Workbench numerical parity, G9 empirical
+  validation and independent FreeFEM++ or OpenFOAM reproduction are
+  `NOT_RUN`. The decimal checks concern the reported values. A sign
+  certificate for a solver result still requires a justified enclosure.
+
+## Planar vortex literature · Stories 01 and 02
+
+- Story 01 resumes the dyadic identities and inverse-square witness under
+  `Verification/` and adds a conditional continuation argument from an
+  explicit restart hypothesis. The contour and singular-integral estimates
+  remain analytic obligations. [SolerDyadic.lean](Verification/SolerDyadic.lean)
+- Story 02 adds a centred three-vortex example with effective strengths
+  `(4, -3, 12)` and the two deterministic burst branches. Independent exact
+  rational substitution checked all three velocities and the common
+  self-similar coefficient `-6/5 + (17/5)i`. The probabilistic results
+  remain outside this tranche. [ThreeVortexCollapse.lean](Verification/ThreeVortexCollapse.lean)
+- On the Windows rerun, both targeted `lake env lean -DwarningAsError=true`
+  checks passed sequentially with Lean 4.34.0-rc2 and `LEAN_NUM_THREADS=2`.
+  The checked endpoints in both modules use only `propext`,
+  `Classical.choice` and `Quot.sound`.
+- `lake build` and the standalone Lean boundary examples passed. The
+  standalone Python suite passed all 167 tests with Python 3.13.11 and
+  the repository-pinned NumPy 2.5.3.
+- Earlier attempts were blocked first at `lean.exe` and then at
+  `leanchecker.exe` by Windows Code Integrity error 4551.
+- Final online Windows certification G0–G6 PASS with 120 replayed modules,
+  1874 registered declarations, 48 checked constant entries and 167 Python
+  regression tests. G7–G9 are `NOT_RUN`. The two literature proofs live in
+  `Verification/` and were checked separately with warnings treated as errors.
+  [Final certificate](.lake/certification/stories01-02-windows-final/CERTIFICATE.json)
+
 ## T015 · Finite Ruban filament refinement (Kivotides, Story 03)
 
 The Ruban certificate supplies the smooth compact vorticity and the closed

@@ -1,0 +1,328 @@
+{
+  "backend": "Deno 2.9.9 (V8 15.8.62.23-rusty) outward-rounded IEEE-754 binary64 interval arithmetic + Jet AD",
+  "s_cut": "125/128",
+  "total_elapsed_s": 94.42,
+  "policy": "OBSTRUCTED assigned strictly when antipodal strain interval excludes 0; no universal inference from finite examples.",
+  "results": [
+    {
+      "key": "unknotted_ring",
+      "label": "Unknotted vortex ring (control)",
+      "aStar": "1/10",
+      "components": 1,
+      "t0_over_pi": "0/1",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 0.8599896421043631,
+      "max_shell_bound": 1.5968279247445493e-8,
+      "total_length_enclosure": [
+        6.2338589130172135,
+        6.332038611311511
+      ],
+      "plus_enclosure": [
+        -0.1976760842357362,
+        -0.1635122537706093
+      ],
+      "minus_enclosure": [
+        0.1982090286462433,
+        0.23622261954610227
+      ],
+      "strain_enclosure": [
+        0.0005329444105070801,
+        0.07271036577549299
+      ],
+      "strain_midpoint": 0.036621655093000034,
+      "strain_halfwidth": 0.03608871068249297,
+      "dimensionless_norm_R0": [
+        0.0005329444105070801,
+        0.07271036577549299
+      ],
+      "dimensionless_norm_L": [
+        0.0033223002635822656,
+        0.46040484353300465
+      ],
+      "excludes_zero": true,
+      "verdict": "OBSTRUCTED",
+      "boxes_total": 900000,
+      "elapsed_s": 93.67
+    },
+    {
+      "key": "T_2_3",
+      "label": "T(2,3) Ruban trefoil (P1 baseline)",
+      "aStar": "28077/800000",
+      "components": 1,
+      "t0_over_pi": "1/6",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 1.4159300598354456,
+      "max_shell_bound": 9.635301923465234e-8,
+      "total_length_enclosure": [
+        12.56505668900452,
+        13.235871015622385
+      ],
+      "plus_enclosure": [
+        0.48774773928153503,
+        0.7029754011931152
+      ],
+      "minus_enclosure": [
+        -0.8604081279996318,
+        -0.6234394181428796
+      ],
+      "strain_enclosure": [
+        -0.37266038871809687,
+        0.07953598305023558
+      ],
+      "strain_midpoint": -0.14656220283393065,
+      "strain_halfwidth": 0.22609818588416628,
+      "dimensionless_norm_R0": [
+        0,
+        0.37266038871809687
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        4.93248483770443
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 600000,
+      "elapsed_s": 83.45
+    },
+    {
+      "key": "T_3_2",
+      "label": "T(3,2) swapped trefoil",
+      "aStar": "28077/800000",
+      "components": 1,
+      "t0_over_pi": "1/6",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 2.181823165943336,
+      "max_shell_bound": 9.996516680340848e-8,
+      "total_length_enclosure": [
+        18.392621336516985,
+        19.4975291827949
+      ],
+      "plus_enclosure": [
+        0.646831709224114,
+        0.8407307798759518
+      ],
+      "minus_enclosure": [
+        -1.0340520646143716,
+        -0.8140068997992438
+      ],
+      "strain_enclosure": [
+        -0.3872203553902576,
+        0.02672388007670801
+      ],
+      "strain_midpoint": -0.1802482376567748,
+      "strain_halfwidth": 0.20697211773348287,
+      "dimensionless_norm_R0": [
+        0,
+        0.3872203553902576
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        7.549840179393761
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 600000,
+      "elapsed_s": 83.47
+    },
+    {
+      "key": "T_2_5",
+      "label": "T(2,5) cinquefoil",
+      "aStar": "1/40",
+      "components": 1,
+      "t0_over_pi": "1/10",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 1.4331664140022877,
+      "max_shell_bound": 1.7012777770185707e-7,
+      "total_length_enclosure": [
+        12.985802404106732,
+        13.963525144838712
+      ],
+      "plus_enclosure": [
+        -251.7916396793098,
+        194.34335780746108
+      ],
+      "minus_enclosure": [
+        -0.7889472222796934,
+        -0.4626403043180072
+      ],
+      "strain_enclosure": [
+        -252.58058690158953,
+        193.8807175031431
+      ],
+      "strain_midpoint": -29.349934699223212,
+      "strain_halfwidth": 223.23065220236637,
+      "dimensionless_norm_R0": [
+        0,
+        252.58058690158953
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        3526.915376298465
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 356007,
+      "elapsed_s": 51.38
+    },
+    {
+      "key": "T_5_2",
+      "label": "T(5,2) swapped cinquefoil",
+      "aStar": "1/40",
+      "components": 1,
+      "t0_over_pi": "1/10",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 3.5239044177988483,
+      "max_shell_bound": 1.9162653309799687e-7,
+      "total_length_enclosure": [
+        30.052540084514447,
+        32.84894174679801
+      ],
+      "plus_enclosure": [
+        1.0040197261834933,
+        1.2835736392916235
+      ],
+      "minus_enclosure": [
+        -1.3170761048112982,
+        -0.9654011460767712
+      ],
+      "strain_enclosure": [
+        -0.31305637862780494,
+        0.31817249321485236
+      ],
+      "strain_midpoint": 0.002558057293523708,
+      "strain_halfwidth": 0.31561443592132876,
+      "dimensionless_norm_R0": [
+        0,
+        0.31817249321485236
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        10.451629695048172
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 700000,
+      "elapsed_s": 94.35
+    },
+    {
+      "key": "T_3_4",
+      "label": "T(3,4) torus knot",
+      "aStar": "1/50",
+      "components": 1,
+      "t0_over_pi": "1/12",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 2.188145082085586,
+      "max_shell_bound": 2.1179262661183605e-7,
+      "total_length_enclosure": [
+        18.528548922440525,
+        19.95652364331941
+      ],
+      "plus_enclosure": [
+        0.5329319680619078,
+        0.9764921694716588
+      ],
+      "minus_enclosure": [
+        -1.1023611610878354,
+        -0.6014443900810085
+      ],
+      "strain_enclosure": [
+        -0.5694291930259278,
+        0.3750477793906504
+      ],
+      "strain_midpoint": -0.09719070681763867,
+      "strain_halfwidth": 0.47223848620828923,
+      "dimensionless_norm_R0": [
+        0,
+        0.5694291930259278
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        11.363827153818221
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 700000,
+      "elapsed_s": 92.14
+    },
+    {
+      "key": "hopf_link",
+      "label": "Hopf link (2 linked unit circles, d_min = 1)",
+      "aStar": "1/16",
+      "components": 2,
+      "t0_over_pi": "1/4",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 0.8988870151138468,
+      "max_shell_bound": 2.723902248805957e-8,
+      "total_length_enclosure": [
+        12.467717826034427,
+        12.664077222623023
+      ],
+      "plus_enclosure": [
+        -0.3644112416870943,
+        -0.2743929149173024
+      ],
+      "minus_enclosure": [
+        0.2871785130354547,
+        0.3839810714756891
+      ],
+      "strain_enclosure": [
+        -0.07723272865163962,
+        0.10958815655838673
+      ],
+      "strain_midpoint": 0.016177713953373557,
+      "strain_halfwidth": 0.0934104426050132,
+      "dimensionless_norm_R0": [
+        0,
+        0.10958815655838673
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        1.3878328773403115
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 760000,
+      "elapsed_s": 77.64
+    },
+    {
+      "key": "borromean_rings",
+      "label": "Borromean rings (3 linked ellipses A=1, B=1/2)",
+      "aStar": "1/40",
+      "components": 3,
+      "t0_over_pi": "1/4",
+      "th0_over_pi": "1/4",
+      "J_min_lower": 0.4476381368006981,
+      "max_shell_bound": 9.349266775983873e-8,
+      "total_length_enclosure": [
+        14.409509025882707,
+        14.654956902035872
+      ],
+      "plus_enclosure": [
+        -0.24644032899661697,
+        -0.049112946038313295
+      ],
+      "minus_enclosure": [
+        0.07990572216791998,
+        0.2837961488942322
+      ],
+      "strain_enclosure": [
+        -0.166534606828697,
+        0.23468320285591895
+      ],
+      "strain_midpoint": 0.034074298013610976,
+      "strain_halfwidth": 0.20060890484230803,
+      "dimensionless_norm_R0": [
+        0,
+        0.23468320285591895
+      ],
+      "dimensionless_norm_L": [
+        -5e-324,
+        3.4392722234852346
+      ],
+      "excludes_zero": false,
+      "verdict": "INCONCLUSIVE",
+      "boxes_total": 820000,
+      "elapsed_s": 83.16
+    }
+  ]
+}

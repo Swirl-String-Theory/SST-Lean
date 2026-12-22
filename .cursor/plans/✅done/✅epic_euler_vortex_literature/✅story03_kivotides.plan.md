@@ -16,7 +16,7 @@ isProject: true
 
 # Story 03 · A Geometric Approach to Eulerian Vortex Dynamics
 
-[Epic](../../epic_euler_vortex_literature/epic.plan.md) · [Demosthenes Kivotides, arXiv:2612.16623v1](https://arxiv.org/abs/2612.16623v1)
+[Epic](✅epic.plan.md) · [Demosthenes Kivotides, arXiv:2612.16623v1](https://arxiv.org/abs/2612.16623v1)
 
 PDF SHA-256 `d42642725f2fbc9ee340ba4cd02b7da3d7e69b912418b1ed7e7af8d397b3e084`.
 

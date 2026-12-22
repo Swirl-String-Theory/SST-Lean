@@ -59,7 +59,11 @@ flowchart TD
 
 ## Prioriteit — voortgang
 
+- [x] Prioriteitenplan vastgelegd (`write-priority-plan`)
+- [x] P0–P5-volgorde opgenomen in ROADMAP en LegacyTrefoilRecovery (`update-roadmap-backlog`)
+
 ### P0 — Provenance-inventaris `Γ`, `v`, `E`
+- [x] Schema voor de herkomst van `Γ`, `v` en `E` vastgelegd (`start-p0-inventory-spec`)
 - [x] Machine-leesbare inventaris [`Integration/IndependentMassProvenance.json`](../../Integration/IndependentMassProvenance.json)
 - [x] Gekoppeld aan IndependentMassScale / ElectronMassDependencies
 - [ ] `independent_route_ready=true` (blijft false tot echte onafhankelijke `Γ`,`v`,`E`)
@@ -83,7 +87,8 @@ flowchart TD
 
 ### P5 — Evidence gates
 - [ ] G7 independent review
-- [x] G8 parity suite documenteerbaar / historisch deels PASS (niet opnieuw als PASS claimen zonder run)
+- [x] G8-suite v0.1.0 uitgevoerd voor T002, T006 en T007 ([resultaat](../../Verification/WorkbenchParityResult-v0.1.0.json))
+- [ ] G8 Workbench-pariteit als gate voor de huidige release
 - [ ] G9 empirische route (na onafhankelijke P0+P1 inputs)
 
 ## Bewuste niet-doelen

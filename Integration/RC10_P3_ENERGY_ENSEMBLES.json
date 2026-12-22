@@ -1,0 +1,238 @@
+{
+  "backend": "Deno 2.9.9 deterministic multi-resolution quadrature (64x4x6 -> 96x5x8)",
+  "elapsed_s": 0.53,
+  "zero_control_E": 0,
+  "policy": "Ordering claimed ONLY between strictly disjoint intervals; pq or helicity alone never used to infer energy ordering.",
+  "topology_ensembles": [
+    {
+      "key": "unknotted_ring",
+      "label": "Unknotted ring",
+      "aStar": "1/50",
+      "length": 6.283185,
+      "native_helicity_abs": 0,
+      "E_coarse": 3.502819,
+      "E_fine": 2.982156,
+      "fixed_radius_interval": [
+        1.925919,
+        4.038393
+      ],
+      "fixed_length_interval_L2pi": [
+        1.925919,
+        4.038393
+      ],
+      "helicity_normalized_E_over_absH": "UNDEFINED_ZERO_LINKING_HELICITY"
+    },
+    {
+      "key": "T_2_3",
+      "label": "T(2,3) Ruban trefoil",
+      "aStar": "1/50",
+      "length": 12.901027,
+      "native_helicity_abs": 6,
+      "E_coarse": 12.768102,
+      "E_fine": 10.212984,
+      "fixed_radius_interval": [
+        5.051683,
+        15.374285
+      ],
+      "fixed_length_interval_L2pi": [
+        2.46032,
+        7.487736
+      ],
+      "helicity_normalized_E_over_absH": [
+        0.841947,
+        2.562381
+      ]
+    },
+    {
+      "key": "T_3_2",
+      "label": "T(3,2) swapped trefoil",
+      "aStar": "1/50",
+      "length": 18.949817,
+      "native_helicity_abs": 6,
+      "E_coarse": 27.273415,
+      "E_fine": 21.562307,
+      "fixed_radius_interval": [
+        10.032279,
+        33.092334
+      ],
+      "fixed_length_interval_L2pi": [
+        3.3264,
+        10.972416
+      ],
+      "helicity_normalized_E_over_absH": [
+        1.672047,
+        5.515389
+      ]
+    },
+    {
+      "key": "T_2_5",
+      "label": "T(2,5) cinquefoil",
+      "aStar": "1/50",
+      "length": 13.474621,
+      "native_helicity_abs": 10,
+      "E_coarse": 13.600698,
+      "E_fine": 10.804105,
+      "fixed_radius_interval": [
+        5.156899,
+        16.451311
+      ],
+      "fixed_length_interval_L2pi": [
+        2.404651,
+        7.671209
+      ],
+      "helicity_normalized_E_over_absH": [
+        0.51569,
+        1.645131
+      ]
+    },
+    {
+      "key": "T_5_2",
+      "label": "T(5,2) swapped cinquefoil",
+      "aStar": "1/50",
+      "length": 31.47619,
+      "native_helicity_abs": 10,
+      "E_coarse": 74.874706,
+      "E_fine": 59.04808,
+      "fixed_radius_interval": [
+        27.099588,
+        90.996572
+      ],
+      "fixed_length_interval_L2pi": [
+        5.409541,
+        18.16447
+      ],
+      "helicity_normalized_E_over_absH": [
+        2.709959,
+        9.099657
+      ]
+    },
+    {
+      "key": "T_3_4",
+      "label": "T(3,4) torus knot",
+      "aStar": "1/50",
+      "length": 19.247321,
+      "native_helicity_abs": 12,
+      "E_coarse": 27.916804,
+      "E_fine": 22.012391,
+      "fixed_radius_interval": [
+        10.093502,
+        33.93128
+      ],
+      "fixed_length_interval_L2pi": [
+        3.29497,
+        11.076685
+      ],
+      "helicity_normalized_E_over_absH": [
+        0.841125,
+        2.827607
+      ]
+    },
+    {
+      "key": "hopf_link",
+      "label": "Hopf link (2 rings)",
+      "aStar": "1/50",
+      "length": 12.566371,
+      "native_helicity_abs": 2,
+      "E_coarse": 7.005637,
+      "E_fine": 5.964311,
+      "fixed_radius_interval": [
+        3.851837,
+        8.076785
+      ],
+      "fixed_length_interval_L2pi": [
+        1.925919,
+        4.038393
+      ],
+      "helicity_normalized_E_over_absH": [
+        1.925919,
+        4.038393
+      ]
+    },
+    {
+      "key": "borromean_rings",
+      "label": "Borromean rings (3 ellipses, pairwise Lk=0)",
+      "aStar": "1/50",
+      "length": 14.532672,
+      "native_helicity_abs": 0,
+      "E_coarse": 6.828268,
+      "E_fine": 5.910594,
+      "fixed_radius_interval": [
+        4.045693,
+        7.775495
+      ],
+      "fixed_length_interval_L2pi": [
+        1.749151,
+        3.361727
+      ],
+      "helicity_normalized_E_over_absH": "UNDEFINED_ZERO_LINKING_HELICITY"
+    }
+  ],
+  "ruban_T23_winding_sectors": [
+    {
+      "m": -3,
+      "SL_m_minus_6": -9,
+      "E_coarse": 8.586407,
+      "E_fine": 7.262934,
+      "E_interval": [
+        4.579673,
+        9.946195
+      ],
+      "E_over_Gamma2_R0": 7.262934
+    },
+    {
+      "m": 0,
+      "SL_m_minus_6": -6,
+      "E_coarse": 8.583308,
+      "E_fine": 7.260233,
+      "E_interval": [
+        4.577782,
+        9.942684
+      ],
+      "E_over_Gamma2_R0": 7.260233
+    },
+    {
+      "m": 3,
+      "SL_m_minus_6": -3,
+      "E_coarse": 8.581817,
+      "E_fine": 7.258864,
+      "E_interval": [
+        4.576664,
+        9.941064
+      ],
+      "E_over_Gamma2_R0": 7.258864
+    },
+    {
+      "m": 6,
+      "SL_m_minus_6": 0,
+      "E_coarse": 8.581935,
+      "E_fine": 7.258827,
+      "E_interval": [
+        4.576317,
+        9.941336
+      ],
+      "E_over_Gamma2_R0": 7.258827
+    },
+    {
+      "m": 9,
+      "SL_m_minus_6": 3,
+      "E_coarse": 8.583661,
+      "E_fine": 7.260122,
+      "E_interval": [
+        4.576743,
+        9.943501
+      ],
+      "E_over_Gamma2_R0": 7.260122
+    },
+    {
+      "m": 12,
+      "SL_m_minus_6": 6,
+      "E_coarse": 8.586996,
+      "E_fine": 7.262749,
+      "E_interval": [
+        4.577942,
+        9.947557
+      ],
+      "E_over_Gamma2_R0": 7.262749
+    }
+  ]
+}

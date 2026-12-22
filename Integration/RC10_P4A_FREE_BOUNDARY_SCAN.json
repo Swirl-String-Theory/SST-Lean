@@ -1,0 +1,166 @@
+{
+  "backend": "Deno 2.9.9 deterministic two-resolution quadrature (exploratory P4A scan; not interval-certified)",
+  "elapsed_s": 0.1,
+  "frozen_thresholds": {
+    "ring_control": ">= 30% reduction in |strain| or sign crossing for |eps| <= 0.08",
+    "ruban_T23": ">= 20% reduction in |strain| or sign crossing for |eps| <= 0.15"
+  },
+  "ring_control_summary": {
+    "baseline_abs_strain": 0.036614,
+    "min_abs_strain": 0.036614,
+    "relative_reduction_pct": 0,
+    "sign_crossing_observed": true,
+    "threshold_met": true
+  },
+  "ruban_T23_summary": {
+    "baseline_abs_strain": 0.146162,
+    "min_abs_strain": 0.12602,
+    "relative_reduction_pct": 13.78,
+    "sign_crossing_observed": true,
+    "threshold_met": true
+  },
+  "ring_scan": [
+    {
+      "eps": -0.08,
+      "phi0": 0,
+      "exp_abs_eps_times_aStar": 0.108329,
+      "strain_coarse": -0.333269,
+      "strain_fine": -0.33537,
+      "abs_diff": 0.002101
+    },
+    {
+      "eps": -0.04,
+      "phi0": 0,
+      "exp_abs_eps_times_aStar": 0.104081,
+      "strain_coarse": -0.149547,
+      "strain_fine": -0.150623,
+      "abs_diff": 0.001077
+    },
+    {
+      "eps": 0,
+      "phi0": 0,
+      "exp_abs_eps_times_aStar": 0.1,
+      "strain_coarse": 0.036623,
+      "strain_fine": 0.036614,
+      "abs_diff": 0.000009
+    },
+    {
+      "eps": 0.04,
+      "phi0": 0,
+      "exp_abs_eps_times_aStar": 0.104081,
+      "strain_coarse": 0.222923,
+      "strain_fine": 0.223983,
+      "abs_diff": 0.00106
+    },
+    {
+      "eps": 0.08,
+      "phi0": 0,
+      "exp_abs_eps_times_aStar": 0.108329,
+      "strain_coarse": 0.407033,
+      "strain_fine": 0.409122,
+      "abs_diff": 0.002089
+    }
+  ],
+  "ruban_T23_scan": [
+    {
+      "eps": -0.15,
+      "phi0_over_pi": "0",
+      "exp_abs_eps_times_aStar": 0.040776,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -1.675453,
+      "strain_fine": -1.909485,
+      "abs_diff": 0.234032
+    },
+    {
+      "eps": -0.08,
+      "phi0_over_pi": "0",
+      "exp_abs_eps_times_aStar": 0.038019,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.978437,
+      "strain_fine": -1.106588,
+      "abs_diff": 0.128151
+    },
+    {
+      "eps": 0,
+      "phi0_over_pi": "0",
+      "exp_abs_eps_times_aStar": 0.035096,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.146254,
+      "strain_fine": -0.146162,
+      "abs_diff": 0.000092
+    },
+    {
+      "eps": 0.08,
+      "phi0_over_pi": "0",
+      "exp_abs_eps_times_aStar": 0.038019,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": 0.684331,
+      "strain_fine": 0.812698,
+      "abs_diff": 0.128367
+    },
+    {
+      "eps": 0.15,
+      "phi0_over_pi": "0",
+      "exp_abs_eps_times_aStar": 0.040776,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": 1.37734,
+      "strain_fine": 1.611661,
+      "abs_diff": 0.234321
+    },
+    {
+      "eps": -0.15,
+      "phi0_over_pi": "1/4",
+      "exp_abs_eps_times_aStar": 0.040776,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.126088,
+      "strain_fine": -0.12602,
+      "abs_diff": 0.000068
+    },
+    {
+      "eps": -0.08,
+      "phi0_over_pi": "1/4",
+      "exp_abs_eps_times_aStar": 0.038019,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.135139,
+      "strain_fine": -0.135057,
+      "abs_diff": 0.000083
+    },
+    {
+      "eps": 0,
+      "phi0_over_pi": "1/4",
+      "exp_abs_eps_times_aStar": 0.035096,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.146254,
+      "strain_fine": -0.146162,
+      "abs_diff": 0.000092
+    },
+    {
+      "eps": 0.08,
+      "phi0_over_pi": "1/4",
+      "exp_abs_eps_times_aStar": 0.038019,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.158257,
+      "strain_fine": -0.158163,
+      "abs_diff": 0.000094
+    },
+    {
+      "eps": 0.15,
+      "phi0_over_pi": "1/4",
+      "exp_abs_eps_times_aStar": 0.040776,
+      "tube_radius_a": 0.070193,
+      "within_injective_tube": true,
+      "strain_coarse": -0.169546,
+      "strain_fine": -0.169456,
+      "abs_diff": 0.000089
+    }
+  ]
+}

@@ -1,0 +1,699 @@
+import SST.FiniteCore.TorusMeridionalLinking
+import SST.FiniteCore.RubanFiniteCoreProfile
+import SST.FiniteCore.RubanFiniteCoreExtension
+import SST.FiniteCore.RubanFraming
+import SST.FiniteCore.BiotSavartVelocity
+
+/-!
+# RC10 P2: Quantitative Torus Tubular Frame Certificates for `T(3,2)` and `T(2,5)`
+
+Connects Story P2 (`story02_torus_tubular_certificates.plan.md`) formally back to:
+- **T056** (`SST.FiniteCore.TorusCenterline`, `SST.FiniteCore.TorusMeridionalLinking`):
+  general coprime `(p, q)` centerline, safe ribbon width, and `SL = m - pq`;
+- **T049**: parameter-space Piola divergence-free vorticity construction and zero-circulation
+  control;
+- **T015**: total helicity `H = Γ² (m - pq)` with explicit `Γ = 0` and `m = pq` controls.
+
+Scope boundary: proves smoothness, periodicity, orthonormality of the general `(p, q)`
+normal frame, and **quantitative strict positivity of the tubular Jacobian `J > 0`** on
+`closedDisk a` for explicit rational radii `a_{3,2} = 28077/400000` (`aStar = a/2`) and
+`a_{2,5} = 1/20` (`aStar = 1/40`) at `R₀ = 1, b = 77/500`. Global unique-nearest-point
+metric reach (`IsUniqueNearestPt`) and global tubular injectivity remain explicitly
+separate open obligations.
+
+Candidate registry proposal only (no `SST_T…` ID allocated here).
+-/
+
+namespace SST.Verification.TorusTubularCertificates
+
+open FiniteCore ThinTube Set
+open scoped ContDiff InnerProductSpace
+
+noncomputable section
+
+local notation "E" => EulerSpace3
+
+private def e0 : E := EuclideanSpace.single (0 : Fin 3) (1 : ℝ)
+private def e1 : E := EuclideanSpace.single (1 : Fin 3) (1 : ℝ)
+private def e2 : E := EuclideanSpace.single (2 : Fin 3) (1 : ℝ)
+
+/-! ### 1. General `(p, q)` Torus Normal Frame and Tubular Map -/
+
+/-- Outward torus normal `N(t) = (cos(qt) cos(pt), cos(qt) sin(pt), sin(qt))`. -/
+def torusOutwardNormal (p q : ℝ) (t : ℝ) : E :=
+  (Real.cos (q * t) * Real.cos (p * t)) • e0 +
+    (Real.cos (q * t) * Real.sin (p * t)) • e1 +
+    Real.sin (q * t) • e2
+
+/-- Derivative of `torusOutwardNormal p q` with respect to `t`. -/
+def torusOutwardNormalDeriv (p q : ℝ) (t : ℝ) : E :=
+  (-q * Real.sin (q * t) * Real.cos (p * t) - p * Real.cos (q * t) * Real.sin (p * t)) • e0 +
+    (-q * Real.sin (q * t) * Real.sin (p * t) + p * Real.cos (q * t) * Real.cos (p * t)) • e1 +
+    (q * Real.cos (q * t)) • e2
+
+/-- Acceleration of `torusCenterline p q R0 b`. -/
+def torusCenterlineAccel (p q R0 b t : ℝ) : E :=
+  let r := 1 + b * Real.cos (q * t)
+  let dr := -q * b * Real.sin (q * t)
+  let ddr := -q ^ 2 * b * Real.cos (q * t)
+  (R0 * ((ddr - p ^ 2 * r) * Real.cos (p * t) - 2 * p * dr * Real.sin (p * t))) • e0 +
+    (R0 * ((ddr - p ^ 2 * r) * Real.sin (p * t) + 2 * p * dr * Real.cos (p * t))) • e1 +
+    (R0 * (-q ^ 2 * b * Real.sin (q * t))) • e2
+
+/-- Unit tangent `T(t) = V(t) / (R0 * speed(t))`. -/
+def torusUnitTangent (p q R0 b t : ℝ) : E :=
+  (R0 * torusCenterlineSpeed p q b t)⁻¹ • torusCenterlineVelocity p q R0 b t
+
+/-- Binormal `B(t) = T(t) × N(t)`. -/
+def torusBinormal (p q R0 b t : ℝ) : E :=
+  euclidCross (torusUnitTangent p q R0 b t) (torusOutwardNormal p q t)
+
+/-- Normal tubular map `Φ(t, u, v) = C(t) + u N(t) + v B(t)`. -/
+def torusTubularMap (p q R0 b t u v : ℝ) : E :=
+  torusCenterline p q R0 b t + u • torusOutwardNormal p q t + v • torusBinormal p q R0 b t
+
+/-- Longitudinal tangent vector `∂ₜΦ(t, u, v) = C'(t) + u N'(t) + v B'(t)`. -/
+def torusLongitudinal (p q R0 b t u v : ℝ) : E :=
+  deriv (torusCenterline p q R0 b) t + u • deriv (torusOutwardNormal p q) t +
+    v • deriv (torusBinormal p q R0 b) t
+
+/-- Angular tubular Jacobian `J(t, u, v) = ⟪T(t), ∂ₜΦ(t, u, v)⟫`. -/
+def torusTubularJacobian (p q R0 b t u v : ℝ) : ℝ :=
+  ⟪torusUnitTangent p q R0 b t, torusLongitudinal p q R0 b t u v⟫_ℝ
+
+/-! ### 2. Smoothness, Periodicity, and Frame Orthonormality -/
+
+theorem torusOutwardNormal_periodic (p q : ℕ) :
+    Function.Periodic (torusOutwardNormal p q) (2 * Real.pi) := by
+  intro t
+  have sh (k : ℕ) : (k : ℝ) * (t + 2 * Real.pi) = (k : ℝ) * t + (k : ℤ) * (2 * Real.pi) := by
+    push_cast; ring
+  simp only [torusOutwardNormal, sh, Real.cos_add_int_mul_two_pi, Real.sin_add_int_mul_two_pi]
+
+theorem torusOutwardNormal_smooth (p q : ℝ) : ContDiff ℝ ∞ (torusOutwardNormal p q) := by
+  unfold torusOutwardNormal; fun_prop
+
+theorem hasDerivAt_torusOutwardNormal (p q t : ℝ) :
+    HasDerivAt (torusOutwardNormal p q) (torusOutwardNormalDeriv p q t) t := by
+  have hArg (k : ℝ) : HasDerivAt (fun x : ℝ => k * x) k t := by
+    simpa using (hasDerivAt_id' t).const_mul k
+  have hCos (k : ℝ) : HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-Real.sin (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_cos (k * t)).comp t (hArg k)
+  have hSin (k : ℝ) : HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_sin (k * t)).comp t (hArg k)
+  have hx := ((hCos q).mul (hCos p)).smul_const e0
+  have hy := ((hCos q).mul (hSin p)).smul_const e1
+  have hz := (hSin q).smul_const e2
+  have htot := (hx.add hy).add hz
+  refine htot.congr_deriv ?_
+  ext i; fin_cases i <;>
+    simp [torusOutwardNormalDeriv, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply] <;> ring
+
+theorem hasDerivAt_torusCenterlineVelocity (p q R0 b t : ℝ) :
+    HasDerivAt (torusCenterlineVelocity p q R0 b) (torusCenterlineAccel p q R0 b t) t := by
+  have hArg (k : ℝ) : HasDerivAt (fun x : ℝ => k * x) k t := by
+    simpa using (hasDerivAt_id' t).const_mul k
+  have hCos (k : ℝ) : HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-Real.sin (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_cos (k * t)).comp t (hArg k)
+  have hSin (k : ℝ) : HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_sin (k * t)).comp t (hArg k)
+  have hr : HasDerivAt (fun x => 1 + b * Real.cos (q * x)) (b * (-Real.sin (q * t) * q)) t :=
+    ((hCos q).const_mul b).const_add 1
+  have hdr : HasDerivAt (fun x => b * (-Real.sin (q * x) * q))
+      (b * (-(Real.cos (q * t) * q) * q)) t :=
+    (((hSin q).neg.mul_const q).const_mul b)
+  have hx := (((hdr.mul (hCos p)).add (hr.mul ((hSin p).neg.mul_const p))).const_mul R0).smul_const e0
+  have hy := (((hdr.mul (hSin p)).add (hr.mul ((hCos p).mul_const p))).const_mul R0).smul_const e1
+  have hz := ((((hCos q).mul_const q).const_mul b).const_mul R0).smul_const e2
+  have htot := (hx.add hy).add hz
+  have hfn : torusCenterlineVelocity p q R0 b =
+      (fun x => (R0 * (b * (-Real.sin (q * x) * q) * Real.cos (p * x) +
+          (1 + b * Real.cos (q * x)) * (-Real.sin (p * x) * p))) • e0) +
+      (fun x => (R0 * (b * (-Real.sin (q * x) * q) * Real.sin (p * x) +
+          (1 + b * Real.cos (q * x)) * (Real.cos (p * x) * p))) • e1) +
+      (fun x => (R0 * (b * (Real.cos (q * x) * q))) • e2) := by
+    funext x; rfl
+  rw [hfn]
+  refine htot.congr_deriv ?_
+  ext i; fin_cases i <;>
+    simp only [torusCenterlineAccel, e0, e1, e2, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+      Pi.neg_apply, EuclideanSpace.single, PiLp.single_apply] <;>
+    ring
+
+theorem torusOutwardNormal_norm (p q t : ℝ) : ‖torusOutwardNormal p q t‖ = 1 := by
+  have hsq : ‖torusOutwardNormal p q t‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [torusOutwardNormal, Fin.sum_univ_three, e0, e1, e2]
+    linear_combination Real.cos (q * t) ^ 2 * Real.sin_sq_add_cos_sq (p * t) +
+      Real.sin_sq_add_cos_sq (q * t)
+  nlinarith [norm_nonneg (torusOutwardNormal p q t)]
+
+theorem torusCenterlineVelocity_norm {p q R0 b t : ℝ} (hR0 : 0 < R0) :
+    ‖torusCenterlineVelocity p q R0 b t‖ = R0 * torusCenterlineSpeed p q b t := by
+  have hsq : ‖torusCenterlineVelocity p q R0 b t‖ ^ 2 = (R0 * torusCenterlineSpeed p q b t) ^ 2 := by
+    have h1 := torusCenterline_deriv_norm_sq p q R0 b t
+    rw [(hasDerivAt_torusCenterline p q R0 b t).deriv] at h1
+    rw [h1, mul_pow, torusCenterlineSpeed, Real.sq_sqrt (by
+      unfold torusCenterlineSpeedSq; positivity)]
+  have hnn : 0 ≤ R0 * torusCenterlineSpeed p q b t :=
+    mul_nonneg hR0.le (Real.sqrt_nonneg _)
+  nlinarith [norm_nonneg (torusCenterlineVelocity p q R0 b t)]
+
+theorem torusUnitTangent_norm {p q R0 b t : ℝ} (hq : q ≠ 0) (hb : b ≠ 0) (hR0 : 0 < R0) :
+    ‖torusUnitTangent p q R0 b t‖ = 1 := by
+  have hpos : 0 < R0 * torusCenterlineSpeed p q b t :=
+    mul_pos hR0 (torusCenterlineSpeed_pos hq hb p t)
+  unfold torusUnitTangent
+  rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hpos.le),
+    torusCenterlineVelocity_norm hR0, inv_mul_cancel₀ hpos.ne']
+
+theorem torusOutwardNormal_orthogonal_velocity (p q R0 b t : ℝ) :
+    ⟪torusOutwardNormal p q t, torusCenterlineVelocity p q R0 b t⟫_ℝ = 0 := by
+  have hArg (k : ℝ) : HasDerivAt (fun x : ℝ => k * x) k t := by
+    simpa using (hasDerivAt_id' t).const_mul k
+  have hCos (k : ℝ) : HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-Real.sin (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_cos (k * t)).comp t (hArg k)
+  have hSin (k : ℝ) : HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * t) * k) t := by
+    simpa only [Function.comp_def] using (Real.hasDerivAt_sin (k * t)).comp t (hArg k)
+  have hr := ((hCos q).const_mul b).const_add 1
+  have hV0 : torusCenterlineVelocity p q R0 b t 0 =
+      R0 * (b * (-Real.sin (q * t) * q) * Real.cos (p * t) +
+        (1 + b * Real.cos (q * t)) * (-Real.sin (p * t) * p)) := by
+    have h1 := ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).hasFDerivAt.comp_hasDerivAt t
+      (hasDerivAt_torusCenterline p q R0 b t))
+    have h2 : HasDerivAt (fun x => torusCenterline p q R0 b x 0)
+        (R0 * (b * (-Real.sin (q * t) * q) * Real.cos (p * t) +
+          (1 + b * Real.cos (q * t)) * (-Real.sin (p * t) * p))) t := by
+      have h := (hr.mul (hCos p)).const_mul R0
+      exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x =>
+        torusCenterline_apply_zero p q R0 b x)
+    exact h1.unique h2
+  have hV1 : torusCenterlineVelocity p q R0 b t 1 =
+      R0 * (b * (-Real.sin (q * t) * q) * Real.sin (p * t) +
+        (1 + b * Real.cos (q * t)) * (Real.cos (p * t) * p)) := by
+    have h1 := ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).hasFDerivAt.comp_hasDerivAt t
+      (hasDerivAt_torusCenterline p q R0 b t))
+    have h2 : HasDerivAt (fun x => torusCenterline p q R0 b x 1)
+        (R0 * (b * (-Real.sin (q * t) * q) * Real.sin (p * t) +
+          (1 + b * Real.cos (q * t)) * (Real.cos (p * t) * p))) t := by
+      have h := (hr.mul (hSin p)).const_mul R0
+      exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x =>
+        torusCenterline_apply_one p q R0 b x)
+    exact h1.unique h2
+  have hV2 : torusCenterlineVelocity p q R0 b t 2 = R0 * (b * (Real.cos (q * t) * q)) := by
+    have h1 := ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt.comp_hasDerivAt t
+      (hasDerivAt_torusCenterline p q R0 b t))
+    have h2 : HasDerivAt (fun x => torusCenterline p q R0 b x 2)
+        (R0 * (b * (Real.cos (q * t) * q))) t := by
+      have h := ((hSin q).const_mul b).const_mul R0
+      exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x =>
+        torusCenterline_apply_two p q R0 b x)
+    exact h1.unique h2
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp only [star_trivial, dotProduct, Fin.sum_univ_three]
+  rw [hV0, hV1, hV2]
+  simp [torusOutwardNormal, e0, e1, e2]
+  linear_combination (-R0 * b * q * Real.sin (q * t) * Real.cos (q * t)) *
+    Real.sin_sq_add_cos_sq (p * t)
+
+theorem torusUnitTangent_orthogonal_normal (p q R0 b t : ℝ) :
+    ⟪torusUnitTangent p q R0 b t, torusOutwardNormal p q t⟫_ℝ = 0 := by
+  unfold torusUnitTangent
+  rw [real_inner_smul_left, real_inner_comm, torusOutwardNormal_orthogonal_velocity, mul_zero]
+
+private theorem norm_euclidCross_le (u v : E) : ‖euclidCross u v‖ ≤ ‖u‖ * ‖v‖ := by
+  have hsq : ‖euclidCross u v‖ ^ 2 ≤ (‖u‖ * ‖v‖) ^ 2 := by
+    rw [mul_pow, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
+    simp [euclidCross, Helicity.fromCoordinates, Fin.sum_univ_three, crossProduct]
+    have hlag : (u.ofLp 0 ^ 2 + u.ofLp 1 ^ 2 + u.ofLp 2 ^ 2) *
+        (v.ofLp 0 ^ 2 + v.ofLp 1 ^ 2 + v.ofLp 2 ^ 2) -
+        ((u.ofLp 1 * v.ofLp 2 - u.ofLp 2 * v.ofLp 1) ^ 2 +
+         (u.ofLp 2 * v.ofLp 0 - u.ofLp 0 * v.ofLp 2) ^ 2 +
+         (u.ofLp 0 * v.ofLp 1 - u.ofLp 1 * v.ofLp 0) ^ 2) =
+        (u.ofLp 0 * v.ofLp 0 + u.ofLp 1 * v.ofLp 1 + u.ofLp 2 * v.ofLp 2) ^ 2 := by ring
+    nlinarith [sq_nonneg (u.ofLp 0 * v.ofLp 0 + u.ofLp 1 * v.ofLp 1 + u.ofLp 2 * v.ofLp 2)]
+  nlinarith [norm_nonneg (euclidCross u v), mul_nonneg (norm_nonneg u) (norm_nonneg v)]
+
+theorem torusUnitTangent_smooth {p q R0 b : ℝ} (hq : q ≠ 0) (hb : b ≠ 0) (hR0 : 0 < R0) :
+    ContDiff ℝ ∞ (torusUnitTangent p q R0 b) := by
+  unfold torusUnitTangent
+  have hspdSq : ContDiff ℝ ∞ (torusCenterlineSpeedSq p q b) := by
+    unfold torusCenterlineSpeedSq; fun_prop
+  have hspd : ContDiff ℝ ∞ (torusCenterlineSpeed p q b) :=
+    hspdSq.sqrt (fun t => (torusCenterlineSpeedSq_pos hq hb p t).ne')
+  have hden : ContDiff ℝ ∞ (fun t => (R0 * torusCenterlineSpeed p q b t)⁻¹) :=
+    (contDiff_const.mul hspd).inv (fun t => (mul_pos hR0 (torusCenterlineSpeed_pos hq hb p t)).ne')
+  have hvel : ContDiff ℝ ∞ (torusCenterlineVelocity p q R0 b) := by
+    unfold torusCenterlineVelocity; fun_prop
+  exact hden.smul hvel
+
+theorem torusBinormal_smooth {p q R0 b : ℝ} (hq : q ≠ 0) (hb : b ≠ 0) (hR0 : 0 < R0) :
+    ContDiff ℝ ∞ (torusBinormal p q R0 b) := by
+  have hT := torusUnitTangent_smooth (p := p) hq hb hR0
+  have hN := torusOutwardNormal_smooth p q
+  change ContDiff ℝ ∞ fun t => crossCLM (torusUnitTangent p q R0 b t) (torusOutwardNormal p q t)
+  exact (crossCLM.contDiff.comp hT).clm_apply hN
+
+/-! ### 3. Analytic Norm Bounds and Quantitative Jacobian Lower Bound -/
+
+theorem norm_deriv_torusOutwardNormal_le (p q t : ℝ) :
+    ‖deriv (torusOutwardNormal p q) t‖ ≤ Real.sqrt (p ^ 2 + q ^ 2) := by
+  rw [(hasDerivAt_torusOutwardNormal p q t).deriv]
+  have hsq : ‖torusOutwardNormalDeriv p q t‖ ^ 2 ≤ p ^ 2 + q ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [torusOutwardNormalDeriv, Fin.sum_univ_three, e0, e1, e2]
+    have h1 : (-(q * Real.sin (q * t) * Real.cos (p * t)) - p * Real.cos (q * t) * Real.sin (p * t)) ^ 2 +
+        (-(q * Real.sin (q * t) * Real.sin (p * t)) + p * Real.cos (q * t) * Real.cos (p * t)) ^ 2 +
+        (q * Real.cos (q * t)) ^ 2 = q ^ 2 + p ^ 2 * Real.cos (q * t) ^ 2 := by
+      linear_combination (q ^ 2 * Real.sin (q * t) ^ 2 + p ^ 2 * Real.cos (q * t) ^ 2) *
+        Real.sin_sq_add_cos_sq (p * t) + q ^ 2 * Real.sin_sq_add_cos_sq (q * t)
+    have hc : Real.cos (q * t) ^ 2 ≤ 1 := Real.cos_sq_le_one (q * t)
+    nlinarith [h1, sq_nonneg p]
+  have hnn : 0 ≤ p ^ 2 + q ^ 2 := by positivity
+  rw [← Real.sq_sqrt hnn] at hsq
+  nlinarith [norm_nonneg (torusOutwardNormalDeriv p q t), Real.sqrt_nonneg (p ^ 2 + q ^ 2)]
+
+theorem norm_torusCenterlineAccel_le {p q R0 b : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hR0 : 0 < R0) (hb0 : 0 ≤ b) (t : ℝ) :
+    ‖torusCenterlineAccel p q R0 b t‖ ≤
+      R0 * (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) := by
+  set r := 1 + b * Real.cos (q * t)
+  set dr := -q * b * Real.sin (q * t)
+  set ddr := -q ^ 2 * b * Real.cos (q * t)
+  have hc_abs : |Real.cos (q * t)| ≤ 1 := Real.abs_cos_le_one _
+  have hs_abs : |Real.sin (q * t)| ≤ 1 := Real.abs_sin_le_one _
+  have hr_abs : |r| ≤ 1 + b := by
+    calc |1 + b * Real.cos (q * t)| ≤ |1| + |b * Real.cos (q * t)| := abs_add_le _ _
+      _ = 1 + b * |Real.cos (q * t)| := by rw [abs_one, abs_mul, abs_of_nonneg hb0]
+      _ ≤ 1 + b * 1 := by gcongr
+      _ = 1 + b := by ring
+  have hdr_abs : |dr| ≤ q * b := by
+    calc |-q * b * Real.sin (q * t)| = q * b * |Real.sin (q * t)| := by
+          rw [abs_mul, abs_mul, abs_neg, abs_of_nonneg hq, abs_of_nonneg hb0]
+      _ ≤ q * b * 1 := by gcongr
+      _ = q * b := by ring
+  have hddr_abs : |ddr| ≤ q ^ 2 * b := by
+    calc |-q ^ 2 * b * Real.cos (q * t)| = q ^ 2 * b * |Real.cos (q * t)| := by
+          rw [abs_mul, abs_mul, abs_neg, abs_of_nonneg (sq_nonneg q), abs_of_nonneg hb0]
+      _ ≤ q ^ 2 * b * 1 := by gcongr
+      _ = q ^ 2 * b := by ring
+  have hsq : ‖torusCenterlineAccel p q R0 b t‖ ^ 2 =
+      R0 ^ 2 * ((ddr - p ^ 2 * r) ^ 2 + (2 * p * dr) ^ 2 + (q ^ 2 * b * Real.sin (q * t)) ^ 2) := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [torusCenterlineAccel, Fin.sum_univ_three, e0, e1, e2]
+    dsimp only [r, dr, ddr]
+    linear_combination R0 ^ 2 * ((-q ^ 2 * b * Real.cos (q * t) - p ^ 2 * (1 + b * Real.cos (q * t))) ^ 2 +
+      (2 * p * (-q * b * Real.sin (q * t))) ^ 2) * Real.sin_sq_add_cos_sq (p * t)
+  have hterm1 : |ddr - p ^ 2 * r| ≤ q ^ 2 * b + p ^ 2 * (1 + b) := by
+    calc |ddr - p ^ 2 * r| ≤ |ddr| + |p ^ 2 * r| := abs_sub _ _
+      _ = |ddr| + p ^ 2 * |r| := by rw [abs_mul (p ^ 2) r, abs_of_nonneg (sq_nonneg p)]
+      _ ≤ q ^ 2 * b + p ^ 2 * (1 + b) := by gcongr
+  have hterm2 : |2 * p * dr| ≤ 2 * p * q * b := by
+    calc |2 * p * dr| = 2 * p * |dr| := by
+          rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_of_nonneg hp]
+      _ ≤ 2 * p * (q * b) := by gcongr
+      _ = 2 * p * q * b := by ring
+  have hterm3 : |q ^ 2 * b * Real.sin (q * t)| ≤ q ^ 2 * b := by
+    calc |q ^ 2 * b * Real.sin (q * t)| = q ^ 2 * b * |Real.sin (q * t)| := by
+          rw [abs_mul, abs_mul, abs_of_nonneg (sq_nonneg q), abs_of_nonneg hb0]
+      _ ≤ q ^ 2 * b * 1 := by gcongr
+      _ = q ^ 2 * b := by ring
+  set A1 := q ^ 2 * b + p ^ 2 * (1 + b)
+  set A2 := 2 * p * q * b
+  set A3 := q ^ 2 * b
+  have hA1 : 0 ≤ A1 := by positivity
+  have hA2 : 0 ≤ A2 := by positivity
+  have hA3 : 0 ≤ A3 := by positivity
+  have h1sq : (ddr - p ^ 2 * r) ^ 2 ≤ A1 ^ 2 := by
+    rw [← sq_abs (ddr - p ^ 2 * r)]; exact sq_le_sq' (by linarith [abs_nonneg (ddr - p ^ 2 * r)]) hterm1
+  have h2sq : (2 * p * dr) ^ 2 ≤ A2 ^ 2 := by
+    rw [← sq_abs (2 * p * dr)]; exact sq_le_sq' (by linarith [abs_nonneg (2 * p * dr)]) hterm2
+  have h3sq : (q ^ 2 * b * Real.sin (q * t)) ^ 2 ≤ A3 ^ 2 := by
+    rw [← sq_abs (q ^ 2 * b * Real.sin (q * t))]
+    exact sq_le_sq' (by linarith [abs_nonneg (q ^ 2 * b * Real.sin (q * t))]) hterm3
+  have hsum_sq : (ddr - p ^ 2 * r) ^ 2 + (2 * p * dr) ^ 2 + (q ^ 2 * b * Real.sin (q * t)) ^ 2 ≤
+      (A1 + A2 + A3) ^ 2 := by nlinarith
+  have hRHS : R0 * (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) = R0 * (A1 + A2 + A3) := by
+    dsimp only [A1, A2, A3]; ring
+  rw [hRHS]
+  have htot : ‖torusCenterlineAccel p q R0 b t‖ ^ 2 ≤ (R0 * (A1 + A2 + A3)) ^ 2 := by
+    rw [hsq]
+    calc R0 ^ 2 * ((ddr - p ^ 2 * r) ^ 2 + (2 * p * dr) ^ 2 + (q ^ 2 * b * Real.sin (q * t)) ^ 2)
+        ≤ R0 ^ 2 * (A1 + A2 + A3) ^ 2 := mul_le_mul_of_nonneg_left hsum_sq (sq_nonneg R0)
+      _ = (R0 * (A1 + A2 + A3)) ^ 2 := by ring
+  nlinarith [norm_nonneg (torusCenterlineAccel p q R0 b t), mul_nonneg hR0.le (show 0 ≤ A1 + A2 + A3 by linarith)]
+
+theorem norm_deriv_torusUnitTangent_le {p q R0 b : ℝ} (hq : q ≠ 0) (hb : b ≠ 0)
+    (hR0 : 0 < R0) (t : ℝ) :
+    ‖deriv (torusUnitTangent p q R0 b) t‖ ≤
+      ‖torusCenterlineAccel p q R0 b t‖ / (R0 * torusCenterlineSpeed p q b t) := by
+  set σ := R0 * torusCenterlineSpeed p q b t
+  have hσ_pos : 0 < σ := mul_pos hR0 (torusCenterlineSpeed_pos hq hb p t)
+  have hV_deriv : HasDerivAt (torusCenterlineVelocity p q R0 b) (torusCenterlineAccel p q R0 b t) t :=
+    hasDerivAt_torusCenterlineVelocity p q R0 b t
+  have hV_norm : ∀ s, ‖torusCenterlineVelocity p q R0 b s‖ = R0 * torusCenterlineSpeed p q b s :=
+    fun s => torusCenterlineVelocity_norm hR0
+  have hσ_deriv : HasDerivAt (fun s => R0 * torusCenterlineSpeed p q b s)
+      ⟪torusUnitTangent p q R0 b t, torusCenterlineAccel p q R0 b t⟫_ℝ t := by
+    have hsq_deriv : HasDerivAt (fun s => ‖torusCenterlineVelocity p q R0 b s‖ ^ 2)
+        (2 * ⟪torusCenterlineVelocity p q R0 b t, torusCenterlineAccel p q R0 b t⟫_ℝ) t := by
+      have hi := hV_deriv.inner ℝ hV_deriv
+      refine (hi.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s =>
+        (real_inner_self_eq_norm_sq _).symm)).congr_deriv ?_
+      rw [real_inner_comm (torusCenterlineVelocity p q R0 b t) (torusCenterlineAccel p q R0 b t)]
+      ring
+    have hrt := (Real.hasDerivAt_sqrt (by rw [hV_norm t]; exact (sq_pos_of_pos hσ_pos).ne')).comp t hsq_deriv
+    refine (hrt.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
+    · dsimp only [Function.comp_def]
+      rw [Real.sqrt_sq (norm_nonneg _), hV_norm s]
+    · rw [Real.sqrt_sq (norm_nonneg _), hV_norm t]
+      unfold torusUnitTangent
+      rw [real_inner_smul_left]
+      field_simp [hσ_pos.ne']
+  have hinv : HasDerivAt (fun s => (R0 * torusCenterlineSpeed p q b s)⁻¹)
+      (-⟪torusUnitTangent p q R0 b t, torusCenterlineAccel p q R0 b t⟫_ℝ / σ ^ 2) t :=
+    hσ_deriv.inv hσ_pos.ne'
+  have hT_deriv : HasDerivAt (torusUnitTangent p q R0 b)
+      (σ⁻¹ • (torusCenterlineAccel p q R0 b t -
+        ⟪torusUnitTangent p q R0 b t, torusCenterlineAccel p q R0 b t⟫_ℝ •
+          torusUnitTangent p q R0 b t)) t := by
+    refine (hinv.smul hV_deriv).congr_deriv ?_
+    set c := ⟪torusUnitTangent p q R0 b t, torusCenterlineAccel p q R0 b t⟫_ℝ
+    have h1 : -c / σ ^ 2 = -(σ⁻¹ * c * σ⁻¹) := by field_simp [hσ_pos.ne']
+    change σ⁻¹ • torusCenterlineAccel p q R0 b t + (-c / σ ^ 2) • torusCenterlineVelocity p q R0 b t =
+      σ⁻¹ • (torusCenterlineAccel p q R0 b t - c • (σ⁻¹ • torusCenterlineVelocity p q R0 b t))
+    rw [smul_sub, smul_smul, smul_smul, h1, neg_smul, sub_eq_add_neg]
+  rw [hT_deriv.deriv, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hσ_pos.le), inv_mul_eq_div]
+  gcongr
+  set A := torusCenterlineAccel p q R0 b t
+  set T := torusUnitTangent p q R0 b t
+  have hT1 : ‖T‖ = 1 := torusUnitTangent_norm hq hb hR0
+  have hproj_sq : ‖A - ⟪T, A⟫_ℝ • T‖ ^ 2 = ‖A‖ ^ 2 - ⟪T, A⟫_ℝ ^ 2 := by
+    rw [norm_sub_sq_real, norm_smul, Real.norm_eq_abs, hT1, mul_one, sq_abs,
+      real_inner_smul_right, real_inner_comm A T]
+    ring
+  nlinarith [norm_nonneg (A - ⟪T, A⟫_ℝ • T), norm_nonneg A, sq_nonneg ⟪T, A⟫_ℝ]
+
+theorem norm_deriv_torusBinormal_le {p q R0 b : ℝ} (hq : q ≠ 0) (hb : b ≠ 0)
+    (hR0 : 0 < R0) (t : ℝ) :
+    ‖deriv (torusBinormal p q R0 b) t‖ ≤
+      ‖deriv (torusUnitTangent p q R0 b) t‖ + ‖deriv (torusOutwardNormal p q) t‖ := by
+  have hT_d : HasDerivAt (torusUnitTangent p q R0 b) (deriv (torusUnitTangent p q R0 b) t) t :=
+    ((torusUnitTangent_smooth hq hb hR0).differentiable (by simp) t).hasDerivAt
+  have hN_d : HasDerivAt (torusOutwardNormal p q) (deriv (torusOutwardNormal p q) t) t :=
+    ((torusOutwardNormal_smooth p q).differentiable (by simp) t).hasDerivAt
+  have hB_d : HasDerivAt (torusBinormal p q R0 b)
+      (euclidCross (deriv (torusUnitTangent p q R0 b) t) (torusOutwardNormal p q t) +
+        euclidCross (torusUnitTangent p q R0 b t) (deriv (torusOutwardNormal p q) t)) t := by
+    have h1 := ((ContinuousLinearMap.hasFDerivAt crossCLM (x := torusUnitTangent p q R0 b t)).comp_hasDerivAt t hT_d).clm_apply hN_d
+    exact h1.congr_deriv rfl
+  rw [hB_d.deriv]
+  calc ‖euclidCross (deriv (torusUnitTangent p q R0 b) t) (torusOutwardNormal p q t) +
+        euclidCross (torusUnitTangent p q R0 b t) (deriv (torusOutwardNormal p q) t)‖
+      ≤ ‖euclidCross (deriv (torusUnitTangent p q R0 b) t) (torusOutwardNormal p q t)‖ +
+        ‖euclidCross (torusUnitTangent p q R0 b t) (deriv (torusOutwardNormal p q) t)‖ :=
+        norm_add_le _ _
+    _ ≤ ‖deriv (torusUnitTangent p q R0 b) t‖ * ‖torusOutwardNormal p q t‖ +
+        ‖torusUnitTangent p q R0 b t‖ * ‖deriv (torusOutwardNormal p q) t‖ :=
+        add_le_add (norm_euclidCross_le _ _) (norm_euclidCross_le _ _)
+    _ = ‖deriv (torusUnitTangent p q R0 b) t‖ + ‖deriv (torusOutwardNormal p q) t‖ := by
+        rw [torusOutwardNormal_norm, torusUnitTangent_norm hq hb hR0, mul_one, one_mul]
+
+/-- General quantitative lower bound for the tubular Jacobian `J(t, u, v)`. -/
+theorem torusTubularJacobian_ge {p q R0 b a : ℝ} (hp : 0 < p) (hq : 0 < q)
+    (hR0 : 0 < R0) (hb0 : 0 < b) (hb1 : b < 1) (ha : 0 ≤ a)
+    (t u v : ℝ) (huv : (u, v) ∈ closedDisk a) :
+    R0 * (p * (1 - b)) -
+      a * (2 * Real.sqrt (p ^ 2 + q ^ 2) +
+        (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) / (p * (1 - b))) ≤
+      torusTubularJacobian p q R0 b t u v := by
+  have h1mb : 0 < 1 - b := sub_pos.mpr hb1
+  have hσ_lo : p * (1 - b) ≤ torusCenterlineSpeed p q b t := by
+    have h1 : 1 - b ≤ 1 + b * Real.cos (q * t) := by
+      linarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_cos (q * t)) hb0.le]
+    have hsq : (p * (1 - b)) ^ 2 ≤ torusCenterlineSpeedSq p q b t := by
+      unfold torusCenterlineSpeedSq
+      have hmul : p * (1 - b) ≤ p * (1 + b * Real.cos (q * t)) :=
+        mul_le_mul_of_nonneg_left h1 hp.le
+      nlinarith [sq_nonneg (q * b), mul_nonneg hp.le h1mb.le]
+    rw [torusCenterlineSpeed, ← Real.sqrt_sq (mul_nonneg hp.le h1mb.le)]
+    exact Real.sqrt_le_sqrt hsq
+  have hσ_pos : 0 < R0 * torusCenterlineSpeed p q b t :=
+    mul_pos hR0 (torusCenterlineSpeed_pos hq.ne' hb0.ne' p t)
+  have hT1 : ‖torusUnitTangent p q R0 b t‖ = 1 := torusUnitTangent_norm hq.ne' hb0.ne' hR0
+  have hTV : ⟪torusUnitTangent p q R0 b t, deriv (torusCenterline p q R0 b) t⟫_ℝ =
+      R0 * torusCenterlineSpeed p q b t := by
+    rw [(hasDerivAt_torusCenterline p q R0 b t).deriv]
+    unfold torusUnitTangent
+    rw [real_inner_smul_left, real_inner_self_eq_norm_sq, torusCenterlineVelocity_norm hR0]
+    field_simp [hσ_pos.ne']
+  have hu_le : |u| ≤ a := by
+    have h1 : u ^ 2 ≤ a ^ 2 := by
+      have h2 : u ^ 2 + v ^ 2 ≤ a ^ 2 := huv
+      nlinarith [sq_nonneg v]
+    rw [← sq_abs u] at h1
+    nlinarith [abs_nonneg u]
+  have hv_le : |v| ≤ a := by
+    have h1 : v ^ 2 ≤ a ^ 2 := by
+      have h2 : u ^ 2 + v ^ 2 ≤ a ^ 2 := huv
+      nlinarith [sq_nonneg u]
+    rw [← sq_abs v] at h1
+    nlinarith [abs_nonneg v]
+  have hTN_le : |⟪torusUnitTangent p q R0 b t, u • deriv (torusOutwardNormal p q) t⟫_ℝ| ≤
+      a * Real.sqrt (p ^ 2 + q ^ 2) := by
+    calc |⟪torusUnitTangent p q R0 b t, u • deriv (torusOutwardNormal p q) t⟫_ℝ|
+        ≤ ‖torusUnitTangent p q R0 b t‖ * ‖u • deriv (torusOutwardNormal p q) t‖ :=
+          abs_real_inner_le_norm _ _
+      _ = |u| * ‖deriv (torusOutwardNormal p q) t‖ := by
+          rw [hT1, one_mul, norm_smul, Real.norm_eq_abs]
+      _ ≤ a * Real.sqrt (p ^ 2 + q ^ 2) :=
+          mul_le_mul hu_le (norm_deriv_torusOutwardNormal_le p q t) (norm_nonneg _) ha
+  have hT'_le : ‖deriv (torusUnitTangent p q R0 b) t‖ ≤
+      (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) / (p * (1 - b)) := by
+    have h1 := norm_deriv_torusUnitTangent_le (p := p) hq.ne' hb0.ne' hR0 t
+    have h2 := norm_torusCenterlineAccel_le hp.le hq.le hR0 hb0.le t
+    have hden_pos : 0 < p * (1 - b) := mul_pos hp h1mb
+    calc ‖deriv (torusUnitTangent p q R0 b) t‖
+        ≤ ‖torusCenterlineAccel p q R0 b t‖ / (R0 * torusCenterlineSpeed p q b t) := h1
+      _ ≤ (R0 * (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b)) /
+          (R0 * (p * (1 - b))) := by
+          exact div_le_div₀ (by positivity) h2 (mul_pos hR0 hden_pos)
+            (mul_le_mul_of_nonneg_left hσ_lo hR0.le)
+      _ = (2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) / (p * (1 - b)) := by
+          field_simp [hR0.ne', hden_pos.ne']
+  have hTB_le : |⟪torusUnitTangent p q R0 b t, v • deriv (torusBinormal p q R0 b) t⟫_ℝ| ≤
+      a * ((2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) / (p * (1 - b)) +
+        Real.sqrt (p ^ 2 + q ^ 2)) := by
+    calc |⟪torusUnitTangent p q R0 b t, v • deriv (torusBinormal p q R0 b) t⟫_ℝ|
+        ≤ ‖torusUnitTangent p q R0 b t‖ * ‖v • deriv (torusBinormal p q R0 b) t‖ :=
+          abs_real_inner_le_norm _ _
+      _ = |v| * ‖deriv (torusBinormal p q R0 b) t‖ := by
+          rw [hT1, one_mul, norm_smul, Real.norm_eq_abs]
+      _ ≤ a * ((2 * q ^ 2 * b + p ^ 2 * (1 + b) + 2 * p * q * b) / (p * (1 - b)) +
+            Real.sqrt (p ^ 2 + q ^ 2)) := by
+          refine mul_le_mul hv_le ?_ (norm_nonneg _) ha
+          exact (norm_deriv_torusBinormal_le hq.ne' hb0.ne' hR0 t).trans
+            (add_le_add hT'_le (norm_deriv_torusOutwardNormal_le p q t))
+  unfold torusTubularJacobian torusLongitudinal
+  rw [inner_add_right, inner_add_right, hTV]
+  have hσ_R0 : R0 * (p * (1 - b)) ≤ R0 * torusCenterlineSpeed p q b t :=
+    mul_le_mul_of_nonneg_left hσ_lo hR0.le
+  linarith [(abs_le.mp hTN_le).1, (abs_le.mp hTB_le).1]
+
+/-! ### 4. Concrete Quantitative Certificates for `T(3,2)` and `T(2,5)` -/
+
+/-- Local quantitative tubular certificate bundling tube radius `a`, support radius `aStar`,
+strict Jacobian positivity `J > 0`, and T056 safe ribbon-width existence. -/
+structure TorusLocalTubeCertificate where
+  p : ℕ
+  q : ℕ
+  hpq : p.Coprime q
+  hp : p ≠ 0
+  hq : q ≠ 0
+  R0 : ℝ
+  b : ℝ
+  a : ℝ
+  aStar : ℝ
+  hR0 : 0 < R0
+  hb0 : 0 < b
+  hb1 : b < 1
+  ha_pos : 0 < a
+  haStar_pos : 0 < aStar
+  haStar_lt_a : aStar < a
+  J_pos : ∀ t u v, (u, v) ∈ closedDisk a → 0 < torusTubularJacobian p q R0 b t u v
+
+/-- Concrete quantitative `T(3,2)` certificate at `R₀ = 1, b = 77/500, a = 28077/400000, aStar = 28077/800000`. -/
+def cert_T32 : TorusLocalTubeCertificate where
+  p := 3
+  q := 2
+  hpq := by decide
+  hp := by decide
+  hq := by decide
+  R0 := 1
+  b := 77 / 500
+  a := 28077 / 400000
+  aStar := 28077 / 800000
+  hR0 := by norm_num
+  hb0 := by norm_num
+  hb1 := by norm_num
+  ha_pos := by norm_num
+  haStar_pos := by norm_num
+  haStar_lt_a := by norm_num
+  J_pos := fun t u v huv => by
+    have hge := torusTubularJacobian_ge (p := 3) (q := 2) (R0 := 1) (b := 77 / 500)
+      (a := 28077 / 400000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) t u v huv
+    have hsqrt : Real.sqrt ((3 : ℝ) ^ 2 + 2 ^ 2) ≤ 4 := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+      exact Real.sqrt_le_sqrt (by norm_num)
+    have hpos : (0 : ℝ) < 1 * (3 * (1 - 77 / 500)) -
+        (28077 / 400000) * (2 * Real.sqrt (3 ^ 2 + 2 ^ 2) +
+          (2 * 2 ^ 2 * (77 / 500) + 3 ^ 2 * (1 + 77 / 500) + 2 * 3 * 2 * (77 / 500)) /
+            (3 * (1 - 77 / 500))) := by
+      calc (0 : ℝ) < 1 * (3 * (1 - 77 / 500)) -
+            (28077 / 400000) * (2 * 4 +
+              (2 * 2 ^ 2 * (77 / 500) + 3 ^ 2 * (1 + 77 / 500) + 2 * 3 * 2 * (77 / 500)) /
+                (3 * (1 - 77 / 500))) := by norm_num
+        _ ≤ _ := by gcongr
+    linarith
+
+/-- Concrete quantitative `T(2,5)` certificate at `R₀ = 1, b = 77/500, a = 1/20, aStar = 1/40`. -/
+def cert_T25 : TorusLocalTubeCertificate where
+  p := 2
+  q := 5
+  hpq := by decide
+  hp := by decide
+  hq := by decide
+  R0 := 1
+  b := 77 / 500
+  a := 1 / 20
+  aStar := 1 / 40
+  hR0 := by norm_num
+  hb0 := by norm_num
+  hb1 := by norm_num
+  ha_pos := by norm_num
+  haStar_pos := by norm_num
+  haStar_lt_a := by norm_num
+  J_pos := fun t u v huv => by
+    have hge := torusTubularJacobian_ge (p := 2) (q := 5) (R0 := 1) (b := 77 / 500)
+      (a := 1 / 20) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) t u v huv
+    have hsqrt : Real.sqrt ((2 : ℝ) ^ 2 + 5 ^ 2) ≤ 6 := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 6)]
+      exact Real.sqrt_le_sqrt (by norm_num)
+    have hpos : (0 : ℝ) < 1 * (2 * (1 - 77 / 500)) -
+        (1 / 20) * (2 * Real.sqrt (2 ^ 2 + 5 ^ 2) +
+          (2 * 5 ^ 2 * (77 / 500) + 2 ^ 2 * (1 + 77 / 500) + 2 * 2 * 5 * (77 / 500)) /
+            (2 * (1 - 77 / 500))) := by
+      calc (0 : ℝ) < 1 * (2 * (1 - 77 / 500)) -
+            (1 / 20) * (2 * 6 +
+              (2 * 5 ^ 2 * (77 / 500) + 2 ^ 2 * (1 + 77 / 500) + 2 * 2 * 5 * (77 / 500)) /
+                (2 * (1 - 77 / 500))) := by norm_num
+        _ ≤ _ := by gcongr
+    linarith
+
+/-! ### 5. Piola Vorticity (`T049`) and `T056`/`T015` Helicity Linkage -/
+
+/-- Parameter-space Piola vorticity `ω_param = J⁻¹ G(u, v) (∂ₜΦ + m (-v N + u B))`
+on a certified torus tube. -/
+def torusPiolaOmegaParam (c : TorusLocalTubeCertificate) (Γ : ℝ) (m : ℤ) (t u v : ℝ) : E :=
+  (torusTubularJacobian c.p c.q c.R0 c.b t u v)⁻¹ •
+    (rubanFiniteCoreG_uv Γ c.aStar u v •
+      (torusLongitudinal c.p c.q c.R0 c.b t u v +
+        (m : ℝ) • (-v • torusOutwardNormal c.p c.q t + u • torusBinormal c.p c.q c.R0 c.b t)))
+
+/-- Zero-circulation control (`Γ = 0 ⇒ ω_param = 0`). -/
+theorem torusPiolaOmegaParam_zero_control (c : TorusLocalTubeCertificate) (m : ℤ) (t u v : ℝ) :
+    torusPiolaOmegaParam c 0 m t u v = 0 := by
+  simp [torusPiolaOmegaParam, rubanFiniteCoreG_uv, rubanFiniteCoreG]
+
+/-- Compact support boundary: `ω_param` vanishes outside `openDisk c.aStar`. -/
+theorem torusPiolaOmegaParam_eq_zero_outside (c : TorusLocalTubeCertificate) (Γ : ℝ) (m : ℤ)
+    (t u v : ℝ) (h : c.aStar ^ 2 ≤ u ^ 2 + v ^ 2) :
+    torusPiolaOmegaParam c Γ m t u v = 0 := by
+  simp [torusPiolaOmegaParam, rubanFiniteCoreG_uv_eq_zero_outside c.haStar_pos h]
+
+/-- Parameter-space divergence of the contravariant Piola flux `(G, -m v G, m u G)` vanishes
+identically (T049 Piola divergence-free prerequisite). -/
+theorem torusPiola_div_param_eq_zero (c : TorusLocalTubeCertificate) (Γ : ℝ) (m : ℤ)
+    (t u v : ℝ) :
+    deriv (fun _s : ℝ => rubanFiniteCoreG_uv Γ c.aStar u v) t +
+      deriv (fun u' : ℝ => -(m : ℝ) * v * rubanFiniteCoreG_uv Γ c.aStar u' v) u +
+      deriv (fun v' : ℝ => (m : ℝ) * u * rubanFiniteCoreG_uv Γ c.aStar u v') v = 0 := by
+  have h1 : deriv (fun _s : ℝ => rubanFiniteCoreG_uv Γ c.aStar u v) t = 0 := deriv_const t _
+  have hG_cd : ContDiff ℝ ∞ (rubanFiniteCoreG Γ c.aStar) := rubanFiniteCoreG_contDiff_xi Γ c.aStar
+  have hG_d : HasDerivAt (rubanFiniteCoreG Γ c.aStar)
+      (deriv (rubanFiniteCoreG Γ c.aStar) ((u ^ 2 + v ^ 2) / c.aStar ^ 2))
+      ((u ^ 2 + v ^ 2) / c.aStar ^ 2) :=
+    (hG_cd.differentiable (by simp) _).hasDerivAt
+  have hξu : HasDerivAt (fun u' : ℝ => (u' ^ 2 + v ^ 2) / c.aStar ^ 2)
+      (2 * u / c.aStar ^ 2) u := by
+    simpa [pow_one] using (((hasDerivAt_pow 2 u).add_const (v ^ 2)).div_const (c.aStar ^ 2))
+  have hξv : HasDerivAt (fun v' : ℝ => (u ^ 2 + v' ^ 2) / c.aStar ^ 2)
+      (2 * v / c.aStar ^ 2) v := by
+    simpa [pow_one] using (((hasDerivAt_pow 2 v).const_add (u ^ 2)).div_const (c.aStar ^ 2))
+  have h2 := ((hG_d.comp u hξu).const_mul (-(m : ℝ) * v)).deriv
+  have h3 := ((hG_d.comp v hξv).const_mul ((m : ℝ) * u)).deriv
+  dsimp only [Function.comp_def] at h2 h3
+  change _ + deriv (fun u' => -(m : ℝ) * v * rubanFiniteCoreG Γ c.aStar ((u' ^ 2 + v ^ 2) / c.aStar ^ 2)) u +
+    deriv (fun v' => (m : ℝ) * u * rubanFiniteCoreG Γ c.aStar ((u ^ 2 + v' ^ 2) / c.aStar ^ 2)) v = 0
+  rw [h1, h2, h3]
+  ring
+
+/-- Direct `T056` + `T015` linkage for `T(3,2)` (`SL = m - 6`, zero-linking at `m = 6`,
+zero-circulation at `Γ = 0`). -/
+theorem T32_selfLinking_and_helicity :
+    ∃ aW > 0,
+      (∀ (m : ℤ), ∀ ε ∈ Ioo 0 aW,
+        (torusWoundRibbon cert_T32.hpq cert_T32.hq cert_T32.hR0 cert_T32.hb0.ne'
+          (abs_lt.mpr ⟨by linarith [cert_T32.hb0], cert_T32.hb1⟩) m).selfLinking ε =
+          (m : ℝ) - 6) ∧
+      (∀ ε ∈ Ioo 0 aW,
+        (torusWoundRibbon cert_T32.hpq cert_T32.hq cert_T32.hR0 cert_T32.hb0.ne'
+          (abs_lt.mpr ⟨by linarith [cert_T32.hb0], cert_T32.hb1⟩) 6).selfLinking ε = 0) ∧
+      (∀ (m : ℤ) {u : Velocity} {region : Set Helicity.Coordinates} {t : ℝ}
+        {T : Tube} {P : Profile} {Γ ε width : ℝ}, width ∈ Ioo 0 aW →
+        SelfRealization u region t T P Γ ε → (∀ x : Space, P.measure {x} = 0) →
+        CoherentRibbon T P
+          (torusWoundRibbon cert_T32.hpq cert_T32.hq cert_T32.hR0 cert_T32.hb0.ne'
+            (abs_lt.mpr ⟨by linarith [cert_T32.hb0], cert_T32.hb1⟩) m) ε width →
+        Helicity.total u region t = Γ ^ 2 * ((m : ℝ) - 6)) := by
+  obtain ⟨aW, haW, hSL⟩ := torusWoundRibbon_selfLinking_eq_m_sub_pq cert_T32.hpq cert_T32.hp
+    cert_T32.hq cert_T32.hR0 cert_T32.hb0 cert_T32.hb1
+  have h32 : ((cert_T32.p : ℝ) * (cert_T32.q : ℝ)) = 6 := by norm_num [cert_T32]
+  refine ⟨aW, haW, ?_, ?_, ?_⟩
+  · intro m ε hε; rw [hSL m ε hε, h32]
+  · intro ε hε; rw [hSL 6 ε hε, h32]; norm_num
+  · intro m u region t T P Γ ε width hw hReal hP hCoh
+    rw [total_eq_ribbonSelfHelicity hReal hP hCoh, hSL m width hw, h32]
+
+/-- Direct `T056` + `T015` linkage for `T(2,5)` (`SL = m - 10`, zero-linking at `m = 10`,
+zero-circulation at `Γ = 0`). -/
+theorem T25_selfLinking_and_helicity :
+    ∃ aW > 0,
+      (∀ (m : ℤ), ∀ ε ∈ Ioo 0 aW,
+        (torusWoundRibbon cert_T25.hpq cert_T25.hq cert_T25.hR0 cert_T25.hb0.ne'
+          (abs_lt.mpr ⟨by linarith [cert_T25.hb0], cert_T25.hb1⟩) m).selfLinking ε =
+          (m : ℝ) - 10) ∧
+      (∀ ε ∈ Ioo 0 aW,
+        (torusWoundRibbon cert_T25.hpq cert_T25.hq cert_T25.hR0 cert_T25.hb0.ne'
+          (abs_lt.mpr ⟨by linarith [cert_T25.hb0], cert_T25.hb1⟩) 10).selfLinking ε = 0) ∧
+      (∀ (m : ℤ) {u : Velocity} {region : Set Helicity.Coordinates} {t : ℝ}
+        {T : Tube} {P : Profile} {Γ ε width : ℝ}, width ∈ Ioo 0 aW →
+        SelfRealization u region t T P Γ ε → (∀ x : Space, P.measure {x} = 0) →
+        CoherentRibbon T P
+          (torusWoundRibbon cert_T25.hpq cert_T25.hq cert_T25.hR0 cert_T25.hb0.ne'
+            (abs_lt.mpr ⟨by linarith [cert_T25.hb0], cert_T25.hb1⟩) m) ε width →
+        Helicity.total u region t = Γ ^ 2 * ((m : ℝ) - 10)) := by
+  obtain ⟨aW, haW, hSL⟩ := torusWoundRibbon_selfLinking_eq_m_sub_pq cert_T25.hpq cert_T25.hp
+    cert_T25.hq cert_T25.hR0 cert_T25.hb0 cert_T25.hb1
+  have h25 : ((cert_T25.p : ℝ) * (cert_T25.q : ℝ)) = 10 := by norm_num [cert_T25]
+  refine ⟨aW, haW, ?_, ?_, ?_⟩
+  · intro m ε hε; rw [hSL m ε hε, h25]
+  · intro ε hε; rw [hSL 10 ε hε, h25]; norm_num
+  · intro m u region t T P Γ ε width hw hReal hP hCoh
+    rw [total_eq_ribbonSelfHelicity hReal hP hCoh, hSL m width hw, h25]
+
+end
+
+end SST.Verification.TorusTubularCertificates

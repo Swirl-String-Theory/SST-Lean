@@ -1,718 +1,934 @@
 {
-  "issued_utc": "2026-12-17T13:16:31Z",
-  "items": [
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED kineticEnergy_nonneg"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "Continuous compactly supported omega"
-      ],
-      "id": "PO-S1-KE-01",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "SST_T015 integrable_norm_sq_biotSavartVelocity"
-      ],
-      "priority": 10,
-      "proof_endpoints": [
-        "SST.FiniteCore.kineticEnergy_nonneg",
-        "SST.FiniteCore.kineticEnergy_pos",
-        "SST.FiniteCore.integrable_kineticEnergy_density"
-      ],
-      "result": "Finite energy from continuous compact support. Strict positivity uses a nonzero velocity value.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Define kineticEnergy and prove nonnegativity"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED kineticEnergy_smul"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "Continuous compactly supported omega"
-      ],
-      "id": "PO-S1-KE-02",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-01",
-        "biotSavartVelocity_smul"
-      ],
-      "priority": 20,
-      "proof_endpoints": [
-        "SST.FiniteCore.kineticEnergy_smul"
-      ],
-      "result": "All real amplitude factors, including zero and negative.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Circulation homogeneity E(r \u03c9)=r\u00b2 E(\u03c9)"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED kineticEnergy_homothety"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "s>0",
-        "Continuous compactly supported omega"
-      ],
-      "id": "PO-S1-KE-03",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-01",
-        "biotSavartVelocity_homothety"
-      ],
-      "priority": 30,
-      "proof_endpoints": [
-        "SST.FiniteCore.kineticEnergy_homothety",
-        "SST.FiniteCore.kineticEnergy_fluxNormalizedHomothety"
-      ],
-      "result": "For positive s, fixed-amplitude energy scales by s^5 and flux-normalized energy by s.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Homothety scaling (+ flux-normalized form)"
-    },
-    {
-      "acceptance": [
-        "Obligation recorded; no false identity"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        "SST/Vorticity/HelicityEnergyBounds.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [],
-      "id": "PO-S1-KE-04",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-01"
-      ],
-      "priority": 40,
-      "proof_endpoints": [
-        "SST.FiniteCore.kineticEnergy_ne_native_helicity"
-      ],
-      "result": "The native nonzero-circulation field has nonnegative energy and negative signed helicity.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Document helicity\u2013energy non-identity gap (whole space)"
-    },
-    {
-      "acceptance": [
-        "NUMERICAL_PASS or documented NOT_RUN with reason"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/numerical.json"
-      ],
-      "hypotheses": [
-        "RC8 numerical canon scales"
-      ],
-      "id": "PO-S1-KE-05",
-      "next_step": "Accepted for this proof checkpoint",
-      "prerequisites": [
-        "PO-S1-KE-01"
-      ],
-      "priority": 50,
-      "proof_endpoints": [],
-      "result": "The CPU Coulomb energy estimates on the last two grids differ by less than the preregistered smoke tolerance.",
-      "status": "NUMERICAL_PASS",
-      "story": "S1",
-      "title": "CPU numerical kinetic-energy smoke (no m_e)"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED reuse citation; not blocked by S2"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json"
-      ],
-      "hypotheses": [
-        "RC8 Story 9 hypotheses"
-      ],
-      "id": "PO-S3-H-T23",
-      "next_step": "Accepted for this proof checkpoint",
-      "note": "S2 blockage must not block this obligation",
-      "prerequisites": [
-        "SST_T015 helicity endpoints"
-      ],
-      "priority": 55,
-      "proof_endpoints": [
-        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_total_helicity"
-      ],
-      "result": "Existing RC8 T015 endpoint replayed under the coherent integer-winding hypotheses.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S3",
-      "title": "T(2,3) energy/winding reuse of certified helicity \u0393\u00b2(m\u22126)"
-    },
-    {
-      "acceptance": [
-        "Three separate KERNEL_VERIFIED statements or explicit gaps"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
-        "SST/FiniteCore/BiotSavartMoments.lean"
-      ],
-      "hypotheses": [
-        "A5 decay class"
-      ],
-      "id": "PO-S4-MOM-01",
-      "next_step": "Compact vorticity moments KERNEL_VERIFIED; velocity moments conditional on decay; boost inertia DEFERRED",
-      "prerequisites": [
-        "SST_T015 A5"
-      ],
-      "priority": 60,
-      "proof_endpoints": [
-        "SST.FiniteCore.integrable_hydrodynamicImpulseDensity",
-        "SST.FiniteCore.integrable_hydrodynamicAngularImpulseDensity",
-        "SST.FiniteCore.integrable_linearVelocity_of_decay",
-        "SST.FiniteCore.integrable_angularVelocity_of_decay"
-      ],
-      "result": "Compact vorticity moments are finite. The velocity moments require stronger decay. Carrier-specific bounds and boost inertia remain open.",
-      "status": "PARTIAL",
-      "story": "S4",
-      "title": "Separate integrability: linear P, hydrodynamic P_hd, angular J_hd"
-    },
-    {
-      "acceptance": [
-        "New geometric construction; no duplicate of T058 algebra"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json"
-      ],
-      "hypotheses": [
-        "T058 moment hypotheses"
-      ],
-      "id": "PO-S6-G-01",
-      "next_step": "Geometric j_corr candidate + T058 criterion reuse KERNEL_VERIFIED; physical EM/spin coupling open",
-      "prerequisites": [
-        "SST_T058 currentCorrectionMoment_criterion"
-      ],
-      "priority": 70,
-      "proof_endpoints": [
-        "SST.FiniteCore.integrable_rubanVorticityCorrectionMoment",
-        "SST.FiniteCore.rubanVorticityCurrentCorrection_criterion"
-      ],
-      "result": "A scaled Ruban vorticity supplies a candidate correction. Physical coupling, collinearity and independent electromagnetic realization remain open.",
-      "status": "PARTIAL",
-      "story": "S6",
-      "title": "New j_corr geometry beyond T058 criterion (reuse criterion)"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or PARTIAL with opens"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean"
-      ],
-      "hypotheses": [
-        "positive coprime p,q",
-        "R0 > 0 and 0 < b < 1",
-        "sufficiently small positive width"
-      ],
-      "id": "PO-S2-SL-01",
-      "next_step": "Preserve the quantitative reach obligation.",
-      "prerequisites": [
-        "SST_T056 partial"
-      ],
-      "priority": 80,
-      "proof_endpoints": [
-        "SST.FiniteCore.torusBinormal_smooth",
-        "SST.FiniteCore.torusCenterline_uniform_normal_separation",
-        "SST.FiniteCore.torusFramedRibbon_selfLinking_eq_neg_mul_of_zero_winding",
-        "SST.FiniteCore.torusFramedRibbon_selfLinking_eq_of_same_winding",
-        "SST.FiniteCore.torusFramedRibbon_zero_eq_native",
-        "SST.FiniteCore.torus_rotated_ribbon_safe_width",
-        "SST.FiniteCore.torusLk_meridian_eq_one",
-        "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
-      ],
-      "result": "T056 signed meridian and wound self-linking now cover all positive coprime p,q. Quantitative reach is separate.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "T056 safe width / meridian / SL_m=m\u2212pq"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED oriented meridian equals +1"
-      ],
-      "blocks": [
-        "PO-S2-SL-FINAL"
-      ],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/linux/CERTIFICATE.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/meridian-numerical.json",
-        ".lake/rc10-checkpoints/20261217-s2-flatten-scaffold/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-tilt-gap/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-planar-outer/SOURCE_RECEIPT.json",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
-        "Verification/rc10_torus_meridian_numerical.py",
-        ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/numerical.json"
-      ],
-      "id": "PO-S2-MER-01",
-      "next_step": "Use the oriented value in the winding split.",
-      "numerical_status": "NUMERICAL_PASS",
-      "prerequisites": [
-        "SST_T056 torusCenterline_uniform_normal_separation"
-      ],
-      "priority": 81,
-      "result": "T013 deformation to a round core with T012 Hopf orientation. The actual native meridian at label zero links once for all positive coprime p,q, including even q.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "Actual positive Gauss meridian linking for a general torus winding",
-      "proof_endpoints": [
-        "SST.FiniteCore.torusLk_meridian_eq_one",
-        "SST.FiniteCore.torusFlatLoopResidual_linking_eq_zero",
-        "SST.FiniteCore.torusFlat0_meridian_linking_eq_one",
-        "SST.FiniteCore.torusMeridian_linking_eq_one"
-      ]
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED winding increment as m times actual meridian linking"
-      ],
-      "blocks": [
-        "PO-S2-SL-FINAL"
-      ],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s2-winding-increment/SOURCE_RECEIPT.json",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean"
-      ],
-      "id": "PO-S2-INC-01",
-      "next_step": "Used in the native plus meridian proof for PO-S2-SL-FINAL.",
-      "prerequisites": [
-        "SST_T056 torusFramedRibbon_selfLinking_eq_of_same_winding"
-      ],
-      "priority": 82,
-      "result": "KERNEL_VERIFIED: torusLk_twisted_eq_native_add_winding_mul_meridian \u2014 Lk(C,Y_m)=Lk(C,Y_0)+m\u00b7Lk(C,M_\u03b5) for admissible safe widths; meridian value retained symbolically.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "Gauss linking of a wound ribbon splits into native and meridian terms"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED m\u2212pq for the actual rotated ribbon"
-      ],
-      "blocks": [
-        "PO-S3-H-GEN"
-      ],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-winding-increment/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean"
-      ],
-      "id": "PO-S2-SL-FINAL",
-      "next_step": "Use the signed value in T015.",
-      "prerequisites": [
-        "PO-S2-MER-01",
-        "PO-S2-INC-01"
-      ],
-      "priority": 83,
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "Actual nonzero-winding self-linking m\u2212pq",
-      "result": "Actual wound ribbon self-linking is m-pq on a common positive width interval for every integer m and positive coprime p,q.",
-      "proof_endpoints": [
-        "SST.FiniteCore.ribbon_pushOff_linking_eq_torusLk",
-        "SST.FiniteCore.torusLk_native_eq_neg_mul",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_torusLk",
-        "SST.FiniteCore.torusLk_meridian_path_eq_one",
-        "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
-      ]
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or BLOCKED pending S2"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s3-h-gen-odd/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean"
-      ],
-      "hypotheses": [
-        "PO-S2-SL-01"
-      ],
-      "id": "PO-S3-H-GEN",
-      "next_step": "Construct a concrete coherent tube if needed. SelfRealization, zero singleton profile mass and CoherentRibbon remain explicit hypotheses.",
-      "prerequisites": [
-        "PO-S2-SL-FINAL",
-        "SST_T015 SelfRealization and CoherentRibbon"
-      ],
-      "priority": 90,
-      "proof_endpoints": [
-        "SST.FiniteCore.torus_total_helicity_eq_neg_mul_of_zero_winding",
-        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq"
-      ],
-      "result": "H=Gamma^2(m-pq) follows from T015 and actual wound self-linking for all positive coprime p,q.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S3",
-      "title": "General H=\u0393\u00b2(m\u2212pq)"
-    },
-    {
-      "acceptance": [
-        "Construction or obstruction KERNEL_VERIFIED"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
-        "SST/FiniteCore/BiotSavartVelocity.lean",
-        "SST/Vorticity/Helicity.lean",
-        "SST/FiniteCore/TwistClosure/EulerPressureChirality.lean"
-      ],
-      "hypotheses": [
-        "time-independent lift"
-      ],
-      "id": "PO-S5-EU-01",
-      "next_step": "Obstruction implication KERNEL_VERIFIED; exhibit concrete curl(u\u00d7\u03c9)\u22600 witness or construct pressure",
-      "prerequisites": [
-        "PO-S1-KE-01"
-      ],
-      "priority": 100,
-      "proof_endpoints": [
-        "SST.Helicity.stationary_curl_cross_vorticity_eq_zero",
-        "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_stationaryEuler_obstruction"
-      ],
-      "result": "A nonzero curl of u cross omega obstructs a smooth pressure. Establish a residual for an actual carrier or construct its pressure.",
-      "status": "PARTIAL",
-      "story": "S5",
-      "title": "Euler pressure candidate or obstruction"
-    },
-    {
-      "acceptance": [
-        "Independent law or retained UNRESOLVED"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "Integration/RC10_S0_PROVISIONAL_INTAKE.md",
-        "Integration/RC10_OPO_RECONCILED.json"
-      ],
-      "hypotheses": [
-        "no experimental alpha input"
-      ],
-      "id": "PO-S8-AN-01",
-      "next_step": "Retain UNRESOLVED independence; T059 conditional target-dependent",
-      "prerequisites": [
-        "SST_T059"
-      ],
-      "priority": 110,
-      "result": "No independent alpha/anomaly derivation; QED comparator exposure only",
-      "status": "PARTIAL",
-      "story": "S8",
-      "title": "Anomaly independence vs T059"
-    },
-    {
-      "acceptance": [
-        "DEFERRED allowed without false FORMAL_COMPLETE"
-      ],
-      "blocks": [],
-      "evidence_paths": [],
-      "hypotheses": [],
-      "id": "PO-S7-SP-01",
-      "next_step": "No spin-1/2 from writhe/helicity alone; revisit after dynamics readiness",
-      "prerequisites": [],
-      "priority": 120,
-      "result": "DEFERRED per story acceptance; not FORMAL_COMPLETE",
-      "status": "DEFERRED",
-      "story": "S7",
-      "title": "Symplectic/spin structure"
-    },
-    {
-      "acceptance": [
-        "Evidence pack; no RELEASE_QUALIFIED"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "Integration/RC10_S9_EVIDENCE_PACK.md",
-        "VALIDATION.md",
-        ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261217-s3-h-gen-odd/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json"
-      ],
-      "hypotheses": [],
-      "id": "PO-S9-CERT-01",
-      "next_step": "Run full G0\u2013G6 certify when remaining PARTIALs are scoped; keep G7\u2013G9 deferred",
-      "prerequisites": [
-        "prior landed obligations"
-      ],
-      "priority": 1000,
-      "status": "BLOCKED",
-      "story": "S9",
-      "title": "Final combined G0\u2013G6 certification pack",
-      "result": "Source-bound RC10 general-meridian checkpoint passed G0-G6 on Linux. Final combined audit remains open while the remaining research obligations are assessed; G7-G9 deferred."
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or PARTIAL"
-      ],
-      "blocks": [
-        "PO-S3-H-GEN"
-      ],
-      "evidence_paths": [
-        "SST/FiniteCore/TorusNativeLinking.lean",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean"
-      ],
-      "hypotheses": [
-        "coprime p,q",
-        "R0>0",
-        "0<b<1"
-      ],
-      "id": "PO-S2-T056-WIDTH",
-      "next_step": "Existential uniform width landed (torus_rotated_ribbon_safe_width / uniform_normal_separation)",
-      "prerequisites": [
-        "SST_T056"
-      ],
-      "priority": 81,
-      "source_obligation": "Prove an explicit positive safe width for the actual rotated-normal push-offs over the full periodic parameter circle. Control the nearby chords uniformly in the base point and separate nonlocal pairs across the angular seam.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "T056 explicit positive safe width for rotated-normal push-offs"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or PARTIAL"
-      ],
-      "blocks": [
-        "PO-S3-H-GEN"
-      ],
-      "evidence_paths": [
-        "SST/FiniteCore/TorusNativeLinking.lean",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
-        ".lake/rc10-checkpoints/20261217-s2-normal-width/meridian-numerical.json",
-        "Verification/rc10_torus_meridian_numerical.py",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/numerical.json"
-      ],
-      "hypotheses": [
-        "justified width"
-      ],
-      "id": "PO-S2-T056-MERIDIAN",
-      "next_step": "See PO-S2-MER-01.",
-      "numerical_status": "NUMERICAL_PASS",
-      "prerequisites": [
-        "PO-S2-T056-WIDTH"
-      ],
-      "priority": 82,
-      "result": "Meridian +1 for all positive coprime p,q. CPU smoke includes three even-q cases.",
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "T056 oriented meridian linking +1",
-      "proof_endpoints": [
-        "SST.FiniteCore.torusLk_meridian_eq_one",
-        "SST.FiniteCore.torusMeridian_linking_eq_one"
-      ]
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or PARTIAL"
-      ],
-      "blocks": [
-        "PO-S3-H-GEN"
-      ],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
-        "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
-        "SST/FiniteCore/TorusMeridionalLinking.lean"
-      ],
-      "hypotheses": [
-        "certified width"
-      ],
-      "id": "PO-S2-T056-SL",
-      "next_step": "See PO-S2-SL-FINAL.",
-      "prerequisites": [
-        "PO-S2-T056-WIDTH",
-        "PO-S2-T056-MERIDIAN"
-      ],
-      "priority": 83,
-      "status": "KERNEL_VERIFIED",
-      "story": "S2",
-      "title": "T056 twisted ribbon self-linking m - p*q",
-      "result": "Actual self-linking m-pq for arbitrary positive coprime natural windings and all integer phase windings.",
-      "proof_endpoints": [
-        "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
-        "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
-      ]
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED or keep OPEN"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        ".lake/rc10-checkpoints/20261220-s2-general-meridian/NEXT_OBLIGATION.md"
-      ],
-      "hypotheses": [
-        "smooth ribbon hypotheses from T014"
-      ],
-      "id": "PO-T014-KERNEL-REMAINDER",
-      "next_step": "Prove a uniform near-strip chord lower bound and reciprocal-cube comparison, then handle the periodic band integral.",
-      "note": "Explicitly added per owner ACCEPT S0 provisional intake",
-      "prerequisites": [
-        "SST_T014"
-      ],
-      "priority": 85,
-      "status": "READY",
-      "story": "S2",
-      "title": "T014 general near-diagonal / hLocal remainder estimate"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED density/amplitude scaling law"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "Continuous compactly supported omega"
-      ],
-      "id": "PO-S1-KE-06",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-01",
-        "kineticEnergy_smul"
-      ],
-      "priority": 45,
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Density scaling of kinetic energy"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED dimensionless form or PARTIAL"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "symbolic Gamma, length scales"
-      ],
-      "id": "PO-S1-KE-07",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-02",
-        "PO-S1-KE-03"
-      ],
-      "priority": 46,
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Dimensionless energy functional"
-    },
-    {
-      "acceptance": [
-        "KERNEL_VERIFIED relation/gap; no false E=H identity"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "SST/FiniteCore/BiotSavartKineticEnergy.lean",
-        ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
-      ],
-      "hypotheses": [
-        "RC8 helicity endpoints"
-      ],
-      "id": "PO-S1-KE-08",
-      "next_step": "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
-      "prerequisites": [
-        "PO-S1-KE-01",
-        "PO-S3-H-T23"
-      ],
-      "priority": 56,
-      "status": "KERNEL_VERIFIED",
-      "story": "S1",
-      "title": "Winding-dependent energy (subsequent)"
-    },
-    {
-      "acceptance": [
-        "Declaration-dependency report; not global math blocker"
-      ],
-      "blocks": [],
-      "evidence_paths": [
-        "Integration/RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.json",
-        "Integration/RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.md",
-        "Verification/rc10_lean_declaration_dependency_audit.py"
-      ],
-      "hypotheses": [],
-      "id": "PO-PROV-LEAN-DEP",
-      "next_step": "PROPOSED_NOT_APPLIED; see RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.json",
-      "note": "Unknown provenance does not block target-free symbolic math",
-      "prerequisites": [],
-      "priority": 15,
-      "status": "IMPLEMENTED",
-      "story": "S0",
-      "title": "Lean-level signature/dependency audit for REGISTRY_ONLY families"
-    }
-  ],
-  "s0_intake": "PROVISIONAL",
-  "s1_status": "KERNEL_VERIFIED+NUMERICAL_PASS",
-  "s2_status": {
-    "meridian": "KERNEL_VERIFIED",
-    "increment": "KERNEL_VERIFIED",
-    "sl_final": "KERNEL_VERIFIED",
-    "note": "Native +1 and wound m-pq proved for all positive coprime p,q. Quantitative reach remains open."
-  },
-  "s4_status": "PARTIAL",
-  "s5_status": "PARTIAL",
-  "s6_status": "PARTIAL",
-  "s7_status": "DEFERRED",
-  "s8_status": "PARTIAL_UNRESOLVED",
-  "schema_version": 1,
-  "unit": "proof_obligation"
+    "issued_utc":  "2026-12-17T13:16:31Z",
+    "items":  [
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED kineticEnergy_nonneg"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "Continuous compactly supported omega"
+                                     ],
+                      "id":  "PO-S1-KE-01",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "SST_T015 integrable_norm_sq_biotSavartVelocity"
+                                        ],
+                      "priority":  10,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.kineticEnergy_nonneg",
+                                              "SST.FiniteCore.kineticEnergy_pos",
+                                              "SST.FiniteCore.integrable_kineticEnergy_density"
+                                          ],
+                      "result":  "Finite energy from continuous compact support. Strict positivity uses a nonzero velocity value.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Define kineticEnergy and prove nonnegativity"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED kineticEnergy_smul"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "Continuous compactly supported omega"
+                                     ],
+                      "id":  "PO-S1-KE-02",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01",
+                                            "biotSavartVelocity_smul"
+                                        ],
+                      "priority":  20,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.kineticEnergy_smul"
+                                          ],
+                      "result":  "All real amplitude factors, including zero and negative.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Circulation homogeneity E(r Ãâ€°)=rÃ‚Â² E(Ãâ€°)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED kineticEnergy_homothety"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "s\u003e0",
+                                         "Continuous compactly supported omega"
+                                     ],
+                      "id":  "PO-S1-KE-03",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01",
+                                            "biotSavartVelocity_homothety"
+                                        ],
+                      "priority":  30,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.kineticEnergy_homothety",
+                                              "SST.FiniteCore.kineticEnergy_fluxNormalizedHomothety"
+                                          ],
+                      "result":  "For positive s, fixed-amplitude energy scales by s^5 and flux-normalized energy by s.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Homothety scaling (+ flux-normalized form)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Obligation recorded; no false identity"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             "SST/Vorticity/HelicityEnergyBounds.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+
+                                     ],
+                      "id":  "PO-S1-KE-04",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01"
+                                        ],
+                      "priority":  40,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.kineticEnergy_ne_native_helicity"
+                                          ],
+                      "result":  "The native nonzero-circulation field has nonnegative energy and negative signed helicity.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Document helicityÃ¢â‚¬â€œenergy non-identity gap (whole space)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "NUMERICAL_PASS or documented NOT_RUN with reason"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/numerical.json"
+                                         ],
+                      "hypotheses":  [
+                                         "RC8 numerical canon scales"
+                                     ],
+                      "id":  "PO-S1-KE-05",
+                      "next_step":  "Accepted for this proof checkpoint",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01"
+                                        ],
+                      "priority":  50,
+                      "proof_endpoints":  [
+
+                                          ],
+                      "result":  "The CPU Coulomb energy estimates on the last two grids differ by less than the preregistered smoke tolerance.",
+                      "status":  "NUMERICAL_PASS",
+                      "story":  "S1",
+                      "title":  "CPU numerical kinetic-energy smoke (no m_e)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED reuse citation; not blocked by S2"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json"
+                                         ],
+                      "hypotheses":  [
+                                         "RC8 Story 9 hypotheses"
+                                     ],
+                      "id":  "PO-S3-H-T23",
+                      "next_step":  "Accepted for this proof checkpoint",
+                      "note":  "S2 blockage must not block this obligation",
+                      "prerequisites":  [
+                                            "SST_T015 helicity endpoints"
+                                        ],
+                      "priority":  55,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.RubanFiniteCoreFieldCertificate.strandTube_total_helicity"
+                                          ],
+                      "result":  "Existing RC8 T015 endpoint replayed under the coherent integer-winding hypotheses.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S3",
+                      "title":  "T(2,3) energy/winding reuse of certified helicity ÃŽâ€œÃ‚Â²(mÃ¢Ë†â€™6)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Three separate KERNEL_VERIFIED statements or explicit gaps"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/BiotSavartMoments.lean"
+                                         ],
+                      "hypotheses":  [
+                                         "A5 decay class"
+                                     ],
+                      "id":  "PO-S4-MOM-01",
+                      "next_step":  "Compact vorticity moments KERNEL_VERIFIED; velocity moments conditional on decay; boost inertia DEFERRED",
+                      "prerequisites":  [
+                                            "SST_T015 A5"
+                                        ],
+                      "priority":  60,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.integrable_hydrodynamicImpulseDensity",
+                                              "SST.FiniteCore.integrable_hydrodynamicAngularImpulseDensity",
+                                              "SST.FiniteCore.integrable_linearVelocity_of_decay",
+                                              "SST.FiniteCore.integrable_angularVelocity_of_decay"
+                                          ],
+                      "result":  "Compact vorticity moments are finite. The velocity moments require stronger decay. Carrier-specific bounds and boost inertia remain open.",
+                      "status":  "PARTIAL",
+                      "story":  "S4",
+                      "title":  "Separate integrability: linear P, hydrodynamic P_hd, angular J_hd"
+                  },
+                  {
+                      "acceptance":  [
+                                         "New geometric construction; no duplicate of T058 algebra"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json"
+                                         ],
+                      "hypotheses":  [
+                                         "T058 moment hypotheses"
+                                     ],
+                      "id":  "PO-S6-G-01",
+                      "next_step":  "Geometric j_corr candidate + T058 criterion reuse KERNEL_VERIFIED; physical EM/spin coupling open",
+                      "prerequisites":  [
+                                            "SST_T058 currentCorrectionMoment_criterion"
+                                        ],
+                      "priority":  70,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.integrable_rubanVorticityCorrectionMoment",
+                                              "SST.FiniteCore.rubanVorticityCurrentCorrection_criterion"
+                                          ],
+                      "result":  "A scaled Ruban vorticity supplies a candidate correction. Physical coupling, collinearity and independent electromagnetic realization remain open.",
+                      "status":  "PARTIAL",
+                      "story":  "S6",
+                      "title":  "New j_corr geometry beyond T058 criterion (reuse criterion)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or PARTIAL with opens"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean"
+                                         ],
+                      "hypotheses":  [
+                                         "positive coprime p,q",
+                                         "R0 \u003e 0 and 0 \u003c b \u003c 1",
+                                         "sufficiently small positive width"
+                                     ],
+                      "id":  "PO-S2-SL-01",
+                      "next_step":  "Preserve the quantitative reach obligation.",
+                      "prerequisites":  [
+                                            "SST_T056 partial"
+                                        ],
+                      "priority":  80,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.torusBinormal_smooth",
+                                              "SST.FiniteCore.torusCenterline_uniform_normal_separation",
+                                              "SST.FiniteCore.torusFramedRibbon_selfLinking_eq_neg_mul_of_zero_winding",
+                                              "SST.FiniteCore.torusFramedRibbon_selfLinking_eq_of_same_winding",
+                                              "SST.FiniteCore.torusFramedRibbon_zero_eq_native",
+                                              "SST.FiniteCore.torus_rotated_ribbon_safe_width",
+                                              "SST.FiniteCore.torusLk_meridian_eq_one",
+                                              "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
+                                          ],
+                      "result":  "T056 signed meridian and wound self-linking now cover all positive coprime p,q. Quantitative reach is separate.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "T056 safe width / meridian / SL_m=mÃ¢Ë†â€™pq"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED oriented meridian equals +1"
+                                     ],
+                      "blocks":  [
+                                     "PO-S2-SL-FINAL"
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/linux/CERTIFICATE.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/meridian-numerical.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-flatten-scaffold/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-tilt-gap/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-planar-outer/SOURCE_RECEIPT.json",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
+                                             "Verification/rc10_torus_meridian_numerical.py",
+                                             ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/numerical.json"
+                                         ],
+                      "id":  "PO-S2-MER-01",
+                      "next_step":  "Use the oriented value in the winding split.",
+                      "numerical_status":  "NUMERICAL_PASS",
+                      "prerequisites":  [
+                                            "SST_T056 torusCenterline_uniform_normal_separation"
+                                        ],
+                      "priority":  81,
+                      "result":  "T013 deformation to a round core with T012 Hopf orientation. The actual native meridian at label zero links once for all positive coprime p,q, including even q.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "Actual positive Gauss meridian linking for a general torus winding",
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.torusLk_meridian_eq_one",
+                                              "SST.FiniteCore.torusFlatLoopResidual_linking_eq_zero",
+                                              "SST.FiniteCore.torusFlat0_meridian_linking_eq_one",
+                                              "SST.FiniteCore.torusMeridian_linking_eq_one"
+                                          ]
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED winding increment as m times actual meridian linking"
+                                     ],
+                      "blocks":  [
+                                     "PO-S2-SL-FINAL"
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s2-winding-increment/SOURCE_RECEIPT.json",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean"
+                                         ],
+                      "id":  "PO-S2-INC-01",
+                      "next_step":  "Used in the native plus meridian proof for PO-S2-SL-FINAL.",
+                      "prerequisites":  [
+                                            "SST_T056 torusFramedRibbon_selfLinking_eq_of_same_winding"
+                                        ],
+                      "priority":  82,
+                      "result":  "KERNEL_VERIFIED: torusLk_twisted_eq_native_add_winding_mul_meridian Ã¢â‚¬â€ Lk(C,Y_m)=Lk(C,Y_0)+mÃ‚Â·Lk(C,M_ÃŽÂµ) for admissible safe widths; meridian value retained symbolically.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "Gauss linking of a wound ribbon splits into native and meridian terms"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED mÃ¢Ë†â€™pq for the actual rotated ribbon"
+                                     ],
+                      "blocks":  [
+                                     "PO-S3-H-GEN"
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-meridian-odd/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-winding-increment/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/numerical.json",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean"
+                                         ],
+                      "id":  "PO-S2-SL-FINAL",
+                      "next_step":  "Use the signed value in T015.",
+                      "prerequisites":  [
+                                            "PO-S2-MER-01",
+                                            "PO-S2-INC-01"
+                                        ],
+                      "priority":  83,
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "Actual nonzero-winding self-linking mÃ¢Ë†â€™pq",
+                      "result":  "Actual wound ribbon self-linking is m-pq on a common positive width interval for every integer m and positive coprime p,q.",
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.ribbon_pushOff_linking_eq_torusLk",
+                                              "SST.FiniteCore.torusLk_native_eq_neg_mul",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_torusLk",
+                                              "SST.FiniteCore.torusLk_meridian_path_eq_one",
+                                              "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
+                                          ]
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or BLOCKED pending S2"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s3-h-gen-odd/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/SOURCE_RECEIPT.json",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean"
+                                         ],
+                      "hypotheses":  [
+                                         "PO-S2-SL-01"
+                                     ],
+                      "id":  "PO-S3-H-GEN",
+                      "next_step":  "Construct a concrete coherent tube if needed. SelfRealization, zero singleton profile mass and CoherentRibbon remain explicit hypotheses.",
+                      "prerequisites":  [
+                                            "PO-S2-SL-FINAL",
+                                            "SST_T015 SelfRealization and CoherentRibbon"
+                                        ],
+                      "priority":  90,
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.torus_total_helicity_eq_neg_mul_of_zero_winding",
+                                              "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torus_total_helicity_eq_m_sub_pq"
+                                          ],
+                      "result":  "H=Gamma^2(m-pq) follows from T015 and actual wound self-linking for all positive coprime p,q.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S3",
+                      "title":  "General H=ÃŽâ€œÃ‚Â²(mÃ¢Ë†â€™pq)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Construction or obstruction KERNEL_VERIFIED"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/BiotSavartVelocity.lean",
+                                             "SST/Vorticity/Helicity.lean",
+                                             "SST/FiniteCore/TwistClosure/EulerPressureChirality.lean",
+                                             "Verification/RubanPressureResidual.lean",
+                                             "Verification/AntipodalObstruction.lean",
+                                             "Integration/RC10_RUBAN_P1_PRESSURE_RESIDUAL.md",
+                                             "Integration/RC10_RUBAN_P1_INTERVAL_WITNESS.json",
+                                             "Integration/RC10_P1A_OBSTRUCTION_AUDIT.md"
+                                         ],
+                      "hypotheses":  [
+                                         "time-independent lift"
+                                     ],
+                      "id":  "PO-S5-EU-01",
+                      "next_step":  "Native circular-core Ruban T(2,3) OBSTRUCTED across all SE(3) (Lean + Deno interval); generalized in P1A; free-boundary n=2 (P4A) and variational bridge (P4B) active.",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01"
+                                        ],
+                      "priority":  100,
+                      "proof_endpoints":  [
+                                              "SST.Helicity.stationary_curl_cross_vorticity_eq_zero",
+                                              "SST.FiniteCore.RubanFiniteCoreFieldCertificate.velocity_stationaryEuler_obstruction"
+                                          ],
+                      "result":  "Native circular-core Ruban carrier (chi=0, aStar=28077/800000, Gamma=1) obstructed for all EulerRigidMotion in SE(3) via antipodal normal strain (Lean kernel conditional theorems + externally validated Deno interval witness). Non-circular cores and relative periodic routes remain open.",
+                      "status":  "OBSTRUCTED_NATIVE_CIRCULAR_CORE",
+                      "story":  "S5",
+                      "title":  "Euler pressure candidate or obstruction"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Independent law or retained UNRESOLVED"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "Integration/RC10_S0_PROVISIONAL_INTAKE.md",
+                                             "Integration/RC10_OPO_RECONCILED.json"
+                                         ],
+                      "hypotheses":  [
+                                         "no experimental alpha input"
+                                     ],
+                      "id":  "PO-S8-AN-01",
+                      "next_step":  "Retain UNRESOLVED independence; T059 conditional target-dependent",
+                      "prerequisites":  [
+                                            "SST_T059"
+                                        ],
+                      "priority":  110,
+                      "result":  "No independent alpha/anomaly derivation; QED comparator exposure only",
+                      "status":  "PARTIAL",
+                      "story":  "S8",
+                      "title":  "Anomaly independence vs T059"
+                  },
+                  {
+                      "acceptance":  [
+                                         "DEFERRED allowed without false FORMAL_COMPLETE"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+
+                                         ],
+                      "hypotheses":  [
+
+                                     ],
+                      "id":  "PO-S7-SP-01",
+                      "next_step":  "No spin-1/2 from writhe/helicity alone; revisit after dynamics readiness",
+                      "prerequisites":  [
+
+                                        ],
+                      "priority":  120,
+                      "result":  "DEFERRED per story acceptance; not FORMAL_COMPLETE",
+                      "status":  "DEFERRED",
+                      "story":  "S7",
+                      "title":  "Symplectic/spin structure"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Evidence pack; no RELEASE_QUALIFIED"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "Integration/RC10_S9_EVIDENCE_PACK.md",
+                                             "VALIDATION.md",
+                                             ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261217-s3-h-gen-odd/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json"
+                                         ],
+                      "hypotheses":  [
+
+                                     ],
+                      "id":  "PO-S9-CERT-01",
+                      "next_step":  "Run full G0Ã¢â‚¬â€œG6 certify when remaining PARTIALs are scoped; keep G7Ã¢â‚¬â€œG9 deferred",
+                      "prerequisites":  [
+                                            "prior landed obligations"
+                                        ],
+                      "priority":  1000,
+                      "status":  "BLOCKED",
+                      "story":  "S9",
+                      "title":  "Final combined G0Ã¢â‚¬â€œG6 certification pack",
+                      "result":  "Source-bound RC10 general-meridian checkpoint passed G0-G6 on Linux. Final combined audit remains open while the remaining research obligations are assessed; G7-G9 deferred."
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or PARTIAL"
+                                     ],
+                      "blocks":  [
+                                     "PO-S3-H-GEN"
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/TorusNativeLinking.lean",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean"
+                                         ],
+                      "hypotheses":  [
+                                         "coprime p,q",
+                                         "R0\u003e0",
+                                         "0\u003cb\u003c1"
+                                     ],
+                      "id":  "PO-S2-T056-WIDTH",
+                      "next_step":  "Existential uniform width landed (torus_rotated_ribbon_safe_width / uniform_normal_separation)",
+                      "prerequisites":  [
+                                            "SST_T056"
+                                        ],
+                      "priority":  81,
+                      "source_obligation":  "Prove an explicit positive safe width for the actual rotated-normal push-offs over the full periodic parameter circle. Control the nearby chords uniformly in the base point and separate nonlocal pairs across the angular seam.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "T056 explicit positive safe width for rotated-normal push-offs"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or PARTIAL"
+                                     ],
+                      "blocks":  [
+                                     "PO-S3-H-GEN"
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/TorusNativeLinking.lean",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
+                                             ".lake/rc10-checkpoints/20261217-s2-normal-width/meridian-numerical.json",
+                                             "Verification/rc10_torus_meridian_numerical.py",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/numerical.json"
+                                         ],
+                      "hypotheses":  [
+                                         "justified width"
+                                     ],
+                      "id":  "PO-S2-T056-MERIDIAN",
+                      "next_step":  "See PO-S2-MER-01.",
+                      "numerical_status":  "NUMERICAL_PASS",
+                      "prerequisites":  [
+                                            "PO-S2-T056-WIDTH"
+                                        ],
+                      "priority":  82,
+                      "result":  "Meridian +1 for all positive coprime p,q. CPU smoke includes three even-q cases.",
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "T056 oriented meridian linking +1",
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.torusLk_meridian_eq_one",
+                                              "SST.FiniteCore.torusMeridian_linking_eq_one"
+                                          ]
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or PARTIAL"
+                                     ],
+                      "blocks":  [
+                                     "PO-S3-H-GEN"
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261217-s2-sl-m-sub-pq/SOURCE_RECEIPT.json",
+                                             "SST/FiniteCore/TorusSelfLinkingIncrement.lean",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/SOURCE_RECEIPT.json",
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/linux/CERTIFICATE.json",
+                                             "SST/FiniteCore/TorusMeridionalLinking.lean"
+                                         ],
+                      "hypotheses":  [
+                                         "certified width"
+                                     ],
+                      "id":  "PO-S2-T056-SL",
+                      "next_step":  "See PO-S2-SL-FINAL.",
+                      "prerequisites":  [
+                                            "PO-S2-T056-WIDTH",
+                                            "PO-S2-T056-MERIDIAN"
+                                        ],
+                      "priority":  83,
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S2",
+                      "title":  "T056 twisted ribbon self-linking m - p*q",
+                      "result":  "Actual self-linking m-pq for arbitrary positive coprime natural windings and all integer phase windings.",
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.torusLk_twisted_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq_odd",
+                                              "SST.FiniteCore.torusWoundRibbon_selfLinking_eq_m_sub_pq"
+                                          ]
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED or keep OPEN"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             ".lake/rc10-checkpoints/20261220-s2-general-meridian/NEXT_OBLIGATION.md"
+                                         ],
+                      "hypotheses":  [
+                                         "smooth ribbon hypotheses from T014"
+                                     ],
+                      "id":  "PO-T014-KERNEL-REMAINDER",
+                      "next_step":  "Prove a uniform near-strip chord lower bound and reciprocal-cube comparison, then handle the periodic band integral.",
+                      "note":  "Explicitly added per owner ACCEPT S0 provisional intake",
+                      "prerequisites":  [
+                                            "SST_T014"
+                                        ],
+                      "priority":  85,
+                      "status":  "READY",
+                      "story":  "S2",
+                      "title":  "T014 general near-diagonal / hLocal remainder estimate"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED density/amplitude scaling law"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "Continuous compactly supported omega"
+                                     ],
+                      "id":  "PO-S1-KE-06",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01",
+                                            "kineticEnergy_smul"
+                                        ],
+                      "priority":  45,
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Density scaling of kinetic energy"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED dimensionless form or PARTIAL"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "symbolic Gamma, length scales"
+                                     ],
+                      "id":  "PO-S1-KE-07",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-02",
+                                            "PO-S1-KE-03"
+                                        ],
+                      "priority":  46,
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Dimensionless energy functional"
+                  },
+                  {
+                      "acceptance":  [
+                                         "KERNEL_VERIFIED relation/gap; no false E=H identity"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                                             ".lake/rc10-checkpoints/20261217-s1-energy-moments/SOURCE_RECEIPT.json"
+                                         ],
+                      "hypotheses":  [
+                                         "RC8 helicity endpoints"
+                                     ],
+                      "id":  "PO-S1-KE-08",
+                      "next_step":  "Landed under SST/FiniteCore/BiotSavartKineticEnergy.lean",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01",
+                                            "PO-S3-H-T23"
+                                        ],
+                      "priority":  56,
+                      "status":  "KERNEL_VERIFIED",
+                      "story":  "S1",
+                      "title":  "Winding-dependent energy (subsequent)"
+                  },
+                  {
+                      "acceptance":  [
+                                         "Declaration-dependency report; not global math blocker"
+                                     ],
+                      "blocks":  [
+
+                                 ],
+                      "evidence_paths":  [
+                                             "Integration/RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.json",
+                                             "Integration/RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.md",
+                                             "Verification/rc10_lean_declaration_dependency_audit.py"
+                                         ],
+                      "hypotheses":  [
+
+                                     ],
+                      "id":  "PO-PROV-LEAN-DEP",
+                      "next_step":  "PROPOSED_NOT_APPLIED; see RC10_LEAN_DECLARATION_DEPENDENCY_AUDIT.json",
+                      "note":  "Unknown provenance does not block target-free symbolic math",
+                      "prerequisites":  [
+
+                                        ],
+                      "priority":  15,
+                      "status":  "IMPLEMENTED",
+                      "story":  "S0",
+                      "title":  "Lean-level signature/dependency audit for REGISTRY_ONLY families"
+                  },
+                  {
+                      "id":  "PO-RC10-P1A",
+                      "story":  "P1A",
+                      "priority":  101,
+                      "status":  "KERNEL_VERIFIED_PLUS_EXTERNAL_AUDIT",
+                      "title":  "Generalize antipodal normal-strain obstruction and audit interval-to-Lean binding",
+                      "prerequisites":  [
+                                            "PO-S5-EU-01"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "Smooth divergence-free v with curl v = omega",
+                                         "Local expNegInvGlue support boundary",
+                                         "Collinear antipodal pair"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.AntipodalObstruction.antipodal_rigidMotion_cancellation",
+                                              "SST.Verification.AntipodalObstruction.dimensionlessObstructionNorm_scale_invariant",
+                                              "SST.Verification.AntipodalObstruction.dimensionlessObstructionNorm_homothety_invariant",
+                                              "SST.Verification.AntipodalObstruction.general_pressureForm_antisymm_eq_helmholtz",
+                                              "SST.Verification.AntipodalObstruction.general_boundaryTangency_of_expNegInvGlue",
+                                              "SST.Verification.AntipodalObstruction.general_antipodal_obstruction"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/AntipodalObstruction.lean",
+                                             "Integration/RC10_P1A_OBSTRUCTION_AUDIT.md"
+                                         ],
+                      "result":  "Four-layer Lean generalization verified with [propext, Classical.choice, Quot.sound]; interval-to-Lean parity, rounding, Z, and Hardy-Littlewood tail audited. Candidate registry ID proposed only.",
+                      "next_step":  "Complete"
+                  },
+                  {
+                      "id":  "PO-RC10-P2",
+                      "story":  "P2",
+                      "priority":  102,
+                      "status":  "PARTIAL",
+                      "title":  "Comparative topology antipodal obstruction study (8 topologies)",
+                      "prerequisites":  [
+                                            "PO-RC10-P1A"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "Circular cross-section finite-core carrier per topology",
+                                         "Certified J_min \u003e 0"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.AntipodalObstruction.general_antipodal_obstruction",
+                                              "SST.Verification.TorusTubularCertificates.torusTubularJacobian_ge",
+                                              "SST.Verification.TorusTubularCertificates.cert_T32",
+                                              "SST.Verification.TorusTubularCertificates.cert_T25",
+                                              "SST.Verification.TorusTubularCertificates.torusPiola_div_param_eq_zero",
+                                              "SST.Verification.TorusTubularCertificates.T32_selfLinking_and_helicity",
+                                              "SST.Verification.TorusTubularCertificates.T25_selfLinking_and_helicity"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/rc10_p2_topology_witness.mjs",
+                                             "Integration/RC10_P2_TOPOLOGY_WITNESS.json",
+                                             "Integration/RC10_P2_COMPARATIVE_TOPOLOGY.md",
+                                             "Integration/RC10_P2_T32_FINE_WITNESS.json",
+                                             "Verification/TorusTubularCertificates.lean"
+                                         ],
+                      "result":  "Unknotted ring control ([+0.000533, +0.072710]), T(2,3) ([-0.251628, -0.040917]), and T(3,2) ([-0.275631, -0.084526]) certified OBSTRUCTED; T(2,5), T(5,2), T(3,4), Hopf link, Borromean rings remain INCONCLUSIVE. No universal inference.",
+                      "next_step":  "Global chart injectivity and metric reach (IsUniqueNearestPt) for T(3,2)/T(2,5) and refinement of INCONCLUSIVE topologies remain open."
+                  },
+                  {
+                      "id":  "PO-RC10-P3",
+                      "story":  "P3",
+                      "priority":  103,
+                      "status":  "PARTIAL",
+                      "title":  "Full finite-core Biot-Savart energy comparison across 3 ensembles",
+                      "prerequisites":  [
+                                            "PO-S1-KE-01",
+                                            "PO-S1-KE-03",
+                                            "PO-S1-KE-08"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "Fixed-radius, fixed-length (homothety), and helicity-normalized ensembles"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.FiniteCore.kineticEnergy_fluxNormalizedHomothety"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/rc10_p3_energy_ensembles.mjs",
+                                             "Integration/RC10_P3_ENERGY_ENSEMBLES.json",
+                                             "Integration/RC10_P3_ENERGY_ORDERING.md"
+                                         ],
+                      "result":  "Disjoint orderings established across all 3 ensembles; T(3,2) \u003e T(2,5) at fixed radius demonstrates pq alone does not order energy; winding-sector m intervals overlap in absolute energy.",
+                      "next_step":  "Implement direct difference estimator for Delta E(m) = E(m) - E(0) and validated interval quadrature."
+                  },
+                  {
+                      "id":  "PO-RC10-P4A",
+                      "story":  "P4A",
+                      "priority":  104,
+                      "status":  "KERNEL_VERIFIED_PLUS_EXPLORATORY_SCAN",
+                      "title":  "Controlled area-preserving n=2 free-boundary cross-section correction",
+                      "prerequisites":  [
+                                            "PO-RC10-P1A"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "exp |eps(t)| * aStar \u003c a for tubular injectivity"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.FreeBoundaryCorrection.quadrupoleMap_det_eq_one",
+                                              "SST.Verification.FreeBoundaryCorrection.quadrupoleMap_norm_sq_circle",
+                                              "SST.Verification.FreeBoundaryCorrection.perturbedTube_injective",
+                                              "SST.Verification.FreeBoundaryCorrection.perturbedTube_jacobian_ne_zero",
+                                              "SST.Verification.FreeBoundaryCorrection.perturbedPiola_div_param_eq_zero",
+                                              "SST.Verification.FreeBoundaryCorrection.polarFourierRadius_area_eq"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/FreeBoundaryCorrection.lean",
+                                             "Verification/rc10_p4a_free_boundary_scan.mjs",
+                                             "Integration/RC10_P4A_FREE_BOUNDARY_SCAN.json",
+                                             "Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md"
+                                         ],
+                      "result":  "Area-preserving n=2 map, tubular injectivity, positivity, and Piola div-free property kernel-verified. Exploratory scan met frozen thresholds with clean sign crossings on both unknotted ring (eps ~ -0.0078) and Ruban T(2,3) (eps ~ +0.012).",
+                      "next_step":  "Extend to t-dependent multi-mode Fourier cross-sections and full Helmholtz residual test."
+                  },
+                  {
+                      "id":  "PO-RC10-P4B",
+                      "story":  "P4B",
+                      "priority":  105,
+                      "status":  "PARTIAL",
+                      "title":  "Variational Euler equilibrium bridge and relative periodic route",
+                      "prerequisites":  [
+                                            "PO-S4-MOM-01",
+                                            "PO-RC10-P1A"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "Compactly supported smooth solenoidal variations",
+                                         "Smooth v with curl v = omega"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.VariationalEulerBridge.isovorticalVariation_hasCompactSupport",
+                                              "SST.Verification.VariationalEulerBridge.constrainedEnergyImpulse_integrable",
+                                              "SST.Verification.VariationalEulerBridge.bodyAcceleration_eq_bernoulli_add_lamb",
+                                              "SST.Verification.VariationalEulerBridge.bodyPressure_iff_lamb_is_gradient"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/VariationalEulerBridge.lean",
+                                             "Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md"
+                                         ],
+                      "result":  "Exact rotating-frame Lamb-vector identity and equivalence between T064 pressure and global Bernoulli-Lamb gradient kernel-verified. Global critical-point existence and relative periodic (breathing) solutions remain open.",
+                      "next_step":  "Investigate global free-boundary critical-point existence and separate relative periodic breathing-tube route."
+                  }
+              ],
+    "s0_intake":  "PROVISIONAL",
+    "s1_status":  "KERNEL_VERIFIED+NUMERICAL_PASS",
+    "s2_status":  {
+                      "meridian":  "KERNEL_VERIFIED",
+                      "increment":  "KERNEL_VERIFIED",
+                      "sl_final":  "KERNEL_VERIFIED",
+                      "note":  "Native +1 and wound m-pq proved for all positive coprime p,q. Quantitative reach remains open."
+                  },
+    "s4_status":  "PARTIAL",
+    "s5_status":  "PARTIAL",
+    "s6_status":  "PARTIAL",
+    "s7_status":  "DEFERRED",
+    "s8_status":  "PARTIAL_UNRESOLVED",
+    "schema_version":  1,
+    "unit":  "proof_obligation"
 }

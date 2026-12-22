@@ -591,15 +591,15 @@ RC9 moet daar **nieuwe wiskunde** bovenop zetten: energie, algemene knopen, niet
 - [ ] G9 empirical validation
 - [ ] GPU / CUDA / Intel Arc / SYCL executed (`NOT_RUN` blijft)
 
-### Proposed RC9 epic stories → delivered under RC9/RC10
+### Proposed RC9 epic stories → progress under RC9/RC10
 - [x] **RC9-S0** Baseline-binding & obligation ledger → RC9 Story00 + RC10 S0 provenance
 - [x] **RC9-S1** Kinetic energy & scaling (A1) → RC10 S1 (`KERNEL_VERIFIED` + numerical)
-- [x] **RC9-S2** General torus self-linking (E1) → RC10 S2 (**PARTIAL**: odd-q; even-q open)
-- [x] **RC9-S3** Heliciteit-generalisatie → RC10 S3 (**PARTIAL**: T(2,3)+odd-q)
-- [x] **RC9-S4** Current-correction & g-criterion → RC10 S6 (**PARTIAL**: physical coupling open)
-- [x] **RC9-S5** Angular momentum finiteness → RC10 S4 (**PARTIAL**: boost deferred)
-- [x] **RC9-S6** Stationary Euler obstruction/test → RC10 S5 (**PARTIAL**)
-- [x] **RC9-S7** Anomaly coefficient independence → RC10 S8 (independence **UNRESOLVED**)
+- [ ] **RC9-S2** General torus self-linking (E1) → RC10 S2 (**PARTIAL**: odd-q; even-q open)
+- [ ] **RC9-S3** Heliciteit-generalisatie → RC10 S3 (**PARTIAL**: T(2,3)+odd-q)
+- [ ] **RC9-S4** Current-correction & g-criterion → RC10 S6 (**PARTIAL**: physical coupling open)
+- [ ] **RC9-S5** Angular momentum finiteness → RC10 S4 (**PARTIAL**: boost deferred)
+- [ ] **RC9-S6** Stationary Euler obstruction/test → RC10 S5 (**PARTIAL**)
+- [ ] **RC9-S7** Anomaly coefficient independence → RC10 S8 (independence **UNRESOLVED**)
 - [x] **RC9-S8** Research packaging → RC9 Stories 00–20 contracts + RC10 S9 evidence pack
 
 Authoritative closed plans: [✅epic_rc9_electron_closure](✅done/✅epic_rc9_electron_closure/✅epic.plan.md), [✅epic_rc10_electron_closure_proof](✅done/✅epic_rc10_electron_closure_proof/✅epic.plan.md). Original RC8 PLAN_ONLY sketch (now checked off): [✅epic_rc8_biot-savart_helicity_dc295d02.plan.md](✅done/✅epic_rc8_biot-savart_helicity_dc295d02.plan.md).
