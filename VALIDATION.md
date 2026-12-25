@@ -1,5 +1,28 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 00 · Governance, owner decision JSON & 46 verified `SST_CANON-v0.8.36` locators
+
+Governance tranche establishing whole-epic authorization for the eight extended
+SST research domains (`SST_T082`–`SST_T097` across four dependency waves)
+directly in `SST/` without modifying `SST_T001`–`SST_T081` or the pinned Canon
+commit/SHA-256 (`38fc8c3e39b2135d388b324b71fc56be491b9818`, LF SHA-256
+`b3736bbf0f32d496a3fad282628b8fdd0102e2f115c8bd22f91b424ab7023419`).
+
+- **Decision & governance artifacts.**
+  - [Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json](Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json)
+  - [Integration/DEFERRED_RESEARCH.md](Integration/DEFERRED_RESEARCH.md) (updates active extended roadmap `SST_T082`–`SST_T097`; keeps Many-Body Vortex Dynamics and Cosmology deferred to `SST_T098+`)
+  - [Integration/Decisions/README.md](Integration/Decisions/README.md)
+  - [CANON_MAPPING.json](CANON_MAPPING.json) (+46 verified `\label{...}` locators across symplectic, relativity/PPN, gravity, radiation, geometric phase, quantum bridge, entanglement, and particle families; total `66` Canon locators)
+  - Epic and Story plans under `.cursor/plans/epic_extended_sst_t082_t097/`.
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story00-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story00-windows`
+  exited `0`: G0 (`78` theorem IDs, `2226` declarations; online source content verified `3` pinned files, **`66` Canon locators**, `48` constant locators, and `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`135` replayed kernel modules), G3/G4 (`2226` audited declarations), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **196/196** Python tests in `19.465s`).
+- **Unexecuted gates.** G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`. Scientific status remains `EXPLORATORY_NOT_CERTIFIED` (`RELEASE_QUALIFIED = false`).
+
+[Decision](Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json) ·
+[Canon mapping](CANON_MAPPING.json) ·
+[Certificate](.lake/certification/extended-story00-windows/CERTIFICATE.json)
+
 ## Dec 2026 Preprint Story 04 · Yang volumetric maximum-strain resolution gate & `T065` sharpening
 
 Research verification tranche (no new `SST_T…` ID allocated; `SST/`, `SST.lean`,

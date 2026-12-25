@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "record_id": "EXTENDED_SST_T082_T097_EXECUTE",
+  "decision_date": "2026-12-25",
+  "owner_reply_exact": "1 direct, 2 voorgestelde vier, 3 git per voltooid G6 (geen push) 4 toevoegen",
+  "authorization": "EXTENDED_SST_T082_T097_EXECUTE",
+  "authorization_scope": "whole_epic",
+  "decision_context": "Owner authorizes whole-epic direct production formalization in SST/ for the eight extended SST research domains (SST_T082 through SST_T097) across four dependency waves, adding 46 verified SST_CANON-v0.8.36 locators to CANON_MAPPING.json without altering the pinned Canon commit or SHA-256, with one git commit after each completed and G0-G6 certified story (no push).",
+  "authorized_epic": "epic_extended_sst_t082_t097",
+  "authorized_stories": "all",
+  "authorized_story_range": {
+    "first": "story00",
+    "last": "story08"
+  },
+  "parent_commit": "edff52620f76c7d94a110687d7681bb5b9c0d8c0",
+  "continuum": {
+    "first": "SST_T082",
+    "last": "SST_T097",
+    "story_count": 9,
+    "waves": [
+      {
+        "wave": 1,
+        "stories": ["story01_symplectic", "story02_relativity"],
+        "theorems": ["SST_T082", "SST_T083", "SST_T084", "SST_T085"]
+      },
+      {
+        "wave": 2,
+        "stories": ["story03_gravity", "story04_radiation"],
+        "theorems": ["SST_T086", "SST_T087", "SST_T088", "SST_T089"]
+      },
+      {
+        "wave": 3,
+        "stories": ["story05_geometric_phase", "story06_quantum"],
+        "theorems": ["SST_T090", "SST_T091", "SST_T092", "SST_T093"]
+      },
+      {
+        "wave": 4,
+        "stories": ["story07_entanglement", "story08_particles"],
+        "theorems": ["SST_T094", "SST_T095", "SST_T096", "SST_T097"]
+      }
+    ]
+  },
+  "canon_mapping_policy": {
+    "canon_commit_unchanged": "38fc8c3e39b2135d388b324b71fc56be491b9818",
+    "canon_sha256_lf_unchanged": "b3736bbf0f32d496a3fad282628b8fdd0102e2f115c8bd22f91b424ab7023419",
+    "add_verified_locators": true,
+    "added_locator_count": 46
+  },
+  "execution_policy": {
+    "mode": "sequential_one_story_at_a_time",
+    "owner_reapproval_between_stories": false,
+    "continue_after_story": true,
+    "certify_g0_g6_each_story": true,
+    "pause_only_on": [
+      "failing_certify_or_ci_gate",
+      "missing_fingerprint_would_invent_PASS",
+      "Canon_pin_change",
+      "release_allocation_or_CURRENT_advance",
+      "push_or_publish",
+      "new_scientific_policy_choice_not_in_epic"
+    ]
+  },
+  "git_policy": {
+    "commit_after_each_story": true,
+    "commit_message": "short English subject plus bullets summarizing the completed G0-G6 certified story",
+    "push": false
+  },
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "release_qualified": false,
+  "deferred_to_next_wave": [
+    "Many-body vortex dynamics (SST_T098+)",
+    "Cosmology (SST_T098+)"
+  ],
+  "excluded": [
+    "Canon commit or SHA-256 changes",
+    "edits to read-only external repositories (SST-Workbench, SwirlStringTheory)",
+    "release allocation or CURRENT advance",
+    "RELEASE_QUALIFIED promotion",
+    "claiming G7/G8/G9 PASS without external execution",
+    "git push or remote publish"
+  ]
+}
