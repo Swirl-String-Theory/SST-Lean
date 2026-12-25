@@ -16,7 +16,7 @@ todos:
     status: completed
   - id: story04-radiation
     content: Story 04 — Radiation, propagating waves, dispersion, causal cone, and stress-energy-momentum (SST_T088–T089)
-    status: in_progress
+    status: completed
   - id: story05-geometric-phase
     content: Story 05 — Geometric phase, U(1) Berry holonomy, spin-1/2 solid angle, and toroidal eigenmodes (SST_T090–T091)
     status: pending
@@ -48,8 +48,8 @@ isProject: true
 | 0 | Story 00 · Governance & Canon-locators | — (+46 locators) | [✅story00_governance.plan.md](✅story00_governance.plan.md) | `completed` | `48aaebbc` |
 | 1 | Story 01 · Symplectische structuur | `SST_T082`, `SST_T083` | [✅story01_symplectic.plan.md](✅story01_symplectic.plan.md) | `completed` | `287d8dea` |
 | 1 | Story 02 · Relativiteit & PPN | `SST_T084`, `SST_T085` | [✅story02_relativity.plan.md](✅story02_relativity.plan.md) | `completed` | `3bc00759` |
-| 2 | Story 03 · Zwaartekracht & UFF/WEP | `SST_T086`, `SST_T087` | [✅story03_gravity.plan.md](✅story03_gravity.plan.md) | `completed` | `.lake/certification/extended-story03-windows/CERTIFICATE.json` |
-| 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [story04_radiation.plan.md](story04_radiation.plan.md) | `in_progress` | — |
+| 2 | Story 03 · Zwaartekracht & UFF/WEP | `SST_T086`, `SST_T087` | [✅story03_gravity.plan.md](✅story03_gravity.plan.md) | `completed` | `60105946` |
+| 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [✅story04_radiation.plan.md](✅story04_radiation.plan.md) | `completed` | `.lake/certification/extended-story04-windows/CERTIFICATE.json` |
 | 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [story05_geometric_phase.plan.md](story05_geometric_phase.plan.md) | `pending` | — |
 | 3 | Story 06 · Kwantummechanica | `SST_T092`, `SST_T093` | [story06_quantum.plan.md](story06_quantum.plan.md) | `pending` | — |
 | 4 | Story 07 · Verstrengeling & Bell | `SST_T094`, `SST_T095` | [story07_entanglement.plan.md](story07_entanglement.plan.md) | `pending` | — |
@@ -61,7 +61,7 @@ isProject: true
 - [x] Story 01 · Symplectische structuur (`SST_T082`–`SST_T083`)
 - [x] Story 02 · Relativiteit & PPN (`SST_T084`–`SST_T085`)
 - [x] Story 03 · Zwaartekracht & UFF/WEP (`SST_T086`–`SST_T087`)
-- [ ] Story 04 · Straling & $T^{\mu\nu}$ (`SST_T088`–`SST_T089`)
+- [x] Story 04 · Straling & $T^{\mu\nu}$ (`SST_T088`–`SST_T089`)
 - [ ] Story 05 · Geometrische fase (`SST_T090`–`SST_T091`)
 - [ ] Story 06 · Kwantummechanica (`SST_T092`–`SST_T093`)
 - [ ] Story 07 · Verstrengeling & Bell (`SST_T094`–`SST_T095`)

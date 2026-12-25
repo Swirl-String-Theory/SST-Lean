@@ -1001,3 +1001,24 @@ example : SST.Gravity.comptonBalanceTanSq 5 3 7 (5 * 3 ^ 2 / 7) = 1 :=
   (SST.Gravity.canon_gswirl_circularity_balanceAngle_and_buoyancy_obstruction
     (G := 11) (M_e := 5) (hbar := 7) (c := 3) (v_star := 2) (ρ_f := 1) (ρ₁ := 2) (ρ₂ := 3) (g := 9)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (7 * 11 / 3 ^ 5) rfl).2.1
+
+-- T088: Canon radiation normalization no-go, plane-wave d'Alembert, and A044 subluminality.
+example (dtA curlA : SST.EulerSpace3) :
+    SST.Radiation.radiationWaveSpeedSq ((2 : ℝ) ^ (-2 : ℤ) * 3) ((2 : ℝ) ^ (-2 : ℤ) * 7) =
+      SST.Radiation.radiationWaveSpeedSq 3 7 :=
+  ((SST.Radiation.radiation_normalization_nogo_and_speed_ratio 3 7 2 dtA curlA).1 (by norm_num)).2
+
+example : SST.Radiation.a044GroupSpeedRatio 0 2 = 1 ∧
+    SST.Radiation.a044GroupSpeedRatio ((1 / 2 : ℝ) ^ 2) 2 < 1 :=
+  ⟨(SST.Radiation.a044_dispersion_groupSpeed_and_threshold (E := 1) (E_star := 2) (m_e := 1)
+    (by norm_num) (by norm_num) (by decide : 1 ≤ 2)).2.2.2.2.1,
+   (SST.Radiation.a044_dispersion_groupSpeed_and_threshold (E := 1) (E_star := 2) (m_e := 1)
+    (by norm_num) (by norm_num) (by decide : 1 ≤ 2)).2.2.1⟩
+
+-- T089: Maxwell stress tensor trace = -u_EM and plane-wave radiation pressure.
+example (E B : SST.Helicity.VectorField) (q : SST.Helicity.SpaceTime) :
+    SST.Radiation.maxwellStressTensor E B 2 3 0 0 q +
+      SST.Radiation.maxwellStressTensor E B 2 3 1 1 q +
+      SST.Radiation.maxwellStressTensor E B 2 3 2 2 q =
+      -SST.emEnergyDensity E B 2 3 q :=
+  (SST.Radiation.maxwell_stressTensor_symmetry_trace_and_radiationPressure E B 2 3 1 1 q).2.1

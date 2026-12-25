@@ -1,5 +1,32 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 04 · Propagating radiation excitations, dispersion regimes, causal cone & stress–energy–momentum (`SST_T088`, `SST_T089`)
+
+Production Wave-2 Story 04 formalizing Canon `L_rad` and the Normalization No-Go
+Theorem (`eq:rad_normalization_invariance_v0832`), exact 3D plane-wave
+Klein–Gordon/d'Alembert and outgoing spherical-wave PDE solutions, effective
+Maxwell–Faraday identities and Material–Link Sector Separation, `A044` GRB IR
+dispersion vs. Kelvin bending-wave obstruction, and backward light-cone finite
+propagation speed (`SST_T088`), plus symmetric scalar-wave `T^{μν}` conservation
+and dominant energy condition, Maxwell stress tensor `σ_{ij}` (`Tr(σ) = -u_EM`,
+directed/isotropic radiation pressure), and pointwise & 3D box EM momentum
+balance directly on `T073` `MaxwellFieldsOn` (`SST_T089`).
+
+- **Lean modules & ledgers (zero warnings, zero `sorry`, clean axioms).**
+  - [SST/Radiation/WavePropagation.lean](SST/Radiation/WavePropagation.lean) (`SST_T088`)
+  - [SST/Radiation/DispersionCausalCone.lean](SST/Radiation/DispersionCausalCone.lean) (`SST_T088`)
+  - [SST/Radiation/StressEnergyMomentum.lean](SST/Radiation/StressEnergyMomentum.lean) (`SST_T089`)
+  - [Integration/T088_RADIATION_WAVE_DISPERSION.md](Integration/T088_RADIATION_WAVE_DISPERSION.md) · [Integration/T089_STRESS_ENERGY_MOMENTUM.md](Integration/T089_STRESS_ENERGY_MOMENTUM.md)
+  - [Verification/test_extended_radiation.py](Verification/test_extended_radiation.py) (4 FP64 numerical checks: `L_rad`/`c_γ²` normalization invariance, `A044` finite-difference vs. exact group velocity and subluminality, Kelvin IR phase-speed vanishing, Maxwell stress trace `-u_EM` & plane-wave pressure).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story04-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story04-windows`
+  exited `0`: G0 (`86` theorem IDs, `2388` declarations; online verified `3` pinned files, `66` Canon locators, `48` constant locators, `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`147` replayed kernel modules), G3/G4 (`2388` audited declarations, allowlisted axioms only, 0 new exclusions), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **212/212** Python tests in `17.254s`).
+- **Unexecuted gates.** G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`. First-principles derivation of `c_γ = c`, absolute `ρ_eff`, and Maxwell couplings `ε₀, μ₀` remains `UNRESOLVED` and scientific status remains `EXPLORATORY_NOT_CERTIFIED` (`RELEASE_QUALIFIED = false`).
+
+[T088 ledger](Integration/T088_RADIATION_WAVE_DISPERSION.md) ·
+[T089 ledger](Integration/T089_STRESS_ENERGY_MOMENTUM.md) ·
+[Certificate](.lake/certification/extended-story04-windows/CERTIFICATE.json)
+
 ## Extended SST Epic Story 03 · Swirl-density / clock-gradient gravity, SST-73 No-Monopole theorem, Newtonian limit & UFF/WEP MICROSCOPE audit (`SST_T086`, `SST_T087`)
 
 Production Wave-2 Story 03 formalizing weak-field swirl-gradient / clock-potential

@@ -4,13 +4,13 @@ overview: Formalize Canon transverse radiation Lagrangian L_rad, normalization n
 todos:
   - id: s04-lean
     content: Implement SST/Radiation/WavePropagation.lean, DispersionCausalCone.lean, and StressEnergyMomentum.lean
-    status: pending
+    status: completed
   - id: s04-registry
     content: Wire SST.lean, register SST_T088 and SST_T089 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_radiation.py
-    status: pending
+    status: completed
   - id: s04-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Radiation/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T088`, `SST_T089`), ledgers en `Verification/test_extended_radiation.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 04 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Radiation/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T088`, `SST_T089`), ledgers en `Verification/test_extended_radiation.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 04 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story04-windows/CERTIFICATE.json` (`86` IDs, `2388` decls, `147` modules, `212/212` tests, `G0–G6 PASS`, `G7–G9 NOT_RUN`)
+- Commit: *(volgt direct na ✅-hernoeming)*

@@ -139,3 +139,6 @@ import SST.Relativity.OpticalMetricPPN
 import SST.Gravity.SwirlGradientPotential
 import SST.Gravity.NewtonianLimit
 import SST.Gravity.EquivalencePrinciple
+import SST.Radiation.WavePropagation
+import SST.Radiation.DispersionCausalCone
+import SST.Radiation.StressEnergyMomentum
