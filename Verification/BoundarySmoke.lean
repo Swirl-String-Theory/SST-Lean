@@ -819,3 +819,46 @@ example : ¬ SST.d7d9FineStructureGateOpen true true true true true false true 1
   SST.d7d9FineStructureGate_blocked_if_any_prerequisite_missing
     true true true true true false true 1 1 1 1
     (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+
+-- T075: SU(2)->SO(3) double cover, Dirac belt 4π null-homotopy, T(2,3) 2C₃ lift, and D6 gate.
+example : SST.spinorToSO3 (-SST.spinorOne) = SST.spinorToSO3 SST.spinorOne :=
+  (SST.spinorToSO3_double_cover_kernel SST.spinorOne).1
+
+example (t : ℝ) : SST.diracBeltHomotopy 1 t = SST.spinorOne :=
+  SST.diracBeltHomotopy_contracts_fourPi_loop.2.2.2.1 t
+
+example : ((9 - 2 * 3 : ℤ) : ℝ) ≠ (2 : ℤ) + 1 / 2 :=
+  (SST.topology_writhe_helicity_alone_not_spin_half 9 2 3 2 1 3 1).1
+
+example : ¬ SST.d6SpinorConfigGateOpen false true true true true 1 :=
+  SST.d6SpinorConfigGate_blocked_if_any_prerequisite_missing false true true true true 1
+    (Or.inl rfl)
+
+-- T076: spin-1/2 S_z vs Casimir S^2 separation, SO(3) integer-rep exclusion, calibrated Compton contrast, and D6 gate.
+example : Matrix.mulVec (SST.spinOp (2 : ℝ) 2) SST.spinUp = ((2 / 2 : ℝ) : ℂ) • SST.spinUp :=
+  (SST.spinZ_eigenvalues_pm_hbar_half 2 0).1
+
+example : SST.spinCasimir (2 : ℝ) = (((3 / 4 * (2 : ℝ) ^ 2 : ℝ) : ℂ)) • 1 :=
+  (SST.spinCasimir_eq_three_quarters_hbar_sq 2 SST.spinUp).1
+
+example : ((1 : ℕ) : ℝ) * (((1 : ℕ) : ℝ) + 1) ≠ 3 / 4 :=
+  (SST.classical_kks_and_SO3_integer_reps_not_spin_half 0 0 0 1 1 1 0).2.2.2.1
+
+example : ¬ SST.d6SpinHalfGateOpen true true true true false true 1 :=
+  SST.d6SpinHalfGate_blocked_if_any_prerequisite_missing true true true true false true 1
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+
+-- T077: two-carrier swap involution, Pauli diagonal vanishing, singlet Casimir zero, and D6 gate.
+example (Ψ : Fin 2 → Fin 2 → ℂ) : SST.twoCarrierSwap (SST.twoCarrierSwap Ψ) = Ψ :=
+  (SST.twoCarrierSwap_involutive_and_spectrum Ψ 1).1
+
+example : SST.twoSpinTotalCasimir (2 : ℝ) SST.spinSinglet = 0 :=
+  (SST.twoSpin_singlet_triplet_decomposition_and_SU2_invariance 2 1 SST.spinSinglet
+    (q := SST.spinorOne) (by simp [SST.spinorNormSq, SST.spinorOne])).2.1
+
+example : SST.slaterTwoBody SST.spinUp SST.spinUp = 0 :=
+  (SST.slaterTwoBody_antisymmetric_and_gl2_det SST.spinUp SST.spinDown 1 0 0 1).2.1
+
+example : ¬ SST.d6FermionicExchangeGateOpen true true true true true false 1 :=
+  SST.d6FermionicExchangeGate_blocked_if_any_prerequisite_missing true true true true true false 1
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))

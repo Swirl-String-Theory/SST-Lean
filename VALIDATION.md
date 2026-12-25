@@ -1,5 +1,247 @@
 # SST-Lean validation
 
+## T076 · Spin-½ representation (`D6`), separate `S_z` vs. `S²` obligations, Bloch uncertainty & `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 15 (`T076` / `D6`: `SpinHalf`, blocked on `D4`,
+explicitly forbidding imposed `ħ / 2` as a derivation) and RC10 Story 07 (`S7`)
+contracts and links them directly back to eighteen registered earlier
+`SST_T0xx` theorem families (`T001`, `T007`, `T014–T015`, `T029`, `T033`,
+`T036`, `T047`, `T056–T058`, `T066`, `T069–T070`, `T073–T075`, `T081`). On the
+2D complex spin-½ representation with explicit unimposed action scale `hbar : ℝ`,
+Lean constructs `pauliX`, `pauliY`, `pauliZ`, `pauliVec`, `spinOp hbar i`,
+`spinCasimir hbar`, and `spinorToSU2`, proving Hermiticity, tracelessness,
+determinant `-1`, Clifford anticommutation `{σ_i, σ_j} = 2 δ_{ij} I`
+(`pauli_hermitian_traceless_det_and_clifford`), exact `su(2)` commutators
+`[S_i, S_j] = i ħ ε_{ijk} S_k` and `S_i² = (ħ² / 4) I`
+(`spinOp_su2_commutation_and_hermitian`), exact `S³ ≅ SU(2)` unitary group
+isomorphism with `U(-q) = -U(q)` (`spinorToSU2_is_faithful_unitary_rep`), and
+exact adjoint matching `U(q) (v · σ) U(q)ᴴ = (spinorToSO3 q v) · σ` linking
+directly to `T075` (`spinorToSU2_adjoint_matches_T075_spinorToSO3`). Separating
+the Story 15 spectral obligations, Lean proves the complete orthonormal `S_z`
+spectrum `{±ħ / 2}` on `spinUp`/`spinDown` (`spinZ_eigenvalues_pm_hbar_half`),
+the Casimir identity `spinCasimir hbar = (3 / 4) ħ² I`
+(`spinCasimir_eq_three_quarters_hbar_sq`), and an explicit `(0, 0, S_z)`
+counterexample showing that satisfying `S_z = ±ħ / 2` alone does not imply
+`S² = (3 / 4) ħ² I` (`spinZ_spectrum_alone_does_not_imply_casimir`). Lean also
+proves the directional `n · S` spectrum `{±ħ / 2}`, `SU(2)` covariance, and
+`S_±` ladder algebra (`spinProj_spectrum_and_su2_covariance`), together with
+Bloch-sphere purity `‖b‖² = 1`, isotropic variance sum
+`Var(S_x) + Var(S_y) + Var(S_z) = ħ² / 2`, and exact Robertson uncertainty
+`Var(S_x) Var(S_y) ≥ (ħ² / 4) ⟨S_z⟩²`
+(`spinHalf_bloch_expectation_and_robertson_uncertainty`). Back-mapping directly
+to earlier `SST_T0xx` modules, Lean matches `U_z(θ)` to `T057`'s
+`torusRotateZ θ`, proves `exp(∓i θ / 2)` eigenphases and the `T057`/`T036`
+`2 C₃ ≅ ℤ/6ℤ` matrix lift (`spinorRotZ_SU2_vs_T057_and_T036_binary_lift`),
+proves classical Euler `(s, λ)` scaling and `T029`/`T066` integer winding
+obstruct `ħ / 2` selection (`madelung_and_euler_scaling_obstruct_hbar_selection`),
+links `T058`'s proportional-current `g = 1` vs. `g = 2` nonzero correction
+moment and exposes Canon's calibrated `m_e v_* r_c = (α² / 4) ħ` vs.
+tautological Compton `m_e c (ħ / (2 m_e c)) = ħ / 2` (`T007`/`T070`/`T074`,
+`spinHalf_vs_T058_classical_g1_and_T070_compton_scale`), and proves Heisenberg
+Larmor precession `[S_i, ω · S] = i ħ (ω × S)_i`, `T069` `ThinTube.cross`
+orthogonality, and `T081` `PreservesMinkowski` spatial covariance
+(`spinHalf_larmor_precession_and_T081_spatial_covariance`). Finally, Lean
+proves RC10 S7 KKS skew-symmetry, `T047` vortex-line degeneracy, scale-freeness,
+and `SO(3)` integer-representation exclusion `l (l + 1) ≠ 3 / 4`, `m ≠ ±1 / 2`
+(`classical_kks_and_SO3_integer_reps_not_spin_half`), formalizes the `D6`
+`BLOCKED → OPEN` gate with separate `S_z` and `S²` flags and explicit ban on
+imposed `ħ / 2` (`d6SpinHalfGateOpen`,
+`d6SpinHalfGate_blocked_if_any_prerequisite_missing`), guards `UNRESOLVED`
+provenance (`spinHalf_provenance_unresolved`), and verifies full 7-component
+`T001` `SIDimension` compatibility (`spinHalf_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/SpinHalf.lean`
+  (942 lines; raw/LF SHA-256 `89bfcaab0fafbbdecf6206bf885e6cbb633f0610d86a3b8073d5a7382d55a8bf`)
+  imported through `SST.lean`. `lake build SST` (3,216 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/SpinHalf.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t076-windows/CERTIFICATE.json --evidence-dir .lake/certification/t076-windows`
+  exited `0`:
+  - G0: 74 theorem IDs, 2,150 registered declarations (`SST_T076` adds 29
+    declarations: 12 definitions and 17 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 131 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,150 audited registered declarations (`public_theorem_count=2635`,
+    `registered_public_count=2038`, `explicit_exclusion_count=597` unchanged);
+    all 29 `SST_T076` declarations depend solely on allowlisted axioms (27 on
+    `[propext, Classical.choice, Quot.sound]`, 2 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T076` physical spin-½ provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T076 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including spin/action lanes), G9 empirical validation, Linux certification,
+  and optional EulerBridge checks remain `NOT_RUN`. Gate `D6` remains `BLOCKED`
+  on `D4` and scientific status remains exploratory; no physical derivation of
+  `ħ / 2`, fermionic exchange (`T077`), or magnetic moment closure (`T078`) is
+  claimed.
+
+[Lean module](SST/ElectronClosure/SpinHalf.lean) ·
+[Hypotheses and open obligations](Integration/T076_SPIN_HALF.md) ·
+[Certificate](.lake/certification/t076-windows/CERTIFICATE.json)
+
+## T075 · Spinor configuration space (`D6`), `SU(2) → SO(3)` double cover, `2π`/`4π` holonomy, Dirac belt null-homotopy & `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 15 (`T075` / `D6`: `SpinorConfigurationSpace`,
+blocked on `D4`) and RC10 Story 07 (`S7` spin/double-cover boundary) contracts
+and links them directly back to fourteen registered earlier `SST_T0xx` theorem
+families (`T001`, `T014–T015`, `T029`, `T033`, `T036`, `T047–T048`, `T054`,
+`T056–T057`, `T066`, `T069`, `T081`). On the universal double cover
+`SU(2) ≅ S³ → SO(3)`, Lean constructs unit-quaternion spinor multiplication
+(`spinorOne`, `spinorNormSq`, `spinorMul`, `spinorConj`) and the homogeneous
+3×3 rotation map `spinorToSO3`, proving associativity, unit axioms, Euler's
+four-square norm multiplicativity, and `S³` conjugation inverses
+(`spinorMul_assoc_unit_and_normSq`), exact special orthogonality
+`Rᵀ R = 1`, `R Rᵀ = 1`, `det R = 1` (`spinorToSO3_mem_SO3`), exact group
+homomorphism `R(q r) = R(q) R(r)` (`spinorToSO3_homomorphism`), and exact
+2-to-1 double-cover kernel `R(-q) = R(q)` and `R(q) = 1 ↔ q = ±spinorOne`
+(`spinorToSO3_double_cover_kernel`). For `2π`/`4π` holonomy and path lifting,
+Lean constructs `spinorRotAxis`, proves one-parameter subgroup closure on `S³`
+with `spinorRotAxis n (2π) = -spinorOne ≠ spinorOne` while projecting to
+`1 ∈ SO(3)` and closing in `S³` only at `4π`
+(`spinorRotAxis_holonomy_twoPi_vs_fourPi`), constructs an explicit continuous
+basepoint-fixing Dirac belt null-homotopy on `S³` contracting the `4π` loop to
+`spinorOne` (`diracBeltHomotopy`, `diracBeltHomotopy_contracts_fourPi_loop`),
+and proves via connectedness/IVT that no continuous `S³` lift of the `2π`
+`SO(3)` loop can close (`twoPi_rotation_loop_unique_lift_open`, establishing
+nontrivial `2π` holonomy in `π₁(SO(3))`). Back-mapping to earlier `SST_T0xx`
+modules, Lean proves exact agreement of `spinorToSO3 (spinorRotAxis e_z θ)`
+with `T057`'s `torusRotateZ θ` (`spinorRotZ_matches_T057_torusRotateZ`),
+computes the binary cyclic `2 C₃ ≅ ℤ/6ℤ` lift of the `T057`/`T036` Ruban
+`T(2,3)` poloidal sector (`torus_poloidal_sector_spinor_lift_order`), matches
+`T047`'s passive `rotatedNormalCoords`, `tubularJacobian`, and
+`circularTubeSection` invariance
+(`spinorRotZ_matches_T047_frame_and_preserves_jacobian`), separates `T029`'s
+single-valued `2π` Madelung phase from double-valued `4π` spinor phase
+(`madelung_twoPi_phase_vs_spinor_fourPi_phase`), embeds `SO(3)` into `T081`'s
+`PreservesMinkowski` and light-cone preservation
+(`spinorToSO3_embeds_in_T081_minkowski`), and proves Euclidean inner-product,
+`T069` cross-product equivariance, and `T048` determinant covariance
+(`spinorToSO3_preserves_T048_det_and_T069_cross`). Under Story 15 / RC10 S7
+honesty boundaries, Lean proves that integer self-linking `m - p q ∈ ℤ` (`T056`)
+never equals a half-integer and Euler helicity `(λ Γ)² SL` (`T015`/`T066`)
+scales continuously without selecting `ħ / 2`
+(`topology_writhe_helicity_alone_not_spin_half`), formalizes the `D6`
+`BLOCKED → OPEN` gate (`d6SpinorConfigGateOpen`,
+`d6SpinorConfigGate_blocked_if_any_prerequisite_missing`), guards `UNRESOLVED`
+provenance (`spinorConfigSpace_provenance_unresolved`), and verifies full
+7-component `T001` `SIDimension` compatibility including `ρ L⁵ T⁻¹ = ħ`
+(`spinorConfigSpace_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/SpinorConfigurationSpace.lean`
+  (721 lines; raw/LF SHA-256 `a9129250441c10ccc49ffff14127ae4f7386e40fa94d4f9068632fdbe052cf23`)
+  imported through `SST.lean`. `lake build SST` (3,215 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/SpinorConfigurationSpace.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t075-windows/CERTIFICATE.json --evidence-dir .lake/certification/t075-windows`
+  exited `0`:
+  - G0: 73 theorem IDs, 2,121 registered declarations (`SST_T075` adds 25
+    declarations: 8 definitions and 17 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 130 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,121 audited registered declarations (`public_theorem_count=2618`,
+    `registered_public_count=2021`, `explicit_exclusion_count=597` unchanged);
+    all 25 `SST_T075` declarations depend solely on allowlisted axioms (23 on
+    `[propext, Classical.choice, Quot.sound]`, 2 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T075` physical spinor configuration provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T075 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including spin/action lanes), G9 empirical validation, Linux certification,
+  and optional EulerBridge checks remain `NOT_RUN`. Gate `D6` remains `BLOCKED`
+  on `D4` and scientific status remains exploratory; no physical spin-½
+  derivation (`T076`), fermionic exchange (`T077`), or imposed `ħ / 2` is
+  claimed.
+
+[Lean module](SST/ElectronClosure/SpinorConfigurationSpace.lean) ·
+[Hypotheses and open obligations](Integration/T075_SPINOR_CONFIGURATION_SPACE.md) ·
+[Certificate](.lake/certification/t075-windows/CERTIFICATE.json)
+
+## T074 · Independent fine-structure constant (`D7` / `D9` / `RC10 S8`), anti-circularity (`L03`), inverse error (`L09`), Route-B budget (`T043–T045`) & `T001–T073` back-mapping
+
+Lean formalizes the RC9 Story 14 (`T074` / `D7` / `D9`:
+`IndependentFineStructure`, forbidding calibrated `α` injection as prediction),
+Story 18 (`L03`, `L05`, `L09`), and RC10 Story 08 (`S8` geometric `α`-anomaly
+audit vs. `T059`) contracts and links them directly back to nineteen registered
+earlier `SST_T0xx` theorem families (`T001`, `T003–T004`, `T007`, `T024`,
+`T027`, `T033`, `T037`, `T043–T045`, `T055`, `T059`, `T066–T068`, `T071–T073`).
+Under `L03` anti-circularity, Lean proves that all four calibrated Canon `α`
+proxies (`v_* = α c / 2`, `r_c = α ħ / (2 m_e c)`, `Γ₀ = 2π r_c v_*`, and
+`λ_c / (π r_c) = 4 / α`) recover injected `α` tautologically
+(`calibrated_alpha_proxies_tautological`), and that `T004` Swirl Clock and
+`T024` Option-B radius inherit injected `α` directly
+(`calibrated_clock_and_optionB_inherit_alpha`). Under `L09`, Lean proves the
+exact relative-error duality `(1 + δ_α)(1 + δ_inv) = 1`,
+`δ_inv = -δ_α / (1 + δ_α)`, `|α - α_ref| = |α⁻¹ - α_ref⁻¹| / (α⁻¹ α_ref⁻¹)`
+(`inverse_error_relation_exact`), the relative-error bound
+`|δ_α| ≤ |δ_inv| / (1 - |δ_inv|)` for `|δ_inv| < 1`
+(`inverse_relative_error_bound`), and exact positive interval inversion
+(`positive_interval_inversion_bounds`). Connecting `L05` to `T027` and
+`T043–T045`, Lean proves scale invariance of `geometricLeadingAlphaInv (Length / a) = (8π / 3) (Length / a)`
+and exact equality with `T045`'s `conditionalObservable` at `T043`'s
+`fourSectorPressureWork = 16π / 3` and `ΔF = 0` while preserving all four
+unpromoted contracts and `longRangeAlphaIdentificationObligation`
+(`ropelength_leading_scale_and_routeB_link`), propagates `T044`'s simultaneous
+four-variable `rigorousBudgetInterval` to a two-sided `α` enclosure
+(`routeB_rigorousBudget_encloses_alpha`), and transfers `T027` normalizer
+scaling (`routeB_normalizer_scaling_in_alpha_budget`). For RC10 `S8`, Lean
+proves that `T059`'s `b² = (9 / 5) x` is not `α`-forced (every `x ∈ (0, 5 / 9)`
+admits `b = √(9 x / 5)` matching `x / 2` at leading order) while preserving
+`T059`'s exact fourth-order remainder and QED order-`x²` discrepancy
+(`torus32_geometric_anomaly_not_alpha_forced`). Across `T071–T073`, Lean proves
+exact equivalence of the charge, Coulomb-energy, and vacuum-impedance routes to
+`α` under `ε₀ μ₀ c² = 1` (`em_routes_to_alpha_equivalent`), EM unit-rescaling
+invariance under `(Q, ε₀, μ₀) ↦ (λ Q, λ² ε₀, λ⁻² μ₀)`
+(`em_unit_rescaling_preserves_alpha_and_wave_speed`), and the exact `D7`
+long-range matching condition `Q² / (4π ε₀) = ħ c / α_geom⁻¹`
+(`geometric_candidate_matches_em_alpha_iff`). Finally, Lean formalizes the
+`D7`/`D9` `BLOCKED → OPEN` gate (`d7d9FineStructureGateOpen`,
+`d7d9FineStructureGate_blocked_if_any_prerequisite_missing`), comparison-only
+CODATA `α⁻¹` and `α` falsifier (`codata_alpha_comparison_falsifier`), live
+`T001` `CanonV0836` audit (`canon_fineStructure_inventory_provenance_audit`),
+`UNRESOLVED` provenance (`independentFineStructure_provenance_unresolved`), and
+full 7-component dimensionless `SIDimension` verification
+(`independentFineStructure_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/IndependentFineStructure.lean`
+  (457 lines; raw/LF SHA-256 `0ef9cdfd4fbb60dfc3405436eac04d549ea297d28fe610bf4be4414351d03f02`)
+  imported through `SST.lean`. `lake build SST` (3,214 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/IndependentFineStructure.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t074-windows/CERTIFICATE.json --evidence-dir .lake/certification/t074-windows`
+  exited `0`:
+  - G0: 72 theorem IDs, 2,096 registered declarations (`SST_T074` adds 20
+    declarations: 3 definitions and 17 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 129 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,096 audited registered declarations (`public_theorem_count=2601`,
+    `registered_public_count=2004`, `explicit_exclusion_count=597` unchanged);
+    all 20 `SST_T074` declarations depend solely on allowlisted axioms (17 on
+    `[propext, Classical.choice, Quot.sound]`, 3 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T074` physical fine-structure provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T074 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including EM/`α` lanes), G9 empirical validation, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`. Gates `D7` / `D9` remain
+  `BLOCKED` and scientific status remains exploratory; no independent
+  derivation of `α` is claimed.
+
+[Lean module](SST/ElectronClosure/IndependentFineStructure.lean) ·
+[Hypotheses and open obligations](Integration/T074_INDEPENDENT_FINE_STRUCTURE.md) ·
+[Certificate](.lake/certification/t074-windows/CERTIFICATE.json)
+
 ## T073 · Electromagnetic field bridge (`D7` / `D3` / `L11`), Maxwell–Poynting balance, Lorentz covariance, vortex–EM map & `T001–T081` back-mapping
 
 Lean formalizes the RC9 Story 14 (`T073` / `D7`: `ElectromagneticFieldBridge`,

@@ -124,3 +124,6 @@ import SST.ElectronClosure.EffectiveElectricCharge
 import SST.ElectronClosure.CoulombInteraction
 import SST.ElectronClosure.ElectromagneticFieldBridge
 import SST.ElectronClosure.IndependentFineStructure
+import SST.ElectronClosure.SpinorConfigurationSpace
+import SST.ElectronClosure.SpinHalf
+import SST.ElectronClosure.FermionicExchange
