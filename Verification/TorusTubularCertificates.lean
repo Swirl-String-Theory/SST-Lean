@@ -3,6 +3,8 @@ import SST.FiniteCore.RubanFiniteCoreProfile
 import SST.FiniteCore.RubanFiniteCoreExtension
 import SST.FiniteCore.RubanFraming
 import SST.FiniteCore.BiotSavartVelocity
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # RC10 P2: Quantitative Torus Tubular Frame Certificates for `T(3,2)` and `T(2,5)`
@@ -693,6 +695,485 @@ theorem T25_selfLinking_and_helicity :
   · intro ε hε; rw [hSL 10 ε hε, h25]; norm_num
   · intro m u region t T P Γ ε width hw hReal hP hCoh
     rw [total_eq_ribbonSelfHelicity hReal hP hCoh, hSL m width hw, h25]
+
+/-! ### 6. Global Tubular Injectivity for `T(3,2)` and `T(2,5)` via 1D Chord Bound + Rolle -/
+
+/-- Exact 1D chord lower bound for any `(p, q)` torus centerline:
+`‖C(t₁) - C(t₂)‖² ≥ 4 R₀² ((1 - b)² sin²(p (t₁ - t₂)/2) + b² sin²(q (t₁ - t₂)/2))`. -/
+theorem torusCenterline_dist_sq_ge {p q R0 b : ℝ} (hR0 : 0 < R0) (hb0 : 0 < b) (hb1 : b < 1)
+    (t₁ t₂ : ℝ) :
+    4 * R0 ^ 2 * ((1 - b) ^ 2 * Real.sin (p * (t₁ - t₂) / 2) ^ 2 +
+        b ^ 2 * Real.sin (q * (t₁ - t₂) / 2) ^ 2) ≤
+      ‖torusCenterline p q R0 b t₁ - torusCenterline p q R0 b t₂‖ ^ 2 := by
+  set r₁ := 1 + b * Real.cos (q * t₁)
+  set r₂ := 1 + b * Real.cos (q * t₂)
+  have hr₁ : 1 - b ≤ r₁ := by
+    linarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_cos (q * t₁)) hb0.le]
+  have hr₂ : 1 - b ≤ r₂ := by
+    linarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_cos (q * t₂)) hb0.le]
+  have h1mb : 0 ≤ 1 - b := sub_nonneg.mpr hb1.le
+  have hr12 : (1 - b) ^ 2 ≤ r₁ * r₂ := by nlinarith
+  have hcos_p : 1 - Real.cos (p * (t₁ - t₂)) = 2 * Real.sin (p * (t₁ - t₂) / 2) ^ 2 := by
+    have h := Real.cos_two_mul' (p * (t₁ - t₂) / 2)
+    have hsc := Real.sin_sq_add_cos_sq (p * (t₁ - t₂) / 2)
+    have harg : 2 * (p * (t₁ - t₂) / 2) = p * (t₁ - t₂) := by ring
+    rw [harg] at h; linarith
+  have hcos_q : 1 - Real.cos (q * (t₁ - t₂)) = 2 * Real.sin (q * (t₁ - t₂) / 2) ^ 2 := by
+    have h := Real.cos_two_mul' (q * (t₁ - t₂) / 2)
+    have hsc := Real.sin_sq_add_cos_sq (q * (t₁ - t₂) / 2)
+    have harg : 2 * (q * (t₁ - t₂) / 2) = q * (t₁ - t₂) := by ring
+    rw [harg] at h; linarith
+  have hp_sub : Real.cos (p * (t₁ - t₂)) =
+      Real.cos (p * t₁) * Real.cos (p * t₂) + Real.sin (p * t₁) * Real.sin (p * t₂) := by
+    rw [show p * (t₁ - t₂) = p * t₁ - p * t₂ by ring, Real.cos_sub]
+  have hq_sub : Real.cos (q * (t₁ - t₂)) =
+      Real.cos (q * t₁) * Real.cos (q * t₂) + Real.sin (q * t₁) * Real.sin (q * t₂) := by
+    rw [show q * (t₁ - t₂) = q * t₁ - q * t₂ by ring, Real.cos_sub]
+  have hexp : ‖torusCenterline p q R0 b t₁ - torusCenterline p q R0 b t₂‖ ^ 2 =
+      4 * R0 ^ 2 * (r₁ * r₂ * Real.sin (p * (t₁ - t₂) / 2) ^ 2 +
+        b ^ 2 * Real.sin (q * (t₁ - t₂) / 2) ^ 2) := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simp only [Fin.sum_univ_three, PiLp.sub_apply, Real.norm_eq_abs, sq_abs,
+      torusCenterline_apply_zero, torusCenterline_apply_one, torusCenterline_apply_two]
+    change (R0 * (r₁ * Real.cos (p * t₁)) - R0 * (r₂ * Real.cos (p * t₂))) ^ 2 +
+        (R0 * (r₁ * Real.sin (p * t₁)) - R0 * (r₂ * Real.sin (p * t₂))) ^ 2 +
+        (R0 * (b * Real.sin (q * t₁)) - R0 * (b * Real.sin (q * t₂))) ^ 2 = _
+    have h1 : (r₁ * Real.cos (p * t₁) - r₂ * Real.cos (p * t₂)) ^ 2 +
+        (r₁ * Real.sin (p * t₁) - r₂ * Real.sin (p * t₂)) ^ 2 =
+        (r₁ - r₂) ^ 2 + 4 * r₁ * r₂ * Real.sin (p * (t₁ - t₂) / 2) ^ 2 := by
+      linear_combination r₁ ^ 2 * Real.sin_sq_add_cos_sq (p * t₁) +
+        r₂ ^ 2 * Real.sin_sq_add_cos_sq (p * t₂) +
+        2 * r₁ * r₂ * hp_sub + 2 * r₁ * r₂ * hcos_p
+    have h2 : (r₁ - r₂) ^ 2 + (b * Real.sin (q * t₁) - b * Real.sin (q * t₂)) ^ 2 =
+        4 * b ^ 2 * Real.sin (q * (t₁ - t₂) / 2) ^ 2 := by
+      dsimp only [r₁, r₂]
+      linear_combination b ^ 2 * Real.sin_sq_add_cos_sq (q * t₁) +
+        b ^ 2 * Real.sin_sq_add_cos_sq (q * t₂) +
+        2 * b ^ 2 * hq_sub + 2 * b ^ 2 * hcos_q
+    linear_combination R0 ^ 2 * h1 + R0 ^ 2 * h2
+  rw [hexp]
+  gcongr
+
+private theorem torusBinormal_norm {p q R0 b t : ℝ} (hq : q ≠ 0) (hb : b ≠ 0) (hR0 : 0 < R0) :
+    ‖torusBinormal p q R0 b t‖ = 1 := by
+  have hsq : ‖torusBinormal p q R0 b t‖ ^ 2 = 1 := by
+    have hT := congrArg (· ^ 2) (torusUnitTangent_norm (p := p) hq hb hR0 (t := t))
+    have hN := congrArg (· ^ 2) (torusOutwardNormal_norm p q t)
+    have horth := torusUnitTangent_orthogonal_normal p q R0 b t
+    set u := torusUnitTangent p q R0 b t
+    set v := torusOutwardNormal p q t
+    rw [EuclideanSpace.norm_sq_eq] at hT hN ⊢
+    simp only [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs, one_pow] at hT hN ⊢
+    simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct,
+      Fin.sum_univ_three] at horth
+    simp [torusBinormal, euclidCross, Helicity.fromCoordinates, crossProduct]
+    change (u.ofLp 1 * v.ofLp 2 - u.ofLp 2 * v.ofLp 1) ^ 2 +
+        (u.ofLp 2 * v.ofLp 0 - u.ofLp 0 * v.ofLp 2) ^ 2 +
+        (u.ofLp 0 * v.ofLp 1 - u.ofLp 1 * v.ofLp 0) ^ 2 = 1
+    linear_combination
+      (v.ofLp 0 ^ 2 + v.ofLp 1 ^ 2 + v.ofLp 2 ^ 2) * hT + hN -
+      (v.ofLp 0 * u.ofLp 0 + v.ofLp 1 * u.ofLp 1 + v.ofLp 2 * u.ofLp 2) * horth
+  nlinarith [norm_nonneg (torusBinormal p q R0 b t)]
+
+private theorem torusOutwardNormal_orthogonal_binormal (p q R0 b t : ℝ) :
+    ⟪torusOutwardNormal p q t, torusBinormal p q R0 b t⟫_ℝ = 0 := by
+  simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three,
+    torusBinormal, euclidCross, Helicity.fromCoordinates, crossProduct]
+  ring
+
+private theorem torusBinormal_orthogonal_velocity (p q R0 b t : ℝ) :
+    ⟪torusBinormal p q R0 b t, torusCenterlineVelocity p q R0 b t⟫_ℝ = 0 := by
+  have h1 : ⟪torusBinormal p q R0 b t, torusUnitTangent p q R0 b t⟫_ℝ = 0 := by
+    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three,
+      torusBinormal, euclidCross, Helicity.fromCoordinates, crossProduct]
+    ring
+  by_cases h0 : R0 * torusCenterlineSpeed p q b t = 0
+  · unfold torusUnitTangent at h1
+    have hV : torusCenterlineVelocity p q R0 b t = 0 := by
+      have hn : ‖torusCenterlineVelocity p q R0 b t‖ ^ 2 = 0 := by
+        have h := torusCenterline_deriv_norm_sq p q R0 b t
+        rw [(hasDerivAt_torusCenterline p q R0 b t).deriv] at h
+        rw [h]
+        have hsq : R0 ^ 2 * torusCenterlineSpeedSq p q b t =
+            (R0 * torusCenterlineSpeed p q b t) ^ 2 := by
+          rw [mul_pow, torusCenterlineSpeed, Real.sq_sqrt (by unfold torusCenterlineSpeedSq; positivity)]
+        rw [hsq, h0]; norm_num
+      exact norm_eq_zero.mp (sq_eq_zero_iff.mp hn)
+    rw [hV, inner_zero_right]
+  · unfold torusUnitTangent at h1
+    rw [real_inner_smul_right] at h1
+    exact (mul_eq_zero.mp h1).resolve_left (inv_ne_zero h0)
+
+private theorem torusTubularMap_periodic_t (p q : ℕ) (R0 b u v : ℝ) :
+    Function.Periodic (fun t => torusTubularMap p q R0 b t u v) (2 * Real.pi) := by
+  intro t
+  have sh (k : ℕ) : (k : ℝ) * (t + 2 * Real.pi) = (k : ℝ) * t + (k : ℤ) * (2 * Real.pi) := by
+    push_cast; ring
+  have hC := torusCenterline_periodic p q R0 b t
+  have hN := torusOutwardNormal_periodic p q t
+  have hV : torusCenterlineVelocity p q R0 b (t + 2 * Real.pi) =
+      torusCenterlineVelocity p q R0 b t := by
+    simp only [torusCenterlineVelocity, sh, Real.cos_add_int_mul_two_pi,
+      Real.sin_add_int_mul_two_pi]
+  have hS : torusCenterlineSpeed p q b (t + 2 * Real.pi) = torusCenterlineSpeed p q b t := by
+    simp only [torusCenterlineSpeed, torusCenterlineSpeedSq, sh, Real.cos_add_int_mul_two_pi]
+  have hT : torusUnitTangent p q R0 b (t + 2 * Real.pi) = torusUnitTangent p q R0 b t := by
+    simp only [torusUnitTangent, hV, hS]
+  have hB : torusBinormal p q R0 b (t + 2 * Real.pi) = torusBinormal p q R0 b t := by
+    simp only [torusBinormal, hT, hN]
+  simp only [torusTubularMap, hC, hN, hB]
+
+/-- **General Global Tubular Injectivity Theorem (1D Chord Bound + Rolle's Theorem):**
+For any coprime torus knot `T(p, q)` with `R₀ > 0`, `0 < b < 1`, tube radius `a > 0`,
+and local angular threshold `δ₀ > 0` satisfying:
+1. the Rolle curvature bound `(a + V_max · δ₀) · A_max < σ_min²`, and
+2. the 1D chord separation bound `4 R₀² ((1 - b)² sin²(p Δ) + b² sin²(q Δ)) ≥ (2 a)²`
+   for all `Δ ∈ [δ₀/2, π/2]`,
+the normal tubular map `torusTubularMap p q R0 b` is **globally injective** on
+`[0, 2π) × openDisk a`. -/
+theorem torusTubularMap_injective_of_chord_and_rolle {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0)
+    {R0 b a δ₀ : ℝ} (hR0 : 0 < R0) (hb0 : 0 < b) (hb1 : b < 1)
+    (ha : 0 < a) (hδ₀ : 0 < δ₀)
+    (hRolle : (a + R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * δ₀) *
+        (R0 * (2 * (q : ℝ) ^ 2 * b + (p : ℝ) ^ 2 * (1 + b) + 2 * (p : ℝ) * (q : ℝ) * b)) <
+        (R0 * ((p : ℝ) * (1 - b))) ^ 2)
+    (hChord : ∀ Δ ∈ Set.Icc (δ₀ / 2) (Real.pi / 2),
+      (2 * a) ^ 2 ≤ 4 * R0 ^ 2 * ((1 - b) ^ 2 * Real.sin ((p : ℝ) * Δ) ^ 2 +
+        b ^ 2 * Real.sin ((q : ℝ) * Δ) ^ 2)) :
+    ∀ t₁ t₂ u₁ v₁ u₂ v₂,
+      t₁ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      t₂ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      (u₁, v₁) ∈ openDisk a →
+      (u₂, v₂) ∈ openDisk a →
+      torusTubularMap p q R0 b t₁ u₁ v₁ = torusTubularMap p q R0 b t₂ u₂ v₂ →
+      t₁ = t₂ ∧ u₁ = u₂ ∧ v₁ = v₂ := by
+  have hp_pos : (0 : ℝ) < p := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hp)
+  have hq_pos : (0 : ℝ) < q := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hq)
+  have hdisp_norm : ∀ t u v, (u, v) ∈ openDisk a →
+      ‖torusTubularMap p q R0 b t u v - torusCenterline p q R0 b t‖ < a := by
+    intro t u v huv
+    have hN1 := torusOutwardNormal_norm p q t
+    have hB1 := torusBinormal_norm (p := p) hq_pos.ne' hb0.ne' hR0 (t := t)
+    have horth := torusOutwardNormal_orthogonal_binormal p q R0 b t
+    have hsub : torusTubularMap p q R0 b t u v - torusCenterline p q R0 b t =
+        u • torusOutwardNormal p q t + v • torusBinormal p q R0 b t := by
+      unfold torusTubularMap; abel
+    rw [hsub]
+    have hsq : ‖u • torusOutwardNormal p q t + v • torusBinormal p q R0 b t‖ ^ 2 = u ^ 2 + v ^ 2 := by
+      rw [norm_add_sq_real, norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hN1, hB1,
+        mul_one, mul_one, sq_abs, sq_abs, real_inner_smul_left, real_inner_smul_right, horth]
+      ring
+    have huv' : u ^ 2 + v ^ 2 < a ^ 2 := huv
+    nlinarith [norm_nonneg (u • torusOutwardNormal p q t + v • torusBinormal p q R0 b t)]
+  have hV_le : ∀ s, ‖torusCenterlineVelocity p q R0 b s‖ ≤
+      R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) := by
+    intro s
+    rw [torusCenterlineVelocity_norm hR0]
+    gcongr
+    have hsq : torusCenterlineSpeedSq p q b s ≤ ((p : ℝ) * (1 + b) + (q : ℝ) * b) ^ 2 := by
+      unfold torusCenterlineSpeedSq
+      have hr : 1 + b * Real.cos ((q : ℝ) * s) ≤ 1 + b := by
+        linarith [mul_le_mul_of_nonneg_left (Real.cos_le_one ((q : ℝ) * s)) hb0.le]
+      have hr0 : 0 ≤ 1 + b * Real.cos ((q : ℝ) * s) := by
+        linarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_cos ((q : ℝ) * s)) hb0.le]
+      have hr_sq : (1 + b * Real.cos ((q : ℝ) * s)) ^ 2 ≤ (1 + b) ^ 2 := by nlinarith
+      have h1 : (p : ℝ) ^ 2 * (1 + b * Real.cos ((q : ℝ) * s)) ^ 2 ≤ (p : ℝ) ^ 2 * (1 + b) ^ 2 :=
+        mul_le_mul_of_nonneg_left hr_sq (sq_nonneg _)
+      nlinarith [mul_nonneg (mul_nonneg hp_pos.le (by positivity : (0 : ℝ) ≤ 1 + b))
+        (mul_nonneg hq_pos.le hb0.le)]
+    rw [torusCenterlineSpeed, ← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ (p : ℝ) * (1 + b) + (q : ℝ) * b)]
+    exact Real.sqrt_le_sqrt hsq
+  have hσ_lo : ∀ s, R0 * ((p : ℝ) * (1 - b)) ≤ ‖torusCenterlineVelocity p q R0 b s‖ := by
+    intro s
+    rw [torusCenterlineVelocity_norm hR0]
+    gcongr
+    have h1 : 1 - b ≤ 1 + b * Real.cos ((q : ℝ) * s) := by
+      linarith [mul_le_mul_of_nonneg_left (Real.neg_one_le_cos ((q : ℝ) * s)) hb0.le]
+    have h1mb : 0 ≤ 1 - b := sub_nonneg.mpr hb1.le
+    have hsq : ((p : ℝ) * (1 - b)) ^ 2 ≤ torusCenterlineSpeedSq p q b s := by
+      unfold torusCenterlineSpeedSq
+      have hmul : (p : ℝ) * (1 - b) ≤ (p : ℝ) * (1 + b * Real.cos ((q : ℝ) * s)) :=
+        mul_le_mul_of_nonneg_left h1 hp_pos.le
+      nlinarith [sq_nonneg ((q : ℝ) * b), mul_nonneg hp_pos.le h1mb]
+    rw [torusCenterlineSpeed, ← Real.sqrt_sq (mul_nonneg hp_pos.le h1mb)]
+    exact Real.sqrt_le_sqrt hsq
+  -- Core contradiction if `s₁ < s₂` with `s₂ - s₁ ≤ π` have the same tubular image
+  have hno_lt : ∀ s₁ s₂ u₁ v₁ u₂ v₂,
+      s₁ < s₂ → s₂ - s₁ ≤ Real.pi →
+      (u₁, v₁) ∈ openDisk a → (u₂, v₂) ∈ openDisk a →
+      torusTubularMap p q R0 b s₁ u₁ v₁ = torusTubularMap p q R0 b s₂ u₂ v₂ → False := by
+    intro s₁ s₂ u₁ v₁ u₂ v₂ hlt hle hu₁ hu₂ heq
+    set x := torusTubularMap p q R0 b s₁ u₁ v₁
+    have hx1 : ‖x - torusCenterline p q R0 b s₁‖ < a := hdisp_norm s₁ u₁ v₁ hu₁
+    have hx2 : ‖x - torusCenterline p q R0 b s₂‖ < a := by
+      rw [heq]; exact hdisp_norm s₂ u₂ v₂ hu₂
+    have hdist : ‖torusCenterline p q R0 b s₁ - torusCenterline p q R0 b s₂‖ < 2 * a := by
+      calc ‖torusCenterline p q R0 b s₁ - torusCenterline p q R0 b s₂‖
+          = ‖(x - torusCenterline p q R0 b s₂) - (x - torusCenterline p q R0 b s₁)‖ := by
+            congr 1; abel
+        _ ≤ ‖x - torusCenterline p q R0 b s₂‖ + ‖x - torusCenterline p q R0 b s₁‖ := norm_sub_le _ _
+        _ < a + a := add_lt_add hx2 hx1
+        _ = 2 * a := by ring
+    have hclose : s₂ - s₁ < δ₀ := by
+      by_contra hfar
+      have hfar' : δ₀ ≤ s₂ - s₁ := not_lt.mp hfar
+      set Δ := (s₂ - s₁) / 2
+      have hΔ : Δ ∈ Set.Icc (δ₀ / 2) (Real.pi / 2) := ⟨by dsimp [Δ]; linarith, by dsimp [Δ]; linarith⟩
+      have hch := hChord Δ hΔ
+      have hge := torusCenterline_dist_sq_ge (p := p) (q := q) hR0 hb0 hb1 s₁ s₂
+      have hsin_p : Real.sin ((p : ℝ) * (s₁ - s₂) / 2) ^ 2 = Real.sin ((p : ℝ) * Δ) ^ 2 := by
+        rw [show (p : ℝ) * (s₁ - s₂) / 2 = -((p : ℝ) * Δ) by dsimp [Δ]; ring, Real.sin_neg, neg_sq]
+      have hsin_q : Real.sin ((q : ℝ) * (s₁ - s₂) / 2) ^ 2 = Real.sin ((q : ℝ) * Δ) ^ 2 := by
+        rw [show (q : ℝ) * (s₁ - s₂) / 2 = -((q : ℝ) * Δ) by dsimp [Δ]; ring, Real.sin_neg, neg_sq]
+      rw [hsin_p, hsin_q] at hge
+      nlinarith [norm_nonneg (torusCenterline p q R0 b s₁ - torusCenterline p q R0 b s₂)]
+    -- Apply Rolle's theorem to g(s) = ⟪x - C(s), V(s)⟫ on [s₁, s₂]
+    let g : ℝ → ℝ := fun s => ⟪x - torusCenterline p q R0 b s, torusCenterlineVelocity p q R0 b s⟫_ℝ
+    have hg1 : g s₁ = 0 := by
+      dsimp only [g, x]; unfold torusTubularMap
+      have hsub : torusCenterline p q R0 b s₁ + u₁ • torusOutwardNormal p q s₁ +
+          v₁ • torusBinormal p q R0 b s₁ - torusCenterline p q R0 b s₁ =
+          u₁ • torusOutwardNormal p q s₁ + v₁ • torusBinormal p q R0 b s₁ := by abel
+      rw [hsub, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        torusOutwardNormal_orthogonal_velocity, torusBinormal_orthogonal_velocity]
+      ring
+    have hg2 : g s₂ = 0 := by
+      dsimp only [g]; rw [heq]; unfold torusTubularMap
+      have hsub : torusCenterline p q R0 b s₂ + u₂ • torusOutwardNormal p q s₂ +
+          v₂ • torusBinormal p q R0 b s₂ - torusCenterline p q R0 b s₂ =
+          u₂ • torusOutwardNormal p q s₂ + v₂ • torusBinormal p q R0 b s₂ := by abel
+      rw [hsub, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        torusOutwardNormal_orthogonal_velocity, torusBinormal_orthogonal_velocity]
+      ring
+    have hg_deriv : ∀ s, HasDerivAt g
+        (-‖torusCenterlineVelocity p q R0 b s‖ ^ 2 +
+          ⟪x - torusCenterline p q R0 b s, torusCenterlineAccel p q R0 b s⟫_ℝ) s := by
+      intro s
+      have h1 : HasDerivAt (fun r => x - torusCenterline p q R0 b r)
+          (-torusCenterlineVelocity p q R0 b s) s :=
+        (hasDerivAt_torusCenterline p q R0 b s).const_sub x
+      have h2 := hasDerivAt_torusCenterlineVelocity p q R0 b s
+      refine (h1.inner ℝ h2).congr_deriv ?_
+      rw [inner_neg_left, real_inner_self_eq_norm_sq, add_comm]
+    have hg_cont : ContinuousOn g (Set.Icc s₁ s₂) :=
+      (continuous_iff_continuousAt.mpr fun s => (hg_deriv s).continuousAt).continuousOn
+    obtain ⟨ξ, hξ, hg'0⟩ := exists_hasDerivAt_eq_zero hlt hg_cont (hg1.trans hg2.symm)
+      (fun s _ => hg_deriv s)
+    -- Bound ‖C(ξ) - C(s₁)‖ ≤ V_max * δ₀ via MVT
+    have hC_mvt : ‖torusCenterline p q R0 b ξ - torusCenterline p q R0 b s₁‖ ≤
+        R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * ‖ξ - s₁‖ := by
+      have hdiff : ∀ s ∈ Set.Icc s₁ ξ,
+          HasDerivWithinAt (torusCenterline p q R0 b) (torusCenterlineVelocity p q R0 b s)
+            (Set.Icc s₁ ξ) s :=
+        fun s _ => (hasDerivAt_torusCenterline p q R0 b s).hasDerivWithinAt
+      exact (convex_Icc s₁ ξ).norm_image_sub_le_of_norm_hasDerivWithin_le hdiff
+        (fun s _ => hV_le s) (Set.left_mem_Icc.mpr hξ.1.le) (Set.right_mem_Icc.mpr hξ.1.le)
+    have hξ_dist : ‖ξ - s₁‖ ≤ δ₀ := by
+      rw [Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hξ.1)]
+      linarith [hξ.2]
+    have hxξ : ‖x - torusCenterline p q R0 b ξ‖ ≤
+        a + R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * δ₀ := by
+      calc ‖x - torusCenterline p q R0 b ξ‖
+          = ‖(x - torusCenterline p q R0 b s₁) -
+              (torusCenterline p q R0 b ξ - torusCenterline p q R0 b s₁)‖ := by congr 1; abel
+        _ ≤ ‖x - torusCenterline p q R0 b s₁‖ +
+            ‖torusCenterline p q R0 b ξ - torusCenterline p q R0 b s₁‖ := norm_sub_le _ _
+        _ ≤ a + R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * δ₀ := by
+            have hVm : 0 ≤ R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) := by positivity
+            linarith [hC_mvt, mul_le_mul_of_nonneg_left hξ_dist hVm]
+    have hA_le := norm_torusCenterlineAccel_le hp_pos.le hq_pos.le hR0 hb0.le ξ
+    have hinner_le : ⟪x - torusCenterline p q R0 b ξ, torusCenterlineAccel p q R0 b ξ⟫_ℝ ≤
+        (a + R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * δ₀) *
+          (R0 * (2 * (q : ℝ) ^ 2 * b + (p : ℝ) ^ 2 * (1 + b) + 2 * (p : ℝ) * (q : ℝ) * b)) := by
+      calc ⟪x - torusCenterline p q R0 b ξ, torusCenterlineAccel p q R0 b ξ⟫_ℝ
+          ≤ ‖x - torusCenterline p q R0 b ξ‖ * ‖torusCenterlineAccel p q R0 b ξ‖ :=
+            real_inner_le_norm _ _
+        _ ≤ (a + R0 * ((p : ℝ) * (1 + b) + (q : ℝ) * b) * δ₀) *
+            (R0 * (2 * (q : ℝ) ^ 2 * b + (p : ℝ) ^ 2 * (1 + b) + 2 * (p : ℝ) * (q : ℝ) * b)) :=
+            mul_le_mul hxξ hA_le (norm_nonneg _) (by positivity)
+    have hV_sq : (R0 * ((p : ℝ) * (1 - b))) ^ 2 ≤ ‖torusCenterlineVelocity p q R0 b ξ‖ ^ 2 := by
+      have h1 := hσ_lo ξ
+      have hnn : 0 ≤ R0 * ((p : ℝ) * (1 - b)) := mul_nonneg hR0.le (mul_nonneg hp_pos.le (sub_nonneg.mpr hb1.le))
+      nlinarith
+    linarith
+  -- Now prove full injectivity on [0, 2π) × openDisk a
+  intro t₁ t₂ u₁ v₁ u₂ v₂ ht₁ ht₂ hu₁ hu₂ heq
+  have ht_eq : t₁ = t₂ := by
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · by_cases hle : t₂ - t₁ ≤ Real.pi
+      · exact hno_lt t₁ t₂ u₁ v₁ u₂ v₂ hlt hle hu₁ hu₂ heq
+      · have hper_eq : torusTubularMap p q R0 b (t₁ + 2 * Real.pi) u₁ v₁ =
+            torusTubularMap p q R0 b t₁ u₁ v₁ := torusTubularMap_periodic_t p q R0 b u₁ v₁ t₁
+        have hper : torusTubularMap p q R0 b t₂ u₂ v₂ =
+            torusTubularMap p q R0 b (t₁ + 2 * Real.pi) u₁ v₁ := by
+          rw [hper_eq]; exact heq.symm
+        exact hno_lt t₂ (t₁ + 2 * Real.pi) u₂ v₂ u₁ v₁ (by linarith [ht₁.1, ht₂.2])
+          (by linarith) hu₂ hu₁ hper
+    · by_cases hle : t₁ - t₂ ≤ Real.pi
+      · exact hno_lt t₂ t₁ u₂ v₂ u₁ v₁ hgt hle hu₂ hu₁ heq.symm
+      · have hper_eq : torusTubularMap p q R0 b (t₂ + 2 * Real.pi) u₂ v₂ =
+            torusTubularMap p q R0 b t₂ u₂ v₂ := torusTubularMap_periodic_t p q R0 b u₂ v₂ t₂
+        have hper : torusTubularMap p q R0 b t₁ u₁ v₁ =
+            torusTubularMap p q R0 b (t₂ + 2 * Real.pi) u₂ v₂ := by
+          rw [hper_eq]; exact heq
+        exact hno_lt t₁ (t₂ + 2 * Real.pi) u₁ v₁ u₂ v₂ (by linarith [ht₂.1, ht₁.2])
+          (by linarith) hu₁ hu₂ hper
+  subst ht_eq
+  have hdiff : (u₁ - u₂) • torusOutwardNormal p q t₁ + (v₁ - v₂) • torusBinormal p q R0 b t₁ = 0 := by
+    have h1 : torusTubularMap p q R0 b t₁ u₁ v₁ - torusTubularMap p q R0 b t₁ u₂ v₂ = 0 := by
+      rw [heq, sub_self]
+    unfold torusTubularMap at h1
+    rw [show torusCenterline p q R0 b t₁ + u₁ • torusOutwardNormal p q t₁ +
+        v₁ • torusBinormal p q R0 b t₁ -
+        (torusCenterline p q R0 b t₁ + u₂ • torusOutwardNormal p q t₁ +
+        v₂ • torusBinormal p q R0 b t₁) =
+        (u₁ - u₂) • torusOutwardNormal p q t₁ + (v₁ - v₂) • torusBinormal p q R0 b t₁ by module] at h1
+    exact h1
+  have hN1 := torusOutwardNormal_norm p q t₁
+  have hB1 := torusBinormal_norm (p := p) hq_pos.ne' hb0.ne' hR0 (t := t₁)
+  have horth := torusOutwardNormal_orthogonal_binormal p q R0 b t₁
+  have hu_eq : u₁ = u₂ := by
+    have hproj := congrArg (fun w => ⟪torusOutwardNormal p q t₁, w⟫_ℝ) hdiff
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_self_eq_norm_sq,
+      hN1, horth, inner_zero_right] at hproj
+    linarith
+  have hv_eq : v₁ = v₂ := by
+    have hproj := congrArg (fun w => ⟪torusBinormal p q R0 b t₁, w⟫_ℝ) hdiff
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm, horth,
+      real_inner_self_eq_norm_sq, hB1, inner_zero_right] at hproj
+    linarith
+  exact ⟨rfl, hu_eq, hv_eq⟩
+
+/-- **Global tubular injectivity for `T(3,2)`** on `[0, 2π) × openDisk (28077/400000)`
+at `R₀ = 1, b = 77/500` (matching `cert_T32` and the P2 interval witness). -/
+theorem T32_tubularMap_injective :
+    ∀ t₁ t₂ u₁ v₁ u₂ v₂,
+      t₁ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      t₂ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      (u₁, v₁) ∈ openDisk (28077 / 400000) →
+      (u₂, v₂) ∈ openDisk (28077 / 400000) →
+      torusTubularMap 3 2 1 (77 / 500) t₁ u₁ v₁ = torusTubularMap 3 2 1 (77 / 500) t₂ u₂ v₂ →
+      t₁ = t₂ ∧ u₁ = u₂ ∧ v₁ = v₂ := by
+  refine torusTubularMap_injective_of_chord_and_rolle (p := 3) (q := 2) (by decide) (by decide)
+    (R0 := 1) (b := 77 / 500) (a := 28077 / 400000) (δ₀ := 1 / 10)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ?_
+  intro Δ hΔ
+  have hpi_lt : Real.pi < 3.15 := Real.pi_lt_d2
+  by_cases h1 : Δ ≤ Real.pi / 6
+  · have hsin : (2 / Real.pi) * (3 * Δ) ≤ Real.sin (3 * Δ) :=
+      Real.mul_le_sin (by linarith [hΔ.1]) (by linarith)
+    have hlb : (3 / 32 : ℝ) ≤ Real.sin (3 * Δ) := by
+      have h2 : (3 / 32 : ℝ) ≤ (2 / Real.pi) * (3 * (1 / 20)) := by
+        rw [div_mul_eq_mul_div, le_div_iff₀ Real.pi_pos]; linarith
+      have h3 : (2 / Real.pi) * (3 * (1 / 20)) ≤ (2 / Real.pi) * (3 * Δ) := by
+        have hpos : 0 ≤ 2 / Real.pi := by positivity
+        nlinarith [hΔ.1]
+      linarith
+    have hsq : (3 / 32 : ℝ) ^ 2 ≤ Real.sin (3 * Δ) ^ 2 := by nlinarith
+    have hnum : (2 * (28077 / 400000 : ℝ)) ^ 2 ≤
+        4 * 1 ^ 2 * ((1 - 77 / 500) ^ 2 * (3 / 32) ^ 2) := by norm_num
+    nlinarith [sq_nonneg (Real.sin (2 * Δ))]
+  · have h1' : Real.pi / 6 < Δ := not_le.mp h1
+    by_cases h2 : Δ ≤ Real.pi / 4
+    · have hsin : (2 / Real.pi) * (Real.pi - 3 * Δ) ≤ Real.sin (3 * Δ) := by
+        rw [← Real.sin_pi_sub]
+        exact Real.mul_le_sin (by linarith) (by linarith)
+      have hlb : (1 / 2 : ℝ) ≤ Real.sin (3 * Δ) := by
+        have : (1 / 2 : ℝ) ≤ (2 / Real.pi) * (Real.pi / 4) := by
+          field_simp [Real.pi_pos.ne']; norm_num
+        have : (2 / Real.pi) * (Real.pi / 4) ≤ (2 / Real.pi) * (Real.pi - 3 * Δ) := by
+          have hpos : 0 ≤ 2 / Real.pi := by positivity
+          nlinarith
+        linarith
+      have hsq : (1 / 2 : ℝ) ^ 2 ≤ Real.sin (3 * Δ) ^ 2 := by nlinarith
+      have hnum : (2 * (28077 / 400000 : ℝ)) ^ 2 ≤
+          4 * 1 ^ 2 * ((1 - 77 / 500) ^ 2 * (1 / 2) ^ 2) := by norm_num
+      nlinarith [sq_nonneg (Real.sin (2 * Δ))]
+    · have h2' : Real.pi / 4 < Δ := not_le.mp h2
+      by_cases h3 : Δ ≤ 5 * Real.pi / 12
+      · have hsin_exact : (1 / 2 : ℝ) ≤ Real.sin (2 * Δ) := by
+          rw [← Real.sin_pi_sub, ← Real.sin_pi_div_six]
+          exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+            (by linarith) (by linarith)
+        have hsq2 : (1 / 2 : ℝ) ^ 2 ≤ Real.sin (2 * Δ) ^ 2 := by nlinarith
+        have hnum : (2 * (28077 / 400000 : ℝ)) ^ 2 ≤
+            4 * 1 ^ 2 * ((77 / 500) ^ 2 * (1 / 2) ^ 2) := by norm_num
+        nlinarith [sq_nonneg (Real.sin (3 * Δ))]
+      · have h3' : 5 * Real.pi / 12 < Δ := not_le.mp h3
+        have hsin : (2 / Real.pi) * (3 * Δ - Real.pi) ≤ -Real.sin (3 * Δ) := by
+          rw [← Real.sin_sub_pi]
+          exact Real.mul_le_sin (by linarith) (by linarith [hΔ.2])
+        have hlb : (1 / 2 : ℝ) ≤ -Real.sin (3 * Δ) := by
+          have : (1 / 2 : ℝ) ≤ (2 / Real.pi) * (Real.pi / 4) := by
+            field_simp [Real.pi_pos.ne']; norm_num
+          have : (2 / Real.pi) * (Real.pi / 4) ≤ (2 / Real.pi) * (3 * Δ - Real.pi) := by
+            have hpos : 0 ≤ 2 / Real.pi := by positivity
+            nlinarith
+          linarith
+        have hsq : (1 / 2 : ℝ) ^ 2 ≤ Real.sin (3 * Δ) ^ 2 := by nlinarith
+        have hnum : (2 * (28077 / 400000 : ℝ)) ^ 2 ≤
+            4 * 1 ^ 2 * ((1 - 77 / 500) ^ 2 * (1 / 2) ^ 2) := by norm_num
+        nlinarith [sq_nonneg (Real.sin (2 * Δ))]
+
+/-- **Global tubular injectivity for `T(2,5)`** on `[0, 2π) × openDisk (1/40)`
+at `R₀ = 1, b = 77/500`. -/
+theorem T25_tubularMap_injective :
+    ∀ t₁ t₂ u₁ v₁ u₂ v₂,
+      t₁ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      t₂ ∈ Set.Ico (0 : ℝ) (2 * Real.pi) →
+      (u₁, v₁) ∈ openDisk (1 / 40) →
+      (u₂, v₂) ∈ openDisk (1 / 40) →
+      torusTubularMap 2 5 1 (77 / 500) t₁ u₁ v₁ = torusTubularMap 2 5 1 (77 / 500) t₂ u₂ v₂ →
+      t₁ = t₂ ∧ u₁ = u₂ ∧ v₁ = v₂ := by
+  refine torusTubularMap_injective_of_chord_and_rolle (p := 2) (q := 5) (by decide) (by decide)
+    (R0 := 1) (b := 77 / 500) (a := 1 / 40) (δ₀ := 1 / 20)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ?_
+  intro Δ hΔ
+  have hpi_lt : Real.pi < 3.15 := Real.pi_lt_d2
+  by_cases h1 : Δ ≤ Real.pi / 4
+  · have hsin : (2 / Real.pi) * (2 * Δ) ≤ Real.sin (2 * Δ) :=
+      Real.mul_le_sin (by linarith [hΔ.1]) (by linarith)
+    have hlb : (1 / 32 : ℝ) ≤ Real.sin (2 * Δ) := by
+      have h2 : (1 / 32 : ℝ) ≤ (2 / Real.pi) * (2 * (1 / 40)) := by
+        rw [div_mul_eq_mul_div, le_div_iff₀ Real.pi_pos]; linarith
+      have h3 : (2 / Real.pi) * (2 * (1 / 40)) ≤ (2 / Real.pi) * (2 * Δ) := by
+        have hpos : 0 ≤ 2 / Real.pi := by positivity
+        nlinarith [hΔ.1]
+      linarith
+    have hsq : (1 / 32 : ℝ) ^ 2 ≤ Real.sin (2 * Δ) ^ 2 := by nlinarith
+    have hnum : (2 * (1 / 40 : ℝ)) ^ 2 ≤
+        4 * 1 ^ 2 * ((1 - 77 / 500) ^ 2 * (1 / 32) ^ 2) := by norm_num
+    nlinarith [sq_nonneg (Real.sin (5 * Δ))]
+  · have h1' : Real.pi / 4 < Δ := not_le.mp h1
+    by_cases h2 : Δ ≤ 5 * Real.pi / 12
+    · have hsin_exact : (1 / 2 : ℝ) ≤ Real.sin (2 * Δ) := by
+        rw [← Real.sin_pi_sub, ← Real.sin_pi_div_six]
+        exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+          (by linarith) (by linarith)
+      have hsq : (1 / 2 : ℝ) ^ 2 ≤ Real.sin (2 * Δ) ^ 2 := by nlinarith
+      have hnum : (2 * (1 / 40 : ℝ)) ^ 2 ≤
+          4 * 1 ^ 2 * ((1 - 77 / 500) ^ 2 * (1 / 2) ^ 2) := by norm_num
+      nlinarith [sq_nonneg (Real.sin (5 * Δ))]
+    · have h2' : 5 * Real.pi / 12 < Δ := not_le.mp h2
+      have hsin : (2 / Real.pi) * (5 * Δ - 2 * Real.pi) ≤ Real.sin (5 * Δ) := by
+        have hper : Real.sin (5 * Δ) = Real.sin (5 * Δ - 2 * Real.pi) := by
+          rw [Real.sin_sub_two_pi]
+        rw [hper]
+        exact Real.mul_le_sin (by linarith) (by linarith [hΔ.2])
+      have hlb : (1 / 6 : ℝ) ≤ Real.sin (5 * Δ) := by
+        have : (1 / 6 : ℝ) ≤ (2 / Real.pi) * (Real.pi / 12) := by
+          field_simp [Real.pi_pos.ne']; norm_num
+        have : (2 / Real.pi) * (Real.pi / 12) ≤ (2 / Real.pi) * (5 * Δ - 2 * Real.pi) := by
+          have hpos : 0 ≤ 2 / Real.pi := by positivity
+          nlinarith
+        linarith
+      have hsq : (1 / 6 : ℝ) ^ 2 ≤ Real.sin (5 * Δ) ^ 2 := by nlinarith
+      have hnum : (2 * (1 / 40 : ℝ)) ^ 2 ≤
+          4 * 1 ^ 2 * ((77 / 500) ^ 2 * (1 / 6) ^ 2) := by norm_num
+      nlinarith [sq_nonneg (Real.sin (2 * Δ))]
 
 end
 

@@ -628,3 +628,194 @@ example : unitCircleFilament.normalizedEnergy 1 =
 -- T052: GP phase-gradient energy is even in k.
 example : gpPhaseGradientEnergy (2 : ℝ) (3 : ℝ) (-4) = gpPhaseGradientEnergy 2 3 4 :=
   gpPhaseGradientEnergy_even 2 3 4
+
+-- T066: rank-2 recovery from (E, H) and (E, P), quantized T024 radius, and calibrated contrast.
+example : (2 : ℝ) = Real.sqrt (12 / 3) ∧ (5 : ℝ) = 20 * 3 / (1 * 12) := by
+  have h := SST.independentCirculation_of_energy_and_helicity
+    (Γ := 2) (L := 5) (cE := 1) (S := 3) (E := 20) (H := 12)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1⟩
+
+example : (2 : ℝ) ^ 3 = 1 * 20 ^ 2 / (1 ^ 2 * 50) ∧ (5 : ℝ) ^ 3 = 1 * 50 ^ 2 / (1 ^ 2 * 20) := by
+  have h := SST.independentCirculation_of_energy_and_impulse
+    (Γ := 2) (L := 5) (cE := 1) (cP := 1) (E := 20) (P := 50)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h.1, h.2.1⟩
+
+example : FiniteCore.stationaryRadius (2 * Real.pi * ((-1 : ℤ) : ℝ) * 3)
+    FiniteCore.optionB_logCoefficient 6 = 1 / 2 := by
+  rw [SST.quantizedCirculation_selects_t024_radius (κ := 3) (v := 6) (n := -1)
+    (by norm_num) (by norm_num) rfl]
+  norm_num
+
+example : 2 * Real.pi * ((3 * 5) / (2 * 7 * 11)) * ((3 * 11) / 2) =
+    Real.pi * 3 ^ 2 * 5 / (2 * 7) :=
+  SST.calibratedCirculation_eq_alpha_sq_hbar_div_electronMass
+    (α := 3) (hbar := 5) (m_e := 7) (c := 11) (by norm_num) (by norm_num)
+
+-- T067: profile-shape freedom, (P, J) recovery, T008 non-identifiability, and T024 circularity.
+example : SST.profileCoreFactor (fun _ => 1) = Real.pi / 2 ∧
+    SST.profileCoreFactor (fun u => u) = Real.pi / 4 :=
+  ⟨SST.profileCoreFactor_const_one, SST.profileCoreFactor_linear⟩
+
+example : (5 : ℝ) = 1 * 250 / (1 * 50) ∧ (2 : ℝ) = 1 ^ 2 * 50 ^ 3 / (1 ^ 3 * 250 ^ 2) ∧
+    (1 / 2 : ℝ) = (1 / 10) * 1 * 250 / (1 * 50) := by
+  have h := SST.independentLengthAndCoreRadius_of_impulse_and_angularImpulse
+    (Γ := 2) (L := 5) (cP := 1) (cJ := 1) (P := 50) (J := 250) (η := 1 / 10) (a_core := 1 / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [SST.slendernessRatio])
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+example : FiniteCore.stationaryRadius (2 * Real.pi * 7 * 3)
+    FiniteCore.optionB_logCoefficient 3 = 7 :=
+  SST.calibratedT024_recovers_input_radius (by norm_num) (by norm_num)
+
+example : SST.massFromHorn (5 * (2 / 4) ^ 3) 3 4 10 = SST.massFromHorn 5 3 2 10 :=
+  (SST.coreRadius_not_identifiable_from_mass_and_speed_alone
+    (ρ := 5) (v := 3) (r := 2) (c := 10) (r' := 4)
+    (by norm_num) (by norm_num) (by norm_num)).2.1
+
+-- T068: D3 causal group speed -> T004/T081, Swirl Clock inversion, (P, J) speed, and T008 witness.
+example : SST.swirlClock (SST.causalGroupSpeed 5 3 4 / 5 * 5) 5 =
+    |3| / SST.causalDispersionOmega 5 3 4 := by
+  have h := (SST.causalGroupSpeed_swirlClock_and_lorentz (c_s := 5) (m₀ := 3) (k := 4)
+    (by norm_num) (by norm_num)).2.1
+  simpa using h
+
+example : SST.swirlClock (5 * Real.sqrt (1 - (3 / 5 : ℝ) ^ 2)) 5 = 3 / 5 :=
+  (SST.independentSwirlSpeed_of_swirlClock (c := 5) (S := 3 / 5)
+    (by norm_num) (by norm_num) (by norm_num)).2.2.1
+
+example : (2 : ℝ) / 5 = 1 ^ 3 * 50 ^ 4 / (1 ^ 4 * 250 ^ 3) :=
+  (SST.independentSwirlSpeed_of_impulse_and_angularImpulse
+    (Γ := 2) (L := 5) (cP := 1) (cJ := 1) (P := 50) (J := 250)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+
+example : SST.massFromHorn (5 * (3 / 6) ^ 2) 6 2 10 = SST.massFromHorn 5 3 2 10 :=
+  (SST.swirlSpeed_not_identifiable_from_mass_and_radius_alone
+    (ρ := 5) (v := 3) (r := 2) (c := 10) (v' := 6)
+    (by norm_num) (by norm_num) (by norm_num)).2.1
+
+-- T069: density-rescaling K invariance, D3 rest Hessian = E₀/c², Schur softening, and Γ-invariance.
+example : SST.dimensionlessInertiaRatio (10 * 2) 5 (10 * 50) =
+    SST.dimensionlessInertiaRatio 2 5 50 :=
+  (SST.densityRescaled_inertia_and_K_invariant 50 (1 / 2) 2 5 (lam := 10)
+    (by norm_num) (by norm_num)).2
+
+example : (5 ^ 2 * 12 ^ 2 / SST.relativisticBranchEnergy 5 12 0 ^ 3)⁻¹ =
+    SST.massEquivalentDensity 12 5 :=
+  (SST.relativisticBranch_rest_hessian_and_longitudinal_inertia
+    (c := 5) (E₀ := 12) (by norm_num) (by norm_num) 0).2.2.2.1
+
+example : (2 : ℝ)⁻¹ < (2 - 1 * 4⁻¹ * 1)⁻¹ :=
+  (SST.constrained_inertia_internal_softening (a := 4) (b := 1) (d := 2)
+    (by norm_num) (by norm_num) (by norm_num)).2.2.2 (by norm_num)
+
+example : ((3 : ℝ) * 5 * 7 * 2 ^ 2) / (11 * (7 / 2)) = (3 / 11) * 5 * 2 ^ 3 :=
+  SST.collinear_effective_mass_circulation_invariant
+    (ρ := 5) (Γ := 7) (L := 2) (cP := 3) (cd := 11)
+    (by norm_num) (by norm_num) (by norm_num)
+
+-- T070: Circularity C1 tautology, D3 strict rest-energy minimum, D5 gate blocking, and K-window falsifier.
+example : SST.hornRestEnergy (SST.hornDensity 9 3 2 5) 3 2 = (9 : ℝ) * 5 ^ 2 :=
+  (SST.hornRestEnergy_circular_tautology (m := 9) (v := 3) (r := 2) (c := 5)
+    (by norm_num) (by norm_num) (by norm_num)).1
+
+example : (0 : ℝ) < SST.relativisticBranchEnergy 5 12 4 - 12 :=
+  (SST.restEnergy_global_minimum_on_relativisticBranch (c := 5) (E₀ := 12)
+    (by norm_num) (by norm_num) 4).2.2.2 (by norm_num)
+
+example : ¬ SST.d5GateOpen
+    { energyLo := 10, energyHi := 12, correctionLo := 0, correctionHi := 1,
+      inertiaLo := 1, inertiaHi := 2, c := 3,
+      d1InertiaReady := false, d2ScalesReady := true,
+      d3CausalConsistent := true, nonCircularProvenance := true } :=
+  SST.d5Gate_blocked_if_any_prerequisite_missing _ (Or.inl rfl)
+
+example : SST.dimensionlessInertiaRatio (2 : ℝ) 3 10 ≠ 1 := by
+  let B : SST.RestEnergyBudgetInputs :=
+    { energyLo := 10, energyHi := 12, correctionLo := 0, correctionHi := 0,
+      inertiaLo := 2, inertiaHi := 3, c := 3,
+      d1InertiaReady := true, d2ScalesReady := true,
+      d3CausalConsistent := true, nonCircularProvenance := true }
+  have hOpen : SST.d5GateOpen B := by
+    refine ⟨rfl, rfl, rfl, rfl, by norm_num, by norm_num, by norm_num, by norm_num,
+      by norm_num, by norm_num⟩
+  exact (SST.d5_inertia_energy_consistency_envelope hOpen (by norm_num [SST.totalRestEnergyInterval, B])
+    ⟨by norm_num [SST.totalRestEnergyInterval, B], by norm_num [SST.totalRestEnergyInterval, B]⟩
+    ⟨by norm_num [B], by norm_num [B]⟩).2.2 (Or.inr (by norm_num [SST.totalRestEnergyInterval, B]))
+
+-- T071: C5 permittivity circularity, (Q, ε₀) rescaling invariance, D7 gate blocking, and Canon SI audit.
+example : SST.siFineStructureFromCharge (3 : ℝ) (SST.canonVacuumPermittivity 3 7 5 11) 5 11 = 7 :=
+  (SST.calibrated_permittivity_charge_circularity_C5 (e := 3) (α := 7) (hbar := 5) (c := 11)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2
+
+example : SST.siFineStructureFromCharge ((4 : ℝ) * 3) (4 ^ 2 * 5) 7 11 =
+    SST.siFineStructureFromCharge 3 5 7 11 :=
+  (SST.calibrated_permittivity_not_identifiable_from_alpha (Q := 3) (eps0 := 5) (hbar := 7) (c := 11)
+    (by norm_num) (by norm_num)).1 4 (by norm_num)
+
+example : ¬ SST.d7ChargeGateOpen false true true true true true 1 1 1 :=
+  SST.d7ChargeGate_blocked_if_any_prerequisite_missing false true true true true true 1 1 1
+    (Or.inl rfl)
+
+example : (SST.CanonV0836.entry .elementaryCharge).dimension.exponents = [0, 0, 1, 1, 0, 0, 0] :=
+  SST.canon_em_inventory_provenance_audit.2.1
+
+-- T072: spherical Gauss shell flux, Yukawa screening < Laplace, C5 Coulomb circularity, and D7 gate.
+example : (4 * Real.pi * (5 : ℝ) ^ 2) * (3 / (4 * Real.pi * 7 * 5 ^ 2)) = 3 / 7 :=
+  SST.coulombField_spherical_gauss_shell_flux (Q := 3) (eps0 := 7) (R := 5)
+    (by norm_num) (by norm_num)
+
+example : SST.FiniteCore.RouteB.yukawaKernel3D (1 : ℝ) 2 <
+    SST.FiniteCore.RouteB.laplaceKernel3D 2 :=
+  (SST.yukawa_screens_coulomb_and_massless_limit (μ := 1) (r := 2)
+    (by norm_num) (by norm_num)).2.2.1
+
+example : SST.coulombPairEnergy (3 : ℝ) 3 (SST.canonVacuumPermittivity 3 7 5 11) 2 =
+    7 * 5 * 11 / 2 :=
+  (SST.calibrated_coulombForce_circularity_C5 (e := 3) (Q₁ := 1) (Q₂ := 1) (eps0 := 1)
+    (α := 7) (hbar := 5) (c := 11) (r := 2) (lam := 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 0).1
+
+example : ¬ SST.d7CoulombGateOpen false true true true true 1 1 1 :=
+  SST.d7CoulombGate_blocked_if_any_prerequisite_missing false true true true true 1 1 1
+    (Or.inl rfl)
+
+-- T073: vacuum impedance Z₀ = √(μ₀/ε₀), EM Lorentz boost inverse, calibrated Z₀ circularity, and D7 gate.
+example : (1 / 25 : ℝ) * 5 = Real.sqrt ((1 / 25 : ℝ) / 1) :=
+  (SST.vacuum_em_speed_impedance_identities (eps0 := 1) (mu0 := 1 / 25) (c := 5)
+    (E_amp := 5) (B_amp := 1) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)).2.1
+
+example (E B : SST.EulerSpace3) :
+    SST.emLorentzBoostE (-(3 / 5 : ℝ)) 5
+      (SST.emLorentzBoostE (3 / 5) 5 E B) (SST.emLorentzBoostB (3 / 5) 5 E B) = E :=
+  (SST.emLorentzBoost_inverse (β := 3 / 5) (c := 5) (by norm_num) (by norm_num) E B).1
+
+example : (1 / (SST.canonVacuumPermittivity (3 : ℝ) 7 5 11 * 11 ^ 2)) * 11 =
+    4 * Real.pi * 7 * 5 / 3 ^ 2 :=
+  (SST.em_bridge_calibrated_impedance_and_c_circularity (e := 3) (α := 7) (hbar := 5) (c := 11)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2
+
+example : ¬ SST.d7EmBridgeGateOpen true true false true true true 1 1 1 :=
+  SST.d7EmBridgeGate_blocked_if_any_prerequisite_missing true true false true true true 1 1 1
+    (Or.inr (Or.inr (Or.inl rfl)))
+
+-- T074: L03 alpha-proxy circularity, L09 inverse error duality, T043/T045 ropelength bridge, and D7/D9 gate.
+example : 2 * ((3 : ℝ) * 11 / 2) / 11 = 3 :=
+  (SST.calibrated_alpha_proxies_tautological (α := 3) (m_e := 5) (hbar := 7) (c := 11)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+
+example : (1 + SST.relativeError (5 : ℝ) 4) * (1 + SST.relativeError (5 : ℝ)⁻¹ (4 : ℝ)⁻¹) = 1 :=
+  (SST.inverse_error_relation_exact (α := 5) (α_ref := 4) (by norm_num) (by norm_num)).1
+
+example : SST.geometricLeadingAlphaInv ((3 : ℝ) * 7 / (3 * 2)) =
+    SST.geometricLeadingAlphaInv (7 / 2) :=
+  (SST.ropelength_leading_scale_and_routeB_link (Length := 7) (a := 2) (s := 3) (L := 5) (M := 1)
+    (by norm_num) (by norm_num) (by norm_num)).1
+
+example : ¬ SST.d7d9FineStructureGateOpen true true true true true false true 1 1 1 1 :=
+  SST.d7d9FineStructureGate_blocked_if_any_prerequisite_missing
+    true true true true true false true 1 1 1 1
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))

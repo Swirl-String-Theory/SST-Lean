@@ -2246,6 +2246,21 @@
       "kind": "support",
       "reason": "Support lemma for Minkowski special-relativity Story S0; not a registered theorem endpoint."
     },
+    "SST.RestEnergyBudgetInputs.mk.inj": {
+      "module": "SST.ElectronClosure.ElectronRestEnergy",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.RestEnergyBudgetInputs.mk.injEq": {
+      "module": "SST.ElectronClosure.ElectronRestEnergy",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.RestEnergyBudgetInputs.mk.sizeOf_spec": {
+      "module": "SST.ElectronClosure.ElectronRestEnergy",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
     "SST.SIDimension.mk.inj": {
       "module": "SST.Dimensions.SI",
       "kind": "generated",
