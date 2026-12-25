@@ -464,6 +464,33 @@ class FormalIntegrityCountTests(unittest.TestCase):
         self.assertTrue(counts["proof_substance_statistics_complete"])
         self.assertIn("definition", ALLOWED_DECLARATION_KINDS)
 
+    def test_historical_schema2_counts_without_definitions_accepted_only_when_zero(self):
+        report = new_report(False, False)
+        report["theorems"] = [{
+            "id": "SST_T009",
+            "formal_proof_status": "PROOF_DECLARED",
+            "empirical_status": "NOT_RUN",
+            "formal_verification_execution": "NOT_RUN",
+            "kernel_checked": "NOT_KERNEL_CHECKED",
+            "declarations": [{"name": "SST.foo", "axioms": None, "kind": "substantive_proof"}],
+            "declaration_kinds": {"SST.foo": "substantive_proof"},
+        }]
+        report["gates"], report["execution_status"] = claims(report)
+        legacy = formal_integrity_counts(report["theorems"])
+        self.assertEqual(legacy.pop("definitions"), 0)
+        report["formal_integrity_counts"] = legacy
+        validate_report(report)
+        # Forged count must still be rejected.
+        forged = {**legacy, "substantive_proofs": 99}
+        with self.assertRaisesRegex(ValueError, "Invalid formal integrity counts"):
+            validate_report({**report, "formal_integrity_counts": forged})
+        # Omitting "definitions" when a definition is actually present must be rejected.
+        report["theorems"][0]["declaration_kinds"]["SST.foo"] = "definition"
+        legacy_with_def = formal_integrity_counts(report["theorems"])
+        self.assertEqual(legacy_with_def.pop("definitions"), 1)
+        with self.assertRaisesRegex(ValueError, "Invalid formal integrity counts"):
+            validate_report({**report, "formal_integrity_counts": legacy_with_def})
+
 
 class ReportTests(unittest.TestCase):
     def test_fabricated_gate_claims(self):

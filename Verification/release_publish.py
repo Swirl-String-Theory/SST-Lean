@@ -4,15 +4,18 @@ from pathlib import Path
 import math
 import os
 import platform
+import re
 import subprocess
 import sys
 import time
 from tempfile import TemporaryDirectory
 
-from certify import ROOT
+from certification_report import validate_report
+from certify import ROOT, normalized
 from export_rc3 import json_bytes, parse, sha
-from release_archive import (CORE_KINDS, KINDS, METADATA, excluded_reason, extract_files,
-                             file_record, fingerprint, member, verify_artifact, write_artifact)
+from release_archive import (CORE_KINDS, KINDS, MANIFEST, METADATA, excluded_reason, extract_files,
+                             file_record, fingerprint, mathematical_path, member, read_zip,
+                             verify_artifact, write_artifact)
 from release_history import load_zip
 from release_pipeline import (check_source, isolated_python, output_name, pin_numpy, read_candidate,
                               utc_now, verify_certification, version_parts)
@@ -454,26 +457,360 @@ def validate_components(parts, release):
 def verify_zip(path):
     files, manifest, _ = verify_artifact(path)
     kind, release = manifest["kind"], manifest["release"]
+    is_checkpoint = release.endswith("-CHECKPOINT-B")
     if kind == "SOURCE":
-        if check_source(files)["release"] != release:
+        if is_checkpoint and "RC8_CHECKPOINT_B_SCOPE.json" in files:
+            _verify_research_checkpoint_source(files)
+        elif check_source(files)["release"] != release:
             raise ValueError("SOURCE manifest has a different release identity")
     elif kind == "REVIEW":
-        verify_review(files, manifest)
+        if is_checkpoint and "RC8_CHECKPOINT_B_SCOPE.json" in files:
+            _verify_research_checkpoint_review(files, manifest)
+        else:
+            verify_review(files, manifest)
     elif kind == "COMPLETE":
         expected = {output_name(release, name) for name in CORE_KINDS}
         if files.keys() != expected | {METADATA, ACCEPTANCE, *DOCS}:
             raise ValueError("COMPLETE must contain exactly the three authoritative components and release documents")
-        source, cert, _, _ = validate_components({name: files[output_name(release, name)] for name in CORE_KINDS}, release)
-        release_metadata = parse(files[METADATA])
-        if (files[ACCEPTANCE] != cert[ACCEPTANCE] or release_metadata["release"] != release
-                or release_metadata["mathematical_sha256"] != parse(source[METADATA])["mathematical_sha256"]):
-            raise ValueError("COMPLETE documents differ from the authoritative components")
+        parts = {name: files[output_name(release, name)] for name in CORE_KINDS}
+        if is_checkpoint:
+            source, _, _, _, _, math_fp, _ = _validate_research_checkpoint_components(parts, release)
+            release_metadata = parse(files[METADATA])
+            if (release_metadata["release"] != release
+                    or release_metadata["mathematical_sha256"] != math_fp
+                    or release_metadata.get("RELEASE_QUALIFIED") is not False):
+                raise ValueError("COMPLETE documents differ from the authoritative checkpoint components")
+        else:
+            source, cert, _, _ = validate_components(parts, release)
+            release_metadata = parse(files[METADATA])
+            if (files[ACCEPTANCE] != cert[ACCEPTANCE] or release_metadata["release"] != release
+                    or release_metadata["mathematical_sha256"] != parse(source[METADATA])["mathematical_sha256"]):
+                raise ValueError("COMPLETE documents differ from the authoritative components")
     return files, manifest
 
 
 def directory_hashes(directory):
     return "".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in sorted(directory.iterdir())
                    if p.is_file() and p.name != SUMS).encode("ascii")
+
+
+def _verify_research_checkpoint_source(files):
+    if "RC8_CHECKPOINT_B_SCOPE.json" not in files:
+        raise ValueError("Checkpoint SOURCE is missing RC8_CHECKPOINT_B_SCOPE.json")
+    required = {"SST.lean", "THEOREM_REGISTRY.json", "CANON_MAPPING.json", "AXIOMS.md",
+                "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                "EulerBridge/lean-toolchain", "EulerBridge/lake-manifest.json"}
+    missing = required - files.keys()
+    if missing:
+        raise ValueError(f"Missing required checkpoint SOURCE files: {sorted(missing)}")
+    manifest = parse(files["lake-manifest.json"])
+    bridge = parse(files["EulerBridge/lake-manifest.json"])
+    root_math = next(p["rev"] for p in manifest["packages"] if p["name"] == "mathlib")
+    target = next(p["rev"] for p in bridge["packages"] if p["name"] == "mathlib")
+    if root_math != target or files["lean-toolchain"].strip() != files["EulerBridge/lean-toolchain"].strip():
+        raise ValueError("Checkpoint SOURCE pins different Lean or Mathlib versions across root and EulerBridge")
+    for lock in (manifest, bridge):
+        for package in lock["packages"]:
+            if package["type"] == "git" and not re.fullmatch(r"[0-9a-f]{40}", package["rev"]):
+                raise ValueError(f"Unpinned package in checkpoint Lake lock: {package['name']}")
+    core = {name: raw for name, raw in files.items() if name != "RC8_CHECKPOINT_B_SCOPE.json"}
+    return core, fingerprint(core), fingerprint(files, mathematical_path), sha(files["RC8_CHECKPOINT_B_SCOPE.json"])
+
+
+def _verify_research_checkpoint_runs(payload, source, core_fp, scope_sha, expected_cert_hashes=None):
+    certificates = {}
+    for host in ("Windows", "Linux", "Darwin"):
+        prefix = f"runs/{host}/"
+        run = {n.removeprefix(prefix): raw for n, raw in payload.items() if n.startswith(prefix)}
+        if not run:
+            continue
+        if not {"EXECUTION.json", "CERTIFICATE.json", "certify.log", "kernel-replay.log",
+                "axiom-audit.json"} <= run.keys():
+            raise ValueError(f"Incomplete checkpoint certification run for {host}")
+        observed = parse(run["EXECUTION.json"])
+        report = parse(run["CERTIFICATE.json"])
+        validate_report(report)
+        if (observed.get("exit_code") != 0 or observed.get("execution_status") != "PASS"
+                or report["execution_status"] != "PASS" or report["mode"]["offline"]
+                or report["checks"]["kernel_replay"] != "PASS"
+                or observed.get("certificate_sha256") != sha(run["CERTIFICATE.json"])
+                or observed.get("source_fingerprint_before") != core_fp
+                or observed.get("source_fingerprint_after") != core_fp
+                or observed.get("checkpoint_b_scope_sha256") != scope_sha):
+            raise ValueError(f"Checkpoint certification binding failed for {host}")
+        if expected_cert_hashes is not None and expected_cert_hashes.get(host) != sha(run["CERTIFICATE.json"]):
+            raise ValueError(f"Checkpoint certificate hash differs from index for {host}")
+        hashes = report["local_sha256_lf"]
+        for name in ("SST.lean", "THEOREM_REGISTRY.json",
+                     *[p for p in source if p.startswith("SST/") and p.endswith(".lean")]):
+            if name not in hashes:
+                raise ValueError(f"Checkpoint certificate did not cover {name}")
+        for name, digest in hashes.items():
+            if name not in source or sha(normalized(source[name])) != digest:
+                raise ValueError(f"Checkpoint certificate source digest differs: {name}")
+        modules = re.findall(rb"^replaying (\S+)\s*$", run["kernel-replay.log"], re.MULTILINE)
+        audit = parse(run["axiom-audit.json"])
+        axiom_rows = {(d["theorem_id"], d["name"]): sorted(d["axioms"]) for d in audit["declarations"]}
+        certified_rows = {(t["id"], d["name"]): d["axioms"] for t in report["theorems"] for d in t["declarations"]}
+        if (sorted(m.decode() for m in modules) != report["kernel_modules"]
+                or sorted(audit["modules"]) != report["kernel_modules"] or audit["unsafe_declarations"]
+                or len(axiom_rows) != len(audit["declarations"]) or axiom_rows != certified_rows):
+            raise ValueError(f"Checkpoint raw kernel or axiom observations disagree with certificate for {host}")
+        certificates[host] = report
+    if not certificates:
+        raise ValueError("No passing checkpoint certification runs found")
+    if expected_cert_hashes is not None and set(certificates.keys()) != set(expected_cert_hashes.keys()):
+        raise ValueError("Checkpoint certified platforms differ from export index")
+    reference = next(iter(certificates.values()))
+    for report in certificates.values():
+        for key in ("gates", "theorems", "kernel_modules", "local_sha256_lf", "formal_integrity_counts"):
+            if report[key] != reference[key]:
+                raise ValueError(f"Independent checkpoint certificates disagree about {key}")
+    return certificates
+
+
+def _validate_research_checkpoint_components(parts, inner_release, expected_cert_hashes=None):
+    source, _, _ = verify_artifact(parts["SOURCE"], "SOURCE", inner_release)
+    _, core_fp, math_fp, scope_sha = _verify_research_checkpoint_source(source)
+    cert, _, _ = verify_artifact(parts["CERTIFICATION_EVIDENCE"], "CERTIFICATION_EVIDENCE", inner_release)
+    numeric, _, _ = verify_artifact(parts["NUMERICAL_EVIDENCE"], "NUMERICAL_EVIDENCE", inner_release)
+    binding = parse(cert["CERTIFICATION_BINDING.json"])
+    if (binding["release"] != inner_release or binding["source_release"] != inner_release
+            or binding["source_archive_sha256"] != sha(parts["SOURCE"])
+            or binding["source_sha256"] != core_fp):
+        raise ValueError("Checkpoint authoritative components do not share the frozen SOURCE identity")
+    certificates = _verify_research_checkpoint_runs(cert, source, core_fp, scope_sha, expected_cert_hashes)
+    verify_numerical(numeric, binding, source)
+    info = parse(cert["isolation/source.json"])
+    log = cert["isolation/source.log"]
+    if info["status"] != "PASS" or info["exit_code"] != 0 or info["log_sha256"] != sha(log):
+        raise ValueError("Checkpoint SOURCE isolation receipt differs from actual log")
+    return source, cert, numeric, certificates, core_fp, math_fp, info["tests"]
+
+
+def _verify_research_checkpoint_review(files, manifest):
+    source = {name: raw for name, raw in files.items() if manifest["files"][name]["role"] == "source"}
+    _, core_fp, _, scope_sha = _verify_research_checkpoint_source(source)
+    binding = parse(files["CERTIFICATION_BINDING.json"])
+    if (binding["release"] != manifest["release"] or binding["source_release"] != manifest["release"]
+            or binding["source_sha256"] != core_fp):
+        raise ValueError("Checkpoint REVIEW differs from its frozen SOURCE binding")
+    _verify_research_checkpoint_runs(files, source, core_fp, scope_sha)
+    verify_numerical(files, binding, source)
+    info = parse(files["isolation/review.json"])
+    log = files["isolation/review.log"]
+    if info["status"] != "PASS" or info["exit_code"] != 0 or info["log_sha256"] != sha(log):
+        raise ValueError("Checkpoint REVIEW isolation receipt differs from actual log")
+    return source, info["tests"]
+
+
+def _check_historical_promoted_research_package(directory, index):
+    version = index["release"]
+    if (index.get("WORKING_BASELINE_ACCEPTED") is not False or index.get("RELEASE_QUALIFIED") is not False
+            or index.get("scientific_status") != SCIENCE):
+        raise ValueError("Historical research package cannot upgrade baseline acceptance or scientific status")
+    allocation = parse((directory / "ALLOCATION.json").read_bytes())
+    release_metadata = parse((directory / METADATA).read_bytes())
+    acceptance = parse((directory / ACCEPTANCE).read_bytes())
+    receipt_raw = (directory / "CHECKPOINT_B_RECEIPT.json").read_bytes()
+    receipt_sha = sha(receipt_raw)
+    inner_release = index["promoted_from"]["identity"]
+    if (allocation.get("allocation") != "ALLOCATED_SERIES_PACKAGE" or allocation.get("release") != version
+            or allocation.get("WORKING_BASELINE_ACCEPTED") is not False
+            or allocation.get("RELEASE_QUALIFIED") is not False
+            or allocation.get("component_archives_byte_identical_to_checkpoint_b") is not True
+            or allocation.get("checkpoint_b_receipt_sha256") != receipt_sha
+            or index["promoted_from"].get("receipt_sha256") != receipt_sha
+            or release_metadata.get("checkpoint_b_receipt_sha256") != receipt_sha
+            or release_metadata.get("promoted_from") != inner_release
+            or release_metadata.get("release") != version):
+        raise ValueError("Historical promoted research package allocation or receipt binding differs")
+    raw_parts = {}
+    omitted_manifest_hashes = []
+    for kind in KINDS:
+        archive = directory / output_name(version, kind)
+        raw = archive.read_bytes()
+        files, _, manifest_sha = verify_artifact(raw, kind, inner_release)
+        raw_parts[kind] = raw
+        expected_slot = {**file_record(raw), "file": archive.name, "members": len(files) + 1}
+        slot = index["archives"][kind]
+        if "manifest_sha256" in slot:
+            expected_slot["manifest_sha256"] = manifest_sha
+        else:
+            omitted_manifest_hashes.append(kind)
+        if slot != expected_slot:
+            raise ValueError(f"Export index differs from {archive.name}")
+    source, _, _, reports, core_fp, math_fp, source_tests = _validate_research_checkpoint_components(
+        raw_parts, inner_release, index["certificate_sha256"]
+    )
+    review_files, review_manifest, _ = verify_artifact(raw_parts["REVIEW"], "REVIEW", inner_release)
+    review_source, review_tests = _verify_research_checkpoint_review(review_files, review_manifest)
+    if review_source != source:
+        raise ValueError("Checkpoint REVIEW source files differ from authoritative SOURCE")
+    complete_files, _ = verify_zip(directory / output_name(version, "COMPLETE"))
+    if any(complete_files[output_name(inner_release, kind)] != raw_parts[kind] for kind in CORE_KINDS):
+        raise ValueError("Checkpoint COMPLETE embeds component ZIPs differing from outer archives")
+    for name in ("REPRODUCE.md", "REVIEW.md"):
+        if (directory / name).read_bytes() != complete_files[name] or (directory / name).read_bytes() != review_files[name]:
+            raise ValueError(f"Checkpoint distributable document differs: {name}")
+    for name in (ACCEPTANCE, "CHANGELOG.md"):
+        if complete_files[name] != review_files[name]:
+            raise ValueError(f"Checkpoint COMPLETE and REVIEW disagree on {name}")
+    receipt = parse((directory / "ISOLATION_FINAL.json").read_bytes())
+    if (receipt["review_sha256"] != index["archives"]["REVIEW"]["sha256"] or receipt["status"] != "PASS"
+            or receipt["log_sha256"] != sha((directory / "ISOLATION_FINAL.log").read_bytes())
+            or receipt["tests"] != review_tests):
+        raise ValueError("Final REVIEW isolation receipt differs")
+    registry = parse(source["THEOREM_REGISTRY.json"])
+    declarations = sum(len(t["declarations"]) for t in registry["theorems"])
+    report = next(iter(reports.values()))
+    if (index["source_sha256"] != core_fp or index["mathematical_sha256"] != math_fp
+            or index["declarations"] != declarations or index["kernel_modules"] != len(report["kernel_modules"])
+            or index["python_tests"] != {"source": source_tests, "review": review_tests}):
+        raise ValueError("Promoted research export index counts or fingerprints differ from components")
+    expected_platforms = {host: ("PASS" if host in reports else "NOT_RUN") for host in ("Windows", "Linux", "Darwin")}
+    if (acceptance.get("release") != version or acceptance.get("source_sha256") != core_fp
+            or acceptance.get("source_archive_sha256") != index["archives"]["SOURCE"]["sha256"]
+            or acceptance.get("WORKING_BASELINE_ACCEPTED") is not False
+            or acceptance.get("RELEASE_QUALIFIED") is not False
+            or acceptance.get("scientific_status") != SCIENCE
+            or acceptance.get("SCIENTIFIC_VALIDATION") != "NOT_RUN"
+            or acceptance.get("EULERBRIDGE_VERIFICATION") != "NOT_RUN"
+            or acceptance.get("UPSTREAM_COMPARATOR") != "NOT_RUN"
+            or acceptance.get("offline_reconstruction") != "NOT_RUN"
+            or acceptance.get("g7_g8_g9") != "NOT_RUN"
+            or acceptance.get("PLATFORM_CERTIFICATION") != expected_platforms
+            or acceptance.get("PYTHON_TESTS") != {"source": source_tests, "review": review_tests}
+            or any(acceptance.get(key) != "PASS" for key in (
+                "ARCHIVE_INTEGRITY", "SOURCE_INTEGRITY", "ISOLATED_PYTHON_REGRESSIONS",
+                "LEAN_BUILD", "KERNEL_REPLAY", "AXIOM_AUDIT", "REGISTRY_AUDIT", "NUMERICAL_VALIDATION"))):
+        raise ValueError("Promoted research acceptance flags differ from verified evidence")
+    residuals = []
+    if omitted_manifest_hashes:
+        residuals.append(f"EXPORT_INDEX omits manifest_sha256 on {omitted_manifest_hashes}")
+    residuals.append("Inner component manifests retain pre-promotion identity " + inner_release)
+    residuals.append("EXECUTION.json pins pre-package SOURCE zip digest; bound via 327-file content fingerprint and scope digest")
+    return {**index, "verification_mode": "historical_research_package_promoted", "packaging_residuals": residuals}
+
+
+def _check_historical_linux_only_research_package(directory, index):
+    version = index["release"]
+    if (index.get("WORKING_BASELINE_ACCEPTED") is not False or index.get("RELEASE_QUALIFIED") is not False
+            or index.get("scientific_status") != SCIENCE
+            or index.get("release_allocation") != "ALLOCATED_SERIES_PACKAGE"):
+        raise ValueError("Historical Linux-only research package cannot upgrade acceptance or scientific status")
+    allocation = parse((directory / "ALLOCATION.json").read_bytes())
+    acceptance = parse((directory / ACCEPTANCE).read_bytes())
+    release_metadata = parse((directory / METADATA).read_bytes())
+    if (allocation.get("allocation") != "ALLOCATED_SERIES_PACKAGE" or allocation.get("release") != version
+            or allocation.get("WORKING_BASELINE_ACCEPTED") is not False
+            or allocation.get("RELEASE_QUALIFIED") is not False
+            or release_metadata.get("release") != version):
+        raise ValueError("Historical Linux-only allocation or release metadata differs")
+    raw_parts = {}
+    parsed_parts = {}
+    residuals = []
+    missing_manifests = []
+    index_missing = []
+    for kind in KINDS:
+        archive = directory / output_name(version, kind)
+        raw = archive.read_bytes()
+        raw_parts[kind] = raw
+        slot = index["archives"][kind]
+        if kind == "SOURCE":
+            files, _, manifest_sha = verify_artifact(raw, "SOURCE", version)
+            parsed_parts[kind] = files
+            expected_slot = {**file_record(raw), "file": archive.name}
+            if "members" in slot:
+                expected_slot["members"] = len(files) + 1
+            else:
+                index_missing.append("SOURCE.members")
+            if "manifest_sha256" in slot:
+                expected_slot["manifest_sha256"] = manifest_sha
+            else:
+                index_missing.append("SOURCE.manifest_sha256")
+            if slot != expected_slot:
+                raise ValueError(f"Export index differs from {archive.name}")
+        else:
+            files = read_zip(raw)
+            member_count = len(files)
+            manifest_sha = None
+            if MANIFEST in files:
+                files, _, manifest_sha = verify_artifact(raw, kind, version)
+                member_count = len(files) + 1
+            else:
+                missing_manifests.append(kind)
+            parsed_parts[kind] = files
+            expected_slot = {**file_record(raw), "file": archive.name, "members": member_count}
+            if "manifest_sha256" in slot:
+                expected_slot["manifest_sha256"] = manifest_sha
+            else:
+                index_missing.append(f"{kind}.manifest_sha256")
+            if slot != expected_slot:
+                raise ValueError(f"Export index differs from {archive.name}")
+    source = parsed_parts["SOURCE"]
+    identity = check_source(source)
+    source_fp = fingerprint(source)
+    if (identity["release"] != version or index.get("source_sha256") != source_fp
+            or index.get("source_archive_sha256") != index["archives"]["SOURCE"]["sha256"]):
+        raise ValueError("Historical Linux-only SOURCE identity or fingerprint differs")
+    cert = parsed_parts["CERTIFICATION_EVIDENCE"]
+    candidate = parse(cert["CANDIDATE.json"])
+    if (candidate.get("release") != version or candidate.get("source_release") != version
+            or candidate.get("source_file") != output_name(version, "SOURCE")
+            or candidate.get("source_archive_sha256") != index["archives"]["SOURCE"]["sha256"]
+            or candidate.get("source_sha256") != source_fp):
+        raise ValueError("Historical Linux-only CANDIDATE binding differs from frozen SOURCE")
+    linux_run = {n.removeprefix("runs/Linux/"): raw for n, raw in cert.items() if n.startswith("runs/Linux/")}
+    if not linux_run:
+        raise ValueError("Historical Linux-only certification run is missing")
+    report = verify_certification(candidate, source, linux_run)
+    linux_cert_sha = sha(linux_run["CERTIFICATE.json"])
+    if (index.get("certificate_sha256") != {"Linux": linux_cert_sha}
+            or index.get("kernel_modules") != len(report["kernel_modules"])
+            or index.get("certification_status") != report["execution_status"]):
+        raise ValueError("Historical Linux-only export index disagrees with verified Linux certificate")
+    numeric = parsed_parts["NUMERICAL_EVIDENCE"]
+    num_status = parse(numeric["NUMERICAL_STATUS.json"])
+    if num_status.get("release") != version:
+        raise ValueError("Historical Linux-only NUMERICAL_STATUS release differs")
+    for name, raw in numeric.items():
+        if name.startswith("Integration/") and name in source and raw != source[name]:
+            raise ValueError(f"Historical Linux-only numerical ledger differs from SOURCE: {name}")
+    complete = parsed_parts["COMPLETE"]
+    review = parsed_parts["REVIEW"]
+    for kind in (*CORE_KINDS, "REVIEW"):
+        if complete.get(output_name(version, kind)) != raw_parts[kind]:
+            raise ValueError(f"Historical Linux-only COMPLETE archive differs from {kind}")
+    for name in (ACCEPTANCE, METADATA, *DOCS):
+        outer = (directory / name).read_bytes()
+        if complete.get(name) != outer or review.get(name) != outer:
+            raise ValueError(f"Historical Linux-only distributable document differs: {name}")
+    if (acceptance.get("release") != version or acceptance.get("source_sha256") != source_fp
+            or acceptance.get("source_archive_sha256") != index["archives"]["SOURCE"]["sha256"]
+            or acceptance.get("linux_certificate_sha256") != linux_cert_sha
+            or acceptance.get("kernel_modules") != len(report["kernel_modules"])
+            or acceptance.get("WORKING_BASELINE_ACCEPTED") is not False
+            or acceptance.get("RELEASE_QUALIFIED") is not False
+            or acceptance.get("scientific_status") != SCIENCE
+            or acceptance.get("SCIENTIFIC_VALIDATION") != "NOT_RUN"
+            or acceptance.get("EULERBRIDGE_VERIFICATION") != "NOT_RUN"
+            or acceptance.get("UPSTREAM_COMPARATOR") != "NOT_RUN"
+            or acceptance.get("g7_g8_g9") != "NOT_RUN"
+            or acceptance.get("final_certificate") != "LINUX_ONLY_ISSUED"
+            or acceptance.get("PLATFORM_CERTIFICATION") != {"Darwin": "NOT_RUN", "Linux": "PASS", "Windows": "NOT_RUN"}):
+        raise ValueError("Historical Linux-only acceptance flags differ from verified evidence")
+    if missing_manifests:
+        residuals.append(f"Missing ARTIFACT_MANIFEST.json in {missing_manifests}")
+    if index_missing:
+        residuals.append(f"EXPORT_INDEX omits {index_missing}")
+    if "SST.lean" not in review or "Verification/test_certification.py" not in review:
+        residuals.append("REVIEW archive is a metadata-only sidecar (lacks SOURCE tree, tests, and Linux run; fails standalone self-inspection)")
+    if acceptance.get("NUMERICAL_VALIDATION") == "PASS" and num_status.get("status") != "PASS":
+        residuals.append(f"ACCEPTANCE marks NUMERICAL_VALIDATION=PASS while NUMERICAL_STATUS is {num_status.get('status')}")
+    if not (directory / "ISOLATION_FINAL.json").is_file() or "isolation/source.json" not in cert:
+        residuals.append("No packaged isolated Python regression receipts (ISOLATION_FINAL.json / isolation/*.json)")
+    return {**index, "verification_mode": "historical_research_package_linux_only", "packaging_residuals": residuals}
 
 
 def check_release(directory):
@@ -483,6 +820,12 @@ def check_release(directory):
     version = index["release"]
     if index["archives"].keys() != set(KINDS):
         raise ValueError("Incomplete export index")
+    if index.get("kind") == "mathematical_research_package":
+        if "promoted_from" in index:
+            return _check_historical_promoted_research_package(directory, index)
+        if index.get("final_certificate") == "LINUX_ONLY_ISSUED":
+            return _check_historical_linux_only_research_package(directory, index)
+        raise ValueError("Unsupported historical research package schema")
     raw_parts = {}
     for kind in KINDS:
         archive = directory / output_name(version, kind)
@@ -582,7 +925,8 @@ def check_publication_parent(series, receipt, source):
     _, parent_dir, _, _ = version_parts(receipt["parent"])
     accepted = series / baseline_dir
     accepted_index = check_release(accepted)
-    if (accepted_index["release"] != baseline["release"]
+    if (accepted_index.get("verification_mode") is not None
+            or accepted_index["release"] != baseline["release"]
             or accepted_index["source_sha256"] != baseline["source_sha256"]
             or sha((accepted / INDEX).read_bytes()) != baseline["export_index_sha256"]):
         raise ValueError("Accepted publication baseline differs from its frozen pin")

@@ -2,17 +2,21 @@
 
 import io
 from math import pi
+import shutil
 import stat
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile, ZipInfo
 
+from certify import ROOT
+from export_rc3 import parse
 from release_archive import (MANIFEST, check_names, extract_files, json_bytes, member, read_zip, verify_artifact,
                              write_artifact)
 from release_pipeline import check_version_change, check_version_sequence, version_parts
-from release_publish import (RC7_STORY5_LEDGER, STORY3_CLOSURE_LEDGER, STORY3_LEDGER, check_cpu_result,
-                             rc7_story5_evidence, story3_evidence, verify_acceptance)
+from release_publish import (INDEX, RC7_STORY5_LEDGER, STORY3_CLOSURE_LEDGER, STORY3_LEDGER, SUMS,
+                             check_cpu_result, check_release, directory_hashes, rc7_story5_evidence,
+                             story3_evidence, verify_acceptance)
 
 
 class ReleasePackagingTests(unittest.TestCase):
@@ -128,6 +132,80 @@ class ReleasePackagingTests(unittest.TestCase):
         for field in ("outer_boundary", "jacobian_integral"):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check_cpu_result("hopf", {**record, field: 4 * pi})
+
+    def _copy_release(self, slug, temp):
+        src = ROOT / "Releases/v0.3.1" / slug
+        if not src.is_dir():
+            self.skipTest(f"Historical release folder not present in isolated checkout: {slug}")
+        dst = Path(temp) / slug
+        shutil.copytree(src, dst)
+        return dst
+
+    def test_historical_release_directories_verify_and_reject_tampering(self):
+        cases = (
+            ("RC6.3", None, False),
+            ("RC6.4", None, False),
+            ("RC6.5.2", None, False),
+            ("RC7", None, False),
+            ("RC8", "historical_research_package_promoted", True),
+            ("RC10", "historical_research_package_linux_only", True),
+        )
+        for slug, expected_mode, expect_residuals in cases:
+            with self.subTest(release=slug):
+                src = ROOT / "Releases/v0.3.1" / slug
+                if not src.is_dir():
+                    self.skipTest(f"Historical release folder not present in isolated checkout: {slug}")
+                result = check_release(src)
+                self.assertEqual(result.get("verification_mode"), expected_mode)
+                self.assertEqual(bool(result.get("packaging_residuals")), expect_residuals)
+                if slug == "RC10":
+                    self.assertTrue(any("REVIEW archive" in msg for msg in result["packaging_residuals"]))
+
+    def test_historical_releases_reject_modified_archive_bytes_and_forged_index(self):
+        for slug in ("RC6.5.2", "RC8", "RC10"):
+            with self.subTest(release=slug, mode="tampered_zip_bytes"), TemporaryDirectory() as temp:
+                dst = self._copy_release(slug, temp)
+                source_zip = dst / f"SST-Lean_v0.3.1-{slug}_SOURCE.zip"
+                raw = bytearray(source_zip.read_bytes())
+                raw[-1] ^= 0xFF
+                source_zip.write_bytes(bytes(raw))
+                with self.assertRaises(ValueError):
+                    check_release(dst)
+                # Even if SHA256SUMS.txt is recomputed, the verifier must still reject tampered archive bytes.
+                (dst / SUMS).write_bytes(directory_hashes(dst))
+                with self.assertRaises(Exception):
+                    check_release(dst)
+
+            with self.subTest(release=slug, mode="forged_index_fields"), TemporaryDirectory() as temp:
+                dst = self._copy_release(slug, temp)
+                idx_path = dst / INDEX
+                idx = parse(idx_path.read_bytes())
+                idx["source_sha256"] = "0" * 64
+                idx_path.write_bytes(json_bytes(idx))
+                (dst / SUMS).write_bytes(directory_hashes(dst))
+                with self.assertRaises(ValueError):
+                    check_release(dst)
+
+            if slug in ("RC8", "RC10"):
+                with self.subTest(release=slug, mode="forged_baseline_upgrade"), TemporaryDirectory() as temp:
+                    dst = self._copy_release(slug, temp)
+                    idx_path = dst / INDEX
+                    idx = parse(idx_path.read_bytes())
+                    idx["WORKING_BASELINE_ACCEPTED"] = True
+                    idx_path.write_bytes(json_bytes(idx))
+                    (dst / SUMS).write_bytes(directory_hashes(dst))
+                    with self.assertRaises(ValueError):
+                        check_release(dst)
+
+                with self.subTest(release=slug, mode="forged_archive_hash"), TemporaryDirectory() as temp:
+                    dst = self._copy_release(slug, temp)
+                    idx_path = dst / INDEX
+                    idx = parse(idx_path.read_bytes())
+                    idx["archives"]["REVIEW"]["sha256"] = "f" * 64
+                    idx_path.write_bytes(json_bytes(idx))
+                    (dst / SUMS).write_bytes(directory_hashes(dst))
+                    with self.assertRaises(ValueError):
+                        check_release(dst)
 
 
 if __name__ == "__main__":

@@ -146,13 +146,27 @@ def validate_report(report):
         if schema >= 2 and theorem.get("kernel_checked") != kernel:
             raise ValueError(f"Invalid kernel status for {theorem['id']}")
     if schema >= 2 and "formal_integrity_counts" in report:
-        if report["formal_integrity_counts"] != formal_integrity_counts(report["theorems"]):
+        if not _formal_integrity_counts_match(
+            report["formal_integrity_counts"], formal_integrity_counts(report["theorems"])
+        ):
             raise ValueError("Invalid formal integrity counts")
     if checks["axiom_and_placeholder_audit"] == "PASS":
         declarations = [d for theorem in report["theorems"] for d in theorem["declarations"]]
         if not declarations or any(not isinstance(d["axioms"], list)
                                    or not set(d["axioms"]) <= TRUSTED_AXIOMS for d in declarations):
             raise ValueError("Completed axiom audit requires authorized declaration dependencies")
+
+
+def _formal_integrity_counts_match(observed, expected):
+    if observed == expected:
+        return True
+    # Historical schema-2 certificates predating declaration kind "definition"
+    # omit the "definitions" field when no definitions are registered.
+    if (isinstance(observed, dict) and "definitions" not in observed
+            and expected["definitions"] == 0):
+        legacy = {key: value for key, value in expected.items() if key != "definitions"}
+        return observed == legacy
+    return False
 
 
 def _declaration_name(entry):
