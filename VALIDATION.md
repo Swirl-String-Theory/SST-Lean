@@ -1,5 +1,29 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 02 · Full 3+1 Lorentz group `O(1,3)` / `SO⁺(1,3)`, worldline proper time, PPN light deflection, Shapiro delay & Cassini falsifier (`SST_T084`, `SST_T085`)
+
+Production Wave-1 Story 02 extending `SST_T081` to the full `3+1` Lorentz group,
+general 3D boosts with Thomas–Wigner non-commutativity, operational vortex-atom
+radar monometricity, `C¹` timelike worldline proper time with strict Twin
+Inequality (`SST_T084`), plus Einstein–Æther `c₁₃ = 0`, Canon Bernoulli–Swirl-Clock
+optical locking, exact PPN light deflection & Shapiro time-delay integrals, and
+the Cassini `3σ` PPN falsifier (`SST_T085`).
+
+- **Lean modules & ledgers (zero warnings, zero `sorry`, clean axioms).**
+  - [SST/Relativity/LorentzGroup.lean](SST/Relativity/LorentzGroup.lean) (`SST_T084`)
+  - [SST/Relativity/WorldlineProperTime.lean](SST/Relativity/WorldlineProperTime.lean) (`SST_T084`)
+  - [SST/Relativity/OpticalMetricPPN.lean](SST/Relativity/OpticalMetricPPN.lean) (`SST_T085`)
+  - [Integration/T084_LORENTZ_PROPER_TIME.md](Integration/T084_LORENTZ_PROPER_TIME.md) · [Integration/T085_OPTICAL_METRIC_DEFLECTION_SHAPIRO.md](Integration/T085_OPTICAL_METRIC_DEFLECTION_SHAPIRO.md)
+  - [Verification/test_extended_relativity.py](Verification/test_extended_relativity.py) (4 FP64 numerical checks: 3D boost inverse & Thomas–Wigner non-commutativity, Bernoulli–Swirl-Clock quartic locking bound, Simpson quadrature for PPN light deflection & Shapiro delay, Cassini `γ_PPN = 0` rejection).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story02-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story02-windows`
+  exited `0`: G0 (`82` theorem IDs, `2323` declarations; online verified `3` pinned files, `66` Canon locators, `48` constant locators, `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`141` replayed kernel modules), G3/G4 (`2323` audited declarations, allowlisted axioms only, 0 new exclusions), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **204/204** Python tests in `36.131s`).
+- **Unexecuted gates.** G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`. First-principles derivation of universal monometricity and `γ_PPN = 1` remains `UNRESOLVED` and scientific status remains `EXPLORATORY_NOT_CERTIFIED` (`RELEASE_QUALIFIED = false`).
+
+[T084 ledger](Integration/T084_LORENTZ_PROPER_TIME.md) ·
+[T085 ledger](Integration/T085_OPTICAL_METRIC_DEFLECTION_SHAPIRO.md) ·
+[Certificate](.lake/certification/extended-story02-windows/CERTIFICATE.json)
+
 ## Extended SST Epic Story 01 · Symplectic structure, action–phase mass shell, Kirchhoff point vortices & 3D KKS Helicity Casimir (`SST_T082`, `SST_T083`)
 
 Production Wave-1 Story 01 formalizing finite-dimensional canonical symplectic

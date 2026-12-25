@@ -954,3 +954,27 @@ example (η : SST.Symplectic.SolenoidalField) :
 example (ω η₁ η₂ : SST.EulerSpace3 → SST.EulerSpace3) :
     SST.Symplectic.kksTwoForm ω η₁ η₂ = -SST.Symplectic.kksTwoForm ω η₂ η₁ :=
   (SST.Symplectic.kksTwoForm_skew_and_relabeling_degenerate ω η₁ η₂).1
+
+-- T084: 3D boost inverse, Thomas-Wigner non-commutativity, and stationary proper time.
+example : SST.Relativity.boost3DMatrix ![3 / 5, 0, 0] * SST.Relativity.boost3DMatrix ![0, 3 / 5, 0] ≠
+    SST.Relativity.boost3DMatrix ![0, 3 / 5, 0] * SST.Relativity.boost3DMatrix ![3 / 5, 0, 0] :=
+  (SST.Relativity.boost3D_lorentz_reduces_to_t081_and_thomas_wigner
+    (0 : Fin 3 → ℝ) (by unfold SST.Relativity.betaSq3; norm_num) 0 (by norm_num) 0).2.2.2
+
+example (x₀ : SST.EulerSpace3) :
+    SST.Relativity.worldlineProperTime 5 (fun _ => x₀) 0 3 = 3 := by
+  have h := (SST.Relativity.worldlineProperTime_bounds_and_strict_twin_inequality
+    (c := 5) (t₀ := 0) (t₁ := 3) (x₀ := x₀) (x := fun _ => x₀)
+    (by norm_num) (by norm_num) (by simp; exact continuousOn_const)
+    (fun t _ => by simp)).2.2.1
+  simpa using h
+
+-- T085: Einstein-Aether luminal tensor speed, GR vs clock-only factor-of-2, and Cassini falsifier.
+example : SST.Relativity.ppnLightDeflection 0 1 1 1 1 =
+    (1 / 2 : ℝ) * SST.Relativity.ppnLightDeflection 1 1 1 1 1 :=
+  (SST.Relativity.ppn_lightDeflection_exact_integral_and_clockOnly_factor_two 0 1 1 1
+    (by norm_num)).2.2.2.2
+
+example : SST.predictionRejected 0 (1 / 10) (1 / 10) SST.Relativity.cassiniGammaRef 3
+    SST.Relativity.cassiniGammaSigma :=
+  SST.Relativity.cassini_ppn_falsifies_clockOnly_gamma_zero.1

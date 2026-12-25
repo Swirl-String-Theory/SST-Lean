@@ -133,3 +133,6 @@ import SST.ElectronClosure.FalsifiablePredictions
 import SST.Symplectic.CanonicalPoisson
 import SST.Symplectic.PointVortexHamiltonian
 import SST.Symplectic.VortexLiePoisson
+import SST.Relativity.LorentzGroup
+import SST.Relativity.WorldlineProperTime
+import SST.Relativity.OpticalMetricPPN

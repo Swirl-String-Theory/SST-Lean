@@ -4,13 +4,13 @@ overview: Formalize full 3+1 Lorentz group O(1,3)/SO+(1,3), Thomas-Wigner non-co
 todos:
   - id: s02-lean
     content: Implement SST/Relativity/LorentzGroup.lean, WorldlineProperTime.lean, and OpticalMetricPPN.lean
-    status: pending
+    status: completed
   - id: s02-registry
     content: Wire SST.lean, register SST_T084 and SST_T085 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_relativity.py
-    status: pending
+    status: completed
   - id: s02-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Relativity/{LorentzGroup,WorldlineProperTime,OpticalMetricPPN}.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T084`, `SST_T085`), ledgers en `Verification/test_extended_relativity.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 02 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Relativity/{LorentzGroup,WorldlineProperTime,OpticalMetricPPN}.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T084`, `SST_T085`), ledgers en `Verification/test_extended_relativity.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 02 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story02-windows/CERTIFICATE.json` (`82` IDs, `2323` decls, `141` modules, `204/204` tests, `G0–G6 PASS`)
+- Commit: *(volgende commit in git-log van Story 02)*

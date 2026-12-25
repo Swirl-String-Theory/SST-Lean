@@ -8343,6 +8343,175 @@
       "notes": [
         "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 01, Wave 1). Empirical gates G7-G9 remain NOT_RUN."
       ]
+    },
+    {
+      "id": "SST_T084",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Full 3+1 Lorentz group O(1,3) and restricted proper orthochronous subgroup SO+(1,3): equivalence IsLorentzMatrix <-> PreservesMinkowski, group closure, exact two-sided inverse eta Lambda^T eta, det(Lambda)^2 = 1, SO(3) spatial embedding (T075); globally smooth general 3D Lorentz boost boost3DMatrix with exact inverse, T081 x-boost reduction and constructive Thomas-Wigner non-commutativity; 4-velocity normalization u^mu u_mu = -c^2; operational vortex-atom radar coordinates, Alice-Bob interval invariance, conformal monometricity and A009 preferred-frame falsifier; C^1 timelike worldline proper time bounds, inertial maximum, strict Twin Inequality, O(1,3) proper-time element invariance, Canon de Broglie worldline-phase vs. coordinate-frequency separation (T082), UNRESOLVED provenance and 7-component SI dimensional audit.",
+      "canon": [
+        "swirl_clock",
+        "action_phase_mass_shell",
+        "clock_foliation_vector",
+        "clock_sector_action"
+      ],
+      "inventory": "SST/Relativity/LorentzGroup.lean",
+      "declarations": [
+        "SST.Relativity.etaMatrix",
+        "SST.Relativity.IsLorentzMatrix",
+        "SST.Relativity.IsProperOrthochronous",
+        "SST.Relativity.lorentzInverse",
+        "SST.Relativity.spatialRotation4",
+        "SST.Relativity.lorentzGroup_closure_inverse_and_orthochronous",
+        "SST.Relativity.betaSq3",
+        "SST.Relativity.lorentzGamma3",
+        "SST.Relativity.boost3DMatrix",
+        "SST.Relativity.boost3D_lorentz_reduces_to_t081_and_thomas_wigner",
+        "SST.Relativity.fourVelocity",
+        "SST.Relativity.fourVelocity_minkowski_norm_and_lorentz_invariant",
+        "SST.Relativity.radarTime",
+        "SST.Relativity.radarDistance",
+        "SST.Relativity.twoWayRadarSpeed",
+        "SST.Relativity.aliceBobLorentzMap",
+        "SST.Relativity.operational_radar_monometricity_and_a009_falsifier",
+        "SST.Relativity.worldlineProperTime",
+        "SST.Relativity.worldlineProperTime_bounds_and_strict_twin_inequality",
+        "SST.Relativity.properTimeElement_lorentz_invariant",
+        "SST.Relativity.worldlinePhaseRate",
+        "SST.Relativity.deBroglie_worldlinePhase_and_clock_bridge",
+        "SST.Relativity.relativityLorentz_provenance_unresolved",
+        "SST.Relativity.relativityLorentz_si_dimensions"
+      ],
+      "declaration_kinds": {
+        "SST.Relativity.etaMatrix": "definition",
+        "SST.Relativity.IsLorentzMatrix": "definition",
+        "SST.Relativity.IsProperOrthochronous": "definition",
+        "SST.Relativity.lorentzInverse": "definition",
+        "SST.Relativity.spatialRotation4": "definition",
+        "SST.Relativity.lorentzGroup_closure_inverse_and_orthochronous": "substantive_proof",
+        "SST.Relativity.betaSq3": "definition",
+        "SST.Relativity.lorentzGamma3": "definition",
+        "SST.Relativity.boost3DMatrix": "definition",
+        "SST.Relativity.boost3D_lorentz_reduces_to_t081_and_thomas_wigner": "substantive_proof",
+        "SST.Relativity.fourVelocity": "definition",
+        "SST.Relativity.fourVelocity_minkowski_norm_and_lorentz_invariant": "substantive_proof",
+        "SST.Relativity.radarTime": "definition",
+        "SST.Relativity.radarDistance": "definition",
+        "SST.Relativity.twoWayRadarSpeed": "definition",
+        "SST.Relativity.aliceBobLorentzMap": "definition",
+        "SST.Relativity.operational_radar_monometricity_and_a009_falsifier": "substantive_proof",
+        "SST.Relativity.worldlineProperTime": "definition",
+        "SST.Relativity.worldlineProperTime_bounds_and_strict_twin_inequality": "substantive_proof",
+        "SST.Relativity.properTimeElement_lorentz_invariant": "substantive_proof",
+        "SST.Relativity.worldlinePhaseRate": "definition",
+        "SST.Relativity.deBroglie_worldlinePhase_and_clock_bridge": "substantive_proof",
+        "SST.Relativity.relativityLorentz_provenance_unresolved": "metadata",
+        "SST.Relativity.relativityLorentz_si_dimensions": "identity"
+      },
+      "assumptions": [
+        "General 3D boost and 4-velocity theorems require subluminal speed ||beta|| < 1 (||v|| < c).",
+        "Strict Twin Inequality assumes a C^1 subluminal trajectory with continuous velocity on [t_0, t_1].",
+        "Operational radar monometricity assumes a shared infrared signal cone speed c; substrate derivation of universal monometricity remains unresolved."
+      ],
+      "unresolved_obligations": [
+        "First-principles substrate derivation of universal infrared monometricity across matter and radiation sectors.",
+        "Suppression of preferred-frame A009 residuals without fine-tuning.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation remain NOT_RUN."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T004",
+        "SST_T033",
+        "SST_T075",
+        "SST_T081",
+        "SST_T082"
+      ],
+      "dimension_check": "SST.Relativity.relativityLorentz_si_dimensions",
+      "notes": [
+        "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 02, Wave 1). Empirical gates G7-G9 remain NOT_RUN."
+      ]
+    },
+    {
+      "id": "SST_T085",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Einstein-Aether tensor-mode speed c_T^2 = c^2 / (1 - c_13) luminal equivalence c_1 + c_3 = 0 (GW170817); Canon v0.8.36 Bernoulli-Swirl-Clock optical locking delta n_gamma = -delta p / (rho_f c^2) with exact quartic remainder and certified uniform (3/2)(v/c)^4 bound on |v| <= c/2; weak-field isotropic PPN optical metric and exact Born-approximation light-deflection integral on [-L, L] with L -> infinity limit (1 + gamma_PPN)(2 G M / (c^2 b)) and exact factor-of-2 separation between GR (gamma_PPN = 1) and clock-only refraction (gamma_PPN = 0); exact FTC Shapiro time-delay integral and certified far-field logarithm error bounds; Cassini 3-sigma PPN falsification of clock-only gamma_PPN = 0 via T080, UNRESOLVED provenance, and 7-component SI dimensional audit.",
+      "canon": [
+        "eaether_tensor_speed",
+        "c13_constraint",
+        "c13_internal_identity",
+        "canonical_clock_optical_closure",
+        "canonical_pressure_optical_locking",
+        "swirl_clock"
+      ],
+      "inventory": "SST/Relativity/OpticalMetricPPN.lean",
+      "declarations": [
+        "SST.Relativity.eaetherTensorSpeedSq",
+        "SST.Relativity.eaether_tensor_speed_luminal_iff_c13_zero",
+        "SST.Relativity.opticalIndexFromClock",
+        "SST.Relativity.bernoulliPressureDrop",
+        "SST.Relativity.canonical_bernoulli_swirlClock_optical_locking",
+        "SST.Relativity.ppnMetricG00",
+        "SST.Relativity.ppnMetricGii",
+        "SST.Relativity.ppnOpticalIndexLinear",
+        "SST.Relativity.ppnLightDeflection",
+        "SST.Relativity.deflectionIntegrand",
+        "SST.Relativity.ppn_lightDeflection_exact_integral_and_clockOnly_factor_two",
+        "SST.Relativity.shapiroDelayIntegrand",
+        "SST.Relativity.shapiroDelayExact",
+        "SST.Relativity.ppn_shapiroDelay_exact_integral_and_farField",
+        "SST.Relativity.cassiniGammaRef",
+        "SST.Relativity.cassiniGammaSigma",
+        "SST.Relativity.cassini_ppn_falsifies_clockOnly_gamma_zero",
+        "SST.Relativity.opticalMetricPPN_provenance_unresolved",
+        "SST.Relativity.opticalMetricPPN_si_dimensions"
+      ],
+      "declaration_kinds": {
+        "SST.Relativity.eaetherTensorSpeedSq": "definition",
+        "SST.Relativity.eaether_tensor_speed_luminal_iff_c13_zero": "substantive_proof",
+        "SST.Relativity.opticalIndexFromClock": "definition",
+        "SST.Relativity.bernoulliPressureDrop": "definition",
+        "SST.Relativity.canonical_bernoulli_swirlClock_optical_locking": "substantive_proof",
+        "SST.Relativity.ppnMetricG00": "definition",
+        "SST.Relativity.ppnMetricGii": "definition",
+        "SST.Relativity.ppnOpticalIndexLinear": "definition",
+        "SST.Relativity.ppnLightDeflection": "definition",
+        "SST.Relativity.deflectionIntegrand": "definition",
+        "SST.Relativity.ppn_lightDeflection_exact_integral_and_clockOnly_factor_two": "substantive_proof",
+        "SST.Relativity.shapiroDelayIntegrand": "definition",
+        "SST.Relativity.shapiroDelayExact": "definition",
+        "SST.Relativity.ppn_shapiroDelay_exact_integral_and_farField": "substantive_proof",
+        "SST.Relativity.cassiniGammaRef": "definition",
+        "SST.Relativity.cassiniGammaSigma": "definition",
+        "SST.Relativity.cassini_ppn_falsifies_clockOnly_gamma_zero": "substantive_proof",
+        "SST.Relativity.opticalMetricPPN_provenance_unresolved": "metadata",
+        "SST.Relativity.opticalMetricPPN_si_dimensions": "identity"
+      },
+      "assumptions": [
+        "Weak-field light deflection and Shapiro delay use the linearized Born-approximation trajectory at fixed impact parameter b > 0.",
+        "Bernoulli-Swirl-Clock optical locking assumes passive incompressible Bernoulli pressure drop delta p = -1/2 rho_f v^2 with |v| < c.",
+        "First-principles derivation of spatial metric curvature gamma_PPN = 1 from substrate dynamics remains unresolved."
+      ],
+      "unresolved_obligations": [
+        "First-principles derivation of spatial PPN curvature gamma_PPN = 1 beyond scalar clock refraction.",
+        "Strong-field metric dynamics and nonlinear gravitational-wave sector beyond c_13 = 0.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation remain NOT_RUN."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T004",
+        "SST_T033",
+        "SST_T080",
+        "SST_T084"
+      ],
+      "dimension_check": "SST.Relativity.opticalMetricPPN_si_dimensions",
+      "notes": [
+        "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 02, Wave 1). Empirical gates G7-G9 remain NOT_RUN."
+      ]
     }
   ]
 }
