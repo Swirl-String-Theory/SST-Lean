@@ -9,7 +9,8 @@ from zipfile import BadZipFile
 from certify import ROOT
 from export_rc3 import json_bytes
 from release_archive import KINDS, verify_artifact
-from release_pipeline import certify_candidate, output_name, prepare, read_candidate, version_parts
+from release_pipeline import (allocate_release, certify_candidate, output_name, prepare, read_candidate,
+                              version_parts)
 from release_publish import check_release, in_temp, publish, repo_size, verify_zip
 
 
@@ -23,6 +24,7 @@ def main(argv=None):
     for flag in ("prepare", "candidate", "certify-candidate", "verify-only", "test-isolated"):
         operation.add_argument("--" + flag, type=Path)
     operation.add_argument("--dry-run", action="store_true")
+    operation.add_argument("--allocate", action="store_true")
     parser.add_argument("--version")
     parser.add_argument("--scope")
     parser.add_argument("--parent")
@@ -36,6 +38,13 @@ def main(argv=None):
         selector.add_argument("--" + flag, dest="artifact", action="store_const", const=kind)
     args = parser.parse_args(argv)
     try:
+        if args.allocate:
+            if not args.version or not args.parent or not args.scope:
+                parser.error("--allocate requires --version, --parent, and --scope")
+            series_id, _, _, _ = version_parts(args.version)
+            series = (args.series or ROOT / "Releases" / series_id).resolve()
+            print(allocate_release(args.version, args.parent, args.scope, series))
+            return 0
         if args.verify_only:
             path = args.verify_only.resolve()
             if path.is_dir():

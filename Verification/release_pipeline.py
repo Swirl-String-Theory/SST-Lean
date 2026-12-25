@@ -32,6 +32,18 @@ PACKAGING_FILES = (
     "Integration/ReleaseSchemas/RELEASE_METADATA.schema.json", "Integration/ReleaseSchemas/EXPORT_INDEX.schema.json",
     "Integration/ReleaseSchemas/ARTIFACT_MANIFEST.schema.json", "Integration/ReleaseSchemas/SOURCE_MANIFEST.schema.json",
 )
+# Versioned formal-research policy layer. Included in new freezes; not required of
+# historical SOURCE archives that predate the FORMAL_RESEARCH migration.
+POLICY_PACKAGING_FILES = (
+    "Verification/release_policy.py",
+    "Integration/ReleaseSchemas/RELEASE_POLICY.schema.json",
+    "Integration/ReleaseSchemas/ACCEPTANCE.schema.json",
+    "Integration/ReleasePolicies/v0.3.x.json",
+    "Integration/ReleasePolicies/v0.4.0.json",
+    "Integration/Decisions/RELEASE_POLICY_MIGRATION_FORMAL_RESEARCH.json",
+    "Integration/Decisions/RC8_FORMAL_RESEARCH_RELEASE_AUTHORIZATION.json",
+    "Integration/RC8_v0.4.0_DeferredValidationLedger.json",
+)
 REQUIRED_SOURCE = {
     "SST.lean", "THEOREM_REGISTRY.json", "CANON_MAPPING.json", "AXIOMS.md", "README.md", "ROADMAP.md", "VALIDATION.md",
     ".github/workflows/certification.yml", "Verification/AxiomAudit.lean", "Verification/PublicTheoremExclusions.json",
@@ -110,7 +122,82 @@ def check_source(files):
             or identity["dependency_lock_sha256"] != fingerprint(files, lambda p: p in LOCK_FILES)
             or identity["package_version"] != tomllib.loads(files["lakefile.toml"].decode())["version"]):
         raise ValueError("Release metadata differs from the frozen source")
+    if "RELEASE_CLASS" in identity:
+        policy_missing = set(POLICY_PACKAGING_FILES) - files.keys()
+        if policy_missing:
+            raise ValueError(f"Missing formal-research policy source: {sorted(policy_missing)}")
+        if (identity["RELEASE_CLASS"] != ("FORMAL_RESEARCH" if identity["release"].startswith("v0.3.") else "SCIENTIFIC_PHYSICAL")
+                or identity["FORMAL_MATHEMATICAL_STATUS"] != "PENDING_CERTIFICATION"
+                or identity["FORMAL_RELEASE_QUALIFIED"] is not False
+                or identity["SCIENTIFIC_STATUS"] != "EXPLORATORY_NOT_CERTIFIED"
+                or identity["SCIENTIFIC_RELEASE_QUALIFIED"] is not False
+                or identity["PHYSICAL_CLOSURE"] != "UNRESOLVED"
+                or identity["RELEASE_QUALIFIED"] is not False):
+            raise ValueError("Frozen SOURCE claims a qualification before release evidence exists")
     return identity
+
+
+def allocate_release(version, parent, scope, series):
+    """Allocate a candidate under the exclusive series lock without publishing."""
+    series.mkdir(parents=True, exist_ok=True)
+    lock = series / ".release-publish.lock"
+    lock.mkdir()
+    try:
+        series_id, slug, _, _ = version_parts(version)
+        if not parent.startswith(series_id + "-") or not scope.strip():
+            raise ValueError("Allocation requires a parent in the same series and a concrete scope")
+        spec_path = ROOT / "Integration/ReleaseCandidates" / f"{slug}.json"
+        destination = series / slug
+        if spec_path.exists() or destination.exists():
+            raise FileExistsError(f"Release version is already allocated: {version}")
+        source, archive = history_source(series, parent)
+        parent_dir = series / parent.removeprefix(series.name + "-")
+        index_path = parent_dir / "EXPORT_INDEX.json"
+        acceptance_path = parent_dir / "ACCEPTANCE.json"
+        if not index_path.is_file() or not acceptance_path.is_file():
+            raise ValueError("Parent must have an existing accepted export index and acceptance record")
+        index = parse(index_path.read_bytes())
+        acceptance = parse(acceptance_path.read_bytes())
+        certification_path = parent_dir / index["archives"]["CERTIFICATION_EVIDENCE"]["file"]
+        certification, _, _ = verify_artifact(certification_path, "CERTIFICATION_EVIDENCE", parent)
+        current_path = series / "CURRENT_RELEASE.json"
+        current = parse(current_path.read_bytes())["release"] if current_path.is_file() else None
+        if (index["release"] != parent or index["parent"] != current
+                or index["source_sha256"] != fingerprint(source)
+                or index["archives"]["SOURCE"]["sha256"] != sha(archive.read_bytes())
+                or index["archives"]["CERTIFICATION_EVIDENCE"]["sha256"] != sha(certification_path.read_bytes())
+                or any(sha(certification[f"runs/{host}/CERTIFICATE.json"]) != index["certificate_sha256"][host]
+                       for host in ("Windows", "Linux"))
+                or acceptance.get("WORKING_BASELINE_ACCEPTED") is not True
+                or acceptance.get("RELEASE_QUALIFIED") is not False
+                or acceptance["PLATFORM_CERTIFICATION"].get("Windows") != "PASS"
+                or acceptance["PLATFORM_CERTIFICATION"].get("Linux") != "PASS"):
+            raise ValueError("Parent artifacts do not bind the current accepted pointer and certified SOURCE")
+        release_class = "FORMAL_RESEARCH" if series_id.startswith("v0.3.") else "SCIENTIFIC_PHYSICAL"
+        spec = {
+            "schema_version": 1,
+            "release": version,
+            "scope": scope,
+            "parent": parent,
+            "parent_source_sha256": index["source_sha256"],
+            "parent_source_archive_sha256": sha(archive.read_bytes()),
+            "allocation": "ALLOCATED",
+            "allocation_lock": ".release-publish.lock",
+            "external_publication_authorized": False,
+            "RELEASE_CLASS": release_class,
+            "FORMAL_MATHEMATICAL_STATUS": "PENDING_CERTIFICATION",
+            "FORMAL_RELEASE_QUALIFIED": False,
+            "SCIENTIFIC_STATUS": "EXPLORATORY_NOT_CERTIFIED",
+            "SCIENTIFIC_RELEASE_QUALIFIED": False,
+            "PHYSICAL_CLOSURE": "UNRESOLVED",
+            "RELEASE_QUALIFIED": False,
+        }
+        spec_path.parent.mkdir(parents=True, exist_ok=True)
+        with spec_path.open("xb") as stream:
+            stream.write(json_bytes(spec))
+        return spec_path
+    finally:
+        lock.rmdir()
 
 
 def history_source(series, parent):
@@ -205,7 +292,7 @@ def prepare(version, series, out, scope=None, parent=None):
         files = {k: v for k, v in files.items() if not k.startswith(".lake/")}
         inherited = set(files)
         origin = spec["baseline_release"]
-        for name in PACKAGING_FILES:
+        for name in (*PACKAGING_FILES, *POLICY_PACKAGING_FILES):
             if mathematical_path(name):
                 raise ValueError(f"Historical mathematical source overlay prohibited: {name}")
             files[name] = (ROOT / name).read_bytes()
@@ -216,7 +303,8 @@ def prepare(version, series, out, scope=None, parent=None):
         git_files = git_details()
         origin = "working checkout"
         files = source_entries({"local_sha256_lf": local_hashes()})
-        for name in (*legacy.REVIEW_DOCUMENTS, *PACKAGING_FILES, ".gitattributes", "LICENSE", "NOTICE", "COPYING",
+        for name in (*legacy.REVIEW_DOCUMENTS, *PACKAGING_FILES, *POLICY_PACKAGING_FILES,
+                     ".gitattributes", "LICENSE", "NOTICE", "COPYING",
                      "EulerBridge/LICENSE", "EulerBridge/NOTICE", "EulerBridge/.gitignore"):
             if (ROOT / name).is_file():
                 files[name] = (ROOT / name).read_bytes()
@@ -235,13 +323,26 @@ def prepare(version, series, out, scope=None, parent=None):
         files["lakefile.toml"] = raw
         inherited.discard("lakefile.toml")
         git = git_details(include_files=False)
+        release_class = "FORMAL_RESEARCH" if version_parts(version)[0].startswith("v0.3.") else "SCIENTIFIC_PHYSICAL"
         files[METADATA] = json_bytes({
             "schema_version": 1, "release": version, "scope": scope, "parent": parent, "kind": kind,
             "package_version": package_version, "origin": origin, "git": git,
             "mathematical_sha256": fingerprint(files, mathematical_path),
             "registry_sha256": sha(files["THEOREM_REGISTRY.json"]),
             "dependency_lock_sha256": fingerprint(files, lambda p: p in LOCK_FILES),
+            "release_class": release_class,
+            "formal_mathematical_status": "PENDING_CERTIFICATION",
+            "formal_release_qualified": False,
             "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+            "scientific_release_qualified": False,
+            "physical_closure": "UNRESOLVED",
+            "RELEASE_CLASS": release_class,
+            "FORMAL_MATHEMATICAL_STATUS": "PENDING_CERTIFICATION",
+            "FORMAL_RELEASE_QUALIFIED": False,
+            "SCIENTIFIC_STATUS": "EXPLORATORY_NOT_CERTIFIED",
+            "SCIENTIFIC_RELEASE_QUALIFIED": False,
+            "PHYSICAL_CLOSURE": "UNRESOLVED",
+            "RELEASE_QUALIFIED": False,
             "offline_reconstruction": "NOT_RUN",
         })
         check_source(files)

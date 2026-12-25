@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "target_version": "v0.4.0",
+  "campaign_status": "NOT_RUN",
+  "obligations": [
+    {
+      "id": "G7",
+      "name": "Independent scientific review",
+      "dependencies": ["Frozen v0.4.0 SOURCE", "CERTIFICATION_EVIDENCE", "NUMERICAL_EVIDENCE", "Reviewer conflict-of-interest declaration"],
+      "existing_evidence": ["Integration/RC8_Story10.md", "VALIDATION.md"],
+      "acceptance_criteria": ["Independent reviewer signs a source-bound report", "All findings are dispositioned", "No self-review is counted"],
+      "required_environment": "Independent human reviewer with access to the exact source and evidence archives",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "G8",
+      "name": "SST-Workbench parity",
+      "dependencies": ["Pinned Workbench revision", "Documented input/output adapter", "Frozen v0.4.0 SOURCE"],
+      "existing_evidence": ["Integration/WorkbenchMapping.json", "Integration/RC8_Story10.md", "Verification/rc8_story10_numerical.py"],
+      "acceptance_criteria": ["Reproducible parity comparison against pinned Workbench cases", "Thresholds met without modifying Workbench inputs"],
+      "required_environment": "SST-Workbench pinned environment and independent numerical comparison runner",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "G9",
+      "name": "Empirical validation",
+      "dependencies": ["Pre-registered observables", "Independent dataset provenance", "Frozen model parameters"],
+      "existing_evidence": ["Integration/LegacyTrefoilSources.json", "Integration/RC8_Story10.md", "Verification/rc8_story10_numerical.py (CPU reference only)"],
+      "acceptance_criteria": ["Independent data and observable mapping are traceable", "No fitting forbidden by the release policy", "Statistical acceptance thresholds are preregistered and passed"],
+      "required_environment": "Versioned empirical datasets, analysis environment and independent reviewer",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "INTEL_ARC_GPU",
+      "name": "Intel Arc GPU validation",
+      "dependencies": ["Reference CPU outputs", "Pinned GPU kernel and compiler", "Precision/error budget"],
+      "existing_evidence": ["Releases/v0.3.1/RC7.zip (NUMERICAL_EVIDENCE)", "Integration/RC8_Story10.md", "Verification/rc8_story10_numerical.py (CPU reference only)"],
+      "acceptance_criteria": ["All prescribed DD32 regression cases pass", "CPU/GPU discrepancy remains within locked thresholds"],
+      "required_environment": "Intel Arc GPU, SYCL toolchain and pinned driver",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "NVIDIA_CUDA",
+      "name": "NVIDIA CUDA validation",
+      "dependencies": ["Reference CPU outputs", "Pinned CUDA kernel and compiler", "Precision/error budget"],
+      "existing_evidence": ["Integration/RC8_Story10.md", "Verification/rc8_story10_numerical.py (CPU reference only)"],
+      "acceptance_criteria": ["All prescribed CUDA regression cases pass", "CPU/CUDA discrepancy remains within locked thresholds"],
+      "required_environment": "NVIDIA CUDA-capable GPU, pinned CUDA toolkit and driver",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "CPP_REFERENCE_PARITY",
+      "name": "C++ reference implementation parity",
+      "dependencies": ["Frozen independent C++ reference implementation", "Shared versioned test vectors", "CPU reference outputs"],
+      "existing_evidence": ["Verification/rc8_story10_numerical.py"],
+      "acceptance_criteria": ["Independent C++ implementation reproduces prescribed cases", "Cross-language comparisons pass locked tolerances"],
+      "required_environment": "Pinned C++ compiler, standard library and build environment",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    },
+    {
+      "id": "EULERBRIDGE_VERIFICATION",
+      "name": "EulerBridge verification",
+      "dependencies": ["Pinned EulerBridge subproject and dependencies", "Frozen RC8 SOURCE", "Bridge-specific verification report"],
+      "existing_evidence": ["EulerBridge/README.md", "EulerBridge/lake-manifest.json"],
+      "acceptance_criteria": ["Pinned bridge builds and its verification suite passes", "Bridge results remain distinct from default Lean certification"],
+      "required_environment": "Isolated EulerBridge Lean/Lake environment with pinned dependencies",
+      "execution_status": "NOT_RUN",
+      "release_requirement": "REQUIRED",
+      "applicability": "APPLICABLE",
+      "deferred_target_version": null
+    }
+  ]
+}

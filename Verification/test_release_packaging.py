@@ -14,6 +14,7 @@ from export_rc3 import parse
 from release_archive import (MANIFEST, check_names, extract_files, json_bytes, member, read_zip, verify_artifact,
                              write_artifact)
 from release_pipeline import check_version_change, check_version_sequence, version_parts
+from release_policy import load_policy, qualification, verify_obligation_statuses, verify_release_claims
 from release_publish import (INDEX, RC7_STORY5_LEDGER, STORY3_CLOSURE_LEDGER, STORY3_LEDGER, SUMS,
                              check_cpu_result, check_release, directory_hashes, rc7_story5_evidence,
                              story3_evidence, verify_acceptance)
@@ -85,6 +86,74 @@ class ReleasePackagingTests(unittest.TestCase):
                             ("EULERBRIDGE_VERIFICATION", "PASS"), ("KERNEL_REPLAY", "NOT_RUN")):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 verify_acceptance({**record, name: value}, "example", [], "test")
+
+    def policy(self, release):
+        root = Path(__file__).resolve().parents[1]
+        files = {
+            "Integration/ReleasePolicies/v0.3.x.json":
+                (root / "Integration/ReleasePolicies/v0.3.x.json").read_bytes(),
+            "Integration/ReleasePolicies/v0.4.0.json":
+                (root / "Integration/ReleasePolicies/v0.4.0.json").read_bytes(),
+        }
+        return load_policy(files, release)
+
+    def test_v03_defers_scientific_gates_without_changing_execution(self):
+        policy = self.policy("v0.3.1-RC8")
+        executions = {key: "PASS" if key in {f"G{i}" for i in range(7)} else "NOT_RUN"
+                      for key in policy["obligations"]}
+        result = qualification(policy, executions, {key: "PASS" for key in policy["mandatory_release_checks"]})
+        self.assertTrue(result["formal_release_qualified"])
+        for key in ("G7", "G8", "G9", "INTEL_ARC_GPU", "NVIDIA_CUDA",
+                    "CPP_REFERENCE_PARITY", "EULERBRIDGE_VERIFICATION"):
+            self.assertEqual(result["obligations"][key]["execution_status"], "NOT_RUN")
+            self.assertEqual(result["obligations"][key]["release_requirement"], "DEFERRED")
+            self.assertEqual(result["obligations"][key]["deferred_target_version"], "v0.4.0")
+        verify_obligation_statuses(result["obligations"], policy)
+
+    def test_missing_formal_gate_or_release_check_blocks_v03(self):
+        policy = self.policy("v0.3.1-RC8")
+        executions = {key: "PASS" for key in policy["obligations"]}
+        checks = {key: "PASS" for key in policy["mandatory_release_checks"]}
+        executions["G4"] = "NOT_RUN"
+        checks["LINUX_CERTIFICATION"] = "FAIL"
+        result = qualification(policy, executions, checks)
+        self.assertFalse(result["formal_release_qualified"])
+        self.assertIn("G4", result["blockers"])
+        self.assertIn("CHECK:LINUX_CERTIFICATION", result["blockers"])
+
+    def test_not_run_never_satisfies_a_required_obligation(self):
+        policy = self.policy("v0.3.1-RC8")
+        executions = {key: "PASS" for key in policy["obligations"]}
+        executions["G2"] = "NOT_RUN"
+        result = qualification(policy, executions, {key: "PASS" for key in policy["mandatory_release_checks"]})
+        self.assertIn("G2", result["blockers"])
+        self.assertEqual(result["obligations"]["G2"]["execution_status"], "NOT_RUN")
+        self.assertEqual(result["obligations"]["G7"]["execution_status"], "PASS")
+
+    def test_v04_requires_applicable_deferred_validation(self):
+        policy = self.policy("v0.4.0-RC1")
+        executions = {key: "PASS" if key in {f"G{i}" for i in range(7)} else "NOT_RUN"
+                      for key in policy["obligations"]}
+        result = qualification(policy, executions, {key: "PASS" for key in policy["mandatory_release_checks"]})
+        self.assertFalse(result["formal_release_qualified"])
+        for key in ("G7", "G8", "G9", "INTEL_ARC_GPU", "NVIDIA_CUDA",
+                    "CPP_REFERENCE_PARITY", "EULERBRIDGE_VERIFICATION"):
+            self.assertIn(key, result["blockers"])
+
+    def test_formal_qualification_cannot_promote_physical_closure(self):
+        record = {
+            "FORMAL_RELEASE_QUALIFIED": True,
+            "FORMAL_MATHEMATICAL_STATUS": "KERNEL_CERTIFIED",
+            "SCIENTIFIC_STATUS": "EXPLORATORY_NOT_CERTIFIED",
+            "SCIENTIFIC_RELEASE_QUALIFIED": False,
+            "PHYSICAL_CLOSURE": "UNRESOLVED",
+            "RELEASE_QUALIFIED": False,
+        }
+        verify_release_claims(record, True)
+        with self.assertRaisesRegex(ValueError, "cannot promote"):
+            verify_release_claims({**record, "PHYSICAL_CLOSURE": "CLOSED"}, True)
+        with self.assertRaisesRegex(ValueError, "cannot promote"):
+            verify_release_claims({**record, "RELEASE_QUALIFIED": True}, True)
 
     def test_release_sequence(self):
         check_version_sequence("v0.3.1-RC6.2", "v0.3.1-RC6.1")

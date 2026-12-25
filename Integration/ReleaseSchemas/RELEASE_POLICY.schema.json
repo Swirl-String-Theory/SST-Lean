@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SST-Lean Versioned Release Policy",
+  "type": "object",
+  "required": ["schema_version", "policy_id", "series", "release_class", "formal_required_gates", "mandatory_release_checks", "obligations"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {"type": "string"},
+    "series": {"type": "string"},
+    "release_class": {"enum": ["FORMAL_RESEARCH", "SCIENTIFIC_PHYSICAL"]},
+    "formal_required_gates": {"type": "array", "items": {"type": "string"}},
+    "mandatory_release_checks": {"type": "array", "items": {"type": "string"}},
+    "obligations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["release_requirement", "applicability", "deferred_target_version"],
+        "properties": {
+          "release_requirement": {"enum": ["REQUIRED", "DEFERRED"]},
+          "applicability": {"enum": ["APPLICABLE", "NOT_APPLICABLE"]},
+          "deferred_target_version": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

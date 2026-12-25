@@ -78,6 +78,42 @@
     "scientific_status": {
       "type": "string"
     },
+    "release_class": {
+      "enum": ["FORMAL_RESEARCH", "SCIENTIFIC_PHYSICAL"]
+    },
+    "formal_mathematical_status": {
+      "type": "string"
+    },
+    "formal_release_qualified": {
+      "type": "boolean"
+    },
+    "scientific_release_qualified": {
+      "type": "boolean"
+    },
+    "physical_closure": {
+      "enum": ["UNRESOLVED", "CLOSED"]
+    },
+    "RELEASE_CLASS": {
+      "enum": ["FORMAL_RESEARCH", "SCIENTIFIC_PHYSICAL"]
+    },
+    "FORMAL_MATHEMATICAL_STATUS": {
+      "type": "string"
+    },
+    "FORMAL_RELEASE_QUALIFIED": {
+      "type": "boolean"
+    },
+    "SCIENTIFIC_STATUS": {
+      "type": "string"
+    },
+    "SCIENTIFIC_RELEASE_QUALIFIED": {
+      "type": "boolean"
+    },
+    "PHYSICAL_CLOSURE": {
+      "enum": ["UNRESOLVED", "CLOSED"]
+    },
+    "RELEASE_QUALIFIED": {
+      "type": "boolean"
+    },
     "offline_reconstruction": {
       "type": "string"
     }

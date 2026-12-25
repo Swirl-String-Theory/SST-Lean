@@ -17,6 +17,23 @@ Everything outside the overlay is inherited from the verified parent archive.
 Exact Lean bytes from the default and optional bridge projects determine the
 mathematical fingerprint. The registry and dependency locks have separate fingerprints.
 
+Release qualification is version-dependent. The versioned policy in
+`Integration/ReleasePolicies/` sets v0.3.x to `FORMAL_RESEARCH`; G0–G6,
+source-bound Windows/Linux certification, CPU regressions, packaging integrity,
+and isolation remain mandatory. G7–G9, Intel Arc, CUDA, C++ parity and
+EulerBridge remain `NOT_RUN` unless actually executed and are deferred to v0.4.0.
+The v0.4.0 policy requires applicable deferred obligations to pass. Every
+acceptance record keeps execution status, requirement, applicability and
+deferred target as separate fields. Deferral never changes execution status.
+
+`FORMAL_RELEASE_QUALIFIED` is independent of scientific qualification.
+Formal certification does not promote `SCIENTIFIC_RELEASE_QUALIFIED`,
+`PHYSICAL_CLOSURE` or the legacy scientific `RELEASE_QUALIFIED` field.
+For v0.3.x, G5 must preserve `TARGET_DEPENDENT` and `UNRESOLVED` route results;
+open physical routes do not imply independent physical closure.
+See `Integration/RC8_v0.4.0_DeferredValidationLedger.json` for the deferred
+obligation acceptance criteria.
+
 ### Parent-SOURCE delta review (mandatory before accepted publication)
 
 Before publishing an accepted release, compare the candidate mathematical SOURCE
@@ -48,6 +65,8 @@ From the repository on Windows use `scripts\export_release.cmd`. On Linux use
 `sh scripts/export_release.sh`. Both call `python -B Verification/export_release.py`.
 
 - `--version v0.3.1-RC6.2 --dry-run` lists the frozen source inventory and excluded sizes.
+- `--allocate --version v0.3.1-RC8 --parent v0.3.1-RC7 --scope "<scope>"` allocates an authorized
+  candidate while holding the same exclusive series lock used by publication.
 - `--version v0.3.1-RC6.2 --prepare <candidate-dir>` freezes source before building.
 - `--certify-candidate <candidate-dir> --evidence-dir <new-run-dir>` runs the full online gate pipeline from a clean SOURCE extraction.
 - `--candidate <candidate-dir> --certification-evidence <run-dir>` publishes after verification. Repeat the latter flag for independent runs on additional platforms.

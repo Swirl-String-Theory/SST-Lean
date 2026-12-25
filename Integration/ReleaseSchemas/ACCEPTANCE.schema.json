@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SST-Lean Release Acceptance",
+  "type": "object",
+  "required": [
+    "schema_version", "release", "scope", "RELEASE_CLASS", "FORMAL_MATHEMATICAL_STATUS",
+    "FORMAL_RELEASE_QUALIFIED", "SCIENTIFIC_STATUS", "SCIENTIFIC_RELEASE_QUALIFIED",
+    "PHYSICAL_CLOSURE", "RELEASE_QUALIFIED", "execution_obligations", "release_checks",
+    "PLATFORM_CERTIFICATION", "gates"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "release": {"type": "string"},
+    "scope": {"type": "string"},
+    "RELEASE_CLASS": {"enum": ["FORMAL_RESEARCH", "SCIENTIFIC_PHYSICAL"]},
+    "FORMAL_MATHEMATICAL_STATUS": {"type": "string"},
+    "FORMAL_RELEASE_QUALIFIED": {"type": "boolean"},
+    "SCIENTIFIC_STATUS": {"type": "string"},
+    "SCIENTIFIC_RELEASE_QUALIFIED": {"type": "boolean"},
+    "PHYSICAL_CLOSURE": {"enum": ["UNRESOLVED", "CLOSED"]},
+    "RELEASE_QUALIFIED": {"type": "boolean"},
+    "execution_obligations": {"type": "object"},
+    "release_checks": {"type": "object"},
+    "PLATFORM_CERTIFICATION": {"type": "object"},
+    "gates": {"type": "object"}
+  }
+}

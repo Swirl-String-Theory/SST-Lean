@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_id": "RELEASE_POLICY_MIGRATION_FORMAL_RESEARCH",
+  "decision_date": "2026-12-17",
+  "decision": "MIGRATE_V03_TO_FORMAL_RESEARCH",
+  "authorization_basis": "Explicit owner authorization in the RC8 release task.",
+  "policies": {
+    "v0.3.x": "Integration/ReleasePolicies/v0.3.x.json",
+    "v0.4.0": "Integration/ReleasePolicies/v0.4.0.json"
+  },
+  "preserved_semantics": {
+    "RELEASE_QUALIFIED": "Legacy scientific qualification; remains false until scientific evidence satisfies its existing semantics.",
+    "execution_status": "Observed status only; deferral never changes NOT_RUN.",
+    "physical_closure": "Independent physical Electron Closure; formal certification cannot promote it."
+  },
+  "deferred_to_v0.4.0": [
+    "G7 independent scientific review",
+    "G8 SST-Workbench parity",
+    "G9 empirical validation",
+    "Intel Arc GPU validation",
+    "NVIDIA CUDA validation",
+    "C++ reference implementation parity",
+    "EulerBridge verification"
+  ],
+  "historical_certificates": "Immutable; migration applies only to release qualification policy and newly generated release artifacts.",
+  "historical_certificate_hashes": {
+    "v0.3.1-RC7": {
+      "CERTIFICATION_EVIDENCE.zip": "289a6001c71f4e20b0ca2f10384091f789d9c6f31a31cfb2e85897a23170e1fd",
+      "Windows_CERTIFICATE.json": "925af997d969bfe052126e1e6ca046af5c7f440bea8b783de972d46a4c6dfc8f",
+      "Linux_CERTIFICATE.json": "ff5d1a923a787682e1ee280c0ad337dd50bd126e3e9bbaceead4982db1acab85"
+    }
+  },
+  "publication": "Local release packaging only; no GitHub push or external publication."
+}

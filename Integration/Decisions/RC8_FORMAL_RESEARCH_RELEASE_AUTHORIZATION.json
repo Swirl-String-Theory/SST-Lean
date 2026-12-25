@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "RC8_FORMAL_RESEARCH_RELEASE_AUTHORIZATION",
+  "decision_date": "2026-12-17",
+  "release": "v0.3.1-RC8",
+  "parent": "v0.3.1-RC7",
+  "source_commit": "784d0100d29bc16bc288e72cb34bf5a71b54acc0",
+  "parent_commit": "0d3347382bb001668b2753c32318eee10db85367",
+  "local_allocation_and_packaging_authorized": true,
+  "local_pointer_advancement_authorized_after_all_required_gates": true,
+  "external_publication_authorized": false,
+  "github_push_authorized": false,
+  "scientific_status": "EXPLORATORY_NOT_CERTIFIED",
+  "RELEASE_QUALIFIED": false,
+  "physical_closure": "UNRESOLVED",
+  "superseded_by": "Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json",
+  "salvage_note": "Policy/authorization record salvaged from the RC8 Story 11 worktree. Published RC8 closed via KEEP_VERIFIED series packaging; do not overwrite Integration/ReleaseCandidates/RC8.json.",
+  "restrictions": [
+    "Do not promote physical Electron Closure.",
+    "Do not convert NOT_RUN into PASS by deferral.",
+    "Do not run deferred v0.4.0 validations during Story 11.",
+    "Do not modify protected A008 or Coupled Twist Closure research."
+  ]
+}

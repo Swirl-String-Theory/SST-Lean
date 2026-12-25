@@ -19,6 +19,7 @@ from release_archive import (CORE_KINDS, KINDS, MANIFEST, METADATA, excluded_rea
 from release_history import load_zip
 from release_pipeline import (check_source, isolated_python, output_name, pin_numpy, read_candidate,
                               utc_now, verify_certification, version_parts)
+from release_policy import verify_release_claims
 
 
 ACCEPTANCE = "ACCEPTANCE.json"
@@ -354,6 +355,8 @@ def verify_acceptance(record, expected_release, reports, scope):
         raise ValueError("Acceptance flags differ from the evidence or upgrade scientific status")
     if any(record["gates"][gate]["status"] != "NOT_RUN" for gate in ("G7", "G8", "G9")):
         raise ValueError("Unexecuted scientific gates are marked as run")
+    if "FORMAL_RELEASE_QUALIFIED" in record:
+        verify_release_claims(record, record["FORMAL_RELEASE_QUALIFIED"])
 
 
 def verify_runs(payload, binding, files, acceptance):

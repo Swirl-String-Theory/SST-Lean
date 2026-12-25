@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "policy_id": "SST-RELEASE-v0.4.0-SCIENTIFIC-PHYSICAL",
+  "series": "v0.4",
+  "release_class": "SCIENTIFIC_PHYSICAL",
+  "formal_required_gates": ["G0", "G1", "G2", "G3", "G4", "G5", "G6"],
+  "mandatory_release_checks": [
+    "WINDOWS_CERTIFICATION",
+    "LINUX_CERTIFICATION",
+    "NUMERICAL_CPU_REGRESSION",
+    "REGISTRY_COVERAGE_REVERSE",
+    "AXIOM_ALLOWLIST_AUDIT",
+    "DEPENDENCY_AND_CIRCULARITY_AUDIT",
+    "SOURCE_FINGERPRINT",
+    "PARENT_SOURCE_DELTA",
+    "CLEAN_EXTRACTION_CERTIFICATION",
+    "ARCHIVE_INTEGRITY",
+    "SHA256_MANIFEST",
+    "SOURCE_ISOLATION",
+    "REPRODUCIBLE_PACKAGING"
+  ],
+  "obligations": {
+    "G0": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G1": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G2": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G3": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G4": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G5": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G6": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G7": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G8": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "G9": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "INTEL_ARC_GPU": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "NVIDIA_CUDA": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "CPP_REFERENCE_PARITY": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null},
+    "EULERBRIDGE_VERIFICATION": {"release_requirement": "REQUIRED", "applicability": "APPLICABLE", "deferred_target_version": null}
+  }
+}
