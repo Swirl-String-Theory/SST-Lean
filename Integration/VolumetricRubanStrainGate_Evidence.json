@@ -1,0 +1,448 @@
+{
+  "checks": {
+    "pinned_ruban_fixture_sha256_match": true,
+    "ruban_smooth_core_resolved_within_horizon": true,
+    "ruban_underresolved_slender_core_flagged_undecided": true,
+    "synthetic_unconverged_strain_triggers_undecided": true,
+    "taylor_green_analytic_and_cardano_pass": true,
+    "yang_zero_vorticity_origin_strain_pass": true
+  },
+  "contract": "Verification/YangStrainResolutionContract.md",
+  "controls": {
+    "synthetic_unconverged_strain_gate": {
+      "core_stability_decided": false,
+      "grid_levels": [
+        64,
+        96,
+        128
+      ],
+      "observables": {
+        "bkm_integral": {
+          "contraction_ratio": 0.1999999999999778,
+          "converged": true,
+          "rel_diff_12": 0.004970178926441356,
+          "rel_diff_23": 0.000994035785288161,
+          "rel_tol": 0.02,
+          "values": [
+            0.1,
+            0.1005,
+            0.1006
+          ]
+        },
+        "omega_max": {
+          "contraction_ratio": 0.1999999999999929,
+          "converged": true,
+          "rel_diff_12": 0.004970178926441422,
+          "rel_diff_23": 0.0009940357852882492,
+          "rel_tol": 0.02,
+          "values": [
+            10.0,
+            10.05,
+            10.06
+          ]
+        },
+        "strain_integral": {
+          "contraction_ratio": 1.7500000000000002,
+          "converged": false,
+          "rel_diff_12": 0.19047619047619047,
+          "rel_diff_23": 0.33333333333333337,
+          "rel_tol": 0.02,
+          "values": [
+            0.04,
+            0.056,
+            0.084
+          ]
+        },
+        "strain_op_max": {
+          "contraction_ratio": 1.7500000000000009,
+          "converged": false,
+          "rel_diff_12": 0.19047619047619044,
+          "rel_diff_23": 0.3333333333333334,
+          "rel_tol": 0.02,
+          "values": [
+            4.0,
+            5.6,
+            8.4
+          ]
+        }
+      },
+      "proves_trefoil_singularity": false,
+      "strain_converged": false,
+      "verdict": "UNDECIDED_UNCONVERGED_STRAIN",
+      "vorticity_converged": true
+    },
+    "taylor_green_analytic": {
+      "N": 32,
+      "cardano_vs_eigvalsh_max_err": 8.881784197001252e-16,
+      "computed_omega_max": 2.0000000000000053,
+      "computed_strain_frob_max": 1.4142135623730951,
+      "computed_strain_op_max": 1.0,
+      "div_max": 3.2940844488603733e-31,
+      "exact_omega_max": 2.0,
+      "exact_strain_frob_max": 1.4142135623730951,
+      "exact_strain_op_max": 1.0,
+      "omega_abs_err": 5.329070518200751e-15,
+      "pass": true,
+      "strain_frob_abs_err": 0.0,
+      "strain_op_abs_err": 0.0,
+      "strain_trace_max": 4.777397160320908e-16
+    },
+    "yang_zero_vorticity_origin_strain": {
+      "L": 6.0,
+      "N": 32,
+      "all_diag_ratio_minus_2": true,
+      "all_zero_origin_skew": true,
+      "all_zero_origin_vorticity": true,
+      "pass": true,
+      "shells": [
+        {
+          "diag_ratio_z_over_x": -2.000000000000001,
+          "du_origin_diag": [
+            0.03954937280263264,
+            0.039549372802632654,
+            -0.07909874560526531
+          ],
+          "omega_at_origin": 5.624462338220525e-17,
+          "omega_inf_normalized": 1.0,
+          "shell_count": 1,
+          "skew_origin_frob_norm": 1.97332907841223e-17,
+          "strain_origin_op_norm": 0.0790987456052653
+        },
+        {
+          "diag_ratio_z_over_x": -2.000000000000001,
+          "du_origin_diag": [
+            0.11343858181970974,
+            0.11343858181970973,
+            -0.22687716363941957
+          ],
+          "omega_at_origin": 7.286744564772534e-18,
+          "omega_inf_normalized": 1.0,
+          "shell_count": 2,
+          "skew_origin_frob_norm": 1.3944728151666454e-17,
+          "strain_origin_op_norm": 0.2268771636394196
+        },
+        {
+          "diag_ratio_z_over_x": -1.9999999999999996,
+          "du_origin_diag": [
+            0.27322206753509076,
+            0.2732220675350907,
+            -0.5464441350701814
+          ],
+          "omega_at_origin": 1.625165486351343e-17,
+          "omega_inf_normalized": 1.0,
+          "shell_count": 3,
+          "skew_origin_frob_norm": 7.37259297862756e-18,
+          "strain_origin_op_norm": 0.5464441350701814
+        }
+      ],
+      "strictly_amplifies_strain_at_fixed_omega_inf": true
+    }
+  },
+  "epistemic_scope": "Volumetric maximum symmetric strain ||(grad u + grad u^T)/2||_inf resolution gate paired with peak vorticity ||omega||_inf. Unconverged strain under grid refinement leaves Ruban core stability UNDECIDED and is strictly a resolution control, NEVER a proof of a singularity in the trefoil. Yang's construction is axisymmetric swirl-free with initial data continuous and smooth away from the origin (not globally smooth).",
+  "lean_module": "Verification/StrainResolutionGate.lean",
+  "pinned_ruban_fixture": {
+    "path": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz",
+    "points": 2048,
+    "sha256": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+    "sha256_match": true
+  },
+  "ruban_t23_volumetric_ladders": {
+    "embedded_scale_core_sigma_0p14_coarse_grid": {
+      "gate": {
+        "core_sigma": 0.14,
+        "core_stability_decided": false,
+        "embedded_tube_admitted_by_story02": true,
+        "grid_levels": [
+          16,
+          24,
+          32
+        ],
+        "note": "Embedded-scale Ruban core (sigma=0.14 inside Story 02 reach 0.140385): under-resolved on N={16,24,32} (cells_per_sigma=0.37..0.75); gate honestly marks core stability UNDECIDED, NOT a singularity proof.",
+        "observables": {
+          "bkm_integral": {
+            "contraction_ratio": 0.7318212385867301,
+            "converged": false,
+            "rel_diff_12": 0.2550609220240843,
+            "rel_diff_23": 0.18665899987073878,
+            "rel_tol": 0.02,
+            "values": [
+              0.009862160128973048,
+              0.014367876442875136,
+              0.017665255336435398
+            ]
+          },
+          "omega_max": {
+            "contraction_ratio": 0.7319052859865621,
+            "converged": false,
+            "rel_diff_12": 0.25508164708250686,
+            "rel_diff_23": 0.1866956058578455,
+            "rel_tol": 0.02,
+            "values": [
+              4.931086110765186,
+              7.1843614809737275,
+              8.833545635212687
+            ]
+          },
+          "strain_integral": {
+            "contraction_ratio": 0.6165947832438635,
+            "converged": false,
+            "rel_diff_12": 0.16662746220614527,
+            "rel_diff_23": 0.1027416239414732,
+            "rel_tol": 0.02,
+            "values": [
+              0.003281251324221232,
+              0.0040295724952112725,
+              0.004490983425434671
+            ]
+          },
+          "strain_op_max": {
+            "contraction_ratio": 0.6133001480052185,
+            "converged": false,
+            "rel_diff_12": 0.1671559483880568,
+            "rel_diff_23": 0.10251676788634789,
+            "rel_tol": 0.02,
+            "values": [
+              1.6412525118652834,
+              2.016899329776308,
+              2.247283578798829
+            ]
+          }
+        },
+        "proves_trefoil_singularity": false,
+        "strain_converged": false,
+        "verdict": "UNDECIDED_UNCONVERGED_BOTH",
+        "vorticity_converged": false
+      },
+      "runs": [
+        {
+          "L": 6.0,
+          "N": 16,
+          "T": 0.002,
+          "bkm_integral": 0.009862160128973048,
+          "cells_per_sigma": 0.37333333333333335,
+          "cfl_max": 0.0017196485940506401,
+          "div_max": 5.194587475715867e-17,
+          "dt": 0.0005,
+          "dx": 0.375,
+          "energy_initial": 2.7004235122358247,
+          "energy_rel_drift": 1.6445168983230245e-16,
+          "helicity_final": -1.7326928015250864,
+          "helicity_initial": -1.7326928015250869,
+          "omega_max": 4.931086110765186,
+          "omega_max_final": 4.931068521598605,
+          "omega_max_initial": 4.931086110765186,
+          "sigma": 0.14,
+          "steps": 4,
+          "strain_frob_max": 2.0120572017748453,
+          "strain_integral": 0.003281251324221232,
+          "strain_op_max": 1.6412525118652834,
+          "strain_op_max_final": 1.6412525118652834,
+          "strain_op_max_initial": 1.639996063992727,
+          "strain_trace_max": 4.440892098500626e-16
+        },
+        {
+          "L": 6.0,
+          "N": 24,
+          "T": 0.002,
+          "bkm_integral": 0.014367876442875136,
+          "cells_per_sigma": 0.56,
+          "cfl_max": 0.002834542794888778,
+          "div_max": 5.609830037425607e-17,
+          "dt": 0.0005,
+          "dx": 0.25,
+          "energy_initial": 2.7839725297254283,
+          "energy_rel_drift": 1.5951637636807477e-16,
+          "helicity_final": -2.01353552280497,
+          "helicity_initial": -2.01353552280497,
+          "omega_max": 7.1843614809737275,
+          "omega_max_final": 7.1843614809737275,
+          "omega_max_initial": 7.183497194008175,
+          "sigma": 0.14,
+          "steps": 4,
+          "strain_frob_max": 2.490729072142932,
+          "strain_integral": 0.0040295724952112725,
+          "strain_op_max": 2.016899329776308,
+          "strain_op_max_final": 2.016899329776308,
+          "strain_op_max_initial": 2.012662398113029,
+          "strain_trace_max": 6.661338147750939e-16
+        },
+        {
+          "L": 6.0,
+          "N": 32,
+          "T": 0.002,
+          "bkm_integral": 0.017665255336435398,
+          "cells_per_sigma": 0.7466666666666667,
+          "cfl_max": 0.003800194572284501,
+          "div_max": 5.686113358281373e-17,
+          "dt": 0.0005,
+          "dx": 0.1875,
+          "energy_initial": 2.8138123238724937,
+          "energy_rel_drift": 3.156494881214304e-16,
+          "helicity_final": -2.1244495944688127,
+          "helicity_initial": -2.124449594468812,
+          "omega_max": 8.833545635212687,
+          "omega_max_final": 8.833545635212687,
+          "omega_max_initial": 8.831678969954568,
+          "sigma": 0.14,
+          "steps": 4,
+          "strain_frob_max": 2.77810195204025,
+          "strain_integral": 0.004490983425434671,
+          "strain_op_max": 2.247283578798829,
+          "strain_op_max_final": 2.247283578798829,
+          "strain_op_max_initial": 2.243691857965664,
+          "strain_trace_max": 8.881784197001252e-16
+        }
+      ]
+    },
+    "smooth_diffused_core_sigma_0p55": {
+      "gate": {
+        "core_sigma": 0.55,
+        "core_stability_decided": true,
+        "embedded_tube_admitted_by_story02": false,
+        "grid_levels": [
+          16,
+          24,
+          32
+        ],
+        "note": "Smooth diffused Gaussian core (sigma=0.55 > b=0.154): spatially resolved on N={16,24,32} for solver qualification only; NOT an embedded Ruban vortex tube.",
+        "observables": {
+          "bkm_integral": {
+            "contraction_ratio": 0.18836781851702472,
+            "converged": true,
+            "rel_diff_12": 0.008813804237575952,
+            "rel_diff_23": 0.0016602370770682903,
+            "rel_tol": 0.02,
+            "values": [
+              0.001765582635661259,
+              0.0017812562576850362,
+              0.001778303851696157
+            ]
+          },
+          "omega_max": {
+            "contraction_ratio": 0.18835175619383698,
+            "converged": true,
+            "rel_diff_12": 0.008813867414975142,
+            "rel_diff_23": 0.0016601074064702022,
+            "rel_tol": 0.02,
+            "values": [
+              0.8827913868137107,
+              0.8906282561345078,
+              0.8891521680348741
+            ]
+          },
+          "strain_integral": {
+            "contraction_ratio": 0.0028308220807050518,
+            "converged": true,
+            "rel_diff_12": 0.0013414585734000623,
+            "rel_diff_23": 3.7974305499319946e-06,
+            "rel_tol": 0.02,
+            "values": [
+              0.0008503970064458201,
+              0.0008492577580190821,
+              0.000849260983028684
+            ]
+          },
+          "strain_op_max": {
+            "contraction_ratio": 0.0021759223497777114,
+            "converged": true,
+            "rel_diff_12": 0.001344319619496893,
+            "rel_diff_23": 2.9251351053079587e-06,
+            "rel_tol": 0.02,
+            "values": [
+              0.4252788579128506,
+              0.424707913062674,
+              0.424709155394334
+            ]
+          }
+        },
+        "proves_trefoil_singularity": false,
+        "strain_converged": true,
+        "verdict": "RESOLVED_WITHIN_HORIZON",
+        "vorticity_converged": true
+      },
+      "runs": [
+        {
+          "L": 6.0,
+          "N": 16,
+          "T": 0.002,
+          "bkm_integral": 0.001765582635661259,
+          "cells_per_sigma": 1.4666666666666668,
+          "cfl_max": 0.000822423725319902,
+          "div_max": 1.0465411768633632e-17,
+          "dt": 0.0005,
+          "dx": 0.375,
+          "energy_initial": 0.7262232307565109,
+          "energy_rel_drift": 0.0,
+          "helicity_final": -0.1600665536116727,
+          "helicity_initial": -0.1600665536116727,
+          "omega_max": 0.8827913868137107,
+          "omega_max_final": 0.882791177536129,
+          "omega_max_initial": 0.8827912281815402,
+          "sigma": 0.55,
+          "steps": 4,
+          "strain_frob_max": 0.5208581001402928,
+          "strain_integral": 0.0008503970064458201,
+          "strain_op_max": 0.4252788579128506,
+          "strain_op_max_final": 0.4252788579128506,
+          "strain_op_max_initial": 0.42511805143078424,
+          "strain_trace_max": 1.1102230246251565e-16
+        },
+        {
+          "L": 6.0,
+          "N": 24,
+          "T": 0.002,
+          "bkm_integral": 0.0017812562576850362,
+          "cells_per_sigma": 2.2,
+          "cfl_max": 0.0012334704274916707,
+          "div_max": 1.0257092017524075e-17,
+          "dt": 0.0005,
+          "dx": 0.25,
+          "energy_initial": 0.7262234174657165,
+          "energy_rel_drift": 0.0,
+          "helicity_final": -0.16006712455852184,
+          "helicity_initial": -0.16006712455852184,
+          "omega_max": 0.8906282561345078,
+          "omega_max_final": 0.8906278041401938,
+          "omega_max_initial": 0.8906282198163017,
+          "sigma": 0.55,
+          "steps": 4,
+          "strain_frob_max": 0.520158838362935,
+          "strain_integral": 0.0008492577580190821,
+          "strain_op_max": 0.424707913062674,
+          "strain_op_max_final": 0.424707913062674,
+          "strain_op_max_initial": 0.42454977796771964,
+          "strain_trace_max": 1.6653345369377348e-16
+        },
+        {
+          "L": 6.0,
+          "N": 32,
+          "T": 0.002,
+          "bkm_integral": 0.001778303851696157,
+          "cells_per_sigma": 2.9333333333333336,
+          "cfl_max": 0.0016446333005970986,
+          "div_max": 1.2896551819383931e-17,
+          "dt": 0.0005,
+          "dx": 0.1875,
+          "energy_initial": 0.7262234174742189,
+          "energy_rel_drift": 1.5287623586780988e-16,
+          "helicity_final": -0.16006712461118505,
+          "helicity_initial": -0.16006712461118505,
+          "omega_max": 0.8891521680348741,
+          "omega_max_final": 0.8891514634917278,
+          "omega_max_initial": 0.8891521680348741,
+          "sigma": 0.55,
+          "steps": 4,
+          "strain_frob_max": 0.5201603599022642,
+          "strain_integral": 0.000849260983028684,
+          "strain_op_max": 0.424709155394334,
+          "strain_op_max_final": 0.424709155394334,
+          "strain_op_max_initial": 0.42455176005527756,
+          "strain_trace_max": 1.6653345369377348e-16
+        }
+      ]
+    }
+  },
+  "schema": "SST-VOLUMETRIC-STRAIN-GATE-1",
+  "source_pdf_sha256": "07915cdead9308af9254098e2cad234d35c405bd0650007f8a6d4ec83cc5d038",
+  "strain_resolution_gate_qualification": "PASS"
+}

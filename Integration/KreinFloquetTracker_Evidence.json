@@ -1,0 +1,218 @@
+{
+  "cases": {
+    "bec_model_reference_non_transferable": {
+      "eq_3p6_n_anom_real": 0,
+      "eq_3p6_n_complex_pairs": 1,
+      "eq_3p6_pseudo_hermitian_pass": true,
+      "eq_3p6_sum_equals_kappa_1": true,
+      "eq_B12_rel_error": 4.185028462187061e-06,
+      "eq_B12_semicircle_integral_exact": 0.22776546738526007,
+      "eq_B12_semicircle_integral_num": 0.22776451418029636,
+      "tag": "BEC_MODEL_REFERENCE_NON_TRANSFERABLE",
+      "transfers_to_incompressible_euler": false
+    },
+    "non_hamiltonian_negative_control": {
+      "max_multiplier_abs": null,
+      "modes": [],
+      "off_unit_circle_count": 0,
+      "rho_floquet": null,
+      "symplectic_check": {
+        "is_symplectic": false,
+        "skew_defect": 0.0,
+        "symplectic_defect": 0.15359999999999993,
+        "tol": 1e-08
+      },
+      "verdict": "NOT_HAMILTONIAN_KREIN_BLOCKED"
+    },
+    "opposite_signature_krein_collision": {
+      "opposite_signature_approaches": [
+        {
+          "angle_gap": 0.22360696152446247,
+          "param": 0.1
+        },
+        {
+          "angle_gap": 0.10770396257656611,
+          "param": 0.14
+        }
+      ],
+      "overall_verdict": "LINEAR_STABILITY_REFUTED_FOR_ORBIT",
+      "reproducible_unstable_count": 3,
+      "reproducible_unstable_points": [
+        {
+          "growth_rel_diff": 4.721818368934558e-05,
+          "max_abs_mu_coarse": 1.1046118138926968,
+          "max_abs_mu_fine": 1.1046167537057903,
+          "param": 0.18
+        },
+        {
+          "growth_rel_diff": 2.7783639405045334e-05,
+          "max_abs_mu_coarse": 1.174603171239741,
+          "max_abs_mu_fine": 1.1746080224860749,
+          "param": 0.22
+        },
+        {
+          "growth_rel_diff": 2.0791838006751073e-05,
+          "max_abs_mu_coarse": 1.2966740289600818,
+          "max_abs_mu_fine": 1.2966801974866877,
+          "param": 0.3
+        }
+      ],
+      "sweep": [
+        {
+          "max_multiplier_abs_fine": 0.9999999999999987,
+          "min_opposite_signature_angle_gap": 0.30000000000000004,
+          "param": 0.0,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 5.995204332975845e-15,
+          "symplectic_defect_fine": 8.430221031437726e-15,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 1.0000000000000058,
+          "min_opposite_signature_angle_gap": 0.282842744843407,
+          "param": 0.05,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 5.773159728050814e-15,
+          "symplectic_defect_fine": 8.065934538259808e-15,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999994,
+          "min_opposite_signature_angle_gap": 0.22360696152446247,
+          "param": 0.1,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 1.432187701766452e-14,
+          "symplectic_defect_fine": 1.7394794223284795e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 1.0000000000000069,
+          "min_opposite_signature_angle_gap": 0.10770396257656611,
+          "param": 0.14,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 1.3766765505351941e-14,
+          "symplectic_defect_fine": 1.0430949234630728e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 1.1046167537057903,
+          "min_opposite_signature_angle_gap": null,
+          "param": 0.18,
+          "reproducible_off_unit_circle": true,
+          "rho_floquet_fine": 0.10461675370579027,
+          "symplectic_defect_fine": 2.8034120554819823e-14,
+          "verdict": "LINEAR_STABILITY_REFUTED_FOR_ORBIT"
+        },
+        {
+          "max_multiplier_abs_fine": 1.1746080224860749,
+          "min_opposite_signature_angle_gap": null,
+          "param": 0.22,
+          "reproducible_off_unit_circle": true,
+          "rho_floquet_fine": 0.17460802248607488,
+          "symplectic_defect_fine": 1.5632636531010486e-14,
+          "verdict": "LINEAR_STABILITY_REFUTED_FOR_ORBIT"
+        },
+        {
+          "max_multiplier_abs_fine": 1.2966801974866877,
+          "min_opposite_signature_angle_gap": null,
+          "param": 0.3,
+          "reproducible_off_unit_circle": true,
+          "rho_floquet_fine": 0.2966801974866877,
+          "symplectic_defect_fine": 1.0457270587309383e-14,
+          "verdict": "LINEAR_STABILITY_REFUTED_FOR_ORBIT"
+        }
+      ]
+    },
+    "same_signature_avoided_crossing": {
+      "opposite_signature_approaches": [],
+      "overall_verdict": "ELLIPTIC_WITHIN_SWEPT_WINDOW",
+      "reproducible_unstable_count": 0,
+      "reproducible_unstable_points": [],
+      "sweep": [
+        {
+          "max_multiplier_abs_fine": 0.9999999999999987,
+          "min_opposite_signature_angle_gap": 2.0,
+          "param": 0.0,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 5.995204332975845e-15,
+          "symplectic_defect_fine": 8.430221031437726e-15,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999942,
+          "min_opposite_signature_angle_gap": 1.983772262934692,
+          "param": 0.05,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 7.327471962526033e-15,
+          "symplectic_defect_fine": 1.3500819841458834e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999953,
+          "min_opposite_signature_angle_gap": 1.939444974022309,
+          "param": 0.1,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 9.769962616701378e-15,
+          "symplectic_defect_fine": 1.6074812085079437e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999928,
+          "min_opposite_signature_angle_gap": 1.8896344843371773,
+          "param": 0.14,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 9.547918011776346e-15,
+          "symplectic_defect_fine": 1.6898769166196357e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999958,
+          "min_opposite_signature_angle_gap": 1.8313852726438273,
+          "param": 0.18,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 7.105427357601002e-15,
+          "symplectic_defect_fine": 1.1913300550542853e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 1.0000000000000009,
+          "min_opposite_signature_angle_gap": 1.7674592546035526,
+          "param": 0.22,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 2.3314683517128287e-15,
+          "symplectic_defect_fine": 4.581499716972058e-15,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        },
+        {
+          "max_multiplier_abs_fine": 0.9999999999999954,
+          "min_opposite_signature_angle_gap": 1.6291800980746727,
+          "param": 0.3,
+          "reproducible_off_unit_circle": false,
+          "rho_floquet_fine": 5.995204332975845e-15,
+          "symplectic_defect_fine": 1.116778810116004e-14,
+          "verdict": "SPECTRAL_ELLIPTIC_ON_UNIT_CIRCLE"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "bec_reference_b12_and_eq3p6_consistent": true,
+    "non_hamiltonian_dissipative_blocked": true,
+    "opposite_signature_collision_refutes_stability": true,
+    "same_signature_stays_elliptic_on_S1": true,
+    "upstream_lee_gate_pass": true
+  },
+  "epistemic_scope": "Conditional Hamiltonian/symplectic Krein-signature and Floquet stability tracker. Requires verified symplecticity and Story 01 Lee Kelvin-mode qualification. Reproducible off-unit-circle pairs refute linear stability ONLY for that specific orbit. BEC phonon channels and RMT instability probabilities erf(xi) do NOT transfer to incompressible Euler dynamics.",
+  "kks_symplectic_anchor": "Verification/EulerImpulseReduction.lean",
+  "lean_module": "Verification/HamiltonianKreinStability.lean",
+  "schema": "SST-KREIN-FLOQUET-TRACKER-1",
+  "source_pdf_sha256": "48dc5ec579c8f4ea53cdcdb53604bd14bef5ad4cd3d81b9d87b07b13924c3fe5",
+  "tracker_qualification_gate": "PASS",
+  "upstream_lee_gate": {
+    "admitted": true,
+    "evidence_path": "Integration/LeeQ_Vortex_Benchmark_Evidence.json",
+    "lee_checks_passed": 14,
+    "lee_checks_total": 14,
+    "verdict": "UPSTREAM_LEE_GATE_PASS"
+  }
+}

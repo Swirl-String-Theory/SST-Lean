@@ -1,0 +1,413 @@
+{
+  "epistemic_boundary": "Separate normal-tube injectivity certificate for Ruban T(2,3) seeds only. Demonstrated overlap rejects a seed as an embedded vortex tube. Uyar's existential linear ropelength bound certifies no specific Ruban seed, energy minimum, or twist sector.",
+  "knot_type": "3_1 / T(2,3)",
+  "lean_certificate_module": "Verification/RubanCinquefoilTubularCertificate.lean",
+  "lean_certified_overlap_ceiling_b": 0.154,
+  "lean_certified_reach_radius": 0.140385,
+  "schema": "SST-UYAR-NORMAL-TUBE-CERTIFICATE-1",
+  "seeds": [
+    {
+      "geometry": {
+        "L": 12.901005611216423,
+        "N": 2048,
+        "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+        "adjacent_plane_min_pair": [
+          554,
+          555
+        ],
+        "conservative_certified_discrete_radius": 0.15085033737729625,
+        "dcsd_half": 0.15399999999999997,
+        "dcsd_min": 0.30799999999999994,
+        "dcsd_pair": [
+          0,
+          1024,
+          6.450502805608195
+        ],
+        "estimated_embedded_tube_radius_upper_bound": 0.15400000000000003,
+        "far_arc_conservative_half_chord": 0.15085033737729625,
+        "far_arc_min_chord": 0.30799999999999994,
+        "far_arc_min_pair": [
+          0,
+          1024,
+          6.450502805608195
+        ],
+        "h_max": 0.006299325245407461,
+        "h_mean": 0.006299319146101769,
+        "h_min": 0.006299317033478166,
+        "kappa_max": 1.0980802189951635,
+        "local_arc_window_s_loc": 1.4304932368532313,
+        "local_curvature_radius": 0.9106802788188688,
+        "min_far_normal_disk_overlap_radius": 0.15400000000000003,
+        "min_far_overlap_witness": {
+          "P_star": [
+            0.9999999999999999,
+            6.314998620305429e-15,
+            -3.154770805171397e-14
+          ],
+          "arc_separation": 6.450502805608195,
+          "chord_distance": 0.30799999999999994,
+          "i": 0,
+          "j": 1024,
+          "overlap_radius": 0.15400000000000003,
+          "plane_mismatch": 1.9193814223582022e-29,
+          "r1": 0.15400000000000003,
+          "r2": 0.15399999999999991,
+          "u1": -0.15400000000000003,
+          "u2": 0.15399999999999991,
+          "v1": 3.217354644565373e-14,
+          "v2": 2.9074758773483896e-14
+        },
+        "min_index_gap_s_loc": 228
+      },
+      "radius_evaluations": [
+        {
+          "core_radius_a": 0.017437,
+          "label": "Ruban_xi_healing_scale",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+            "jacobian_min_estimate": 0.9808527752213814,
+            "kappa_max_times_a": 0.019147224778618667,
+            "local_curvature_radius": 0.9106802788188688,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.15085033737729625,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.05,
+          "label": "Ruban_delta_thin_tube_1_over_20",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+            "jacobian_min_estimate": 0.9450959890502418,
+            "kappa_max_times_a": 0.05490401094975818,
+            "local_curvature_radius": 0.9106802788188688,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.15085033737729625,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.140385,
+          "label": "Lean_certified_Federer_reach_T23",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+            "jacobian_min_estimate": 0.8458460084563639,
+            "kappa_max_times_a": 0.15415399154363604,
+            "local_curvature_radius": 0.9106802788188688,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.15085033737729625,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.16,
+          "label": "Above_b_0p154_analytic_overlap",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+            "jacobian_min_estimate": 0.8243071649607738,
+            "kappa_max_times_a": 0.17569283503922617,
+            "local_curvature_radius": 0.9106802788188688,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.15085033737729625,
+            "far_chord_pass": false,
+            "far_overlap_detected": true,
+            "far_pass": false,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": true,
+          "overlap_witness": {
+            "P_star": [
+              0.9999999999999999,
+              6.314998620305429e-15,
+              -3.154770805171397e-14
+            ],
+            "arc_separation": 6.450502805608195,
+            "chord_distance": 0.30799999999999994,
+            "i": 0,
+            "j": 1024,
+            "overlap_radius": 0.15400000000000003,
+            "plane_mismatch": 1.9193814223582022e-29,
+            "r1": 0.15400000000000003,
+            "r2": 0.15399999999999991,
+            "u1": -0.15400000000000003,
+            "u2": 0.15399999999999991,
+            "v1": 3.217354644565373e-14,
+            "v2": 2.9074758773483896e-14
+          },
+          "verdict": "REJECTED_OVERLAP"
+        },
+        {
+          "core_radius_a": 0.42,
+          "label": "A047_baseline_sigma_0p42_overlap",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811655349157,
+            "jacobian_min_estimate": 0.5388063080220313,
+            "kappa_max_times_a": 0.46119369197796867,
+            "local_curvature_radius": 0.9106802788188688,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.15085033737729625,
+            "far_chord_pass": false,
+            "far_overlap_detected": true,
+            "far_pass": false,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": true,
+          "overlap_witness": {
+            "P_star": [
+              0.9999999999999999,
+              6.314998620305429e-15,
+              -3.154770805171397e-14
+            ],
+            "arc_separation": 6.450502805608195,
+            "chord_distance": 0.30799999999999994,
+            "i": 0,
+            "j": 1024,
+            "overlap_radius": 0.15400000000000003,
+            "plane_mismatch": 1.9193814223582022e-29,
+            "r1": 0.15400000000000003,
+            "r2": 0.15399999999999991,
+            "u1": -0.15400000000000003,
+            "u2": 0.15399999999999991,
+            "v1": 3.217354644565373e-14,
+            "v2": 2.9074758773483896e-14
+          },
+          "verdict": "REJECTED_OVERLAP"
+        }
+      ],
+      "seed_id": "RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH",
+      "sha256_lf": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+      "sha256_raw": "127de915c8eaae59325b8bd2697a0ab50c71eb1c5cf0a91fc55ed44de70fcc89",
+      "source": "Integration/fixtures/ruban_t23/RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz"
+    },
+    {
+      "geometry": {
+        "L": 12.901005611216366,
+        "N": 2048,
+        "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+        "adjacent_plane_min_pair": [
+          1493,
+          1494
+        ],
+        "conservative_certified_discrete_radius": 0.1508503371850618,
+        "dcsd_half": 0.15399999999999997,
+        "dcsd_min": 0.30799999999999994,
+        "dcsd_pair": [
+          0,
+          1024,
+          6.4505028056081635
+        ],
+        "estimated_embedded_tube_radius_upper_bound": 0.15400000000000003,
+        "far_arc_conservative_half_chord": 0.1508503371850618,
+        "far_arc_min_chord": 0.30799999999999994,
+        "far_arc_min_pair": [
+          0,
+          1024,
+          6.4505028056081635
+        ],
+        "h_max": 0.006299325629876355,
+        "h_mean": 0.006299319146101741,
+        "h_min": 0.0062993132206969355,
+        "kappa_max": 1.0980802190010317,
+        "local_arc_window_s_loc": 1.4304932368455867,
+        "local_curvature_radius": 0.910680278814002,
+        "min_far_normal_disk_overlap_radius": 0.15400000000000003,
+        "min_far_overlap_witness": {
+          "P_star": [
+            0.9999999999999999,
+            1.208286364323145e-14,
+            -4.653391186804334e-14
+          ],
+          "arc_separation": 6.4505028056081635,
+          "chord_distance": 0.30799999999999994,
+          "i": 0,
+          "j": 1024,
+          "overlap_radius": 0.15400000000000003,
+          "plane_mismatch": 1.5777218104420236e-30,
+          "r1": 0.15400000000000003,
+          "r2": 0.15399999999999991,
+          "u1": -0.15400000000000003,
+          "u2": 0.15399999999999991,
+          "v1": 4.7457044179889906e-14,
+          "v2": 4.1773824546731095e-14
+        },
+        "min_index_gap_s_loc": 228
+      },
+      "radius_evaluations": [
+        {
+          "core_radius_a": 0.017437,
+          "label": "Ruban_xi_healing_scale",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+            "jacobian_min_estimate": 0.980852775221279,
+            "kappa_max_times_a": 0.01914722477872099,
+            "local_curvature_radius": 0.910680278814002,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.1508503371850618,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.05,
+          "label": "Ruban_delta_thin_tube_1_over_20",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+            "jacobian_min_estimate": 0.9450959890499484,
+            "kappa_max_times_a": 0.05490401095005159,
+            "local_curvature_radius": 0.910680278814002,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.1508503371850618,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.140385,
+          "label": "Lean_certified_Federer_reach_T23",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+            "jacobian_min_estimate": 0.8458460084555401,
+            "kappa_max_times_a": 0.15415399154445986,
+            "local_curvature_radius": 0.910680278814002,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.1508503371850618,
+            "far_chord_pass": true,
+            "far_overlap_detected": false,
+            "far_pass": true,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": false,
+          "overlap_witness": null,
+          "verdict": "CERTIFIED_DISCRETE_EMBEDDED_TUBE"
+        },
+        {
+          "core_radius_a": 0.16,
+          "label": "Above_b_0p154_analytic_overlap",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+            "jacobian_min_estimate": 0.8243071649598349,
+            "kappa_max_times_a": 0.17569283504016509,
+            "local_curvature_radius": 0.910680278814002,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.1508503371850618,
+            "far_chord_pass": false,
+            "far_overlap_detected": true,
+            "far_pass": false,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": true,
+          "overlap_witness": {
+            "P_star": [
+              0.9999999999999999,
+              1.208286364323145e-14,
+              -4.653391186804334e-14
+            ],
+            "arc_separation": 6.4505028056081635,
+            "chord_distance": 0.30799999999999994,
+            "i": 0,
+            "j": 1024,
+            "overlap_radius": 0.15400000000000003,
+            "plane_mismatch": 1.5777218104420236e-30,
+            "r1": 0.15400000000000003,
+            "r2": 0.15399999999999991,
+            "u1": -0.15400000000000003,
+            "u2": 0.15399999999999991,
+            "v1": 4.7457044179889906e-14,
+            "v2": 4.1773824546731095e-14
+          },
+          "verdict": "REJECTED_OVERLAP"
+        },
+        {
+          "core_radius_a": 0.42,
+          "label": "A047_baseline_sigma_0p42_overlap",
+          "local": {
+            "adjacent_plane_min_overlap_radius": 0.9106811693170684,
+            "jacobian_min_estimate": 0.5388063080195666,
+            "kappa_max_times_a": 0.4611936919804333,
+            "local_curvature_radius": 0.910680278814002,
+            "local_pass": true
+          },
+          "nonlocal_far_arc": {
+            "far_arc_conservative_half_chord": 0.1508503371850618,
+            "far_chord_pass": false,
+            "far_overlap_detected": true,
+            "far_pass": false,
+            "min_far_normal_disk_overlap_radius": 0.15400000000000003
+          },
+          "overlap_detected": true,
+          "overlap_witness": {
+            "P_star": [
+              0.9999999999999999,
+              1.208286364323145e-14,
+              -4.653391186804334e-14
+            ],
+            "arc_separation": 6.4505028056081635,
+            "chord_distance": 0.30799999999999994,
+            "i": 0,
+            "j": 1024,
+            "overlap_radius": 0.15400000000000003,
+            "plane_mismatch": 1.5777218104420236e-30,
+            "r1": 0.15400000000000003,
+            "r2": 0.15399999999999991,
+            "u1": -0.15400000000000003,
+            "u2": 0.15399999999999991,
+            "v1": 4.7457044179889906e-14,
+            "v2": 4.1773824546731095e-14
+          },
+          "verdict": "REJECTED_OVERLAP"
+        }
+      ],
+      "seed_id": "ANALYTIC_T23_R0_1_b_0p154_N2048_EQUAL_ARCLENGTH",
+      "source": "analytic_torus_centerline(p=2,q=3,R0=1,b=77/500)"
+    }
+  ],
+  "source_pdf_sha256": "2606dccc60214cff7fa8c6260e88abc906ac6a986291a84625c537870c201951",
+  "topology": "Ruban_T23_Trefoil",
+  "uyar_lean_437_rebuild": "NOT_RUN"
+}

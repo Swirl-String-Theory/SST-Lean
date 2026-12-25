@@ -1,5 +1,280 @@
 # SST-Lean validation
 
+## Dec 2026 Preprint Story 04 · Yang volumetric maximum-strain resolution gate & `T065` sharpening
+
+Research verification tranche (no new `SST_T…` ID allocated; `SST/`, `SST.lean`,
+and `THEOREM_REGISTRY.json` untouched). Sharpens `T065` relative-energy
+stability from the full velocity-gradient bound to the symmetric rate-of-strain
+norm, proves bounded vorticity alone does not bound strain, and builds a
+low-memory volumetric Ruban strain resolution gate informed by Cheng Yang,
+*Finite-Time Blow-Up with Bounded Vorticity for the Three-Dimensional
+Incompressible Euler Equations* (`arXiv:2612.32830v1`, 20 Dec 2026; pinned PDF
+SHA-256 `07915cdead9308af9254098e2cad234d35c405bd0650007f8a6d4ec83cc5d038`).
+
+- **Contract & Lean module (zero warnings, zero `sorry`, clean axioms).**
+  - [Verification/YangStrainResolutionContract.md](Verification/YangStrainResolutionContract.md)
+    (LF SHA-256 `c796346a56d6fb257188b7bca0067028fe1867bdf18bde73c1a47fc24dc418ad`)
+  - [Verification/StrainResolutionGate.lean](Verification/StrainResolutionGate.lean)
+    (LF SHA-256 `6a832a6e61739dae0c749f13e9d26d2a2972cddfb9b1057e6eea6fe304cce262`)
+  - `lake env lean -DwarningAsError=true Verification/StrainResolutionGate.lean`
+    exited `0`. `#print axioms` audit on 23 main declarations confirmed
+    `unconvergedStrain_yields_undecided` and
+    `unconvergedStrain_not_singularity_proof` use `∅` and the remaining 21 use
+    only `{propext, Classical.choice, Quot.sound}`:
+    - Symmetric/skew decomposition (`symmetricStrain`, `skewVorticityPart`) with
+      `⟪w, A w⟫ = 0`, `⟪w, D w⟫ = ⟪w, S w⟫`, and `‖S‖ ≤ ‖D‖`.
+    - `T065` sharpening to symmetric strain
+      (`relativeEnergy_le_exp_of_strain`,
+      `ruban_relativeEnergy_stability_of_strain`) with gradient-bound recovery
+      (`strain_bound_of_gradient_bound`).
+    - Yang origin matrix `diag(λ, λ, -2λ)` (Eq. 3.6): trace-free, self-adjoint,
+      zero skew/vorticity, exact strain op-norm `2|λ|`, and
+      `bounded_vorticity_does_not_bound_strain`.
+    - Riccati comparison `Z' ≥ c Z²` (`riccati_blowup_upper_bound`).
+    - Formal volumetric gate + non-singularity clause
+      (`evaluateVolumetricResolutionGate`,
+      `unconvergedStrain_not_singularity_proof`).
+- **Volumetric Ruban strain gate (`strain_resolution_gate_qualification=PASS`, 6/6 checks PASS).**
+  - [Verification/volumetric_strain_gate.py](Verification/volumetric_strain_gate.py)
+    (LF SHA-256 `be037a1c85845611c1490f0e592b7765ec6c0c0f623913c5dca7a7dcac64d069`)
+  - [Integration/VolumetricRubanStrainGate_Evidence.json](Integration/VolumetricRubanStrainGate_Evidence.json)
+    (LF SHA-256 `cf6b313cb7a02b163527a5ad1925a5fdda49de6431f1eebdfb2ac3e19df7a290`)
+  - Taylor–Green analytic control (`N=32`): `ω_max = 2`, `‖S‖_op = 1`,
+    `‖S‖_F = √2`, Cardano vs `eigvalsh` max err `8.88e-16`.
+  - Yang zero-vorticity origin shells: `Ω(0)=0`, skew Frobenius ≈ `0`,
+    `diag` ratio `z/x = -2`, and strain amplifies at fixed `‖ω‖_∞`.
+  - Synthetic unconverged-strain ladder → `UNDECIDED_UNCONVERGED_STRAIN`
+    (`proves_trefoil_singularity = false`).
+  - Embedded-scale Ruban `σ=0.14` on coarse `N∈{16,24,32}` →
+    `UNDECIDED_UNCONVERGED_BOTH` (honest under-resolution; not a singularity
+    proof).
+  - Smooth diffused core `σ=0.55` → `RESOLVED_WITHIN_HORIZON` (explicitly
+    non-embedded relative to Story 02 reach).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/dec2026-story04-yang-windows/CERTIFICATE.json --evidence-dir .lake/certification/dec2026-story04-yang-windows`
+  exited `0`: G0 (`78` IDs, `2226` decls), G1 (`48` constants), G2 (`135`
+  replayed modules), G3/G4 (`2226` audited decls), G5 (all 5 dependency audits
+  `PASS`), G6 (`BoundarySmoke.lean` + **196/196** Python tests in `17.845s`,
+  including 5 new tests in
+  [Verification/test_volumetric_strain_gate.py](Verification/test_volumetric_strain_gate.py),
+  LF SHA-256 `66bc40d99498f7f724115a48662ac120036d8a6ef701a5e39b46dca5ec0c42c8`).
+- **Epistemic boundary & unexecuted gates.** Unconverged strain under grid
+  refinement leaves Ruban core stability undecided and is strictly a resolution
+  control, never a proof of a finite-time singularity in the trefoil. Yang's
+  construction is axisymmetric swirl-free with data continuous and smooth away
+  from the origin (not globally smooth). G7, G8, G9, Linux CI, and GPU runs
+  remain `NOT_RUN`.
+
+[Contract](Verification/YangStrainResolutionContract.md) ·
+[Lean module](Verification/StrainResolutionGate.lean) ·
+[Evidence JSON](Integration/VolumetricRubanStrainGate_Evidence.json) ·
+[Certificate](.lake/certification/dec2026-story04-yang-windows/CERTIFICATE.json)
+
+## Dec 2026 Preprint Story 03 · Araya Day & Beenakker conditional Hamiltonian Krein-signature & Floquet stability gate
+
+Research verification tranche (no new `SST_T…` ID allocated; `SST/`, `SST.lean`,
+and `THEOREM_REGISTRY.json` untouched). Formalizes conditional Hamiltonian /
+symplectic Krein-signature theory and Floquet linear-stability refutation, and
+builds a gated parameter-sweep tracker informed by Isidora Araya Day &
+C. W. J. Beenakker, *Random-matrix theory of vortex stability in a chaotic
+Bose–Einstein condensate* (`arXiv:2612.36945v1`, 22 Dec 2026; pinned PDF
+SHA-256 `48dc5ec579c8f4ea53cdcdb53604bd14bef5ad4cd3d81b9d87b07b13924c3fe5`).
+
+- **Contract & Lean module (zero warnings, zero `sorry`, clean axioms).**
+  - [Verification/KreinFloquetStabilityContract.md](Verification/KreinFloquetStabilityContract.md)
+    (LF SHA-256 `a1c2f904130f17436e39e808a989c93f0d64969c5280975598ff869add4ae532`)
+  - [Verification/HamiltonianKreinStability.lean](Verification/HamiltonianKreinStability.lean)
+    (LF SHA-256 `466ba273715d01f18fb3968327c9f895267f59f202b64218d01be6d9ee883ca1`)
+  - `lake env lean -DwarningAsError=true Verification/HamiltonianKreinStability.lean`
+    exited `0`. `#print axioms` audit on all 13 main declarations confirmed
+    `becPhonon_does_not_transfer_to_euler` uses `∅` and the remaining 12 use
+    only subsets of `{propext, Classical.choice, Quot.sound}`:
+    - Pseudo-Hermitian Krein orthogonality & zero Krein norm for non-real
+      eigenvalues (`pseudoHermitian_krein_orthogonal`,
+      `pseudoHermitian_complex_eigenvalue_zero_norm`, Eqs. 2.5–2.6).
+    - Real symplectic embedding `Mᵀ J M = J ⇒ M_ℂᴴ (-i J_ℂ) M_ℂ = -i J_ℂ`
+      (`realSymplectic_induces_krein`), symplectic Krein orthogonality
+      (`symplectic_krein_orthogonal`), and zero Krein norm off `S¹`
+      (`symplectic_off_unit_circle_zero_krein_norm`).
+    - Formal linear-stability refutation for any `‖μ‖ > 1`
+      (`floquet_multiplier_outside_unit_circle_refutes_stability`).
+    - Exact `2 × 2` opposite-signature Krein collision (Eqs. 5.1–5.2):
+      `krein2x2Ham_isPseudoHermitian`, `krein2x2_real_opposite_signatures`
+      (`|E₁ - E₂| > 2‖w‖`), and `krein2x2_collision_complex_pair`
+      (`|E₁ - E₂| < 2‖w‖`, `γ > 0`, zero Krein norm, `‖exp(-i T λ₊)‖ > 1`).
+    - Conditional KKS/symplectic precondition record
+      (`HamiltonianKreinPreconditions.off_unit_circle_zero_krein`) and explicit
+      BEC non-transfer clause (`becPhonon_does_not_transfer_to_euler`).
+- **Gated Python Krein-Floquet tracker (`tracker_qualification_gate=PASS`, 5/5 checks PASS).**
+  - [Verification/krein_floquet_tracker.py](Verification/krein_floquet_tracker.py)
+    (LF SHA-256 `95bdbd5827a74c31b76ad574d124f2d9bc91bf12534b7ceffb24ec695a242a65`)
+  - [Integration/KreinFloquetTracker_Evidence.json](Integration/KreinFloquetTracker_Evidence.json)
+    (LF SHA-256 `25d486b1992e127272d769a9264aa96c49397bf84657f44c38e37c9851b44728`)
+  - Upstream Story 01 Lee Kelvin-mode gate verified (`PASS`, `14/14` checks).
+  - Opposite-signature `4 × 4` symplectic sweep (`c ∈ [0, 0.30]`, threshold
+    `c = 0.15`): flags opposite-signature approach (`angle_gap = 0.2236 → 0.1077`)
+    and beyond threshold detects 3 reproducible off-unit-circle points
+    (`max |μ| = 1.1046, 1.1746, 1.2967`, `growth_rel_diff ≤ 4.72e-5`,
+    `symplectic_defect ≤ 2.80e-14`) → `LINEAR_STABILITY_REFUTED_FOR_ORBIT`.
+  - Same-signature avoided-crossing control remains on `S¹` across the entire
+    sweep (`ρ_Fl ≤ 9.77e-15`, `ELLIPTIC_WITHIN_SWEPT_WINDOW`).
+  - Non-Hamiltonian dissipative control (`symplectic_defect = 0.1536`) is
+    strictly blocked (`NOT_HAMILTONIAN_KREIN_BLOCKED`).
+  - BEC model algebra reference (`Eq. B12` semicircle integral rel. error
+    `4.19e-6`; `Eq. 3.6` `n_a + n_pairs = 1`) is explicitly tagged
+    `BEC_MODEL_REFERENCE_NON_TRANSFERABLE` (`transfers_to_incompressible_euler = false`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/dec2026-story03-krein-windows/CERTIFICATE.json --evidence-dir .lake/certification/dec2026-story03-krein-windows`
+  exited `0`: G0 (`78` IDs, `2226` decls), G1 (`48` constants), G2 (`135`
+  replayed modules), G3/G4 (`2226` audited decls), G5 (all 5 dependency audits
+  `PASS`), G6 (`BoundarySmoke.lean` + **191/191** Python tests in `19.638s`,
+  including 5 new tests in
+  [Verification/test_krein_floquet_tracker.py](Verification/test_krein_floquet_tracker.py),
+  LF SHA-256 `b9e4bd5e3b641f83b083a65f471142e2e94ce897b450b1909dfbdb3a3c1341b1`).
+- **Epistemic boundary & unexecuted gates.** A reproducible off-unit-circle
+  pair refutes linear stability only for that specific periodic orbit; BEC
+  phonon channels and `P_unstable = erf(ξ)` do not transfer to incompressible
+  3D Euler dynamics. G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`.
+
+[Contract](Verification/KreinFloquetStabilityContract.md) ·
+[Lean module](Verification/HamiltonianKreinStability.lean) ·
+[Evidence JSON](Integration/KreinFloquetTracker_Evidence.json) ·
+[Certificate](.lake/certification/dec2026-story03-krein-windows/CERTIFICATE.json)
+
+## Dec 2026 Preprint Story 02 · Uyar separate normal-tube injectivity certificates for Ruban `T(2,3)` and `T(2,5)`
+
+Research verification tranche (no new `SST_T…` ID allocated; `SST/`, `SST.lean`,
+and `THEOREM_REGISTRY.json` untouched). Produces **separate** Lean-kernel and
+Python geometric normal-tube injectivity certificates for the Ruban trefoil
+`T(2,3)` and Ruban cinquefoil `T(2,5)` (checking both local curvature/Jacobian
+and nonlocal far-arc separation with hard overlap rejection), informed by Ali
+Uyar, *A linear upper bound for ropelength* (20 Dec 2026; pinned PDF SHA-256
+`2606dccc60214cff7fa8c6260e88abc906ac6a986291a84625c537870c201951`). Uyar's
+public Lean 4.37.0 repository was **not** independently rebuilt here
+(`UYAR_REBUILD = NOT_RUN`).
+
+- **Contract & Lean module (zero warnings, zero `sorry`, clean axioms).**
+  - [Verification/UyarRopelengthContract.md](Verification/UyarRopelengthContract.md)
+    (LF SHA-256 `dd5039f90b5d1c0515b4b98887687dc15c107c9c184b568c6556ce1758fccef4`)
+  - [Verification/RubanCinquefoilTubularCertificate.lean](Verification/RubanCinquefoilTubularCertificate.lean)
+    (LF SHA-256 `da34a76e63c426ac9982f9d43c757f67bff9bd95c5a70127c3a7378246cbe21b`)
+  - `lake env lean -DwarningAsError=true Verification/RubanCinquefoilTubularCertificate.lean`
+    exited `0`. `#print axioms` audit on all 12 main declarations confirmed only
+    allowlisted `{propext, Classical.choice, Quot.sound}`:
+    - Genuine Federer metric reach for `T(2,5)` at `R₀ = 1, b = 77/500`:
+      `T25_reach_ge_certifiedRadius` proves `HasReachAtLeast` at radius `1/20 = 0.05`.
+    - Upgraded global normal-tube injectivity `T25_tubularMap_injective_certified`
+      on `[0, 2π) × openDisk (1/20)` (doubling the earlier `1/40` bound).
+    - Separate records `rubanTrefoilT23Certificate` (reach `0.140385` via
+      `rubanReach_ge_certifiedRadius`) and `rubanCinquefoilT25Certificate` (reach `0.05`).
+    - Hard overlap rejection (`normalTube_overlap_rejects_embedding`), exact
+      analytic reach ceiling & overlap above `b = 77/500 = 0.154` for every
+      `T(2, 2k+1)` (`torus_two_odd_overlap_above_b`,
+      `torus_two_odd_not_hasReachAtLeast_above_b`), unconditional rejection of
+      A047 baseline `a = 21/50 = 0.42` on both `T(2,3)` (`T23_sigma_0p42_rejected_overlap`,
+      including `SST.FiniteCore.rubanTubularMap`) and `T(2,5)` (`T25_sigma_0p42_rejected_overlap`),
+      and formal Uyar non-promotion boundary
+      (`uyarLinearBound_does_not_certify_seed_or_energy_or_twist`).
+- **Separate Python normal-tube certificates (`T(2,3)` and `T(2,5)` / `5_1`).**
+  - [Verification/ruban_tube_injectivity_certifier.py](Verification/ruban_tube_injectivity_certifier.py)
+    (LF SHA-256 `95699026a173ed71c9a5f1159e9efdd333c167159b0701bff4e2b4909ae8e835`)
+  - [Integration/RubanTrefoilTubeCertificate.json](Integration/RubanTrefoilTubeCertificate.json)
+    (LF SHA-256 `fba9c4c5f3141242bd5c830853e71be4cf833b4fe99985c22c5801e9afef4aee`):
+    pinned `RUBAN_T23_B0_0p154_N2048_EQUAL_ARCLENGTH.xyz` has `r_loc = 0.910680`,
+    conservative far-arc half-chord `0.150850`, and exact far-arc normal-disk
+    overlap at `r = 0.154000` (`P* = (1, 0, 0)`, mismatch `1.92e-29`);
+    `a ∈ {0.017437, 0.05, 0.140385}` pass (`CERTIFIED_DISCRETE_EMBEDDED_TUBE`),
+    while `a ∈ {0.16, 0.42}` are hard-rejected (`REJECTED_OVERLAP`).
+  - [Integration/RubanCinquefoilTubeCertificate.json](Integration/RubanCinquefoilTubeCertificate.json)
+    (LF SHA-256 `cc6d9da6d3c31b25d93ad6a99b0619e0790042ec08b0ace8d03210f782eda4a6`):
+    analytic `T(2,5)` (`N = 2048, 4096`) has `r_loc = 0.697665`, far-arc
+    conservative half-chord `0.150710 / 0.152355`, exact far-arc overlap at
+    `r = 0.154000` (`mismatch 1.26e-29`); `a ∈ {0.025, 0.05, 0.10}` pass while
+    `a ∈ {0.16, 0.42}` are hard-rejected (`REJECTED_OVERLAP`). Optional read-only
+    audit of `A003-v0.1.1` `5_1` seeds showed `torus_5_1_direct` admits `a = 0.05`
+    (`r_loc = 1.1395`, `min_far_ov = 0.5645`) whereas `torus_5_1_hoste` fails
+    `a = 0.05` (`r_loc = 0.0250`, `min_far_ov = 0.0326`, `REJECTED_OVERLAP`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/dec2026-story02-uyar-windows/CERTIFICATE.json --evidence-dir .lake/certification/dec2026-story02-uyar-windows`
+  exited `0`: G0 (`78` IDs, `2226` decls), G1 (`48` constants), G2 (`135`
+  replayed modules), G3/G4 (`2226` audited decls), G5 (all 5 dependency audits
+  `PASS`), G6 (`BoundarySmoke.lean` + **186/186** Python tests including 4 new
+  tests in [Verification/test_ruban_tube_injectivity.py](Verification/test_ruban_tube_injectivity.py),
+  LF SHA-256 `262932eb28d45992af5f7c0a5bc9d7101977719a29fbeae840e3ec42809b7a4d`).
+- **Epistemic boundary & unexecuted gates.** Uyar's existential linear
+  ropelength bound certifies no specific Ruban seed, energy minimum, or twist
+  sector. `UYAR_REBUILD`, G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`.
+
+[Contract](Verification/UyarRopelengthContract.md) ·
+[Lean module](Verification/RubanCinquefoilTubularCertificate.lean) ·
+[Trefoil cert](Integration/RubanTrefoilTubeCertificate.json) ·
+[Cinquefoil cert](Integration/RubanCinquefoilTubeCertificate.json) ·
+[Certificate](.lake/certification/dec2026-story02-uyar-windows/CERTIFICATE.json)
+
+## Dec 2026 Preprint Story 01 · Lee viscous swirling $q$-vortex benchmark & pre-Floquet Kelvin-mode gate
+
+Research verification tranche (no new `SST_T…` ID allocated; `SST/`, `SST.lean`,
+and `THEOREM_REGISTRY.json` untouched). Benchmarks Kelvin-mode identification on
+Sangjoon Lee's straight, viscous swirling $q$-vortex reference case
+(`arXiv:2612.33115v1`, 20 Dec 2026; pinned PDF SHA-256
+`8cd13e850c35349b3007a1052dc3b6ff74f54788fc0df008446d0049543bbc88`) **before**
+any new Ruban-Floquet sweep, across both radial spectral collocation and a
+3D-periodic A047-compatible dealiased FFT viscous linearization.
+
+- **Contract & Lean module (zero warnings, zero `sorry`, clean axioms).**
+  - [Verification/LeeSwirlingVortexContract.md](Verification/LeeSwirlingVortexContract.md)
+    (LF SHA-256 `938591be01788360ee69ae0c85d0ce8ebcb2c48b91703716a0ba549264a86985`)
+  - [Verification/LeeSwirlingVortexBenchmark.lean](Verification/LeeSwirlingVortexBenchmark.lean)
+    (LF SHA-256 `9aacfc7c62a2acc3599af3d5797b406104d9daf3f74d5f2ce5cd3bc025e0eab5`)
+  - `lake env lean -DwarningAsError=true Verification/LeeSwirlingVortexBenchmark.lean`
+    exited `0`. `#print axioms` audit on all 11 main theorems confirmed only
+    subsets of `{propext, Classical.choice, Quot.sound}` (`viscousScaling_does_not_predict_inviscid_ruban`
+    uses `∅`; `classifyMode_rejects_domain_shift` uses `[propext]`).
+- **Two-layer FP64 benchmark (`pre_floquet_kelvin_gate=PASS`, 14/14 checks PASS).**
+  - [Verification/lee_q_vortex_benchmark.py](Verification/lee_q_vortex_benchmark.py)
+    (LF SHA-256 `bb40b22ea256ec8102975ed3add96f32e9f5a94b3029cdbc09cb4127cf928a88`)
+  - [Integration/LeeQ_Vortex_Benchmark_Evidence.json](Integration/LeeQ_Vortex_Benchmark_Evidence.json)
+    (LF SHA-256 `2e2aa9a377eba27920e4f225215d0fe91fbfd694ec0aab0a9564c8dcc44e1167`)
+  - Layer 1 (unbounded mapped associated-Legendre radial spectral collocation +
+    finite-domain Chebyshev wall control):
+    - Lamb–Oseen `(1, 1.0, ∞)` Cograde 1 at `Re = 10^4`:
+      `-0.004000442005 - 1.209829377858i` (`2.93e-9` vs Lee §6.2, energy residual
+      `6.59e-15`, `L`-spread `2.49e-14`, `M=80..160` grid shift `5.53e-13`,
+      `Re` damping log-log slope `-0.9874`, `O(Re⁻²)` remainder slope `-1.9984`).
+      Countergrade 1 reproduces Lee Table 5 remainders (`4.14e-6..4.14e-12`).
+    - Batchelor `(2, 3.0, 4.0)` Cograde 1 at `Re = 10^4`:
+      `-0.01232488256 - 3.14131447040i` (residual `7.15e-15`, `L`-spread
+      `2.71e-14`, `Re` damping slope `-0.9826`, remainder slope `-1.9971`).
+    - Critical-layer branches (`Re = 10^3..10^5`, `M = 180..320`): reproduces
+      Lee Table 4 at `Re = 10^3` (`-0.35341 - 0.42242i`, `-0.46975 - 0.43044i`),
+      positive splitting at every `Re`, fitted slopes `-0.3574` (left) and
+      `-0.3086` (right) vs theoretical `-1/3`.
+    - Pseudospectrum & rejection control: energy-norm `σ_min(-0.25 - 0.40i) = 3.82e-17`
+      in `σ_p^ν` vs `0.4995` in right half-plane; pseudomode `L`-spread `0.0242`
+      strictly triggers `REJECTED_GRID_OR_DOMAIN_SHIFT`. Chebyshev wall control
+      (`R_max = 10`) agrees with unbounded to `5.50e-9`.
+  - Layer 2 (3D-periodic A047-compatible strict 2/3-dealiased FFT viscous
+    linearization): single-harmonic slice matches full 3D FFT to `2.63e-16`
+    relative error; `divergence_max = 5.0e-19`, residual `3.76e-15`; transverse
+    box shift shrinks monotonically from `L_perp = 6 -> 10` (`0.00391`) to
+    `L_perp = 10 -> 12` (`0.00258`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/dec2026-story01-lee-windows/CERTIFICATE.json --evidence-dir .lake/certification/dec2026-story01-lee-windows`
+  exited `0`: G0 (`78` theorem IDs, `2226` declarations, 3 external pins), G1
+  (`48` constants), G2 (`135` replayed kernel modules), G3/G4 (`2226` audited
+  declarations), G5 (all 5 dependency audits `PASS` execution, physical closure
+  `UNRESOLVED`), G6 (`BoundarySmoke.lean` + **182/182** Python tests including 7
+  new tests in [Verification/test_lee_q_vortex_benchmark.py](Verification/test_lee_q_vortex_benchmark.py),
+  LF SHA-256 `3220ad54765756949b479d20ea0b212d2f8c6a437c258b806c7402fc0714380c`).
+- **Epistemic boundary & unexecuted gates.** Viscous scaling laws (`Re⁻¹`,
+  `Re⁻¹/³`, `Re⁻¹/⁴`) are **not** adopted as predictions for inviscid 3D Ruban
+  knots. G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`.
+
+[Contract](Verification/LeeSwirlingVortexContract.md) ·
+[Lean module](Verification/LeeSwirlingVortexBenchmark.lean) ·
+[Evidence JSON](Integration/LeeQ_Vortex_Benchmark_Evidence.json) ·
+[Certificate](.lake/certification/dec2026-story01-lee-windows/CERTIFICATE.json)
+
 ## T079–T080 · Joint electron closure (`D9`) & falsifiable predictions / six-class exclusion criteria (`D9` / `G9`) with `T001–T081` back-mapping
 
 Lean formalizes the RC9 Story 17 endpoint contracts — `SST_T079` (`D9`:
