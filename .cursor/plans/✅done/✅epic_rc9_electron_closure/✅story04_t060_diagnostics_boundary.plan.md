@@ -21,8 +21,8 @@ Freeze the boundary of `SST_T060`: supplementary multitarget dependency audit + 
 
 ## Target / Refs
 
-- [Integration/RC8_Story4_T060.json](../../Integration/RC8_Story4_T060.json)
-- [Integration/ITG_T054_T060_ProofSpec.md](../../Integration/ITG_T054_T060_ProofSpec.md) § T060
+- [Integration/RC8_Story4_T060.json](../../../../Integration/RC8_Story4_T060.json)
+- [Integration/ITG_T054_T060_ProofSpec.md](../../../../Integration/ITG_T054_T060_ProofSpec.md) § T060
 - VALIDATION RC8 Story 4 section
 - Downstream: Stories 14, 16, 17
 

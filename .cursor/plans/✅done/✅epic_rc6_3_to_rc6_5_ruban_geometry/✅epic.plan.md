@@ -29,12 +29,12 @@ Approved with Amendments **A–I** (2026-12-14). Structure, mathematical objecti
 
 ## Location
 
-- [epic.plan.md](epic.plan.md) (this file)
-- [story0_baseline_lock.plan.md](story0_baseline_lock.plan.md)
-- [story1_rc6_3_twisted_ribbon.plan.md](story1_rc6_3_twisted_ribbon.plan.md)
-- [story2_rc6_4_ruban_reach.plan.md](story2_rc6_4_ruban_reach.plan.md)
-- [story3_rc6_5_tubular_geometry.plan.md](story3_rc6_5_tubular_geometry.plan.md)
-- [story4_campaign_summary.plan.md](story4_campaign_summary.plan.md)
+- [epic.plan.md](✅epic.plan.md) (this file)
+- [story0_baseline_lock.plan.md](✅story0_baseline_lock.plan.md)
+- [story1_rc6_3_twisted_ribbon.plan.md](✅story1_rc6_3_twisted_ribbon.plan.md)
+- [story2_rc6_4_ruban_reach.plan.md](✅story2_rc6_4_ruban_reach.plan.md)
+- [story3_rc6_5_tubular_geometry.plan.md](✅story3_rc6_5_tubular_geometry.plan.md)
+- [story4_campaign_summary.plan.md](✅story4_campaign_summary.plan.md)
 
 ## Target / Refs
 
@@ -170,7 +170,7 @@ A periodic coordinate-level embedding alone does **not** satisfy the full RC6.5 
 | Story 1 — proof recovery S1.1–S1.6 | **ACCEPTED / done** (angular + equal-arclength Tw/SL; `v0.3.1-RC6.3` + math revision `v0.3.1-RC6.3.1`) |
 | Story 2 — RC6.4 reach | **ACCEPTED / done** (`reach ≥ 0.140385 R0`; Amendment D; `v0.3.1-RC6.4`) |
 | Story 3 — RC6.5 tubular | **ACCEPTED via RC6.5.2** (historical PARTIAL at RC6.5 / RC6.5.1; B5 closed at `v0.3.1-RC6.5.2`) |
-| Story 4 — campaign summary | **done (RC7-P0)** — [`Integration/RC6_3_5_CampaignSummary.md`](../../../Integration/RC6_3_5_CampaignSummary.md); RC6.5.2 independently reviewed |
+| Story 4 — campaign summary | **done (RC7-P0)** — [`Integration/RC6_3_5_CampaignSummary.md`](../../../../Integration/RC6_3_5_CampaignSummary.md); RC6.5.2 independently reviewed |
 | T038 research snapshot | `.archive/t038-postfreeze-research-snapshot/` + branch `research/t038-spherical-laplace` |
 | Campaign worktree | removed after sync into main `SST-Lean` |
 | Campaign baseline commit | `829773d2` (historical) |

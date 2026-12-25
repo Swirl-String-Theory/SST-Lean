@@ -28,13 +28,13 @@ isProject: true
 
 # Story 0 — RC7-P0 Final RC6 campaign reconciliation
 
-Parent: [epic.plan.md](epic.plan.md)
+Parent: [epic.plan.md](✅epic.plan.md)
 
 ## Route B decision reconciliation (verified)
 
 Decision record exists and is authoritative:
 
-[`Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json`](../../../Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json)
+[`Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json`](../../../../Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json)
 
 | Field | Value |
 |---|---|
@@ -46,9 +46,9 @@ Decision record exists and is authoritative:
 | `baseline` | `v0.3.1-RC6.5.2` |
 
 Historical UNRESOLVED narrative preserved in
-[`Integration/RouteB_PublicationBlocker.md`](../../../Integration/RouteB_PublicationBlocker.md)
+[`Integration/RouteB_PublicationBlocker.md`](../../../../Integration/RouteB_PublicationBlocker.md)
 and provenance in
-[`Integration/RouteB_IntegrationProvenance.md`](../../../Integration/RouteB_IntegrationProvenance.md).
+[`Integration/RouteB_IntegrationProvenance.md`](../../../../Integration/RouteB_IntegrationProvenance.md).
 
 **Do not reopen KEEP/STRIP.** No Route B expansion during RC7.
 

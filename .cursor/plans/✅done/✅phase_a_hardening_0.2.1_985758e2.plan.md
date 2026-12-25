@@ -151,7 +151,7 @@ Baseline confirmed by [Explore certify registry docs](f6f75a97-cd74-4380-9d0a-d1
 After v0.2.1 certify PASS, write **proof specifications** (no Lean proofs; **no** `SST_T038`/`SST_T039` registry entries yet):
 
 - [`Integration/PhaseB_T038_T039_ProofSpec.md`](c:\workspace\projects\SST-Lean\Integration\PhaseB_T038_T039_ProofSpec.md): operator domains, BCs, function spaces, kernel removal, symmetry, positivity.
-- Draw on fragmented hints only: [`RouteBSpectralDependencies.json`](c:\workspace\projects\SST-Lean\Integration\RouteBSpectralDependencies.json) and [`.cursor/plans/✅t028_steklov_normalization.plan.md`](c:\workspace\projects\SST-Lean\.cursor\plans\✅t028_steklov_normalization.plan.md) — do not invent cancellation proofs.
+- Draw on fragmented hints only: [`RouteBSpectralDependencies.json`](c:\workspace\projects\SST-Lean\Integration\RouteBSpectralDependencies.json) and [`.cursor/plans/✅t028_steklov_normalization.plan.md`](✅t028_steklov_normalization.plan.md) — do not invent cancellation proofs.
 - Explicit non-goals: no speculative principal-symbol cancellation; no α / `N_RT` / Electron Closure / G7–G9 claims.
 
 ## Acceptance

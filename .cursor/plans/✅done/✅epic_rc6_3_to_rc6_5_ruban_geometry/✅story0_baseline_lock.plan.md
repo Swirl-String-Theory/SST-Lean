@@ -1,7 +1,7 @@
 ---
 name: Story 0 RC6.2 baseline lock
 overview: Preserve post-freeze T038 without destructive revert; create isolated RC6.2 campaign worktree; verify fingerprints; baseline certify; reserve release ids. Block Story 1 until PASS. No GitHub push.
-parent: ✅epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
+parent: ✅done/✅epic_rc6_3_to_rc6_5_ruban_geometry/✅epic.plan.md
 todos:
   - id: inspect-t038
     content: Inspect T038 source/registry delta; hashes; statements; cert status
@@ -29,7 +29,7 @@ isProject: true
 
 # Story 0 — RC6.2 baseline lock (Amendment A + B)
 
-Parent epic: [epic.plan.md](epic.plan.md)
+Parent epic: [epic.plan.md](✅epic.plan.md)
 
 ## Goal
 

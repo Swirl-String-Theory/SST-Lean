@@ -19,7 +19,7 @@ isProject: true
 
 # Story P1 · Concreet Ruban-drukresidu
 
-[Epic](../epic_rc10_ruban_dynamical_selection/epic.plan.md) · [T064](../../../SST/FiniteCore/RelativeEquilibrium.lean) · [T062](../../../Integration/T062_WHOLE_SPACE_BIOT_SAVART.md) · [T049-adapter](../../../EulerBridge/SSTEulerBridge/RelativeEquilibrium.lean)
+[Epic](✅epic_rc10_ruban_dynamical_selection/✅epic.plan.md) · [T064](../../../SST/FiniteCore/RelativeEquilibrium.lean) · [T062](../../../Integration/T062_WHOLE_SPACE_BIOT_SAVART.md) · [T049-adapter](../../../EulerBridge/SSTEulerBridge/RelativeEquilibrium.lean)
 
 ## Doel
 

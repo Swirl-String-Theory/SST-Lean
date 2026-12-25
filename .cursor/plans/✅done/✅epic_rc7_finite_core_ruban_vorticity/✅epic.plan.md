@@ -38,20 +38,20 @@ isProject: true
 - **Frozen registry (RC6.5.2 SOURCE):** 53 families · 1205 decls · 698 substantive · 76 open obligations · 0 UNCLASSIFIED · 82 kernel modules
 - **Scientific status:** `EXPLORATORY_NOT_CERTIFIED` · `RELEASE_QUALIFIED: false`
 - **Route B KEEP:** AUTHORIZED 2026-12-15 — publication blocker **RESOLVED**
-  ([Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json](../../../Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json))
+  ([Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json](../../../../Integration/Decisions/ROUTE_B_INTEGRATION_KEEP.json))
 - **ITG research patch:** `UNVERIFIED_RESEARCH_PATCH` based on RC6.2 — **PLAN_ONLY**; do not apply blindly; not mandatory RC7 scope
 
 ## Stories
 
 | Story | File | Gate | Status |
 |---|---|---|---|
-| 0 · P0 reconciliation | [story0_p0_campaign_reconciliation.plan.md](story0_p0_campaign_reconciliation.plan.md) | docs / KEEP | completed |
-| 1 · P1 covariance | [story1_p1_geometric_covariance.plan.md](story1_p1_geometric_covariance.plan.md) | math prerequisite | ACCEPTED |
-| 2 · P2 numerical χ_arc | [story2_p2_equal_arclength_numerical.plan.md](story2_p2_equal_arclength_numerical.plan.md) | numerical fix | completed |
-| 3 · V0–V2 | [story3_v0_v2_geometry_profile_flux.plan.md](story3_v0_v2_geometry_profile_flux.plan.md) | V0–V2 | ACCEPTED |
-| 4 · V3–V5 | [story4_v3_v5_piola_extension_flux.plan.md](story4_v3_v5_piola_extension_flux.plan.md) | V3–V5 | ACCEPTED |
-| 5 · V6–V8 | [story5_v6_v8_winding_covariance_cert.plan.md](story5_v6_v8_winding_covariance_cert.plan.md) | V6–V8 | ACCEPTED |
-| 6 · ITG research ledger | [story6_itg_intrinsic_torus_geometry.plan.md](story6_itg_intrinsic_torus_geometry.plan.md) | **not RC7 PASS** | PLAN_ONLY |
+| 0 · P0 reconciliation | [story0_p0_campaign_reconciliation.plan.md](✅story0_p0_campaign_reconciliation.plan.md) | docs / KEEP | completed |
+| 1 · P1 covariance | [story1_p1_geometric_covariance.plan.md](✅story1_p1_geometric_covariance.plan.md) | math prerequisite | ACCEPTED |
+| 2 · P2 numerical χ_arc | [story2_p2_equal_arclength_numerical.plan.md](✅story2_p2_equal_arclength_numerical.plan.md) | numerical fix | completed |
+| 3 · V0–V2 | [story3_v0_v2_geometry_profile_flux.plan.md](✅story3_v0_v2_geometry_profile_flux.plan.md) | V0–V2 | ACCEPTED |
+| 4 · V3–V5 | [story4_v3_v5_piola_extension_flux.plan.md](✅story4_v3_v5_piola_extension_flux.plan.md) | V3–V5 | ACCEPTED |
+| 5 · V6–V8 | [story5_v6_v8_winding_covariance_cert.plan.md](✅story5_v6_v8_winding_covariance_cert.plan.md) | V6–V8 | ACCEPTED |
+| 6 · ITG research ledger | [story6_itg_intrinsic_torus_geometry.plan.md](✅story6_itg_intrinsic_torus_geometry.plan.md) | **not RC7 PASS** | PLAN_ONLY |
 
 Execute Stories **0→5 sequentially**. Story 6 never blocks RC7 gates and must not enter certified SOURCE without a separate authorized ITG tranche after RC7 freeze.
 
@@ -106,7 +106,7 @@ Reuse map (Lean):
 - Route B KEEP does **not** clear scientific closure or set `RELEASE_QUALIFIED`.
 - Story 6 ITG never required for RC7 PASS.
 - Parent-SOURCE delta classification required before every freeze
-  ([RELEASE_PACKAGING_STANDARD.md](../../../Integration/RELEASE_PACKAGING_STANDARD.md)).
+  ([RELEASE_PACKAGING_STANDARD.md](../../../../Integration/RELEASE_PACKAGING_STANDARD.md)).
 
 ## Absolute restrictions
 

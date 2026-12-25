@@ -1,7 +1,7 @@
 ---
 name: Story 1 RC6.3 Twisted Ribbon
 overview: Exact twisted Ruban ribbon, shared separation prerequisites, Tw(m)-Tw(0)=m, and SL(m)=m-6 via writhe+twist (hLocal) and/or direct Lk increment; certify/export RC6.3 or PARTIAL.
-parent: ✅epic_rc6_3_to_rc6_5_ruban_geometry/epic.plan.md
+parent: ✅done/✅epic_rc6_3_to_rc6_5_ruban_geometry/✅epic.plan.md
 todos:
   - id: s1-1-frame
     content: "S1.1 Orthonormal Ruban frame + rotated N_m (kernel-checked)"
@@ -59,7 +59,7 @@ isProject: true
 
 # Story 1 — v0.3.1-RC6.3 Exact Twisted Ribbon Closure
 
-Parent epic: [epic.plan.md](epic.plan.md). Campaign Part B §§4–11. Amendments **C**, **E**.
+Parent epic: [epic.plan.md](✅epic.plan.md). Campaign Part B §§4–11. Amendments **C**, **E**.
 
 ## Objective
 

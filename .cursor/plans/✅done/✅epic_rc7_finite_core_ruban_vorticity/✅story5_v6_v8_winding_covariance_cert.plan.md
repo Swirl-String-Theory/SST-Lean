@@ -28,16 +28,16 @@ isProject: true
 
 # Story 5 — V6–V8 Winding, frame covariance, numerics, certification
 
-**Status: ACCEPTED** — ledger [`Integration/RC7_Story5.json`](../../../Integration/RC7_Story5.json).
+**Status: ACCEPTED** — ledger [`Integration/RC7_Story5.json`](../../../../Integration/RC7_Story5.json).
 All mandatory V6–V8 endpoints landed; `open: []`. Scientific status remains
 `EXPLORATORY_NOT_CERTIFIED` · `RELEASE_QUALIFIED: false`. GPU lanes `NOT_RUN`
 (not reported as PASS).
 
-Parent: [epic.plan.md](epic.plan.md). After Story 4 (V3–V5).
+Parent: [epic.plan.md](✅epic.plan.md). After Story 4 (V3–V5).
 
 ## Progress checklist
 
-### V6 field-lines ([`RubanFiniteCoreWinding.lean`](../../../SST/FiniteCore/RubanFiniteCoreWinding.lean))
+### V6 field-lines ([`RubanFiniteCoreWinding.lean`](../../../../SST/FiniteCore/RubanFiniteCoreWinding.lean))
 
 - [x] `du/dt = −ψ′ v`, `dv/dt = ψ′ u` (normalized graph)
 - [x] Constant normal radius along the graph
@@ -45,7 +45,7 @@ Parent: [epic.plan.md](epic.plan.md). After Story 4 (V3–V5).
 - [x] Explicit phase path + spatial tangency to Piola / `ω_global`
 - [x] Zero-Γ: fields vanish; parameter curves constant
 
-### V6 ribbon / linking ([`RubanFiniteCoreLinking.lean`](../../../SST/FiniteCore/RubanFiniteCoreLinking.lean))
+### V6 ribbon / linking ([`RubanFiniteCoreLinking.lean`](../../../../SST/FiniteCore/RubanFiniteCoreLinking.lean))
 
 - [x] Field-line ↔ angular / equal-arclength ribbon correspondence
 - [x] Radial homotopy bridge down to `rubanSafeRadius`
@@ -53,7 +53,7 @@ Parent: [epic.plan.md](epic.plan.md). After Story 4 (V3–V5).
 - [x] Disjoint initial-phase homotopy
 - [x] Orientation: longitudinal vs signed-Γ convention (`J/G`)
 
-### V7 ([`RubanFiniteCoreFrameField.lean`](../../../SST/FiniteCore/RubanFiniteCoreFrameField.lean))
+### V7 ([`RubanFiniteCoreFrameField.lean`](../../../../SST/FiniteCore/RubanFiniteCoreFrameField.lean))
 
 - [x] `ψ` active vs `χ` passive; `W_(ψ−χ)(G_χ)=DG_χ W_ψ`
 - [x] Bridges `m−k`, frame SL=`−6+k`, physical SL=`m−6`
@@ -61,9 +61,9 @@ Parent: [epic.plan.md](epic.plan.md). After Story 4 (V3–V5).
 ### V8
 
 - [x] Independent CPU diagnostics suite
-  ([`Verification/rc7_finite_core_vorticity_numerical.py`](../../../Verification/rc7_finite_core_vorticity_numerical.py))
+  ([`Verification/rc7_finite_core_vorticity_numerical.py`](../../../../Verification/rc7_finite_core_vorticity_numerical.py))
 - [x] Freeze / Windows+Linux cert / export; GPU `NOT_RUN`≠PASS
-  ([`Releases/v0.3.1/_review_RC7/`](../../../Releases/v0.3.1/_review_RC7/))
+  ([`Releases/v0.3.1/_review_RC7/`](../../../../Releases/v0.3.1/RC7))
 
 ## V6 — Material winding + linking-radius bridge (refined)
 

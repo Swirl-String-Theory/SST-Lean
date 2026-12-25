@@ -16,7 +16,7 @@ isProject: true
 
 # Story P0 · Bronbinding en actuele verificatie
 
-[Epic](../epic_rc10_ruban_dynamical_selection/epic.plan.md) · [RC10-bron](../../../Releases/v0.3.1/RC10/EXPORT_INDEX.json) · [Publicatiebeleid](../../../Integration/RELEASE_PACKAGING_STANDARD.md)
+[Epic](✅epic_rc10_ruban_dynamical_selection/✅epic.plan.md) · [RC10-bron](../../../Releases/v0.3.1/RC10/EXPORT_INDEX.json) · [Publicatiebeleid](../../../Integration/RELEASE_PACKAGING_STANDARD.md)
 
 ## Doel
 

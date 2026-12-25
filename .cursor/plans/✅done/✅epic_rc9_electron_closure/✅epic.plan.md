@@ -74,9 +74,9 @@ isProject: true
 
 This epic fuses:
 
-- Historical research contract [electron_closure.plan.md](../electron_closure.plan.md) (v0.2.1; D0–D9, TC00–TC10, L01–L11)
+- Historical research contract [electron_closure.plan.md](../../electron_closure.plan.md) (v0.2.1; D0–D9, TC00–TC10, L01–L11)
 - Addendum §§24–35 (P0–P4 theorem governance through T080)
-- Live SST-Lean facts: RC7 parent, RC8 KEEP_VERIFIED overlay, [VALIDATION.md](../../../VALIDATION.md), [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json)
+- Live SST-Lean facts: RC7 parent, RC8 KEEP_VERIFIED overlay, [VALIDATION.md](../../../../VALIDATION.md), [THEOREM_REGISTRY.json](../../../../THEOREM_REGISTRY.json)
 
 **Status:** Whole-epic owner `RC9 EXECUTE` (amended 2026-12-17) completed through Stories 00–20 close-out. Scientific status remains `EXPLORATORY / NOT CERTIFIED`. `RELEASE_QUALIFIED=false`. Research contracts for T061–T080 are recorded without inventing physical PASS or silent registry allocation.
 
@@ -202,8 +202,8 @@ flowchart TD
 
 ## Source plans (superseded as active schedule)
 
-- [electron_closure.plan.md](../electron_closure.plan.md) — content preserved; schedule superseded by this epic
-- [T060-T080.plan.md](../T060-T080.plan.md) — content preserved; P2/P3 absorb T061–T080
+- [electron_closure.plan.md](../../electron_closure.plan.md) — content preserved; schedule superseded by this epic
+- [T060-T080.plan.md](../../T060-T080.plan.md) — content preserved; P2/P3 absorb T061–T080
 
 ## Trace
 
@@ -214,7 +214,7 @@ flowchart TD
 | Planning write | 2026-12-16 |
 | EXECUTE | [Owner decision](../../../../Integration/Decisions/RC9_EXECUTE.json) — **whole epic** Stories 00–20; sequential; commit after each story; no inter-story owner gate. |
 | Continuum confirmed | T054–T080 inclusive. All 21 story plans checked. P2 and P3 remain mandatory through T080 FalsifiablePredictions. |
-| Story 00 evidence | [Intake report](../../../.lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md) |
+| Story 00 evidence | [Intake report](../../../../.lake/release-runs/rc9-story00-20261216/RC9_STORY00_INTAKE.md) |
 | Story 01 acceptance | [Reconciliation](../../../../Integration/THEOREM_REGISTRY_RECONCILIATION.json) · 27 rows · Windows G0–G6 PASS |
 | RC8 directory verification | OPEN. The SOURCE archive record differs from the export index. |
 | Commit policy | Standing: one git commit per completed story (summary subject + bullets). Push / release / Canon still excluded. |

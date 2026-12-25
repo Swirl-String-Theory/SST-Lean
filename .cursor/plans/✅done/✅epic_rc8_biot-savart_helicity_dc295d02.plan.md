@@ -39,6 +39,8 @@ isProject: false
 > (Stories 7–11). Series package: [`Releases/v0.3.1/RC8/`](../../../Releases/v0.3.1/RC8/).
 > Scientific status remains `EXPLORATORY_NOT_CERTIFIED`; G7–G9 / GPU still `NOT_RUN`.
 
+The current directory verifier rejects the frozen RC8 export index. The compatibility and evidence checks are planned as a separate follow-up. [Historical release verification](✅epic_archiefopvolging/✅story01_historische_releaseverificatie.plan.md)
+
 ## Target / Refs
 
 - **Repo:** SST-Lean

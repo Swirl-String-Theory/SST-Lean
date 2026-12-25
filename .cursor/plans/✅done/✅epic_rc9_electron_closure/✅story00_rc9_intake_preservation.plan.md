@@ -21,12 +21,12 @@ Establish a frozen intake baseline before any RC9 research execution. Map addend
 
 ## Target / Refs
 
-- [THEOREM_REGISTRY.json](../../THEOREM_REGISTRY.json)
-- [VALIDATION.md](../../VALIDATION.md)
-- [Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json](../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)
+- [THEOREM_REGISTRY.json](../../../../THEOREM_REGISTRY.json)
+- [VALIDATION.md](../../../../VALIDATION.md)
+- [Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json](../../../../Integration/Decisions/RC8_KEEP_VERIFIED_EXECUTE.json)
 - Checkpoint A / Story 5–6 evidence under `.lake/release-runs/`
 - RC7 acceptance under `Releases/v0.3.1/RC7/`
-- Source plans: [electron_closure.plan.md](../electron_closure.plan.md), [T060-T080.plan.md](../T060-T080.plan.md)
+- Source plans: [electron_closure.plan.md](../../electron_closure.plan.md), [T060-T080.plan.md](../../T060-T080.plan.md)
 
 ## T-IDs covered
 

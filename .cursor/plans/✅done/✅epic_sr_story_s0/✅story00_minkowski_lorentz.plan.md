@@ -19,7 +19,7 @@ isProject: true
 
 # Story S0 · Minkowski / Lorentz
 
-Parent: [epic.plan.md](epic.plan.md).
+Parent: [epic.plan.md](✅epic.plan.md).
 
 ## Exact mathematical claim
 
@@ -42,5 +42,5 @@ On `Fin 4 → ℝ` with signature `(−,+,+,+)`:
 
 ## Trace
 
-- Epic: [epic.plan.md](epic.plan.md)
+- Epic: [epic.plan.md](✅epic.plan.md)
 - Commit: `a60da9ab` — Add SST_T081 Minkowski SR Story S0 scaffolding.

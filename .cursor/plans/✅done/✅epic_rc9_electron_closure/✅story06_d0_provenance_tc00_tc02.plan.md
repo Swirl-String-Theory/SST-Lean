@@ -13,7 +13,7 @@ isProject: true
 
 # Story 6 — D0 provenance and TC00–TC02
 
-Parent: [✅epic.plan.md](✅epic.plan.md). Source: [electron_closure.plan.md](../electron_closure.plan.md) §§2–3, §9.1–9.5, D0 block.
+Parent: [✅epic.plan.md](✅epic.plan.md). Source: [electron_closure.plan.md](../../electron_closure.plan.md) §§2–3, §9.1–9.5, D0 block.
 
 ## Goal
 

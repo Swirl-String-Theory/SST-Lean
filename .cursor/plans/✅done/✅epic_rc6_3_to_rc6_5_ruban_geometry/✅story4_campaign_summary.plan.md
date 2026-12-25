@@ -16,7 +16,7 @@ isProject: true
 
 # Story 4 — Campaign summary and independent-review stop
 
-Parent epic: [epic.plan.md](epic.plan.md). Campaign Part E §§30–35 deliverables.
+Parent epic: [epic.plan.md](✅epic.plan.md). Campaign Part E §§30–35 deliverables.
 
 ## When to run
 

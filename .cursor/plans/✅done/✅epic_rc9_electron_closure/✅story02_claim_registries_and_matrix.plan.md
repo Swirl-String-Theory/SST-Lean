@@ -27,7 +27,7 @@ Planning-only: schemas and row lists; fill evidence only when later stories exec
 
 ## Target / Refs
 
-- [electron_closure.plan.md](../electron_closure.plan.md) §§1–6, §9
+- [electron_closure.plan.md](../../electron_closure.plan.md) §§1–6, §9
 - Epic continuum T054–T080
 - Gates D0–D9, TC00–TC10, L01–L11
 - Workbench catalog (SST-Workbench) referenced, not modified here

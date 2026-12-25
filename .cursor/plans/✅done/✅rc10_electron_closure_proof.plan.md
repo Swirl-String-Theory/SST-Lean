@@ -32,10 +32,10 @@ isProject: true
 
 - Seven provenance deliverables under `Integration/RC8_*` + roadmap + fingerprint + RC9 inventory
 - RC9 annotated CONTRACT_BASELINE_ONLY / CONTRACT_COMPLETE
-- RC10 epic + S0–S9: [`.cursor/plans/✅done/✅epic_rc10_electron_closure_proof/`](✅done/✅epic_rc10_electron_closure_proof/✅epic.plan.md)
-- Decision: [`Integration/Decisions/RC10_PLAN.json`](../Integration/Decisions/RC10_PLAN.json)
-- EXECUTE: [`Integration/Decisions/RC10_EXECUTE.json`](../Integration/Decisions/RC10_EXECUTE.json)
-- Interim evidence: [`Integration/RC10_S9_EVIDENCE_PACK.md`](../Integration/RC10_S9_EVIDENCE_PACK.md)
+- RC10 epic + S0–S9: [`.cursor/plans/✅done/✅epic_rc10_electron_closure_proof/`](✅epic_rc10_electron_closure_proof/✅epic.plan.md)
+- Decision: [`Integration/Decisions/RC10_PLAN.json`](../../../Integration/Decisions/RC10_PLAN.json)
+- EXECUTE: [`Integration/Decisions/RC10_EXECUTE.json`](../../../Integration/Decisions/RC10_EXECUTE.json)
+- Interim evidence: [`Integration/RC10_S9_EVIDENCE_PACK.md`](../../../Integration/RC10_S9_EVIDENCE_PACK.md)
 
 ## Retained opens (honest)
 

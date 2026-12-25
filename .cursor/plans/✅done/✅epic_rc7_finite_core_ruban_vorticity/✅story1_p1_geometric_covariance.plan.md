@@ -46,9 +46,9 @@ isProject: true
 
 # Story 1 — RC7-P1 Geometric covariance prerequisite
 
-Parent: [epic.plan.md](epic.plan.md).
+Parent: [epic.plan.md](✅epic.plan.md).
 
-**Status: ACCEPTED** — proof ledger [`Integration/RC7_Story1.json`](../../../Integration/RC7_Story1.json).
+**Status: ACCEPTED** — proof ledger [`Integration/RC7_Story1.json`](../../../../Integration/RC7_Story1.json).
 
 ## Preserved / landed work (`RubanTubularCovariance.lean`)
 

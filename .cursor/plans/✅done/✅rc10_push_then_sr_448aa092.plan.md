@@ -24,7 +24,7 @@ isProject: false
 
 ## Order (fixed)
 
-1. Update [README.md](README.md) so claims run **through T080** with honest status layers.
+1. Update [README.md](../../../README.md) so claims run **through T080** with honest status layers.
 2. Commit + push RC10-related tree to `origin/main`.
 3. Only then start **SR Story S0** (option 2 from the RC10 review).
 
@@ -57,7 +57,7 @@ flowchart LR
 
 ## Story A — README: claims and theorems through T080
 
-[README.md](README.md) Formal foundations currently stops at **SST_T033**. Live [THEOREM_REGISTRY.json](THEOREM_REGISTRY.json) has **59 families** (`SST_T001`–`SST_T059`), all `PROOF_DECLARED`. Historical roadmap endpoint is **T080**; RC9 wrote **CONTRACT_COMPLETE** contracts for T061–T080 without allocating them into the live registry ([Integration/THEOREM_REGISTRY_RECONCILIATION.json](Integration/THEOREM_REGISTRY_RECONCILIATION.json), [Integration/RC9_CONTRACT_INVENTORY.json](Integration/RC9_CONTRACT_INVENTORY.json)).
+[README.md](../../../README.md) Formal foundations currently stops at **SST_T033**. Live [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json) has **59 families** (`SST_T001`–`SST_T059`), all `PROOF_DECLARED`. Historical roadmap endpoint is **T080**; RC9 wrote **CONTRACT_COMPLETE** contracts for T061–T080 without allocating them into the live registry ([Integration/THEOREM_REGISTRY_RECONCILIATION.json](../../../Integration/THEOREM_REGISTRY_RECONCILIATION.json), [Integration/RC9_CONTRACT_INVENTORY.json](../../../Integration/RC9_CONTRACT_INVENTORY.json)).
 
 **Do — two sections, never mixed without labels:**
 
@@ -66,13 +66,13 @@ flowchart LR
 - [x] Extend Formal foundations bullets through **SST_T059**, one line each, same house style (short scope + Lean link when a primary module exists).
 - [x] Group lightly by era: T034–T035 remainders; T036 Ruban; T037–T045 Route B; T046–T053 twisted-core / internal; T054–T059 torus / ITG / moments.
 - [x] Under the T056 / torus self-linking line, call out RC10 odd-q `SL_m = m − pq` / `H = Γ²(m − pq)` and that **even-q NT remains open**.
-- [x] Source of truth: each family’s `scope` in [THEOREM_REGISTRY.json](THEOREM_REGISTRY.json), plus RC10 modules imported from [SST.lean](SST.lean) (`TorusSelfLinkingIncrement`, `BiotSavartKineticEnergy`, `BiotSavartMoments`).
+- [x] Source of truth: each family’s `scope` in [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json), plus RC10 modules imported from [SST.lean](../../../SST.lean) (`TorusSelfLinkingIncrement`, `BiotSavartKineticEnergy`, `BiotSavartMoments`).
 
 ### A2. Electron Closure roadmap claims — T060–T080 (not registry proofs)
 
 - [x] Add clearly titled subsection **Electron Closure roadmap claims (T060–T080)** with per-ID bullets and honest status badges (`research_ledger` / `CONTRACT_COMPLETE` · `unallocated_candidate`).
 - [x] Short **Release snapshot**: `v0.3.1-RC10` `BROKEN_CERTIFICATION_INCOMPLETE` / `final_certificate: NOT_ISSUED`; CURRENT remains `v0.3.1-RC6.5.2`.
-- [x] Do **not** promote T060–T080 into [THEOREM_REGISTRY.json](THEOREM_REGISTRY.json) in this publish step.
+- [x] Do **not** promote T060–T080 into [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json) in this publish step.
 
 ---
 
@@ -88,7 +88,7 @@ flowchart LR
 
 - [x] Epic + story plans authored and archived under `.cursor/plans/✅done/✅epic_sr_story_s0/`.
 - [x] `SST/Relativity/Minkowski.lean` (Minkowski form on `Fin 4 → ℝ`, boosts, light-cone, γ-identity, collinear composition).
-- [x] Import from [SST.lean](SST.lean); register **SST_T081** (no T060–T080 allocation).
+- [x] Import from [SST.lean](../../../SST.lean); register **SST_T081** (no T060–T080 allocation).
 - [x] README Formal foundations bullet for T081.
 - [x] Verify: `lake build SST.Relativity.Minkowski` PASS; `Verification/test_minkowski_sr_s0.py` 5/5 PASS.
 - [x] Commits `a60da9ab` + Trace `8c443c1e` pushed to `origin/main`.

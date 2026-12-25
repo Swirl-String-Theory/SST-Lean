@@ -47,11 +47,11 @@ RC2 is an **amendment**, not a replacement, of:
 4. Latest independent audit of the T001–T052 snapshot
 5. RC2 mathematical corrections and T053 Integer Twist Sector & Helical Locking
 
-The earlier instruction not to implement T038–T045 is **explicitly superseded**. No other prior requirement is silently removed. Prior plan: [`.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md`](.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md).
+The earlier instruction not to implement T038–T045 is **explicitly superseded**. No other prior requirement is silently removed. Prior plan: [`.cursor/plans/✅route_b_v0.3.1_9114f759.plan.md`](✅route_b_v0.3.1_9114f759.plan.md).
 
 **Before any implementation:** inspect the actual checkout and existing certification evidence.
 
-**Baseline (pre-RC2, verified):** Verification **51/51 OK**; registry ends at T052 (474 decls / 52 families / 53 modules); Ruban SHA **matches** `127de915…`; CI workflow present at [`.github/workflows/certification.yml`](.github/workflows/certification.yml). Scientific status **EXPLORATORY / NOT CERTIFIED**. **No GitHub push.**
+**Baseline (pre-RC2, verified):** Verification **51/51 OK**; registry ends at T052 (474 decls / 52 families / 53 modules); Ruban SHA **matches** `127de915…`; CI workflow present at [`.github/workflows/certification.yml`](../../../.github/workflows/certification.yml). Scientific status **EXPLORATORY / NOT CERTIFIED**. **No GitHub push.**
 
 **Execution order is the priority ladder below.** Do not start P1 until listed P0 items are done; do not start P2 until listed P1 items are done (per-story certify gates as noted).
 
@@ -78,9 +78,9 @@ flowchart TD
 
 Create/update:
 
-- [`Integration/FormalIntegrityRemediationLedger.md`](Integration/FormalIntegrityRemediationLedger.md) — keep original findings **verbatim**; extend with stable IDs for every subsequent correction
-- [`Integration/ReleaseAcceptance_v0.3.1.json`](Integration/ReleaseAcceptance_v0.3.1.json) — machine-readable acceptance matrix
-- [`Integration/RouteBProofObligations.md`](Integration/RouteBProofObligations.md) — Route B / T053 obligation register
+- [`Integration/FormalIntegrityRemediationLedger.md`](../../../Integration/FormalIntegrityRemediationLedger.md) — keep original findings **verbatim**; extend with stable IDs for every subsequent correction
+- [`Integration/ReleaseAcceptance_v0.3.1.json`](../../../Integration/ReleaseAcceptance_v0.3.1.json) — machine-readable acceptance matrix
+- [`Integration/RouteBProofObligations.md`](../../../Integration/RouteBProofObligations.md) — Route B / T053 obligation register
 
 For **every** requirement: original text; affected family/files; actual implementation; assumptions; evidence locator + source hash; status (`PASS`/`FAIL`/`PARTIAL`/`BLOCKED`/`UNRESOLVED`/`NOT_RUN`); remaining blocker; acceptance criteria.
 
@@ -90,7 +90,7 @@ Do **not** mark complete because documentation or interfaces exist.
 
 ## P0 — Certificerings- en bewijsclassificatie corrigeren
 
-Files: [`Verification/certification_report.py`](Verification/certification_report.py), [`Verification/certify.py`](Verification/certify.py), [`Verification/test_certification.py`](Verification/test_certification.py), [`Verification/IndependentReview.md`](Verification/IndependentReview.md).
+Files: [`Verification/certification_report.py`](../../../Verification/certification_report.py), [`Verification/certify.py`](../../../Verification/certify.py), [`Verification/test_certification.py`](../../../Verification/test_certification.py), [`Verification/IndependentReview.md`](../../../Verification/IndependentReview.md).
 
 - Default unknown declarations to **`UNCLASSIFIED`** (never silent `substantive_proof`)
 - Refuse to publish proof-substance statistics until decls are explicitly classified
@@ -104,7 +104,7 @@ Gate: unit tests for UNCLASSIFIED / foreign-cwd / classification refusal.
 
 ## P0 — T043, T044 en T045 inhoudelijk herstellen
 
-### T043 — [`SoftSectorCoefficient.lean`](SST/FiniteCore/RouteB/SoftSectorCoefficient.lean)
+### T043 — [`SoftSectorCoefficient.lean`](../../../SST/FiniteCore/RouteB/SoftSectorCoefficient.lean)
 
 - Keep Laplace `sphericalLaplaceSymbol = -ℓ(ℓ+1)` distinct
 - Add B001 surface-variation `k(ℓ)=(ℓ-1)(ℓ+2)` with `k≤0 ↔ ℓ≤1`, `k=0 ↔ ℓ=1`, `k>0` for `ℓ≥2`, and `∑_{ℓ=0}^{1}(2ℓ+1)=4`
@@ -113,14 +113,14 @@ Gate: unit tests for UNCLASSIFIED / foreign-cwd / classification refusal.
 - Prove cycle-averaged oscillator equipartition via `∫ sin²` / `∫ cos²`, not definitional rewrite
 - Keep physical bridge assumptions explicit
 
-### T044 — [`FineStructureErrorBudget.lean`](SST/FiniteCore/RouteB/FineStructureErrorBudget.lean)
+### T044 — [`FineStructureErrorBudget.lean`](../../../SST/FiniteCore/RouteB/FineStructureErrorBudget.lean)
 
 - Rename algebraic `fineStructureBudget_dF_dM` appropriately
 - Real `HasDerivAt` for `C`, `L`, `ΔF`, `M`
 - Interval propagation using all `RigorousBudgetInputs` fields; signed numerators; uncertain strictly positive denominators
 - Python regressions for negative / positive / zero-crossing corrections
 
-### T045 — [`IndependentFineStructureClosure.lean`](SST/FiniteCore/RouteB/IndependentFineStructureClosure.lean)
+### T045 — [`IndependentFineStructureClosure.lean`](../../../SST/FiniteCore/RouteB/IndependentFineStructureClosure.lean)
 
 - Distinct types for soft coefficient, geometric leading, spectral correction, physical observable
 - Use `rt.normalizer` in `conditionalObservable`; require denominator positivity
@@ -156,7 +156,7 @@ Prove local log coefficient and explicit remainder where possible. Distinguish p
 
 ## P1 — T038–T042 mathematisch versterken
 
-Modules under [`SST/FiniteCore/RouteB/`](SST/FiniteCore/RouteB/).
+Modules under [`SST/FiniteCore/RouteB/`](../../../SST/FiniteCore/RouteB).
 
 - **T038:** separate kernel defs, derived Fourier multipliers, operator realizations
 - **T039:** permutation covariance / log-det beyond diagonal where Mathlib supports
@@ -192,7 +192,7 @@ Focus: `GaussDegreeData`, `PairRealization`, `SelfRealization`, `EmbeddedTubular
 
 ## P1 — T053 Integer Twist Sector Selection
 
-Integer-sector content currently in [`AffineTwistEnergy.lean`](SST/FiniteCore/TwistClosure/AffineTwistEnergy.lean) under T046.
+Integer-sector content currently in [`AffineTwistEnergy.lean`](../../../SST/FiniteCore/TwistClosure/AffineTwistEnergy.lean) under T046.
 
 - New module `IntegerTwistSector.lean`; reuse `affineKineticEnergy_quadratic`
 - Registry ownership → **SST_T053**; T046 compatibility aliases tagged `alias`
@@ -256,16 +256,16 @@ Checkout research folded from [T043–T045 audit](eb6ce3d6-c16e-4ff7-a8e1-ad0982
 
 ### P0 classification / export
 
-- Change `formal_integrity_counts` in [`Verification/certification_report.py`](Verification/certification_report.py) (`kind_map.get(..., "substantive_proof")` → `UNCLASSIFIED`; count key + refuse substance stats while unclassified remain)
-- Reverse Lean→registry + `unsafe` scan: extend [`Verification/AxiomAudit.lean`](Verification/AxiomAudit.lean) and [`Verification/certify.py`](Verification/certify.py) `check_axioms` (today: registry→audit equality only)
-- `local_hashes()` should also pin [`scripts/certify.sh`](scripts/certify.sh) (workflow + `certify.cmd` / `bootstrap.cmd` already listed)
-- Prefer evolving [`Verification/export_v021_evidence.py`](Verification/export_v021_evidence.py) into a v0.3.1 triple-archive exporter (today: evidence dir, no zip); P1 zip pattern in [`p1_discrete_trefoil_campaign.py`](Verification/p1_discrete_trefoil_campaign.py)
-- [`Verification/IndependentReview.md`](Verification/IndependentReview.md) still stops at T033 + Phase A stubs — rewrite through T053
+- Change `formal_integrity_counts` in [`Verification/certification_report.py`](../../../Verification/certification_report.py) (`kind_map.get(..., "substantive_proof")` → `UNCLASSIFIED`; count key + refuse substance stats while unclassified remain)
+- Reverse Lean→registry + `unsafe` scan: extend [`Verification/AxiomAudit.lean`](../../../Verification/AxiomAudit.lean) and [`Verification/certify.py`](../../../Verification/certify.py) `check_axioms` (today: registry→audit equality only)
+- `local_hashes()` should also pin [`scripts/certify.sh`](../../../scripts/certify.sh) (workflow + `certify.cmd` / `bootstrap.cmd` already listed)
+- Prefer evolving [`Verification/export_v021_evidence.py`](../../../Verification/export_v021_evidence.py) into a v0.3.1 triple-archive exporter (today: evidence dir, no zip); P1 zip pattern in [`p1_discrete_trefoil_campaign.py`](../../../Verification/p1_discrete_trefoil_campaign.py)
+- [`Verification/IndependentReview.md`](../../../Verification/IndependentReview.md) still stops at T033 + Phase A stubs — rewrite through T053
 
 ### P0 T043–T045
 
 - B001 `k_ℓ=(ℓ−1)(ℓ+2)` documented in `Integration/RouteB_v0.3.1_sources/B001/`; keep Laplace symbol separate
-- Reuse [`unitBall_radial_third`](SST/FiniteCore/TwistClosure/B001SphericalReduction.lean); `HasDerivAt` template: [`GPPhaseGradient.lean`](SST/FiniteCore/TwistClosure/GPPhaseGradient.lean)
+- Reuse [`unitBall_radial_third`](../../../SST/FiniteCore/TwistClosure/B001SphericalReduction.lean); `HasDerivAt` template: [`GPPhaseGradient.lean`](../../../SST/FiniteCore/TwistClosure/GPPhaseGradient.lean)
 - `RigorousBudgetInputs` is currently dead code; `conditionalObservable` ignores `rt.normalizer`
 - Integration JSON RouteB/FineStructure contracts are **not** the Lean T045 contracts — add four new executable graphs/contracts
 

@@ -1,4 +1,4 @@
-> **Schedule superseded (2026-12-16).** Active scheduling for this research contract lives under RC9: [`.cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md`](epic_rc9_electron_closure/epic.plan.md) (continuum **T054–T080**). This file remains the historical v0.2.1 source text; do not delete or shorten it. RC9 is `PLAN_ONLY` until explicit owner EXECUTE. No silent registry allocation.
+> **Schedule superseded (2026-12-16).** Active scheduling for this research contract lives under RC9: [`.cursor/plans/✅done/✅epic_rc9_electron_closure/✅epic.plan.md`](✅done/✅epic_rc9_electron_closure/✅epic.plan.md) (continuum **T054–T080**). This file remains the historical v0.2.1 source text; do not delete or shorten it. RC9 is `PLAN_ONLY` until explicit owner EXECUTE. No silent registry allocation.
 
 **Onderzoeksroadmap · 11 december 2026 · versie 0.2.1 · EXPLORATORY / NOT CERTIFIED**
 

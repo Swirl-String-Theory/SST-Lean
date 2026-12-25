@@ -23,8 +23,8 @@ Align historical Intrinsic Torus Twist & Gyromagnetic Closure text with **actual
 
 - Registry: `SST_T054`–`SST_T059`
 - Lean: `RubanIntrinsicTwist.lean`, `TorusTwistAsymptotics.lean`, `TorusNativeLinking.lean`, `TorusPoloidalSymmetry.lean`, `CurrentMoment.lean`, `TorusAnomalyCoefficients.lean`
-- [Integration/RC8_Story2_T055.md](../../Integration/RC8_Story2_T055.md), [Integration/RC8_Story3_T056_T059.md](../../Integration/RC8_Story3_T056_T059.md)
-- [Integration/ITG_T054_T060_ProofSpec.md](../../Integration/ITG_T054_T060_ProofSpec.md)
+- [Integration/RC8_Story2_T055.md](../../../../Integration/RC8_Story2_T055.md), [Integration/RC8_Story3_T056_T059.md](../../../../Integration/RC8_Story3_T056_T059.md)
+- [Integration/ITG_T054_T060_ProofSpec.md](../../../../Integration/ITG_T054_T060_ProofSpec.md)
 
 ## T-IDs covered
 

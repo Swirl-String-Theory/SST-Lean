@@ -19,11 +19,11 @@ isProject: true
 
 # Story 4 — V3–V5 Piola, global extension, exact flux
 
-**Status: PARTIAL** — `RubanFiniteCorePiola.lean` builds: `A`/`J`/`omegaParam`, ContDiffOn,
-`⟨ω̃,T⟩=Wt` (hence `=G` for Story-3 W), local chart ContDiff. Open: full spatial
-`(div_x ω)∘Φ = (div_p W)/J` cancellation lemma.
+**Status: ACCEPTED.** The final V3–V5 ledger records the spatial Piola cancellation,
+the smooth compactly supported divergence-free extension, and the exact signed
+cross-sectional circulation. [Proof ledger](../../../../Integration/RC7_Story4.json) · [Validation](../../../../VALIDATION.md)
 
-Parent: [epic.plan.md](epic.plan.md). After Story 3 (V0–V2 green).
+Parent: [epic.plan.md](✅epic.plan.md). After Story 3 (V0–V2 green).
 
 ## V3 — Concrete Euclidean Piola (decomposed)
 

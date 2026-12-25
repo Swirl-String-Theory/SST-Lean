@@ -21,10 +21,10 @@ Produce a machine-readable reconciliation of the **entire** historical continuum
 
 ## Target / Refs
 
-- [THEOREM_REGISTRY.json](../../../THEOREM_REGISTRY.json) — `SST_T054`–`SST_T059`
+- [THEOREM_REGISTRY.json](../../../../THEOREM_REGISTRY.json) — `SST_T054`–`SST_T059`
 - [Integration/RC8_Story4_T060.json](../../../../Integration/RC8_Story4_T060.json)
 - [Integration/ITG_T054_T060_ProofSpec.md](../../../../Integration/ITG_T054_T060_ProofSpec.md)
-- [VALIDATION.md](../../../VALIDATION.md) T054–T080 table
+- [VALIDATION.md](../../../../VALIDATION.md) T054–T080 table
 - Epic continuum table in [✅epic.plan.md](✅epic.plan.md)
 
 ## T-IDs covered
@@ -75,5 +75,5 @@ and point to the story that owns the open work.
 |--------|--------|
 | Status | COMPLETED |
 | Acceptance | 27 rows: 6 registered, 1 research ledger, 20 unallocated. T061–T062 reuse warnings recorded. |
-| Validation | [Windows certification](../../../.lake/release-runs/rc9-story01-20261216/windows/CERTIFICATE.json) · G0–G6 PASS |
-| Commit | [Acceptance receipt](../../../.lake/release-runs/rc9-story01-20261216/STORY01_ACCEPTANCE.json) |
+| Validation | [Windows certification](../../../../.lake/release-runs/rc9-story01-20261216/windows/CERTIFICATE.json) · G0–G6 PASS |
+| Commit | [Acceptance receipt](../../../../.lake/release-runs/rc9-story01-20261216/STORY01_ACCEPTANCE.json) |

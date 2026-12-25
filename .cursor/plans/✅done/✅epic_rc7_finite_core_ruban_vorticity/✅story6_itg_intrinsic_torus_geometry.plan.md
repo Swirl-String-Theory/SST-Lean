@@ -25,7 +25,7 @@ isProject: true
 
 # Story 6 — ITG research ledger (not RC7 mandatory scope)
 
-Parent: [epic.plan.md](epic.plan.md).
+Parent: [epic.plan.md](✅epic.plan.md).
 
 ## Role and policy (corrected)
 

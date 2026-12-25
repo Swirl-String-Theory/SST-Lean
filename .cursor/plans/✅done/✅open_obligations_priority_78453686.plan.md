@@ -35,18 +35,18 @@ flowchart TD
 
 ### P0 — Onafhankelijke provenance-inventaris voor `Γ`, `v`, `E` (T033 / G9-blokker)
 - **Waarom eerst:** zonder dit blijft elke absolute straal/massa `UNRESOLVED`, ongeacht Lean.
-- **Werk:** catalogiseer kandidaatbronnen in SST-Workbench (Canon, A054-pilot, Route-B outputs, horn/χE-archieven); markeer per input `independent` vs `calibrated` vs `missing`; schrijf een machine-leesbare inventaris onder `SST-Lean/Integration/` (bijv. `IndependentMassProvenance.json`) gekoppeld aan [IndependentMassScale.lean](SST/ElectronClosure/IndependentMassScale.lean) en [ElectronMassDependencies.json](Integration/ElectronMassDependencies.json).
+- **Werk:** catalogiseer kandidaatbronnen in SST-Workbench (Canon, A054-pilot, Route-B outputs, horn/χE-archieven); markeer per input `independent` vs `calibrated` vs `missing`; schrijf een machine-leesbare inventaris onder `SST-Lean/Integration/` (bijv. `IndependentMassProvenance.json`) gekoppeld aan [IndependentMassScale.lean](../../../SST/ElectronClosure/IndependentMassScale.lean) en [ElectronMassDependencies.json](../../../Integration/ElectronMassDependencies.json).
 - **Acceptatie:** elke vereiste T033-input heeft status + pad/SHA of expliciet `MISSING`; geen stilzwijgende `m_e`-injectie.
 
 ### P1 — Discrete trefoil / BEM-numerieke campagne (T023-fit, T027/T028)
 - **Waarom:** voedt de open T023 mesh/fit-fout, Route-B `N_RT`, en geometrische constanten.
-- **Werk in SST-Workbench:** CPU-referentielaan op de reeds gespecificeerde fixtures in [LegacyTrefoilRecovery.md](Integration/LegacyTrefoilRecovery.md) (Gilbert-archief, Ruban 2048 A075, unit circle, Boocher `4_1`); freeze config-hash, backend, seeds; rapporteer `A`-fit vs `1/(4π)`, remainder-schatting, en BEM `M_max`/`L_cert` zonder wetenschappelijke promotie.
+- **Werk in SST-Workbench:** CPU-referentielaan op de reeds gespecificeerde fixtures in [LegacyTrefoilRecovery.md](../../../Integration/LegacyTrefoilRecovery.md) (Gilbert-archief, Ruban 2048 A075, unit circle, Boocher `4_1`); freeze config-hash, backend, seeds; rapporteer `A`-fit vs `1/(4π)`, remainder-schatting, en BEM `M_max`/`L_cert` zonder wetenschappelijke promotie.
 - **Lean-kant:** geen nieuwe claims; alleen registry/`VALIDATION.md` bijwerken met `NOT_RUN` → uitgevoerde numerieke status en artifact-paden.
 - **Acceptatie:** reproduceerbare outputzip + summary JSON; geen claim dat `N_RT` fysisch is.
 
 ### P2 — T023 remainder-afgeleide-grens (Lean)
-- **Waarom:** [targetFree_continuum_shift](SST/FiniteCore/TargetFreeRadius.lean) wacht op `sup |R'| ≤ ε`; dat is de kortste Lean-brug naar continuum-stationariteit nabij `1/(2π)`.
-- **Werk:** analyse van het genormaliseerde Biot–Savart-integraal met bewegende cutoff in [BiotSavartAsymptotics.lean](SST/FiniteCore/BiotSavartAsymptotics.lean); bewijs of conditioneel een uniforme `|∂_a R|`-grens; koppel aan T024.
+- **Waarom:** [targetFree_continuum_shift](../../../SST/FiniteCore/TargetFreeRadius.lean) wacht op `sup |R'| ≤ ε`; dat is de kortste Lean-brug naar continuum-stationariteit nabij `1/(2π)`.
+- **Werk:** analyse van het genormaliseerde Biot–Savart-integraal met bewegende cutoff in [BiotSavartAsymptotics.lean](../../../SST/FiniteCore/BiotSavartAsymptotics.lean); bewijs of conditioneel een uniforme `|∂_a R|`-grens; koppel aan T024.
 - **Acceptatie:** geregistreerde stelling + certify; exacte stationariteit bij `1/(2π)` alleen als `ε = 0` of equivalent.
 
 ### P3 — Glad buis-exterieur + knoopspectrum (T026/T028)
@@ -56,7 +56,7 @@ flowchart TD
 
 ### P4 — Topologische rest (T012 algemeen, T014 Taylor-remainder)
 - **Waarom:** belangrijk voor v0.2.0-completeness, maar blokkeert T033/BEM-closure niet.
-- **Werk:** algemene regular-fiber graadformule; uniforme T014-seam remainder zoals in [ROADMAP.md](ROADMAP.md).
+- **Werk:** algemene regular-fiber graadformule; uniforme T014-seam remainder zoals in [ROADMAP.md](../../../ROADMAP.md).
 
 ### P5 — Evidence gates
 - **G8:** herhaal/documenteer de bestaande parity-suite als standaardgate (al deels PASS historisch).
@@ -65,9 +65,9 @@ flowchart TD
 
 ## Deliverables van deze prioriteringstranche
 
-1. Nieuw planbestand [`SST-Lean/.cursor/plans/open_obligations_priority.plan.md`](.cursor/plans/open_obligations_priority.plan.md) met bovenstaande P0–P5.
-2. Update [ROADMAP.md](ROADMAP.md) sectie “Open evidence gates” / Phase-2 open obligations naar deze volgorde.
-3. Korte sectie in [LegacyTrefoilRecovery.md](Integration/LegacyTrefoilRecovery.md) onder “Phase 2 open numerical obligations” met P0–P3 als numbered backlog.
+1. Nieuw planbestand [`SST-Lean/.cursor/plans/open_obligations_priority.plan.md`](../open_obligations_priority.plan.md) met bovenstaande P0–P5.
+2. Update [ROADMAP.md](../../../ROADMAP.md) sectie “Open evidence gates” / Phase-2 open obligations naar deze volgorde.
+3. Korte sectie in [LegacyTrefoilRecovery.md](../../../Integration/LegacyTrefoilRecovery.md) onder “Phase 2 open numerical obligations” met P0–P3 als numbered backlog.
 4. Geen Lean-bewijzen of Workbench-productieruns in deze documentatietranche; P0 start daarna als eerste uitvoerbare werkpakket.
 
 ## Bewuste niet-doelen nu

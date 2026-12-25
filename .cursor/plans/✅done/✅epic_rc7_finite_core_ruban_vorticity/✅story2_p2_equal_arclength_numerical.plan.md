@@ -34,7 +34,7 @@ isProject: true
 
 # Story 2 — RC7-P2 Correct equal-arclength numerical phase
 
-Parent: [epic.plan.md](epic.plan.md). **Status: completed** after Story 1 ACCEPTED.
+Parent: [epic.plan.md](✅epic.plan.md). **Status: completed** after Story 1 ACCEPTED.
 
 Implemented in `Verification/rc65_ruban_tubular_numerical.py` +
 `Verification/test_rc65_arclength_phase.py`. Eleven gates retained and green.

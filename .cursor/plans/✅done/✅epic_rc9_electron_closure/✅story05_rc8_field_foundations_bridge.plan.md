@@ -21,8 +21,8 @@ Inventory authorized RC8 finite-core field work as the bridge from P1 geometry i
 
 ## Target / Refs
 
-- [epic_rc8/epic.plan.md](../epic_rc8/epic.plan.md) Stories 7–11
-- [Integration/RC8_Story8.md](../../Integration/RC8_Story8.md) A1–A7 under `SST_T015`
+- [epic_rc8/epic.plan.md](../✅epic_rc8_itg_biot_savart_helicity/✅epic.plan.md) Stories 7–11
+- [Integration/RC8_Story8.md](../../../../Integration/RC8_Story8.md) A1–A7 under `SST_T015`
 - Field certificate under `SST_T036`
 - RC7 finite-core vorticity (V0–V8) reuse T036/T047/T049
 - Candidates: EulerVorticityRealization (T061), FiniteCoreBiotSavart (T062)
@@ -36,8 +36,8 @@ Bridge for **T061, T062** (and prerequisites for T063–T065). Existing: T015, T
 - [x] Finite-core vorticity field (RC7) — status / evidence path
 - [x] P0 field certificate (Story 7)
 - [x] Biot–Savart velocity A1–A7 (Story 8) — family T015
-- [x] Coherent strands / helicity B1–B5 (Story 9) — pending
-- [x] Numerics N / Checkpoint B — pending
+- [x] Coherent strands / helicity B1–B5 (Story 9) — inventoried in RC9 and subsequently accepted in [RC8](../../../../Integration/RC8_Story9.md)
+- [x] Numerics N / Checkpoint B — inventoried in RC9 and subsequently recorded in [RC8 Story 10](../../../../Integration/RC8_Story10.md) and [RC8 Story 11](../../../../Integration/RC8_Story11.md)
 - [x] Overlap decision: allocate new T061/T062 **only if** gap remains after reuse analysis
 
 ## Acceptance

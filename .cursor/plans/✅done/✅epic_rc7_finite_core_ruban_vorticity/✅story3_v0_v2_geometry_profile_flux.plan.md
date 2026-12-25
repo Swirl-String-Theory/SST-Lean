@@ -22,9 +22,9 @@ isProject: true
 
 # Story 3 — V0–V2 Geometry, smooth profile, parameter flux
 
-**Status: ACCEPTED** — proof ledger [`Integration/RC7_Story3.json`](../../../Integration/RC7_Story3.json).
+**Status: ACCEPTED** — proof ledger [`Integration/RC7_Story3.json`](../../../../Integration/RC7_Story3.json).
 
-Parent: [epic.plan.md](epic.plan.md). After Stories 1–2.
+Parent: [epic.plan.md](✅epic.plan.md). After Stories 1–2.
 
 ## V0 — Concrete certified geometry
 

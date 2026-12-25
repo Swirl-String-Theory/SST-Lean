@@ -31,7 +31,7 @@ isProject: true
 
 # Story 3 — v0.3.1-RC6.5 Embedded Tubular Geometry
 
-Parent epic: [epic.plan.md](epic.plan.md). Campaign Part D §§21–29. Amendments **F**, **G**. Requires **accepted** RC6.4.
+Parent epic: [epic.plan.md](✅epic.plan.md). Campaign Part D §§21–29. Amendments **F**, **G**. Requires **accepted** RC6.4.
 
 ## Objective
 
@@ -212,15 +212,17 @@ Include out-of-certified-range controls: report as **outside the proved domain**
 
 ## §29 Acceptance gate
 
-- [ ] Actual embedded tubular geometry object for analytic Ruban + certified parameter range
-- [ ] Kernel-checked: smooth normal-frame construction
-- [ ] Global tube injectivity
-- [ ] Positive tubular Jacobian
-- [ ] Continuous and appropriately smooth inverse
-- [ ] Concrete certified tubular-chart instance
-- [ ] Frame covariance
-- [ ] Correct dimensional scaling
-- [ ] Full certify + packaging PASS
+- [x] Actual embedded tubular geometry object for analytic Ruban + certified parameter range
+- [x] Kernel-checked smooth normal-frame construction
+- [x] Global tube injectivity
+- [x] Positive tubular Jacobian
+- [x] Continuous and appropriately smooth inverse
+- [x] Concrete certified tubular-chart instance
+- [x] Frame covariance
+- [x] Correct dimensional scaling
+- [x] Full certification and packaging recorded for the accepted RC6.5.2 successor
+
+The original RC6.5 and RC6.5.1 packages recorded a partial result. The accepted RC6.5.2 successor closed the smooth manifold-level gate. Its historical certification and packaging results are recorded in the campaign report. Compatibility of the archived evidence with the current verifier is tracked in the active release-verification follow-up. [Story 3 proof ledger](../../../../Integration/RC6.5.2_Story3.json) · [Campaign report](../../../../Integration/RC6.5.2_CampaignReport.md) · [RC6.5.2 acceptance](../../../../Releases/v0.3.1/RC6.5.2/ACCEPTANCE.json) · [Verifier follow-up](../✅epic_archiefopvolging/✅story01_historische_releaseverificatie.plan.md)
 
 ### Amendment G — Quotient / S¹ scope
 
@@ -243,8 +245,8 @@ Same pattern with `v0.3.1-RC6.5`, parent `v0.3.1-RC6.4`. After acceptance: **sto
 | Field | Value |
 |---|---|
 | Commit | |
-| Release dir | `Releases/v0.3.1/RC6.5/` |
-| SOURCE SHA-256 | |
-| Status | pending / ACCEPTED / PARTIAL |
-| Manifold-level claim | full / coordinate-level only |
-| Blocker | |
+| Original release | `Releases/v0.3.1/RC6.5/` · historical PARTIAL |
+| Accepted successor | `Releases/v0.3.1/RC6.5.2/` |
+| Successor SOURCE SHA-256 | `f9694adefd5a7ee439c87b746eed0e2ff94a159c1f08dc9934700c4b83eaa37c` |
+| Status | ACCEPTED in RC6.5.2 |
+| Manifold-level claim | Smooth quotient tubular diffeomorphism within the certified parameter range |
