@@ -1,5 +1,862 @@
 # SST-Lean validation
 
+## T073 · Electromagnetic field bridge (`D7` / `D3` / `L11`), Maxwell–Poynting balance, Lorentz covariance, vortex–EM map & `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 14 (`T073` / `D7`: `ElectromagneticFieldBridge`,
+requiring `D3` and `T071`) and Story 18 (`L11` conditional
+`electromagnetic_bridge`) mathematical contracts and links them directly back
+to twenty-one registered earlier `SST_T0xx` theorem families (`T001`, `T004`,
+`T006`, `T009–T010`, `T015`, `T017`, `T026`, `T029`, `T033`, `T037`, `T045`,
+`T049`, `T058`, `T066`, `T068–T072`, `T081`). In 3D continuum spacetime
+calculus, Lean formalizes all four Maxwell equations (`MaxwellFieldsOn`),
+proves that Ampère–Maxwell + Gauss imply `T071`'s local charge continuity
+`∂t ρ_q + ∇·j = 0` (`maxwell_implies_chargeContinuity`), proves the local 3D
+Poynting energy balance `∂t u_EM + ∇·S = -j·E`
+(`maxwell_poynting_local_energy_balance`) and integral 3D box EM energy
+conservation (`maxwell_poynting_box_energy_conservation`, exact `T017`
+parallel), and proves magnetic zero box flux (`T049`), Faraday's law from
+`B = ∇ × A`, `E = -∇φ - ∂t A`, and full electrodynamic gauge invariance under
+`(φ', A') = (φ - ∂t χ, A + ∇χ)` (`T026` generalization,
+`maxwell_magnetic_zero_box_flux_and_potentials`). Across `D3` / `T068` /
+`T081`, Lean proves `c = (√(ε₀ μ₀))⁻¹`, vacuum impedance
+`Z₀ = μ₀ c = √(μ₀ / ε₀) = (ε₀ c)⁻¹`, plane-wave equipartition
+(`vacuum_em_speed_impedance_identities`), the causal Poynting energy-transport
+ceiling `‖S‖ / c ≤ u_EM` and field momentum density `g_EM = S / c² = ε₀ (E × B)`
+(`em_poynting_and_field_momentum_density`), massless null 4-wavevector
+invariance under `T081` Minkowski maps (`em_wave_null_dispersion_and_D3_bridge`),
+and exact `T081` electromagnetic Lorentz boosts (`emLorentzBoostE`,
+`emLorentzBoostB`) preserving both `‖E‖² - c² ‖B‖²` and `⟪E, B⟫` with exact
+group inverse `-β` and `T004` Swirl Clock link `γ(β) = (swirlClock (β c) c)⁻¹`
+(`em_lorentz_boost_invariants`, `emLorentzBoost_inverse`). For the conditional
+`L11` vortex–EM map, Lean proves `div B_eff = 0` and Faraday's law under
+Lamb-form rotational Euler while explicitly recording the `T068` Galilean-boost
+obstruction (`vortex_euler_to_maxwell_kinematic_analogy`), proves Lorentz-force
+zero magnetic work and `E × B` drift cancellation
+(`lorentzForce_power_and_magnetic_zero_work`), exposes Canon's calibrated
+`B = (m_e / e) ω` mapping to `Φ₀ = h / (2 e)` (`T029`/`T066`) and `B_QED`
+(`electromagnetic_bridge_flux_quantum_and_circulation_mapping`), couples the
+bridge prefactor to `T058`/`T069`/`T070`
+(`vortex_em_bridge_scale_freedom_and_T058_coupling`), and exposes calibrated
+`ε₀ μ₀ c² = 1` and `Z₀ = 4π α ħ / e²` circularity
+(`em_bridge_calibrated_impedance_and_c_circularity`). Finally, Lean formalizes
+the `D7` `BLOCKED → OPEN` gate (`d7EmBridgeGateOpen`,
+`d7EmBridgeGate_blocked_if_any_prerequisite_missing`), comparison-only
+wave-speed falsifier (`em_bridge_wave_speed_falsifier`), live `T001`
+`CanonV0836` audit (`canon_em_bridge_inventory_provenance_audit`), `UNRESOLVED`
+provenance (`emBridge_provenance_unresolved`), and full 7-component
+`SIDimension` homogeneity (`emBridge_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/ElectromagneticFieldBridge.lean`
+  (986 lines; raw/LF SHA-256 `6af325668f9a69e603ea11926bff4683c5cca88575fac22ff558acefa5403001`)
+  imported through `SST.lean`. `lake build SST` (3,213 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/ElectromagneticFieldBridge.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t073-windows/CERTIFICATE.json --evidence-dir .lake/certification/t073-windows`
+  exited `0`:
+  - G0: 71 theorem IDs, 2,076 registered declarations (`SST_T073` adds 25
+    declarations: 6 definitions and 19 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 128 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,076 audited registered declarations (`public_theorem_count=2584`,
+    `registered_public_count=1987`, `explicit_exclusion_count=597` unchanged);
+    all 25 `SST_T073` declarations depend solely on allowlisted axioms (22 on
+    `[propext, Classical.choice, Quot.sound]`, 3 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T073` physical EM-bridge provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T073 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including EM lanes), G9 empirical validation, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`. Gates `D7` / `L11` remain
+  `BLOCKED` / `OPEN` and scientific status remains exploratory; no independent
+  physical derivation of Maxwell electrodynamics, `c`, `Z₀`, `e`, or `α` is
+  claimed.
+
+[Lean module](SST/ElectronClosure/ElectromagneticFieldBridge.lean) ·
+[Hypotheses and open obligations](Integration/T073_ELECTROMAGNETIC_FIELD_BRIDGE.md) ·
+[Certificate](.lake/certification/t073-windows/CERTIFICATE.json)
+
+## T072 · Coulomb interaction (`D7`), Newtonian potential–field calculus, screening & dipole separation, and `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 14 (`T072` / `D7`: `CoulombInteraction`,
+requiring `T071`) mathematical contract and links it directly back to seventeen
+registered earlier `SST_T0xx` theorem families (`T001`, `T006–T008`, `T015`,
+`T026`, `T033`, `T037–T038`, `T041`, `T045`, `T066–T071`). Building
+`coulombPotential` on `T038`'s `laplaceKernel3D` and `coulombField` on `T015`'s
+`newtonKernel`, Lean proves the exact 3D Fréchet gradient identity
+`E(z) = -∇φ(z)` off the origin (`coulombField_eq_neg_fderiv_potential`), lifts
+`T015`'s weak identities to distributional point-charge Gauss's law
+`∫ ∇ψ · E = -(Q / ε₀) ψ(0)` and electrostatic irrotationality `curl E = 0`
+(`coulombField_weak_gauss_and_irrotational`), and proves inverse-square decay
+`‖E(z)‖ = |Q / ε₀| / (4π ‖z‖²)`, linear charge superposition
+(`coulombField_norm_inverse_square_and_superposition`), and radius-independent
+spherical Gauss shell flux `4π R² E_r(R) = Q / ε₀`
+(`coulombField_spherical_gauss_shell_flux`). For two-body Coulomb interaction,
+Lean proves Newton's third law `F₁₂(-z) = -F₂₁(z)` together with like-repel /
+unlike-attract radial polarity (`coulombPairForce_newton_third_law_and_polarity`),
+the conservative derivative `-dU/dr = Q₁ Q₂ / (4π ε₀ r²)`
+(`hasDerivAt_coulombPairEnergy_eq_neg_radialForce`), the FTC electrostatic
+work–energy integral `∫_{r₁}^{r₂} F_r dr = U(r₁) - U(r₂)`
+(`coulombEnergy_two_body_work_integral`), and `T026` potential gauge-shift
+invariance and far-field vanishing `φ(R), ‖E(R)‖ → 0`
+(`coulombPotential_gauge_shift_and_farField_decay`). Linking `T038`, `T041`,
+`T015`, and `T066`, Lean proves `yukawaKernel3D 0 r = laplaceKernel3D r` versus
+strict exponential screening `yukawaKernel3D μ r / laplaceKernel3D r → 0` for
+every `μ > 0` (`yukawa_screens_coulomb_and_massless_limit`), asymptotic
+dominance of `1/r²` monopolar Coulomb forces over `1/r³` dipolar/vortex decay
+(`coulomb_inverse_square_dominates_dipole_far_field`), and `s⁻¹` vs. `s⁺¹`
+scale-exponent separation from `T066` constant-circulation Biot–Savart energy
+(`coulomb_vs_euler_scale_covariance`). Connecting to `T071`, `T001`, `T007`,
+`T069`, and `T070`, Lean proves `U = ±α_SI ħ c / r`
+(`coulombPairEnergy_eq_siFineStructure_hbar_c_div_r`), exposes calibrated
+tautologies in Canon's `Λ_SST = α ħ c`, `U_C(r_c) = 2 m_e c²`, and
+`F_pp(r_c) = 4 F_swirl^max` (`canon_coulombForceAtHorn_and_softCoreCoupling_bridge`)
+plus `C5` `(Q₁, Q₂, ε₀)` rescaling invariance
+(`calibrated_coulombForce_circularity_C5`), and couples test-particle Coulomb
+acceleration `F_r / M_I` to `K = M_I c² / E₀`
+(`coulomb_acceleration_links_T069_T070`). Finally, Lean formalizes the `D7`
+`BLOCKED → OPEN` gate (`d7CoulombGateOpen`,
+`d7CoulombGate_blocked_if_any_prerequisite_missing`), comparison-only force
+falsifier (`coulomb_force_comparison_falsifier`), live `T001` `CanonV0836`
+audit (`canon_coulomb_inventory_provenance_audit`), `UNRESOLVED` provenance
+(`coulombInteraction_provenance_unresolved`), and full 7-component `SIDimension`
+homogeneity (`coulombInteraction_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/CoulombInteraction.lean`
+  (574 lines; raw/LF SHA-256 `7af687349f085035920916a2de511fd244bb646c46db35c53df588523fa0a53a`)
+  imported through `SST.lean`. `lake build SST` (3,212 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/CoulombInteraction.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t072-windows/CERTIFICATE.json --evidence-dir .lake/certification/t072-windows`
+  exited `0`:
+  - G0: 70 theorem IDs, 2,051 registered declarations (`SST_T072` adds 25
+    declarations: 5 definitions and 20 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 127 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,051 audited registered declarations (`public_theorem_count=2565`,
+    `registered_public_count=1968`, `explicit_exclusion_count=597` unchanged);
+    all 25 `SST_T072` declarations depend solely on allowlisted axioms (22 on
+    `[propext, Classical.choice, Quot.sound]`, 3 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T072` physical Coulomb-interaction provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T072 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including EM lanes), G9 empirical validation, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`. Gate `D7` remains `BLOCKED` and
+  scientific status remains exploratory; no independent derivation of `e`,
+  `ε₀`, or `α` is claimed.
+
+[Lean module](SST/ElectronClosure/CoulombInteraction.lean) ·
+[Hypotheses and open obligations](Integration/T072_COULOMB_INTERACTION.md) ·
+[Certificate](.lake/certification/t072-windows/CERTIFICATE.json)
+
+## T071 · Effective electric charge (`D7`), conserved current, Gauss flux, anti-circularity (`C5`), and `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 14 (`T071` / `D7`: `EffectiveElectricCharge`)
+mathematical contract and links it directly back to nineteen registered earlier
+`SST_T0xx` theorem families (`T001`, `T006`, `T009–T010`, `T015`, `T017`,
+`T026`, `T029`, `T033`, `T036–T037`, `T045`, `T049–T050`, `T058`, `T066`,
+`T068–T070`). In continuum 3D spacetime calculus (`T010`/`T017`), Lean proves
+that local charge continuity `∂t ρ_q + ∇·j = 0` (`ChargeContinuityOn`) yields
+the exact box balance rate `dQ_box/dt = -boxBoundaryFlux j a b t`
+(`hasDerivAt_enclosedCharge_box`), exact charge conservation `Q(t₁) = Q(t₀)`
+under vanishing outward current flux (`enclosedCharge_conserved_on_box`),
+invariance of both continuity and box current flux under arbitrary `C²` curl
+magnetization/vortex currents `j ↦ j + ∇ × M` (`T049`,
+`chargeContinuity_invariant_under_curl_current`), and `C`-parity sign reversal
+`(ρ_q, j) ↦ (-ρ_q, -j)` (`chargeConjugation_negates_charge_and_preserves_continuity`).
+Under local differential Gauss's law `∇·E = ρ_q / ε₀` (`GaussLawOn`), Lean
+proves the integral box Gauss flux identity `Φ_E = Q_box / ε₀`
+(`gaussFlux_eq_enclosedCharge_div_eps0`), surface independence under
+charge-free box enlargement (`gaussFlux_invariant_under_sourceFree_enlargement`),
+and zero monopolar Gauss charge for both `T026` harmonic velocity fields
+(`HarmonicVelocityOn`) and `T049` curl fields (`curl A`,
+`harmonic_and_curl_fields_carry_zero_gaussCharge`). Linking `T050`, `T066`,
+`T029`, and `T026`, Lean transfers energy-even / helicity-odd chirality parity
+(`chirality_parity_energy_even_helicity_odd`) and proves that unquantized
+classical Euler circulation scaling produces a continuum of charges whereas
+Madelung phase-winding quantization `Γ = 2π n κ` yields discrete signed integer
+charge multiples `n (2π κ_Q κ)` obstructing global scalar potentials
+(`euler_circulation_scaling_fails_to_quantize_charge`). Bridging to `T058`,
+`T036`, `T069`, and `T070`, Lean proves the proportional-current `g = 1` no-go
+together with everywhere divergence-free Ruban vorticity correction currents
+(`conservedCharge_currentMoment_g_factor_bridge`) and couples `Q / M_I` to
+`K = M_I c² / E₀` (`chargeToMass_ratio_links_T069_T070`). Finally, Lean records
+`α = Q² / (4π ε₀ ħ c)` as a reversible SI comparison identity
+(`siFineStructure_comparison_reversible`), proves `C5` calibrated-permittivity
+circularity (`calibrated_permittivity_charge_circularity_C5`) and `(Q, ε₀)`
+rescaling non-identifiability from dimensionless `α` alone
+(`calibrated_permittivity_not_identifiable_from_alpha`), formalizes the `D7`
+`BLOCKED → OPEN` gate (`d7ChargeGateOpen`,
+`d7ChargeGate_blocked_if_any_prerequisite_missing`) and comparison-only charge
+falsifier (`charge_comparison_falsifies_disjoint_reference`), audits live
+`T001` `CanonV0836` EM constant origins (`canon_em_inventory_provenance_audit`),
+records `UNRESOLVED` provenance (`effectiveCharge_provenance_unresolved`), and
+verifies full 7-component `SIDimension` homogeneity
+(`effectiveCharge_si_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/EffectiveElectricCharge.lean`
+  (581 lines; raw/LF SHA-256 `64b82fc6911e17eb82c74a313a8cf2edf0a56e217e11627349edd034f95a5d5c`)
+  imported through `SST.lean`. `lake build SST` (3,211 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/EffectiveElectricCharge.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t071-windows/CERTIFICATE.json --evidence-dir .lake/certification/t071-windows`
+  exited `0`:
+  - G0: 69 theorem IDs, 2,026 registered declarations (`SST_T071` adds 25
+    declarations: 6 definitions and 19 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 126 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,026 audited registered declarations (`public_theorem_count=2545`,
+    `registered_public_count=1948`, `explicit_exclusion_count=597` unchanged);
+    all 25 `SST_T071` declarations depend solely on allowlisted axioms (22 on
+    `[propext, Classical.choice, Quot.sound]`, 3 on `∅`); zero unregistered
+    public theorems, zero stale exclusions, zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T071` physical electric-charge provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T071 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including EM lanes), G9 empirical validation, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`. Gate `D7` remains `BLOCKED` and
+  scientific status remains exploratory; no independent derivation of `e` or
+  `α` is claimed.
+
+[Lean module](SST/ElectronClosure/EffectiveElectricCharge.lean) ·
+[Hypotheses and open obligations](Integration/T071_EFFECTIVE_ELECTRIC_CHARGE.md) ·
+[Certificate](.lake/certification/t071-windows/CERTIFICATE.json)
+
+## T070 · Electron rest energy (`D5`), anti-circularity (`C1`), energy bounds, and `T001–T081` back-mapping
+
+Lean formalizes the RC9 Story 12 (`T070` / `D5`: `ElectronRestEnergy`)
+mathematical contract and connects it directly back to twenty-three registered
+earlier `SST_T0xx` theorem families (`T001`, `T004–T008`, `T015`, `T018–T020`,
+`T024–T026`, `T032–T033`, `T036`, `T046`, `T053`, `T066–T069`, `T081`). Under
+anti-circularity `C1`, Lean proves that Canon's horn rest energy
+`hornRestEnergy ρ v r = ρ · 2π v² r³` satisfies
+`hornRestEnergy (hornDensity m v r c) v r = m c²` tautologically for **every**
+target mass `m` (`hornRestEnergy_circular_tautology`, including Canon's
+calibrated `(v_*, r_c)` in `calibratedHornRestEnergy_eq_electronRestEnergy_tautology`),
+inherits `T008` scale non-identifiability (`hornRestEnergy_scale_non_identifiable`),
+and is strictly exceeded by `T025` full positive-cavitation rest energy
+(`hollowCore_restEnergy_strictly_exceeds_horn`). Combining `T015`/`T036`/`T061`
+Ruban positivity with `T066`/`T067` similarity, Lean proves that every certified
+Ruban `T(2,3)` field with `Γ ≠ 0` has strictly positive Biot–Savart kinetic
+energy yet realizes **every** target rest energy `E_target > 0` at fixed
+geometry with invariant dimensionless helicity ratio and energy shape factor
+(`ruban_restEnergy_pos_and_similarity_unbounded`). Lean further bridges physical
+rest energy to the `T018` curl-cap helicity lower bound and Beltrami identity
+(`restEnergy_helicity_lower_bound`), the `T026`/`T032` matched interior +
+cut-domain exterior split and surface-independence bound
+(`restEnergy_matched_cut_domain_and_interface_bound`), the `T019`/`T020`/`T024`
+stationary-radius equilibrium rest energy and quadratic stability gap
+(`equilibrium_restEnergy_at_stationaryRadius_and_gap`), and the `T046`/`T053`
+affine twist-sector excess and lattice minimality
+(`twist_sector_restEnergy_minimality_and_excess`). Across `D1 ↔ D3 ↔ D5`, Lean
+proves `E(p) = E₀ γ` (`T081`) with `E₀` as strict global momentum-space minimum
+on the constitutive D3 hyperbolic branch
+(`restEnergy_global_minimum_on_relativisticBranch`), links `T004`/`T005`/`T006`
+local swirl energy density to the Swirl Clock expansion
+(`swirlEnergy_restDensity_clock_bridge`), separates the mass-equivalent
+benchmark `E₀ / c²` from dynamical inertial mass `M_I` via
+`M_I - E₀ / c² = (K - 1) (E₀ / c²)` with an explicit `K = 2` witness
+(`restEnergy_benchmark_vs_inertialMass_distinction`), and decomposes
+`M_I / m_e - 1` into independent `(K - 1)` and `(E₀ / (m_e c²) - 1)` error
+terms (`restEnergy_relative_error_from_K_and_mass_ratio`). Finally, Lean
+formalizes the target-free `D5` budget (`RestEnergyBudgetInputs`,
+`totalRestEnergyInterval`, `restEnergyMassBenchmarkInterval`, `d5GateOpen`,
+`benchmarkComparisonCompatible`), exact identity with `T033`'s
+`independentMassInterval` (`restEnergyBudget_matches_t033_independentMassInterval`),
+`BLOCKED` falsification whenever any of `D1`, `D2`, `D3`, non-circular
+provenance, or `c > 0` fails (`d5Gate_blocked_if_any_prerequisite_missing`),
+the rigorous `K`-window consistency envelope
+(`d5_inertia_energy_consistency_envelope`), comparison-only CODATA falsification
+and combined error-budget bounds (`benchmarkComparison_falsifies_disjoint_reference`),
+`UNRESOLVED` provenance (`electronRestEnergy_provenance_unresolved`), and `T001`
+SI dimensions (`electronRestEnergy_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/ElectronRestEnergy.lean`
+  (588 lines; raw/LF SHA-256 `fe588eb34bcc02f1021911a74c48e06028dd11731c027a0821f6cc7debaedce4`)
+  imported through `SST.lean`. `lake build SST` (3,210 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/ElectronRestEnergy.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t070-windows/CERTIFICATE.json --evidence-dir .lake/certification/t070-windows`
+  exited `0`:
+  - G0: 68 theorem IDs, 2,001 registered declarations (`SST_T070` adds 25
+    declarations: 5 definitions and 20 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 125 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 2,001 audited registered declarations (`public_theorem_count=2526`,
+    `registered_public_count=1929`, `explicit_exclusion_count=597`, adding the
+    three Lean-generated `RestEnergyBudgetInputs.mk.{inj,injEq,sizeOf_spec}`
+    exclusions); all 25 `SST_T070` declarations depend solely on allowlisted
+    axioms (23 on `[propext, Classical.choice, Quot.sound]`, 2 on `∅`); zero
+    unregistered public theorems, zero stale exclusions, zero unsafe
+    declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T070` physical rest-energy provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T070 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including `D1–D5` dual CPU/GPU lanes), G9 empirical validation, Linux
+  certification, and optional EulerBridge checks remain `NOT_RUN`. Gate `D5`
+  remains `BLOCKED` and scientific status remains exploratory; no absolute
+  electron-mass prediction or physical closure is claimed.
+
+[Lean module](SST/ElectronClosure/ElectronRestEnergy.lean) ·
+[Hypotheses and open obligations](Integration/T070_ELECTRON_REST_ENERGY.md) ·
+[Certificate](.lake/certification/t070-windows/CERTIFICATE.json)
+
+## T069 · Translational inertial mass, energy–momentum Hessian, density-rescaling audit, and `T001–T081` back-mapping
+
+Lean proves the exact D1a central-difference diagonal and mixed Hessian stencils
+on symmetric quadratic energy–momentum branches (`hessianDiagStencil_exact_on_quadratic`,
+`hessianMixedStencil_exact_on_quadratic`), exact `O(h²)` convergence under
+quartic remainders (`hessianDiagStencil_quartic_remainder_bound`), and Legendre
+kinetic duality showing that a symmetric invertible inverse-inertia Hessian `A`
+yields a symmetric inertial mass tensor `M_I = ⅟A` with `M_I v = P` and
+`½ ⟨v, M_I v⟩ = ½ ⟨P, A P⟩` (`legendre_kinetic_duality`). For the Euler-only
+density-rescaling audit (`λ = 0.1, 1, 10`), Lean proves `E, P, M_I ∝ λ` and
+`H = ∇²_P E ∝ λ⁻¹` while the dimensionless inertia–energy ratio
+`K = M_I v_ref² / E₀` is strictly invariant (`densityRescaled_inertia_and_K_invariant`);
+under `T066`/`T067` two-parameter Biot–Savart vorticity similarity `(s, λ_Γ)`,
+hydrodynamic inertia `P_phys² / E_phys` cancels `λ_Γ` identically and scales
+purely as fluid mass `ρ s³` (`similarityScaled_hydrodynamic_inertia_eq_fluid_mass_scaling`),
+while `K_hyd = c_M / c_E` is pure geometry and `K_rel = K_hyd · (c / v_char)²`
+cannot be fixed to `1` by Euler alone (`euler_dimensionless_K_rel_scales_with_speed`).
+Linking directly back to `T006`, `T068`, `T004`, and `T081`, Lean proves
+`M_I = massEquivalentDensity E₀ c ↔ K = 1` (`inertialMass_eq_restEnergyMass_iff_K_eq_one`),
+separates `K = 1` (`E₀ / c²`) from the RC10 S4 excluded claim `K = 2` (`2 E₀ / c²`,
+`inertialMass_one_vs_two_energy_ratios_distinct`), and on the constitutive D3
+hyperbolic branch `E(p) = √(c² p² + E₀²)` (`relativisticBranchEnergy`) proves
+the exact first and second derivatives (`hasDerivAt_relativisticBranchEnergy`,
+`hasDerivAt_relativisticGroupSpeed`), rest-frame inertia `M_I(0) = E₀ / c²`
+(`K = 1`), and moving longitudinal inertia
+`M_L(p) = (E₀ / c²) · (lorentzGamma (v_g / c))³`
+(`relativisticBranch_rest_hessian_and_longitudinal_inertia`). Connecting to
+`T048` (`SchurComplement`), Lean proves block-Hessian Schur compression under
+internal-shape elimination (`constrained_inertia_schur_compression`), scalar
+internal-relaxation mass increase `M_eff ≥ M_bare` (`constrained_inertia_internal_softening`),
+and axis-permutation determinant invariance (`hessian_axis_permutation_det_invariant`).
+Finally, Lean proves `SO(3)` equivariance of `∫ x × ω` and `∫ ‖x‖² ω`
+(`T015`/RC10 S4, `hydrodynamicMoments_orthogonal_equivariance`), collinear
+effective inertial mass `ρ • P_hd = m_eff • d` and circulation invariance
+(`collinear_effective_inertial_mass_law`, `collinear_effective_mass_circulation_invariant`),
+the `T007`/`T008`/`T025` calibrated-horn and hollow-cavitation circularity guard
+(`calibrated_horn_inertia_circularity_guard`), unresolved provenance (`T033`,
+`inertialMass_provenance_unresolved`), and `T001` SI dimensions
+(`inertialMass_dimensions`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/InertialMass.lean`
+  (518 lines; raw/LF SHA-256 `e8fbafe53b9496d29528aed1c20f23f6d5612cf99aa98f74408632ea0281a1bf`)
+  imported through `SST.lean`. `lake build SST` (3,209 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/InertialMass.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t069-windows/CERTIFICATE.json --evidence-dir .lake/certification/t069-windows`
+  exited `0`:
+  - G0: 67 theorem IDs, 1,976 registered declarations (`SST_T069` adds 26
+    declarations: 5 definitions and 21 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 124 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 1,976 audited declarations; all 26 `SST_T069` declarations depend
+    solely on allowlisted axioms (24 on `[propext, Classical.choice, Quot.sound]`,
+    2 on `∅`); zero unregistered public declarations, zero stale exclusions,
+    zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T069` physical inertial-mass provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T069 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity
+  (including `D1a–D1d` dual CPU/GPU lanes), G9 empirical validation, Linux
+  certification, and optional EulerBridge checks remain `NOT_RUN`. Scientific
+  status remains exploratory; no `M_I = 2 E₀ / c²`, absolute electron mass
+  (`T070`), or fine-structure identification (`T074`) is claimed.
+
+[Lean module](SST/ElectronClosure/InertialMass.lean) ·
+[Hypotheses and open obligations](Integration/T069_INERTIAL_MASS.md) ·
+[Certificate](.lake/certification/t069-windows/CERTIFICATE.json)
+
+## T068 · Independent swirl speed, Galilean frame freedom, D3 causal dispersion, and `T001–T081` back-mapping
+
+Lean proves Galilean boost invariance of unforced constant-density
+incompressible Euler on `ℝ × E` (`galileanBoost_incompressibleEulerOn`),
+preserving closed-loop circulation (`T002`/`T009`,
+`galileanBoost_preserves_closed_circulation`) while shifting pointwise lab-frame
+velocity by any vector `V` (`galileanBoost_shifts_pointwise_velocity`), together
+with fixed-geometry (`s = 1`) speed non-selection and superluminal scale
+witnesses above any ceiling `c > 0` (`euler_swirlSpeed_not_selected_by_scale_invariance`,
+`euler_admits_superluminal_scale_witness`). Under an explicit constitutive
+isotropic hyperbolic D3 dispersion `ω(k) = √(c_s² k² + m₀²)`, Lean proves the
+exact group velocity `v_g = dω/dk = c_s² k / ω(k)` (`hasDerivAt_causalDispersionOmega`),
+strict subluminality `|v_g| < c_s` for `m₀ ≠ 0` (`causalDispersion_groupSpeed_abs_le`),
+gapless acoustic limit `v_phase = v_group = c_s` (`causalDispersion_low_freq_limit`),
+hyperbolic identity `v_phase · v_group = c_s²` (`causalDispersion_phase_mul_group_eq_sq`),
+and the unified `T004`/`T005`/`T081` bridge (`causalGroupSpeed_swirlClock_and_lorentz`,
+`subluminal_boost_vs_galilean_addition`). Non-circular speed recovery is proved
+and back-mapped across fourteen earlier `T0xx` families: Swirl Clock inversion
+`v = c √(1 - S²)` (`T004`/`T081`, `independentSwirlSpeed_of_swirlClock`),
+radius-free `(Γ, ω_c)` recovery `v = √(Γ ω_c / (2π))` (`T002`/`T003`,
+`independentSwirlSpeed_of_circulation_and_frequency`), profile-generalized
+Option-B radius inversion (`T024`/`T066`/`T067`,
+`independentSwirlSpeed_of_profile_radius`), full-rank `(E, H)` and `(P, J)`
+velocity-scale recovery (`T066`/`T067`, `independentSwirlSpeed_of_energy_and_helicity`,
+`independentSwirlSpeed_of_impulse_and_angularImpulse`), and local swirl energy
+density `ε = ρ v²` with subluminal gate `ε / c² ≤ ρ` (`T006`/`T004`,
+`independentSwirlSpeed_of_swirlEnergyDensity`). Mass–radius non-identifiability
+(`T007`/`T008`, `swirlSpeed_not_identifiable_from_mass_and_radius_alone`) and the
+target-calibrated Canon bridge `v_* = α c / 2` (`T003`/`T004`/`T066`,
+`calibratedSwirlSpeed_clock_and_compton_bridge`) keep independent provenance
+explicitly `UNRESOLVED`.
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/IndependentSwirlSpeed.lean`
+  (606 lines; raw/LF SHA-256 `2ca3d7797322347d53533a4be442e377339aa573392db9f3cec9b72e3dfb11a0`)
+  imported through `SST.lean`. `lake build SST` (3,208 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/IndependentSwirlSpeed.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t068-windows/CERTIFICATE.json --evidence-dir .lake/certification/t068-windows`
+  exited `0`:
+  - G0: 66 theorem IDs, 1,950 registered declarations (`SST_T068` adds 25
+    declarations: 4 definitions and 21 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 123 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 1,950 audited declarations; all 25 `SST_T068` declarations depend
+    solely on allowlisted axioms (`[propext, Classical.choice, Quot.sound]` / `∅`);
+    zero unregistered public declarations, zero stale exclusions, zero unsafe
+    declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T068` physical swirl-speed provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T068 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity,
+  G9 empirical validation, Linux certification, and optional EulerBridge checks
+  remain `NOT_RUN`. Scientific status remains exploratory; no absolute electron
+  mass (`T070`) or fine-structure identification (`T074`) is claimed.
+
+[Lean module](SST/ElectronClosure/IndependentSwirlSpeed.lean) ·
+[Hypotheses and open obligations](Integration/T068_INDEPENDENT_SWIRL_SPEED.md) ·
+[Certificate](.lake/certification/t068-windows/CERTIFICATE.json)
+
+## T067 · Independent core radius, profile-shape freedom, and identifiability
+
+Lean proves fixed-circulation (`λ = 1`) classical Euler spatial-dilation
+non-selection of absolute core radius and slenderness invariance
+(`euler_coreRadius_not_selected_by_scale_invariance`,
+`slendernessRatio_scale_invariant`), with a constructive Ruban `T(2,3)` witness
+realizing arbitrary positive support radius `a > 0` and nonzero circulation
+while preserving slenderness strictly below the certified reach fraction,
+dimensionless helicity ratio, and kinetic-energy shape factor
+(`ruban_realizes_arbitrary_coreRadius_with_same_slenderness`). Generalizing
+T019's cylindrical core shell kinetic integral to arbitrary radial profiles
+`r ↦ v f(r / a)` introduces `profileCoreFactor f = π ∫₀¹ r f(r)² dr`
+(`shellKineticEnergy_profile_scaling`) with unique minimizer
+`y_* = √(A / (2 α))` (`profileNormalizedEnergy_unique_minimizer`); comparing
+uniform `f₁ ≡ 1` (`π / 2`, recovering T024 identically) against linear/Rankine
+`f₂(u) = u` (`π / 4`, identical boundary speed `f(1) = 1`) shifts the
+stationary core radius by `√2` (`profile_shape_freedom_shifts_coreRadius`),
+formally certifying the RC9 T067 profile-shape residual freedom. The module
+further separates horn, local core, reach, and GP healing radii with T021
+contact compression, T034/T035 physical-radius uncertainty enclosures, and
+healing-length ratio freedom (`coreRadius_reach_upper_bound`,
+`contact_compresses_coreRadius_below_optionB`,
+`coreRadius_enclosure_of_uniform_remainder`,
+`coreRadius_enclosure_of_remainder_deriv`,
+`healingLength_coreRadius_ratio_freedom`), proves full-rank independent recovery
+from `(E, H, v)` and `(P, J)` (`L = c_P J / (c_J P)`, determinant `-1`) versus
+T008 mass–speed non-identifiability (`coreRadius_not_identifiable_from_mass_and_speed_alone`),
+and proves the C2/C4 circularity tautology showing T024 at Canon
+`Γ₀ = 2π r_c v_*` identically returns `r_c` (`calibratedT024_recovers_input_radius`).
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/IndependentCoreRadius.lean`
+  (555 lines; raw/LF SHA-256 `85ed634f15b8268889fa7eab2f1f4fbe86b62054afd263cc727024a520a4f311`)
+  imported through `SST.lean`. `lake build SST` (3,207 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/IndependentCoreRadius.lean`
+  **PASS** (exit `0`, zero warnings, zero `sorry`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t067-windows/CERTIFICATE.json --evidence-dir .lake/certification/t067-windows`
+  exited `0`:
+  - G0: 65 theorem IDs, 1,925 registered declarations (`SST_T067` adds 25
+    declarations: 4 definitions and 21 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 122 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 1,925 audited declarations; all 25 `SST_T067` declarations depend
+    solely on allowlisted axioms (`[propext, Classical.choice, Quot.sound]` / `∅`);
+    zero unregistered public declarations, zero stale exclusions, zero unsafe
+    declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T067` physical core-radius provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T067 checks) and
+    all **170/170** Python regression tests `PASS`. `Releases/` remains untouched.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity,
+  G9 empirical validation, Linux certification, and optional EulerBridge checks
+  remain `NOT_RUN`. Scientific status remains exploratory; no absolute electron
+  mass (`T070`) or fine-structure identification (`T074`) is claimed.
+
+[Lean module](SST/ElectronClosure/IndependentCoreRadius.lean) ·
+[Hypotheses and open obligations](Integration/T067_INDEPENDENT_CORE_RADIUS.md) ·
+[Certificate](.lake/certification/t067-windows/CERTIFICATE.json)
+
+## Story 05 · Same-state current coupling, physical rotation action / spinor obligations, and independent anomaly testing
+
+Closed the formal mathematical and diagnostic obligations of Story 05 in the
+focused verification module `Verification/SameStateEmSpinAnomaly.lean`
+(1,531 lines; LF/raw SHA-256
+`d343d7cda5470b80a1c2cad063c4167491b30fce41a6b9bcac52793fcbdb385d`), linking
+Story 02's pressure class, Story 04's KKS symplectic reduction, and P6's T058 /
+T059 protocols while keeping all unresolved physical gates explicit.
+
+- **Focused Lean build, kernel replay, and axiom audit (`PASS`).**
+  - `lean -DwarningAsError=true Verification/SameStateEmSpinAnomaly.lean` exited
+    `0` (0 warnings, 0 errors, 0 `sorry`).
+  - `leanchecker Verification.SameStateEmSpinAnomaly --verbose` exited `0`.
+  - `#print axioms` on all 47 audited public declarations depends solely on
+    `[propext, Classical.choice, Quot.sound]`.
+  - **Part 1 (`same-state-current`):** derives exact whole-space Lamb–Saffman
+    moment identities with vanishing cutoff boundary terms
+    (`linearMomentum_eq_rho_hydrodynamicImpulse_of_decay` under
+    `O((1 + ‖x‖)⁻⁴)`, `momentumAngularMoment_eq_rho_hydrodynamicAngularImpulse_of_decay`
+    under `O((1 + ‖x‖)⁻⁵)`, plus sharpness
+    `not_integrable_norm_mul_inv_one_add_norm_pow_four`), defines
+    `SameStateEmSystem` on one carrier, and proves `totalCurrent_div_free`,
+    `t058_full_vector_criterion`, `g_eq_one_of_mem_tangentKernel` (full Story 04
+    kernel), `biotSavart_drift_projection_law`, `t058_drift_projection_balance`,
+    `pure_translation_g_factor_formula`, and `parallel_axis_origin_constraint`.
+  - **Part 2 (`spin-action`):** proves `kksQuotient_rotation_hamiltonian_identity`
+    (showing `ρ • ⟪Ω, J_hd⟫` is the exact Hamiltonian moment map on Story 04's
+    reduced quotient), conservation and origin shift of
+    `physicalRotationAction` (`physicalRotationAction_conserved`,
+    `physicalRotationAction_origin_shift`), independent half-quantum action
+    equivalence (`IndependentActionQuantization`,
+    `halfIntegerAction_iff_spinMagnitude`), exact `SO(3)` non-spinorial
+    obstruction (`rotAxis_two_pi`, `classicalVorticityRotation_not_spinorial`),
+    and separate typed proof obligations `SpinorialLiftObligation` (`U(2π) = -Id`,
+    `U(4π) = +Id`) and `ExchangeStatisticsObligation`
+    (`fermionic_exchange_implies_pauli_exclusion`).
+  - **Part 3 (`anomalous-coefficient`):** proves the general `(p, q)` fourth-order
+    geometric expansion from T055 with zero `α` input
+    (`torusGeometricAnomaly_general_fourthOrder_remainder`), the `T(2, 3)` sign
+    obstruction (`torus23_geometricAnomaly_neg_of_small`), the universal
+    exclusion of pure quadratic `T(p, 2)` models from the registered QED window
+    for all `p : ℕ` (`torus_q2_no_pure_quadratic_qed_match`), algebraic forcing
+    of `a₁ = 9/5` and the `a₂` window (`torus32_general_expansion_leading_and_window`),
+    the Fan et al. (2023) `3σ` `UncertaintyBudget` / `ComparisonVerdict` gate
+    (`evaluateIntervalVerdict_spec`, `torus32_taylor_diagnostics_against_fan2023`:
+    `rejected` at `b = 1/10`, `inconclusive` at `b = 77/500`), and the explicit
+    joint-closure blocker (`JointSameStateClosureContract`,
+    `jointClosure_blocked_by_current_unresolved_gates`).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/story05-same-state-em-spin-anomaly/CERTIFICATE.json --evidence-dir .lake/certification/story05-same-state-em-spin-anomaly`
+  exited `0`: 64 theorem IDs, 1,900 audited declarations, 121 replayed kernel
+  modules, 48 checked constant entries, G5 audit execution `PASS` (independent
+  physical routes `UNRESOLVED`), and **170/170** Python regression tests `PASS`.
+  `git diff --stat -- Releases/` remains empty. G7–G9, Linux certification,
+  prospective physical `a_e` / joint Electron Closure comparison, and optional
+  EulerBridge checks remain `NOT_RUN`.
+
+[Story 05 report](Integration/STORY05_SAME_STATE_EM_SPIN_ANOMALY.md) ·
+[Story 05 plan](.cursor/plans/✅done/✅epic_archiefopvolging/✅story05_onafhankelijke_stroom_spin_anomalie.plan.md) ·
+[Archived epic](.cursor/plans/✅done/✅epic_archiefopvolging/✅epic.plan.md) ·
+[Certificate](.lake/certification/story05-same-state-em-spin-anomaly/CERTIFICATE.json)
+
+## Story 04 · Whole-space Euler impulse conservation, KKS reduction, and action–inertia readiness
+
+Closed the three Story 04 obligations in the focused verification module
+`Verification/EulerImpulseReduction.lean` (2,336 lines; LF/raw SHA-256
+`7b8d312f04f708a83588d06ca56e645f59edea80659b87d70d07e2ae6d27d11a`), deriving
+whole-space conservation of `P_hd` and `J_hd`, the `‖x‖⁻³` decay barrier
+against absolute velocity moments, the full KKS tangent kernel and symplectic
+reduction on the quotient space, and dynamic/readiness laws on Story 02's
+solution class.
+
+- **Focused Lean build, kernel replay, and axiom audit (`PASS`).**
+  - `lean -DwarningAsError=true Verification/EulerImpulseReduction.lean` exited
+    `0` (0 warnings, 0 errors, 0 `sorry`).
+  - `leanchecker Verification.EulerImpulseReduction --verbose` exited `0`.
+  - `#print axioms` on all 42 audited public declarations depends solely on
+    `[propext, Classical.choice, Quot.sound]` (41 declarations) or `∅`
+    (`story04_preserves_spinHalf_boundary`).
+  - **Part 1 (`impulse-conservation`):** defines
+    `WholeSpaceEulerVorticityClass` (`IncompressibleEulerOn`, `C²` `(u, p)`,
+    `C²` joint / `C^∞` spatial `ω`, uniform compact support in `closedBall 0 R`,
+    whole-space Biot–Savart `u`), proves exact translation/`SO(3)` symmetries
+    (`biotSavartVelocity_translate`, `kineticEnergy_translate`,
+    `biotSavartVelocity_rotAxis`, `kineticEnergy_rotAxis`), Noether Lamb
+    cancellations (`biotSavart_integral_cross_eq_zero`,
+    `biotSavart_integral_cross_moment_eq_zero`), Helmholtz transport
+    (`helmholtz_vorticity_eq`), exact conservation
+    (`hydrodynamicImpulse_hasDerivAt_zero` / `hydrodynamicImpulse_conserved`,
+    `hydrodynamicAngularImpulse_hasDerivAt_zero` /
+    `hydrodynamicAngularImpulse_conserved`), and the decay barrier
+    `not_integrable_inv_one_add_norm_cube` showing `O(‖x‖⁻³)` does not support
+    absolute velocity moments (`∫ v`, `∫ x × v`).
+  - **Part 2 (`kks-reduction`):** equips `SolenoidalVariation` with a Lie
+    bracket `kksBracket` satisfying `kksBracket_jacobi`, characterizes the full
+    kernel `tangentKernel ω = LinearMap.ker (tangentAction ω)` four ways
+    (`mem_tangentKernel_iff`), proves strict containment of P5 vortex-line
+    relabelings (`lineRelabeling_strictly_contained_in_tangentKernel`), descends
+    the KKS 2-form to `ReducedIsovorticalTangent ω := SolenoidalVariation ⧸
+    tangentKernel ω` (`kksQuotientForm`, `kksQuotientForm_skew`), and proves
+    exact weak non-degeneracy (`kksQuotientForm_nondegenerate`) and Cartan
+    closedness (`kksForm_directional_deriv`, `kksForm_closed_cartan`).
+  - **Part 3 (`physical-action-readiness`):** proves the exact parallel-axis
+    shift law (`hydroAngularImpulse_translate_eq`), KKS Hamiltonian
+    characterization of Story 02's `EulerRigidMotion` class
+    (`relativeEquilibrium_iff_kks_hamiltonian`), dynamical collinearity
+    (`translatingEquilibrium_drift_parallel_impulse`,
+    `rotatingEquilibrium_spin_parallel_impulse`), group-velocity law
+    (`groupVelocity_energy_impulse_identity`), and the pinned
+    `ActionInertiaReadiness` contract (`effectiveMass`,
+    `physicalImpulse_eq_mass_smul_drift`, `story04_preserves_spinHalf_boundary`).
+    Equilibrium existence, independent `ρ`/`m_e`, and quantum spin-½ remain
+    explicitly `OPEN` / `UNRESOLVED`.
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/story04-euler-impulse-reduction/CERTIFICATE.json --evidence-dir .lake/certification/story04-euler-impulse-reduction`
+  exited `0`: 64 theorem IDs, 1,900 audited declarations, 121 replayed kernel
+  modules, 48 checked constant entries, G5 audit execution `PASS` (independent
+  physical routes `UNRESOLVED`), and **170/170** Python regression tests `PASS`.
+  `git diff --stat -- Releases/` remains empty. G7–G9, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`.
+
+[Story 04 report](Integration/STORY04_EULER_IMPULSE_REDUCTION.md) ·
+[Story 04 plan](.cursor/plans/✅done/✅epic_archiefopvolging/✅story04_euler_impulsen_en_reductie.plan.md) ·
+[Certificate](.lake/certification/story04-euler-impulse-reduction/CERTIFICATE.json)
+
+## Story 03 · Quantitative torus tube geometry (`T(3, 2)`, even `q = 2`)
+
+Froze the positive coprime torus knot `T(3, 2)` (`p = 3`, even `q = 2`,
+`R₀ = 1`, `b = 77/500`) in the focused verification module
+`Verification/QuantitativeTorusGeometry.lean` (1,246 lines; LF/raw SHA-256
+`965775abd5dff6dd4b9463f3147b9e548c1fdc4b5bd69621016fdbdccca61d5f`) and proved
+four explicitly separated quantitative claims without conflating ribbon width,
+tubular injectivity, Federer metric reach, or T015 coherent-tube realization.
+
+- **Focused Lean build, kernel replay, and axiom audit (`PASS`).**
+  - `lean -DwarningAsError=true Verification/QuantitativeTorusGeometry.lean`
+    exited `0` (0 warnings, 0 errors, 0 `sorry`).
+  - `leanchecker Verification.QuantitativeTorusGeometry --verbose` exited `0`.
+  - `#print axioms` on all 21 audited public declarations depends solely on `∅`
+    or `[propext, Classical.choice, Quot.sound]`.
+  - **Claim 1 (Metric reach):** `T32_reach_ge_certifiedRadius` proves
+    `HasReachAtLeast (torusCenterlineImage 3 2 1 (77/500)) (28077/400000)`
+    (unique nearest point `IsUniqueNearestPt` via exact 1D chord bounds,
+    double-MVT normal acceleration bound `6733/500`, periodicity, compactness,
+    and Fermat's theorem).
+  - **Claim 2 (Chart Jacobian & injectivity, kept separate from reach):**
+    `T32_tubular_jacobian_claim` (`J > 0` on `closedDisk (28077/400000)`) and
+    `T32_tubular_injective_claim` (global injectivity on
+    `[0, 2π) × openDisk (28077/400000)`).
+  - **Claim 3 (Constructive safe width & even-`q` T056 linking):**
+    `T32_uniform_normal_separation` (`ε₀ = 28077/400000`),
+    `T32_center_circle_gap_explicit` (`g = 1/8` for `|t| ≥ π/6`),
+    `T32_meridian_linking_eq_one_explicit` (`Lk(C, M_ε) = +1` for all
+    `ε ∈ Ioo 0 (1/8)`), and `T32_woundRibbon_selfLinking_explicit`
+    (`SL = m - 6` for all `m : ℤ` and all `ε ∈ Ioo 0 (28077/400000)`, plus
+    zero-linking control at `m = 6`, with no existential width witness).
+  - **Claim 4 (Concrete `CoherentRibbon` & T015 realization):**
+    `T32_strandTube_coherentRibbon` at `aStar = 28077/800000` and
+    `width = 28077/2400000`, and `T32_coherentTube_total_helicity` giving
+    `Helicity.total u region t = Γ² (m - 6)` for any `SelfRealization` (plus
+    `Γ = 0` and `m = 6` controls). Full Biot–Savart `SelfRealization` for a
+    `T(3, 2)` Piola vorticity field and uniform-in-`(p, q)` bounds remain
+    explicitly separate open items.
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/story03-quantitative-torus-geometry/CERTIFICATE.json --evidence-dir .lake/certification/story03-quantitative-torus-geometry`
+  exited `0`: 64 theorem IDs, 1,900 audited declarations, 121 replayed kernel
+  modules, 48 checked constant entries, G5 audit execution `PASS` (independent
+  physical routes `UNRESOLVED`), and **170/170** Python regression tests `PASS`.
+  `git diff --stat -- Releases/` remains empty. G7–G9, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`.
+
+[Story 03 report](Integration/STORY03_QUANTITATIVE_TORUS_GEOMETRY.md) ·
+[Story 03 plan](.cursor/plans/✅done/✅epic_archiefopvolging/✅story03_kwantitatieve_torusbuisgeometrie.plan.md) ·
+[Certificate](.lake/certification/story03-quantitative-torus-geometry/CERTIFICATE.json)
+
+## Story 02 · Material energy–impulse derivative, weak-pressure converse, and candidate test
+
+Closed the two open variational bridges after RC10 P4/P5 in the focused
+verification module `Verification/MaterialEnergyPressure.lean` (1,381 lines;
+LF/raw SHA-256 `34dd3effe8c34bd694a70b400b1632e5bd4fd6bf2033d6f596e1216d4ee4d7e6`)
+and applied the resulting T064 criterion to concrete Ruban `T(2,3)` candidates.
+Concrete equilibrium existence remains explicitly `OPEN`.
+
+- **Focused Lean build, kernel replay, and axiom audit (`PASS`).**
+  - `lean -DwarningAsError=true Verification/MaterialEnergyPressure.lean` exited
+    `0` (0 warnings, 0 errors, 0 `sorry`).
+  - `leanchecker Verification.MaterialEnergyPressure --verbose` exited `0`.
+  - `#print axioms` on all 25 public definitions and theorems depends solely on
+    `[propext, Classical.choice, Quot.sound]`.
+  - Proves uniform `C⁰(B̄_R)` bounds (`exists_biotSavart_kineticEnergy_bound`,
+    `abs_biotSavartCrossEnergy_le`, `norm_hydrodynamicImpulse_le_of_support_ball`,
+    `norm_hydrodynamicAngularImpulse_le_of_support_ball`), exact differentiation
+    along nonlinear `UniformTangentPath` and smooth finite-time T049
+    `MaterialPushForward` flows
+    (`materialPushForward_constrainedEnergyImpulse_hasDerivAt_zero`), the exact
+    weak-pressure converse on `ℝ³` via `ContDiffBump` curl tests and the convex
+    Poincaré lemma (`bodyPressure_iff_weak_relativeLamb_zero`,
+    `eulerPressure_iff_variational_stationarity`), upgraded P1 variational
+    obstruction (`p1Control_exists_nonzero_variation_of_antipodal_strain`),
+    concrete `m = 3` (`H = -3`) `twistedCandidate` T064 equivalence, and
+    certified tubular injectivity/Jacobian for the P4A quadrupole candidate
+    (`ε = 3/250`, `φ₀ = 0`).
+- **Exploratory two-resolution numerical probe (`PASS`, not interval-certified).**
+  `python -B Verification/story02_candidate_pressure_probe.py` (coarse
+  `360×18×28` vs fine `520×24×36`, 2.74 s) confirms nonzero antipodal normal
+  strain on the P1 control (`-0.146203`, `Δ ≤ 5.1e-5`), on Candidate 1 (`m = 3`,
+  `-0.146651`, `Δ ≤ 4.1e-5`), and on Candidate 2 (`ε = 3/250, φ₀ = 0`: reduces
+  `t = π/6, θ = π/4` by 91.5% to `+0.012390`, but leaves sign-stable residuals
+  at `t = 0` (`+0.086409`), `t = π/3` (`+0.058048`), and `θ = 0` (`-0.026456`,
+  `Δ = 2.7e-5`)).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/story02-material-energy-pressure/CERTIFICATE.json --evidence-dir .lake/certification/story02-material-energy-pressure`
+  exited `0`: 64 theorem IDs, 1,900 audited declarations, 121 replayed kernel
+  modules, 48 checked constant entries, G5 audit execution `PASS` (independent
+  physical routes `UNRESOLVED`), and **170/170** Python regression tests `PASS`.
+  `git diff --stat -- Releases/` remains empty. G7–G9, Linux certification, and
+  optional EulerBridge checks remain `NOT_RUN`.
+
+[Story 02 report](Integration/STORY02_MATERIAL_ENERGY_PRESSURE.md) ·
+[Story 02 plan](.cursor/plans/✅done/✅epic_archiefopvolging/✅story02_materiele_energievariatie_en_druk.plan.md) ·
+[Probe JSON](Integration/STORY02_CANDIDATE_PRESSURE_PROBE.json) ·
+[Certificate](.lake/certification/story02-material-energy-pressure/CERTIFICATE.json)
+
+## Story 01 · Historical release verification (`RC6.3`, `RC6.4`, `RC6.5.2`, `RC7`, `RC8`, `RC10`)
+
+Restored reproducible export verification across all six preserved release folders
+without modifying any original archive, certificate, or acceptance file under
+`Releases/` (`git diff --stat -- Releases/` is empty).
+
+- **Historical schema compatibility without weakening new releases.**
+  - `Verification/certification_report.py` accepts historical schema-2
+    `formal_integrity_counts` omitting `"definitions"` only when
+    `expected["definitions"] == 0` and all 15 remaining fields match identically;
+    `write_report` continues to emit `"definitions"` unconditionally.
+  - `Verification/release_publish.py` keeps the strict standard `check_release`
+    path unchanged for standard releases (`RC6.3`, `RC6.4`, `RC6.5.2`, `RC7`, and
+    all future releases) and adds explicit, source-bound verification modes for
+    historical `mathematical_research_package` distributions
+    (`historical_research_package_promoted` for `RC8`;
+    `historical_research_package_linux_only` for `RC10`) while refusing any
+    `verification_mode` release as an accepted baseline in `check_publication_parent`.
+- **Per-release verification results (`export_release.py --verify-only` & `--test-isolated`).**
+  - `RC6.3`, `RC6.4`, `RC6.5.2`, `RC7`: directory `--verify-only` `PASS`
+    (`standard`, 0 residuals), 20/20 standalone ZIPs `PASS`, isolated Python tests
+    `PASS` on both `SOURCE` and `REVIEW` (`135`, `135`, `136`, `140` tests).
+  - `RC8`: directory `--verify-only` `PASS` (`historical_research_package_promoted`,
+    3 documented promotion residuals), 5/5 standalone ZIPs `PASS`, isolated Python
+    tests `PASS` on `SOURCE` (`161`) and `REVIEW` (`161`).
+  - `RC10`: directory `--verify-only` `PASS`
+    (`historical_research_package_linux_only`, 5 explicitly reported structural
+    packaging residuals); standalone `SOURCE.zip` `PASS` and `--test-isolated`
+    `PASS` (`167` tests); standalone `CERTIFICATION_EVIDENCE`,
+    `NUMERICAL_EVIDENCE`, `REVIEW` and `COMPLETE` fail standalone `verify_zip`
+    on missing `ARTIFACT_MANIFEST.json`; `RC10_REVIEW.zip` (7 metadata files,
+    3,847 bytes) fails standalone self-inspection. A separate packaging-revision
+    proposal (`v0.3.1-RC10-r1`, unexecuted) is recorded in the Story 01 report.
+  - Sealed RC8 plan package: 13/16 files match `SHA256SUMS.txt`; the 3 differing
+    files (`README.md`, `✅epic.plan.md`, `✅story11_rc8_release_certification.plan.md`)
+    are reconciled against commits `de863aa3` and `de1e438e`.
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/story01-historical-verifier/CERTIFICATE.json --evidence-dir .lake/certification/story01-historical-verifier`
+  exited `0`: 64 theorem IDs, 1,900 audited declarations, 121 replayed kernel
+  modules, 48 checked constant entries, G5 audit execution `PASS` (independent
+  physical routes `UNRESOLVED`), and **170/170** Python regression tests `PASS`
+  (including tampered archive bytes, forged index fields, and schema-2 count
+  regressions). G7–G9, Linux certification, and optional EulerBridge checks
+  remain `NOT_RUN`.
+
+[Story 01 report](Integration/STORY01_HISTORICAL_RELEASE_VERIFICATION.md) ·
+[Story 01 plan](.cursor/plans/✅done/✅epic_archiefopvolging/✅story01_historische_releaseverificatie.plan.md) ·
+[Certificate](.lake/certification/story01-historical-verifier/CERTIFICATE.json)
+
+## T066 · Independent circulation scale, Euler similarity non-selection, and identifiability
+
+Lean proves two-parameter `(s, λ)` similarity invariance of whole-space unforced
+constant-density incompressible Euler (`eulerScaled_incompressibleEulerOn`) and
+shows that circulation along a dilated curve scales by `λ`, establishing that
+classical Euler dynamics alone cannot select an absolute circulation scale
+(`euler_circulation_not_selected_by_scale_invariance`). For whole-space
+Biot–Savart fields, velocity scales as `λ/s`, kinetic energy as `λ² s`,
+helicity as `λ²`, linear hydrodynamic impulse as `λ s²`, and angular
+hydrodynamic impulse as `λ s³`, leaving `H / Γ²` and `E / (Γ² L)` strictly
+invariant; the certified Ruban `T(2,3)` carrier realizes every nonzero
+circulation with identical dimensionless invariants. On the identifiability
+side (TC07 / D2), Lean proves continuous non-identifiability of `Γ = 2π r v`,
+separation of horn radius `r_c` from local core radius `a_core`, unique rank-2
+recovery of `(Γ, L)` from `(E, H)`, `(E, P)`, or `(E, J)` versus rank-1
+degeneracy of `(Γ, H)`, Madelung phase-winding quantization `Γ = 2π n κ` with
+T026 potential obstruction and T024 stationary radius `|n| κ / v`, and the
+calibrated Canon contrast `Γ₀ = π α² ħ / (2 m_e)`.
+
+- **Lean module & zero-warning build.** `SST/ElectronClosure/IndependentCirculation.lean`
+  (LF SHA-256 `6fa8c71230c303f019981cd63f9b6e1a07c0483610b0e5c4196621dd8be3ce08`)
+  imported through `SST.lean`. `lake build SST` (3206 jobs) and
+  `lake env lean -DwarningAsError=true SST/ElectronClosure/IndependentCirculation.lean`
+  **PASS** (exit `0`, zero warnings).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=1 python -B Verification/certify.py --report .lake/certification/t066-windows/CERTIFICATE.json --evidence-dir .lake/certification/t066-windows`
+  exited `0` (an initial default-thread `leanchecker` attempt hit OOM on Windows
+  before rerunning with `LEAN_NUM_THREADS=1`).
+  - G0: 64 theorem IDs, 1,900 registered declarations (`SST_T066` adds 26
+    declarations: 3 definitions and 23 theorems); 3 pinned external files,
+    20 Canon locators, 48 constant locators, and 7 Workbench locators verified.
+  - G1: 48 checked constant inventory entries.
+  - G2: 121 replayed kernel modules (`lake env leanchecker SST --verbose`).
+  - G3/G4: 1,900 audited declarations; all 26 `SST_T066` declarations depend
+    only on `[propext, Classical.choice, Quot.sound]`; zero unregistered public
+    theorems, zero stale exclusions, and zero unsafe declarations.
+  - G5: all five dependency audits `PASS` execution; independent physical routes
+    and `SST_T066` physical circulation provenance remain `UNRESOLVED`.
+  - G6: `Verification/BoundarySmoke.lean` (including four new T066 checks) and
+    all 167 Python regression tests `PASS`.
+- **Unexecuted gates.** G7 independent review, G8 Workbench numerical parity,
+  G9 empirical validation, Linux certification, and optional EulerBridge checks
+  are `NOT_RUN`. Scientific status remains exploratory; no absolute electron
+  mass (`T070`) or fine-structure identification (`T074`) is claimed.
+
+[Lean module](SST/ElectronClosure/IndependentCirculation.lean) ·
+[Hypotheses and open obligations](Integration/T066_INDEPENDENT_CIRCULATION.md) ·
+[Certificate](.lake/certification/t066-windows/CERTIFICATE.json)
+
+## Plan archive audit and follow-up
+
+- **Plan archive.** Validated the YAML, completion status and local evidence links for 98 archived plan files and the five new follow-up stories. The sealed RC8 package retains 25 link exceptions and three checksum discrepancies recorded in the audit. [Audit](.cursor/plans/✅done/✅epic_archiefopvolging/AUDIT.md) · [Archived epic](.cursor/plans/✅done/✅epic_archiefopvolging/✅epic.plan.md)
+- **Historical package checks.** All 30 ZIP CRC checks and 83 exact-byte checksum entries passed for RC6.3, RC6.4, RC6.5.2, RC7, RC8 and RC10. The current directory verifier failed for each of the six release directories. The two failure groups and their observed schema or index differences are recorded in the audit.
+- **Standard certification attempt.** The library build and kernel replay of 120 modules passed. During the run the working tree gained the `SST.ElectronClosure.IndependentCirculation` import. The axiom audit included that module and the earlier kernel replay did not. The mixed module inventory caused exit 1 with `Axiom audit and kernel replay module sets differ`. The remaining checks are recorded as `NOT_RUN`. This run establishes the plan audit and package observations above independently of the interrupted certification scope. [Certification report](.lake/plan-archive-audit/certification.json)
+
+## RC10 P4 follow-up · Whole-space Biot–Savart energy pairing
+
+- **Focused research module.** `Verification/IsovorticalEnergyPairing.lean` and its local imports compiled with `lake env lean -DwarningAsError=true` (exit 0). `lake env leanchecker Verification.IsovorticalEnergyPairing --verbose` replayed the module (exit 0). All six public endpoints use only `[propext, Classical.choice, Quot.sound]`. The P4 affine derivative equals the relative Lamb pairing by the P5 identities. A smooth T064 body pressure forces this derivative to vanish and gives the P6 drift projection identity under the same pressure hypothesis. [P4 follow-up](Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md#4-whole-space-biot-savart-pairing-for-the-p4-variation) · [P6 consequence](Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md#7-p6-consequence-of-the-biot-savart-energy-pairing)
+- **Standard library verification on Windows at HEAD `09acdb36`.** `python -B Verification/certify.py --report … --evidence-dir …` exited 0 with G0–G6 `PASS`, 63 registered theorem IDs, 1,874 audited declarations, 120 replayed modules and 167 passing Python regressions. Independent physical routes reported by G5 remain `UNRESOLVED`. G7–G9 were `NOT_RUN`. The focused module was kernel-replayed separately. [Certification report](.lake/rc10-checkpoints/p4-biot-savart-pairing/certification.json) · [Execution log](.lake/rc10-checkpoints/p4-biot-savart-pairing/certify.log)
+
+## RC10 P6 · Isovortical correction current and T059 coefficient test
+
+- **Focused research module.** `Verification/IsovorticalCurrent.lean` and its local imports compiled with `lake env lean -DwarningAsError=true` (exit 0). `lake env leanchecker Verification.IsovorticalCurrent --verbose` replayed the module (exit 0). The nine public theorems use only `[propext, Classical.choice, Quot.sound]`. The T058 vector criterion uses the P4/P5 test class. The exact T059 coefficient test uses the predeclared QED window. The physical anomaly and joint closure comparisons were `NOT_RUN`. [P6 report](Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md#6-story-p6--same-state-current-test-and-independent-anomaly-protocol)
+- **Standard library verification on Windows at HEAD `09acdb36`.** `python -B Verification/certify.py --report … --evidence-dir …` exited 0 with G0–G6 `PASS`, 63 registered theorem IDs, 1,874 audited declarations, 120 replayed modules and 167 passing Python regressions. Independent physical routes reported by G5 remain `UNRESOLVED`. G7–G9 were `NOT_RUN`. P6's focused module was verified separately. [Certification report](.lake/rc10-checkpoints/p6-em-anomaly/certification.json) · [Execution log](.lake/rc10-checkpoints/p6-em-anomaly/certify.log)
+
+## RC10 P5 · Isovortical impulse and rigid generators
+
+- **Focused research module.** `Verification/IsovorticalImpulse.lean` and its local imports compiled with `lake env lean -DwarningAsError=true` (exit 0). `lake env leanchecker Verification.IsovorticalImpulse --verbose` replayed the module (exit 0). The seven public statements use only `[propext, Classical.choice, Quot.sound]`. The curl and impulse identities use the smooth compact solenoidal P4 test class. The cross-energy identification and differentiation along an actual material path remain open. [P5 report](Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md#5-story-p5--isovortical-impulse-and-the-story-p4-derivative)
+- **Standard library verification on Windows at HEAD `09acdb36`.** `python -B Verification/certify.py --report … --evidence-dir …` exited 0 with G0–G6 `PASS`, 63 registered theorem IDs, 1,874 audited declarations, 120 replayed modules and 167 passing Python regressions. Independent physical routes reported by G5 remain `UNRESOLVED`. G7–G9 were `NOT_RUN`. P5's focused module was verified separately. [Certification report](.lake/rc10-checkpoints/p5-isovortical-impulse/certification.json) · [Execution log](.lake/rc10-checkpoints/p5-isovortical-impulse/certify.log)
+
+## RC10 P4 · Isovortical first variation and weak T064 pressure test
+
+- **Focused research module.** `Verification/IsovorticalFirstVariation.lean` and its local dependencies compiled with `lake env lean -DwarningAsError=true` (exit 0). `lake env leanchecker Verification.IsovorticalFirstVariation --verbose` replayed the module (exit 0). The six public endpoints use only `[propext, Classical.choice, Quot.sound]`. The source hashes, hypotheses, and open material-orbit and energy-to-Lamb obligations are recorded in the [P4 report](Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md#3-p4--first-variation-and-weak-euler-pressure-test).
+- **Standard library verification on Windows at HEAD `09acdb36`.** `python -B Verification/certify.py --report … --evidence-dir …` exited 0 with G0–G6 `PASS`, 63 registered theorem IDs, 1,874 audited declarations, 120 replayed modules and 167 passing Python regressions. Independent physical routes reported by G5 remain `UNRESOLVED`. G7–G9 were `NOT_RUN`. The P4 research module was checked separately from this run. [Certification report](.lake/rc10-checkpoints/p4-first-variation/certification.json) · [Execution log](.lake/rc10-checkpoints/p4-first-variation/certify.log)
+
 ## RC10 Ruban P1A / P2 / P3 / P4A / P4B · Autonomous continuation
 
 - **P1A (`Verification/AntipodalObstruction.lean`):**
@@ -11,15 +868,15 @@
 - **P2 (`Verification/TorusTubularCertificates.lean` + comparative topology):**
   `lake env lean -DwarningAsError=true Verification/TorusTubularCertificates.lean`
   **PASS** (exit `0`, SHA-256
-  `378D4C99CD1EBC0248CB9CB30CAE9B7BF60A03C55AB7C14A3A4115D6EDC6E8F1`). All 11
-  audited endpoints (`torusOutwardNormal_norm`, `torusUnitTangent_norm`,
-  `torusUnitTangent_orthogonal_normal`, `torusTubularJacobian_ge`, `cert_T32`,
-  `cert_T25`, `torusPiolaOmegaParam_zero_control`,
-  `torusPiolaOmegaParam_eq_zero_outside`, `torusPiola_div_param_eq_zero`,
+  `E4A237CC5671AD810786B398EE07AEBB579275EE04CA17EF49FA46094E7787E3`). All 15
+  audited endpoints (including `cert_T32`, `cert_T25`, `torusCenterline_dist_sq_ge`,
+  `torusTubularMap_injective_of_chord_and_rolle`, `T32_tubularMap_injective` on
+  `[0, 2π) × openDisk (28077/400000)`, `T25_tubularMap_injective` on
+  `[0, 2π) × openDisk (1/40)`, `torusPiola_div_param_eq_zero`,
   `T32_selfLinking_and_helicity`, `T25_selfLinking_and_helicity`) depend only on
-  `[propext, Classical.choice, Quot.sound]`. Connects Story P2 (`T(3,2)` and
-  `T(2,5)`) to `T056`, `T049`, and `T015` (with `Γ = 0` and `m = pq` controls);
-  global metric reach (`IsUniqueNearestPt`) remains open.
+  `[propext, Classical.choice, Quot.sound]`. Global unique-nearest-point metric
+  reach (`IsUniqueNearestPt`) remains explicitly separated from these proved
+  chart/injectivity bounds.
   Comparative topology run `deno run --allow-run Verification/rc10_p2_topology_witness.mjs`
   **PASS** (exit `0`, `94.42 s`, `s_cut = 125/128`,
   output [RC10_P2_TOPOLOGY_WITNESS.json](Integration/RC10_P2_TOPOLOGY_WITNESS.json),
@@ -32,12 +889,23 @@
   `T(2,5)`, `T(5,2)`, `T(3,4)`, `Hopf link`, and `Borromean rings` honestly
   reported **`INCONCLUSIVE`**.
   [P2 report & T001–T059 mapping](Integration/RC10_P2_COMPARATIVE_TOPOLOGY.md)
-- **P3 (Energy ordering, `Verification/rc10_p3_energy_ensembles.mjs`):**
-  `deno run` **PASS** (exit `0`, `0.53 s`, output
-  [RC10_P3_ENERGY_ENSEMBLES.json](Integration/RC10_P3_ENERGY_ENSEMBLES.json),
+- **P3 (`Verification/WindingEnergyBridge.lean` + `rc10_p3_energy_ensembles.mjs`):**
+  `lake env lean -DwarningAsError=true Verification/WindingEnergyBridge.lean`
+  **PASS** (exit `0`, SHA-256
+  `4E4AF2AE2960FA6DF9DF29AC4539DAA1536B776D47A13191FE59254753FAD5EC`); all 6
+  audited endpoints (`integrable_biotSavartCrossEnergy`,
+  `biotSavart_affine_kineticEnergy`, `biotSavart_affine_energy_increment`,
+  `biotSavart_affine_unique_int_minimizer`, `energy_minimizer_eq_pq_iff`,
+  `zero_circulation_energy_control`) depend only on
+  `[propext, Classical.choice, Quot.sound]`.
+  `deno run Verification/rc10_p3_energy_ensembles.mjs` **PASS** (exit `0`,
+  `0.53 s`, [RC10_P3_ENERGY_ENSEMBLES.json](Integration/RC10_P3_ENERGY_ENSEMBLES.json),
   SHA-256 `29E8B6E430F76191E9219D4A0729B77DF38A36BE9F90DF8F353E8F8E71B71F5C`).
-  Evaluated fixed-radius, fixed-length (homothety), and helicity-normalized
-  ensembles plus `T(2,3)` winding sectors `m ∈ {-3, 0, 3, 6, 9, 12}`.
+  Direct difference estimator `deno run Verification/rc10_p3_winding_diff.mjs`
+  **PASS** (exit `0`, `0.14 s`, [RC10_P3_WINDING_DIFF.json](Integration/RC10_P3_WINDING_DIFF.json),
+  SHA-256 `4971A361527B7B6A58FE76D037B5E0AABCDDF5419EE1D631948EE6E95568AC5C`):
+  `c₁ ∈ [-0.000744, -0.000486]`, `E₁ ∈ [+0.0000399, +0.0000856]`, separating
+  `m ∈ {3, 4, 5}` strictly below `m = 0` (`ΔE < 0`).
   [P3 report](Integration/RC10_P3_ENERGY_ORDERING.md)
 - **P4A (`Verification/FreeBoundaryCorrection.lean` + `rc10_p4a_free_boundary_scan.mjs`):**
   `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
@@ -55,6 +923,23 @@
   `hydrodynamicAngularImpulse` corrected to `-(1/2) ∫ ‖x‖² ω`); all 5
   audited endpoints depend only on `[propext, Classical.choice, Quot.sound]`.
   [P4A/P4B report](Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md)
+- **P5 (`Verification/ImpulseActionSpin.lean`):**
+  `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
+  `A682272F8CB1EB1135A0E2A7FB46B2B3AA406F611F51B3DA3506B6E4FA71DF2E`); all 6
+  audited endpoints (`hydroLinearImpulse_origin_shift`,
+  `hydroLinearImpulse_origin_invariant_of_zero_mean`,
+  `hydroAngularImpulse_origin_shift`, `kksForm_skew`,
+  `kksForm_degenerate_along_omega`, `classicalImpulse_does_not_claim_spinHalf`)
+  depend only on `[propext, Classical.choice, Quot.sound]` (or no axioms).
+- **P6 (`Verification/EmIndependenceAudit.lean`):**
+  `lake env lean -DwarningAsError=true` **PASS** (exit `0`, SHA-256
+  `08551ED6EAB93A2FD8D5AB9E9B1C94C0FF85CF909432E261C7D7435ED599FCE6`); all 4
+  audited endpoints (`no_anomalous_g_of_proportional_current`,
+  `g_eq_two_iff_correction_moment_eq_orbital`,
+  `correction_moment_ne_zero_of_g_ne_one`,
+  `t059_second_order_falsification_gap`) depend only on
+  `[propext, Classical.choice, Quot.sound]`.
+  [P3/P5/P6 report & T001–T081 mapping](Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md)
 - **Frozen baselines:** `git diff --stat -- SST/ lean-toolchain lake-manifest.json THEOREM_REGISTRY.json`
   is empty. `python -B Verification/certify.py` and G7–G9 remain **NOT_RUN**.
 
