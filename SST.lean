@@ -115,3 +115,12 @@ import SST.FiniteCore.TwistClosure.B001SphericalReduction
 import SST.FiniteCore.TwistClosure.GPPhaseGradient
 import SST.ElectronClosure.HollowCoreNoGo
 import SST.ElectronClosure.IndependentMassScale
+import SST.ElectronClosure.IndependentCirculation
+import SST.ElectronClosure.IndependentCoreRadius
+import SST.ElectronClosure.IndependentSwirlSpeed
+import SST.ElectronClosure.InertialMass
+import SST.ElectronClosure.ElectronRestEnergy
+import SST.ElectronClosure.EffectiveElectricCharge
+import SST.ElectronClosure.CoulombInteraction
+import SST.ElectronClosure.ElectromagneticFieldBridge
+import SST.ElectronClosure.IndependentFineStructure
