@@ -4,13 +4,13 @@ overview: Formalize swirl-density/clock-gradient Poisson gravity, Newton shell t
 todos:
   - id: s03-lean
     content: Implement SST/Gravity/SwirlGradientPotential.lean, NewtonianLimit.lean, and EquivalencePrinciple.lean
-    status: pending
+    status: completed
   - id: s03-registry
     content: Wire SST.lean, register SST_T086 and SST_T087 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_gravity.py
-    status: pending
+    status: completed
   - id: s03-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Gravity/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T086`, `SST_T087`), ledgers en `Verification/test_extended_gravity.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 03 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Gravity/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T086`, `SST_T087`), ledgers en `Verification/test_extended_gravity.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 03 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story03-windows/CERTIFICATE.json` (`84` IDs, `2355` decls, `144` modules, `208/208` tests, `G0–G6 PASS`, `G7–G9 NOT_RUN`)
+- Commit: *(volgt direct na ✅-hernoeming)*

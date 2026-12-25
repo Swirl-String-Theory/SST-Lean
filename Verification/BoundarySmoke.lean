@@ -978,3 +978,26 @@ example : SST.Relativity.ppnLightDeflection 0 1 1 1 1 =
 example : SST.predictionRejected 0 (1 / 10) (1 / 10) SST.Relativity.cassiniGammaRef 3
     SST.Relativity.cassiniGammaSigma :=
   SST.Relativity.cassini_ppn_falsifies_clockOnly_gamma_zero.1
+
+-- T086: Newton Shell Theorem (exterior 1/r, interior constant) and weak-field optical Lagrangian limit.
+example : SST.Gravity.shellPotential 2 3 1 5 = SST.Gravity.newtonianGravPotential 2 3 5 ∧
+    SST.Gravity.shellPotential 2 3 5 1 = -(2 * 3) / 5 :=
+  ⟨(SST.Gravity.newton_shell_theorem 2 3 (by norm_num) (by norm_num) (by norm_num)).2.1 (by norm_num),
+   (SST.Gravity.newton_shell_theorem 2 3 (by norm_num) (by norm_num) (by norm_num)).2.2 (by norm_num)⟩
+
+example : SST.Gravity.opticalActionLagrangian 2 5 0 3 = -(2 * 5 ^ 2) * SST.swirlClock 3 5 :=
+  (SST.Gravity.opticalLagrangian_newtonian_limit_and_pn_remainder
+    (m := 2) (c := 5) (Φ := 0) (v := 3) (by norm_num) (by norm_num) (by norm_num)).1
+
+-- T087: UFF/WEP K=1 equivalence, MICROSCOPE K=2 falsifier, and G_swirl anti-circularity.
+example : SST.Gravity.eotvosParameter (9 / 1) (9 / 2) = 2 / 3 ∧
+    SST.predictionRejected (2 / 3) (1 / 10) (1 / 10) 0 3 SST.Gravity.microscopeEtaSigma :=
+  ⟨(SST.Gravity.microscope_falsifies_K_mismatch_and_euler_K_two (K_A := 1) (K_B := 2) (g := 9)
+    (by norm_num) (by norm_num) (by norm_num)).1,
+   (SST.Gravity.microscope_falsifies_K_mismatch_and_euler_K_two (K_A := 1) (K_B := 2) (g := 9)
+    (by norm_num) (by norm_num) (by norm_num)).2.1⟩
+
+example : SST.Gravity.comptonBalanceTanSq 5 3 7 (5 * 3 ^ 2 / 7) = 1 :=
+  (SST.Gravity.canon_gswirl_circularity_balanceAngle_and_buoyancy_obstruction
+    (G := 11) (M_e := 5) (hbar := 7) (c := 3) (v_star := 2) (ρ_f := 1) (ρ₁ := 2) (ρ₂ := 3) (g := 9)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (7 * 11 / 3 ^ 5) rfl).2.1

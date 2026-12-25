@@ -1,5 +1,30 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 03 · Swirl-density / clock-gradient gravity, SST-73 No-Monopole theorem, Newtonian limit & UFF/WEP MICROSCOPE audit (`SST_T086`, `SST_T087`)
+
+Production Wave-2 Story 03 formalizing weak-field swirl-gradient / clock-potential
+Poisson gravity, the exact 3D Newton Shell Theorem, the SST-73 Pressure-Equivalence
+Lemma and whole-space IBP No-Monopole / No-Dipole theorem, triadic `1/r³`
+swirl-pressure separation with Canon `δp ≠ δρ_E` guard, and the weak-field
+Newtonian limit of the `T085` optical action (`SST_T086`), plus UFF/WEP (`K = 1`),
+`T069` `K`-ratio Eötvös MICROSCOPE `3σ` falsifier, Canon `G_swirl` / `tan² φ_G = 1`
+anti-circularity, and Euler/Archimedes buoyancy UFF obstruction (`SST_T087`).
+
+- **Lean modules & ledgers (zero warnings, zero `sorry`, clean axioms).**
+  - [SST/Gravity/SwirlGradientPotential.lean](SST/Gravity/SwirlGradientPotential.lean) (`SST_T086`)
+  - [SST/Gravity/NewtonianLimit.lean](SST/Gravity/NewtonianLimit.lean) (`SST_T086`)
+  - [SST/Gravity/EquivalencePrinciple.lean](SST/Gravity/EquivalencePrinciple.lean) (`SST_T087`)
+  - [Integration/T086_SWIRL_GRAVITY_NEWTONIAN.md](Integration/T086_SWIRL_GRAVITY_NEWTONIAN.md) · [Integration/T087_EQUIVALENCE_PRINCIPLE_GRAVITY_AUDIT.md](Integration/T087_EQUIVALENCE_PRINCIPLE_GRAVITY_AUDIT.md)
+  - [Verification/test_extended_gravity.py](Verification/test_extended_gravity.py) (4 FP64 numerical checks: Newton shell Simpson quadrature exterior/interior, SST-73 compact Gaussian stress monopole/dipole cancellation, optical Lagrangian PN remainder bound, MICROSCOPE `K = 2` rejection & `G_swirl` identity).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story03-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story03-windows`
+  exited `0`: G0 (`84` theorem IDs, `2355` declarations; online verified `3` pinned files, `66` Canon locators, `48` constant locators, `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`144` replayed kernel modules), G3/G4 (`2355` audited declarations, allowlisted axioms only, 0 new exclusions), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **208/208** Python tests in `37.642s`).
+- **Unexecuted gates.** G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`. First-principles derivation of a positive gravitational monopole source, universal `K = 1`, and non-circular `G` remains `UNRESOLVED` and scientific status remains `EXPLORATORY_NOT_CERTIFIED` (`RELEASE_QUALIFIED = false`).
+
+[T086 ledger](Integration/T086_SWIRL_GRAVITY_NEWTONIAN.md) ·
+[T087 ledger](Integration/T087_EQUIVALENCE_PRINCIPLE_GRAVITY_AUDIT.md) ·
+[Certificate](.lake/certification/extended-story03-windows/CERTIFICATE.json)
+
 ## Extended SST Epic Story 02 · Full 3+1 Lorentz group `O(1,3)` / `SO⁺(1,3)`, worldline proper time, PPN light deflection, Shapiro delay & Cassini falsifier (`SST_T084`, `SST_T085`)
 
 Production Wave-1 Story 02 extending `SST_T081` to the full `3+1` Lorentz group,

@@ -136,3 +136,6 @@ import SST.Symplectic.VortexLiePoisson
 import SST.Relativity.LorentzGroup
 import SST.Relativity.WorldlineProperTime
 import SST.Relativity.OpticalMetricPPN
+import SST.Gravity.SwirlGradientPotential
+import SST.Gravity.NewtonianLimit
+import SST.Gravity.EquivalencePrinciple

@@ -8512,6 +8512,155 @@
       "notes": [
         "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 02, Wave 1). Empirical gates G7-G9 remain NOT_RUN."
       ]
+    },
+    {
+      "id": "SST_T086",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Swirl-density and clock-gradient weak-field Newtonian gravity: 3D Frechet gradient law g = -grad Phi, distributional Poisson equation and irrotationality via T015/T072, T005 Swirl-Clock potential bridge, exact 3D Newton Shell Theorem (exterior point-mass equivalence and interior zero-field cavity), SST-73 Pressure-Equivalence Lemma and whole-space integration-by-parts No-Monopole (Q_0 = 0) and No-Dipole (Q_k = 0) theorem for C^2 compactly supported stress tensors, axisymmetric swirl-pressure 1/r^3 decay and triadic response separation with Canon delta p != delta rho_E guard, weak-field/low-velocity Newtonian limit of the T085 optical action Lagrangian with certified uniform post-Newtonian remainder bound, Newtonian equation of motion energy and central-force angular-momentum conservation, UNRESOLVED provenance, and 7-component SI dimensional audit.",
+      "canon": [
+        "poisson_clock",
+        "effective_gravity_clock",
+        "canonical_sst_grav_force_density",
+        "canonical_weak_gravity_closure",
+        "swirl_pressure_law",
+        "swirl_clock"
+      ],
+      "inventory": "SST/Gravity/SwirlGradientPotential.lean",
+      "declarations": [
+        "SST.Gravity.newtonianGravPotential",
+        "SST.Gravity.newtonianGravField",
+        "SST.Gravity.swirlClockPotentialApprox",
+        "SST.Gravity.newtonianGravField_grad_weakPoisson_and_clockBridge",
+        "SST.Gravity.shellPotentialIntegrand",
+        "SST.Gravity.shellPotential",
+        "SST.Gravity.newton_shell_theorem",
+        "SST.Gravity.scalarLaplacian3",
+        "SST.Gravity.stressDoubleDiv",
+        "SST.Gravity.sst73_pressureEquivalence_and_noMonopole_noDipole",
+        "SST.Gravity.irrotationalSwirlPressure",
+        "SST.Gravity.localKineticEnergyDensity",
+        "SST.Gravity.swirlPressure_cubic_decay_and_energyDensity_guard",
+        "SST.Gravity.opticalActionLagrangian",
+        "SST.Gravity.newtonianLagrangian",
+        "SST.Gravity.opticalLagrangian_newtonian_limit_and_pn_remainder",
+        "SST.Gravity.newtonianEnergy",
+        "SST.Gravity.specificAngularMomentum",
+        "SST.Gravity.newtonianMotion_conserves_energy_and_angularMomentum",
+        "SST.Gravity.swirlGravityNewtonian_provenance_unresolved",
+        "SST.Gravity.swirlGravityNewtonian_si_dimensions"
+      ],
+      "declaration_kinds": {
+        "SST.Gravity.newtonianGravPotential": "definition",
+        "SST.Gravity.newtonianGravField": "definition",
+        "SST.Gravity.swirlClockPotentialApprox": "definition",
+        "SST.Gravity.newtonianGravField_grad_weakPoisson_and_clockBridge": "substantive_proof",
+        "SST.Gravity.shellPotentialIntegrand": "definition",
+        "SST.Gravity.shellPotential": "definition",
+        "SST.Gravity.newton_shell_theorem": "substantive_proof",
+        "SST.Gravity.scalarLaplacian3": "definition",
+        "SST.Gravity.stressDoubleDiv": "definition",
+        "SST.Gravity.sst73_pressureEquivalence_and_noMonopole_noDipole": "substantive_proof",
+        "SST.Gravity.irrotationalSwirlPressure": "definition",
+        "SST.Gravity.localKineticEnergyDensity": "definition",
+        "SST.Gravity.swirlPressure_cubic_decay_and_energyDensity_guard": "substantive_proof",
+        "SST.Gravity.opticalActionLagrangian": "definition",
+        "SST.Gravity.newtonianLagrangian": "definition",
+        "SST.Gravity.opticalLagrangian_newtonian_limit_and_pn_remainder": "substantive_proof",
+        "SST.Gravity.newtonianEnergy": "definition",
+        "SST.Gravity.specificAngularMomentum": "definition",
+        "SST.Gravity.newtonianMotion_conserves_energy_and_angularMomentum": "substantive_proof",
+        "SST.Gravity.swirlGravityNewtonian_provenance_unresolved": "metadata",
+        "SST.Gravity.swirlGravityNewtonian_si_dimensions": "identity"
+      },
+      "assumptions": [
+        "Weak-field Newtonian action expansion assumes dimensionless post-Newtonian parameter u = (v/c)^2 - 2 Phi / c^2 <= 1 (and u <= 3/4 for the uniform (2/9) m c^2 u^2 bound).",
+        "SST-73 No-Monopole / No-Dipole theorem assumes C^2 compactly supported stress tensors on R^3.",
+        "First-principles derivation of a monopole-bearing gravitational source law beyond compact incompressible Euler stress remains unresolved."
+      ],
+      "unresolved_obligations": [
+        "First-principles substrate derivation of a positive gravitational monopole source term beyond SST-73 compact stress double divergence.",
+        "Full nonlinear post-Newtonian and strong-field gravity closure.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation remain NOT_RUN."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T005",
+        "SST_T015",
+        "SST_T033",
+        "SST_T050",
+        "SST_T072",
+        "SST_T085"
+      ],
+      "dimension_check": "SST.Gravity.swirlGravityNewtonian_si_dimensions",
+      "notes": [
+        "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 03, Wave 2). Empirical gates G7-G9 remain NOT_RUN."
+      ]
+    },
+    {
+      "id": "SST_T087",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Universality of Free Fall (UFF/WEP) and gravitational-coupling anti-circularity audit: free-fall acceleration a_ff = (M_G / M_I) g = g / K equivalence M_G = M_I <-> K = 1, exact T069 K-ratio Eotvos parameter eta(A,B) = 2|K_B - K_A|/(K_A + K_B), MICROSCOPE 3-sigma falsification of RC10 S4 K = 2 and any K-mismatch above 10^-14 via T080, Canon G_swirl and tan^2 phi_G = 1 anti-circularity collapse under calibrated Compton-Planck substitutions audited against live CanonV0836.entry .swirlGravitation, hydrostatic Euler/Archimedes buoyancy UFF obstruction for unequal densities, UNRESOLVED provenance, and 7-component SI dimensional audit.",
+      "canon": [
+        "canonical_gswirl_closure",
+        "canonical_gswirl_compton_reduction",
+        "canonical_weak_gravity_closure"
+      ],
+      "inventory": "SST/Gravity/EquivalencePrinciple.lean",
+      "declarations": [
+        "SST.Gravity.freeFallAccel",
+        "SST.Gravity.eotvosParameter",
+        "SST.Gravity.uff_wep_iff_K_eq_one_and_eotvos_formula",
+        "SST.Gravity.microscopeEtaSigma",
+        "SST.Gravity.microscope_falsifies_K_mismatch_and_euler_K_two",
+        "SST.Gravity.swirlGravitationExpr",
+        "SST.Gravity.comptonBalanceTanSq",
+        "SST.Gravity.archimedesBuoyancyAccel",
+        "SST.Gravity.canon_gswirl_circularity_balanceAngle_and_buoyancy_obstruction",
+        "SST.Gravity.equivalencePrinciple_provenance_unresolved",
+        "SST.Gravity.equivalencePrinciple_si_dimensions"
+      ],
+      "declaration_kinds": {
+        "SST.Gravity.freeFallAccel": "definition",
+        "SST.Gravity.eotvosParameter": "definition",
+        "SST.Gravity.uff_wep_iff_K_eq_one_and_eotvos_formula": "substantive_proof",
+        "SST.Gravity.microscopeEtaSigma": "definition",
+        "SST.Gravity.microscope_falsifies_K_mismatch_and_euler_K_two": "substantive_proof",
+        "SST.Gravity.swirlGravitationExpr": "definition",
+        "SST.Gravity.comptonBalanceTanSq": "definition",
+        "SST.Gravity.archimedesBuoyancyAccel": "definition",
+        "SST.Gravity.canon_gswirl_circularity_balanceAngle_and_buoyancy_obstruction": "substantive_proof",
+        "SST.Gravity.equivalencePrinciple_provenance_unresolved": "metadata",
+        "SST.Gravity.equivalencePrinciple_si_dimensions": "identity"
+      },
+      "assumptions": [
+        "UFF/WEP equivalence assumes passive gravitational mass M_G = E_0 / c^2 and positive inertial mass M_I > 0.",
+        "MICROSCOPE falsification uses the published 1-sigma benchmark sigma_eta = 1.5e-15 at 3-sigma threshold.",
+        "First-principles substrate derivation of universal K = 1 and Newton's constant G without calibrated Planck/Compton inputs remains unresolved."
+      ],
+      "unresolved_obligations": [
+        "First-principles derivation of universal K_A = K_B = 1 across distinct particle families.",
+        "Non-circular substrate derivation of Newton's constant G independent of t_p and m_e.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation remain NOT_RUN."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T006",
+        "SST_T033",
+        "SST_T069",
+        "SST_T070",
+        "SST_T080",
+        "SST_T086"
+      ],
+      "dimension_check": "SST.Gravity.equivalencePrinciple_si_dimensions",
+      "notes": [
+        "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 03, Wave 2). Empirical gates G7-G9 remain NOT_RUN."
+      ]
     }
   ]
 }
