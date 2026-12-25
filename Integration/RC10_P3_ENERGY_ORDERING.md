@@ -39,4 +39,12 @@ The T061 Piola vorticity `W_m = G (∂ₜΦ + m (−v N + u B))` is affine in `m
 | `9` | `+3` | `8.583661` | `7.260122` | `[4.577, 9.944]` |
 | `12` | `+6` | `8.586996` | `7.262749` | `[4.578, 9.948]` |
 
-Because the `O(aStar² m²)` twist energy variation (`~ 4 × 10⁻³`) is much smaller than the total self-energy discretization uncertainty (`± 2.68`), the **absolute** energy intervals overlap across all `m`. Separating the winding sectors rigorously requires a dedicated direct difference estimator for `ΔE(m) = E(m) − E(0) = c₁ m + c₂ m²` (open next step for P3).
+Because the `O(aStar² m²)` twist energy variation (`~ 4 × 10⁻³`) is much smaller than the total self-energy discretization uncertainty (`± 2.68`), the **absolute** energy intervals overlap across all `m`.
+
+### Direct Quadratic-Difference Estimator (`ΔE(m) = m c₁ + m² E₁`)
+
+Using the Lean-verified identity `biotSavart_affine_energy_increment` in [WindingEnergyBridge.lean](../Verification/WindingEnergyBridge.lean), [rc10_p3_winding_diff.mjs](../Verification/rc10_p3_winding_diff.mjs) (SHA-256 `9A94D587ABB8E71A7AEB5D8147B75EF0BBC0F712B6355194249291540A5233C4`) evaluates `c₁` and `E₁` directly on a three-level resolution ladder (`64×4×6 → 96×5×8 → 128×6×10`; raw data in [RC10_P3_WINDING_DIFF.json](RC10_P3_WINDING_DIFF.json), SHA-256 `4971A361527B7B6A58FE76D037B5E0AABCDDF5419EE1D631948EE6E95568AC5C`):
+
+- `c₁ ∈ [-0.000744, -0.000486]` (strictly negative), `E₁ ∈ [+0.0000399, +0.0000856]` (strictly positive).
+- **Strictly separated ordering vs. native sector `m = 0`:** `ΔE(3) ∈ [-0.001874, -0.000689] < 0`, `ΔE(4) ∈ [-0.002339, -0.000576] < 0`, and `ΔE(5) ∈ [-0.002724, -0.000292] < 0`, separating `m ∈ {3, 4, 5}` strictly below `m = 0`.
+- Continuous minimizer `m* = -c₁ / (2 E₁) ∈ [2.84, 9.32]` (midpoint `4.90`, trending along `4.28 → 4.58 → 4.90`; pairwise ordering among `m ∈ {3..9}` remains overlapping and honestly open).

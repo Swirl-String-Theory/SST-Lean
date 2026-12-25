@@ -1,0 +1,320 @@
+{
+  "schema": "sst-story02-candidate-pressure-probe-v1",
+  "method": "Deterministic two-resolution Piola Biot-Savart quadrature (exploratory; not interval-certified)",
+  "resolutions": {
+    "coarse": [
+      360,
+      18,
+      28
+    ],
+    "fine": [
+      520,
+      24,
+      36
+    ]
+  },
+  "elapsed_s": 2.74,
+  "equilibrium_existence_status": "OPEN",
+  "candidates": [
+    {
+      "id": "p1_control_m0_eps0",
+      "label": "P1 native circular-core control (m=0, eps=0)",
+      "parameters": {
+        "R0": 1.0,
+        "b": 0.154,
+        "a": 0.0701925,
+        "aStar": 0.03509625,
+        "Gamma": 1.0,
+        "m_twist": 0.0,
+        "eps": 0.0,
+        "phi0": 0.0,
+        "exp_abs_eps_times_aStar": 0.035096,
+        "within_injective_tube": true
+      },
+      "max_abs_strain_fine": 0.146203,
+      "max_abs_resolution_diff": 5.1e-05,
+      "nonzero_residual_detected": true,
+      "probes": [
+        {
+          "point": "t=0, th=pi/4",
+          "t0": 0.0,
+          "th0": 0.785398,
+          "strain_coarse": -0.071017,
+          "strain_fine": -0.071051,
+          "abs_diff": 3.3e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/4",
+          "t0": 0.523599,
+          "th0": 0.785398,
+          "strain_coarse": -0.146181,
+          "strain_fine": -0.146203,
+          "abs_diff": 2.2e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/4, th=pi/4",
+          "t0": 0.785398,
+          "th0": 0.785398,
+          "strain_coarse": -0.137162,
+          "strain_fine": -0.137185,
+          "abs_diff": 2.4e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/3, th=pi/4",
+          "t0": 1.047198,
+          "th0": 0.785398,
+          "strain_coarse": -0.101318,
+          "strain_fine": -0.101323,
+          "abs_diff": 5e-06,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=0",
+          "t0": 0.523599,
+          "th0": 0.0,
+          "strain_coarse": -0.026129,
+          "strain_fine": -0.026155,
+          "abs_diff": 2.7e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/2",
+          "t0": 0.523599,
+          "th0": 1.570796,
+          "strain_coarse": -0.000589,
+          "strain_fine": -0.00064,
+          "abs_diff": 5.1e-05,
+          "sign_stable": true
+        }
+      ]
+    },
+    {
+      "id": "candidate1_twisted_m3_eps0",
+      "label": "Candidate 1: twistedCandidate circular-core (m=3, H=-3, eps=0)",
+      "parameters": {
+        "R0": 1.0,
+        "b": 0.154,
+        "a": 0.0701925,
+        "aStar": 0.03509625,
+        "Gamma": 1.0,
+        "m_twist": 3.0,
+        "eps": 0.0,
+        "phi0": 0.0,
+        "exp_abs_eps_times_aStar": 0.035096,
+        "within_injective_tube": true
+      },
+      "max_abs_strain_fine": 0.146651,
+      "max_abs_resolution_diff": 4.1e-05,
+      "nonzero_residual_detected": true,
+      "probes": [
+        {
+          "point": "t=0, th=pi/4",
+          "t0": 0.0,
+          "th0": 0.785398,
+          "strain_coarse": -0.071016,
+          "strain_fine": -0.071049,
+          "abs_diff": 3.3e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/4",
+          "t0": 0.523599,
+          "th0": 0.785398,
+          "strain_coarse": -0.14664,
+          "strain_fine": -0.146651,
+          "abs_diff": 1.1e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/4, th=pi/4",
+          "t0": 0.785398,
+          "th0": 0.785398,
+          "strain_coarse": -0.137599,
+          "strain_fine": -0.137619,
+          "abs_diff": 1.9e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/3, th=pi/4",
+          "t0": 1.047198,
+          "th0": 0.785398,
+          "strain_coarse": -0.101318,
+          "strain_fine": -0.101323,
+          "abs_diff": 5e-06,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=0",
+          "t0": 0.523599,
+          "th0": 0.0,
+          "strain_coarse": -0.026592,
+          "strain_fine": -0.026608,
+          "abs_diff": 1.6e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/2",
+          "t0": 0.523599,
+          "th0": 1.570796,
+          "strain_coarse": -0.001041,
+          "strain_fine": -0.001082,
+          "abs_diff": 4.1e-05,
+          "sign_stable": true
+        }
+      ]
+    },
+    {
+      "id": "candidate2_quadrupole_eps0012_phi0",
+      "label": "Candidate 2: P4A quadrupole-deformed (m=0, eps=3/250=0.012, phi0=0)",
+      "parameters": {
+        "R0": 1.0,
+        "b": 0.154,
+        "a": 0.0701925,
+        "aStar": 0.03509625,
+        "Gamma": 1.0,
+        "m_twist": 0.0,
+        "eps": 0.012,
+        "phi0": 0.0,
+        "exp_abs_eps_times_aStar": 0.03552,
+        "within_injective_tube": true
+      },
+      "max_abs_strain_fine": 0.086409,
+      "max_abs_resolution_diff": 0.006243,
+      "nonzero_residual_detected": true,
+      "probes": [
+        {
+          "point": "t=0, th=pi/4",
+          "t0": 0.0,
+          "th0": 0.785398,
+          "strain_coarse": 0.080166,
+          "strain_fine": 0.086409,
+          "abs_diff": 0.006243,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/4",
+          "t0": 0.523599,
+          "th0": 0.785398,
+          "strain_coarse": 0.008022,
+          "strain_fine": 0.01239,
+          "abs_diff": 0.004368,
+          "sign_stable": false
+        },
+        {
+          "point": "t=pi/4, th=pi/4",
+          "t0": 0.785398,
+          "th0": 0.785398,
+          "strain_coarse": 0.018738,
+          "strain_fine": 0.021962,
+          "abs_diff": 0.003224,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/3, th=pi/4",
+          "t0": 1.047198,
+          "th0": 0.785398,
+          "strain_coarse": 0.055228,
+          "strain_fine": 0.058048,
+          "abs_diff": 0.002821,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=0",
+          "t0": 0.523599,
+          "th0": 0.0,
+          "strain_coarse": -0.026428,
+          "strain_fine": -0.026456,
+          "abs_diff": 2.7e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/2",
+          "t0": 0.523599,
+          "th0": 1.570796,
+          "strain_coarse": -0.000539,
+          "strain_fine": -0.000591,
+          "abs_diff": 5.2e-05,
+          "sign_stable": true
+        }
+      ]
+    },
+    {
+      "id": "candidate2b_quadrupole_eps008_phi0",
+      "label": "Candidate 2b: P4A quadrupole-deformed (m=0, eps=0.08, phi0=0)",
+      "parameters": {
+        "R0": 1.0,
+        "b": 0.154,
+        "a": 0.0701925,
+        "aStar": 0.03509625,
+        "Gamma": 1.0,
+        "m_twist": 0.0,
+        "eps": 0.08,
+        "phi0": 0.0,
+        "exp_abs_eps_times_aStar": 0.038019,
+        "within_injective_tube": true
+      },
+      "max_abs_strain_fine": 0.969439,
+      "max_abs_resolution_diff": 0.041541,
+      "nonzero_residual_detected": true,
+      "probes": [
+        {
+          "point": "t=0, th=pi/4",
+          "t0": 0.0,
+          "th0": 0.785398,
+          "strain_coarse": 0.927898,
+          "strain_fine": 0.969439,
+          "abs_diff": 0.041541,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/4",
+          "t0": 0.523599,
+          "th0": 0.785398,
+          "strain_coarse": 0.872441,
+          "strain_fine": 0.901524,
+          "abs_diff": 0.029084,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/4, th=pi/4",
+          "t0": 0.785398,
+          "th0": 0.785398,
+          "strain_coarse": 0.892717,
+          "strain_fine": 0.914241,
+          "abs_diff": 0.021525,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/3, th=pi/4",
+          "t0": 1.047198,
+          "th0": 0.785398,
+          "strain_coarse": 0.932934,
+          "strain_fine": 0.951686,
+          "abs_diff": 0.018751,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=0",
+          "t0": 0.523599,
+          "th0": 0.0,
+          "strain_coarse": -0.028184,
+          "strain_fine": -0.028215,
+          "abs_diff": 3.2e-05,
+          "sign_stable": true
+        },
+        {
+          "point": "t=pi/6, th=pi/2",
+          "t0": 0.523599,
+          "th0": 1.570796,
+          "strain_coarse": -0.000272,
+          "strain_fine": -0.000331,
+          "abs_diff": 5.9e-05,
+          "sign_stable": true
+        }
+      ]
+    }
+  ]
+}

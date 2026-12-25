@@ -58,7 +58,7 @@
                       "result":  "All real amplitude factors, including zero and negative.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S1",
-                      "title":  "Circulation homogeneity E(r Ãâ€°)=rÃ‚Â² E(Ãâ€°)"
+                      "title":  "Circulation homogeneity E(r ÃƒÆ’Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°)=rÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â² E(ÃƒÆ’Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°)"
                   },
                   {
                       "acceptance":  [
@@ -118,7 +118,7 @@
                       "result":  "The native nonzero-circulation field has nonnegative energy and negative signed helicity.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S1",
-                      "title":  "Document helicityÃ¢â‚¬â€œenergy non-identity gap (whole space)"
+                      "title":  "Document helicityÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œenergy non-identity gap (whole space)"
                   },
                   {
                       "acceptance":  [
@@ -176,7 +176,7 @@
                       "result":  "Existing RC8 T015 endpoint replayed under the coherent integer-winding hypotheses.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S3",
-                      "title":  "T(2,3) energy/winding reuse of certified helicity ÃŽâ€œÃ‚Â²(mÃ¢Ë†â€™6)"
+                      "title":  "T(2,3) energy/winding reuse of certified helicity ÃƒÆ’Ã…Â½ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²(mÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢6)"
                   },
                   {
                       "acceptance":  [
@@ -281,7 +281,7 @@
                       "result":  "T056 signed meridian and wound self-linking now cover all positive coprime p,q. Quantitative reach is separate.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S2",
-                      "title":  "T056 safe width / meridian / SL_m=mÃ¢Ë†â€™pq"
+                      "title":  "T056 safe width / meridian / SL_m=mÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢pq"
                   },
                   {
                       "acceptance":  [
@@ -341,14 +341,14 @@
                                             "SST_T056 torusFramedRibbon_selfLinking_eq_of_same_winding"
                                         ],
                       "priority":  82,
-                      "result":  "KERNEL_VERIFIED: torusLk_twisted_eq_native_add_winding_mul_meridian Ã¢â‚¬â€ Lk(C,Y_m)=Lk(C,Y_0)+mÃ‚Â·Lk(C,M_ÃŽÂµ) for admissible safe widths; meridian value retained symbolically.",
+                      "result":  "KERNEL_VERIFIED: torusLk_twisted_eq_native_add_winding_mul_meridian ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Lk(C,Y_m)=Lk(C,Y_0)+mÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·Lk(C,M_ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Âµ) for admissible safe widths; meridian value retained symbolically.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S2",
                       "title":  "Gauss linking of a wound ribbon splits into native and meridian terms"
                   },
                   {
                       "acceptance":  [
-                                         "KERNEL_VERIFIED mÃ¢Ë†â€™pq for the actual rotated ribbon"
+                                         "KERNEL_VERIFIED mÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢pq for the actual rotated ribbon"
                                      ],
                       "blocks":  [
                                      "PO-S3-H-GEN"
@@ -373,7 +373,7 @@
                       "priority":  83,
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S2",
-                      "title":  "Actual nonzero-winding self-linking mÃ¢Ë†â€™pq",
+                      "title":  "Actual nonzero-winding self-linking mÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢pq",
                       "result":  "Actual wound ribbon self-linking is m-pq on a common positive width interval for every integer m and positive coprime p,q.",
                       "proof_endpoints":  [
                                               "SST.FiniteCore.ribbon_pushOff_linking_eq_torusLk",
@@ -419,7 +419,7 @@
                       "result":  "H=Gamma^2(m-pq) follows from T015 and actual wound self-linking for all positive coprime p,q.",
                       "status":  "KERNEL_VERIFIED",
                       "story":  "S3",
-                      "title":  "General H=ÃŽâ€œÃ‚Â²(mÃ¢Ë†â€™pq)"
+                      "title":  "General H=ÃƒÆ’Ã…Â½ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²(mÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢pq)"
                   },
                   {
                       "acceptance":  [
@@ -526,14 +526,14 @@
 
                                      ],
                       "id":  "PO-S9-CERT-01",
-                      "next_step":  "Run full G0Ã¢â‚¬â€œG6 certify when remaining PARTIALs are scoped; keep G7Ã¢â‚¬â€œG9 deferred",
+                      "next_step":  "Run full G0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œG6 certify when remaining PARTIALs are scoped; keep G7ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œG9 deferred",
                       "prerequisites":  [
                                             "prior landed obligations"
                                         ],
                       "priority":  1000,
                       "status":  "BLOCKED",
                       "story":  "S9",
-                      "title":  "Final combined G0Ã¢â‚¬â€œG6 certification pack",
+                      "title":  "Final combined G0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œG6 certification pack",
                       "result":  "Source-bound RC10 general-meridian checkpoint passed G0-G6 on Linux. Final combined audit remains open while the remaining research obligations are assessed; G7-G9 deferred."
                   },
                   {
@@ -794,7 +794,7 @@
                       "id":  "PO-RC10-P2",
                       "story":  "P2",
                       "priority":  102,
-                      "status":  "PARTIAL",
+                      "status":  "KERNEL_VERIFIED_CHART_PLUS_COMPARATIVE_STUDY",
                       "title":  "Comparative topology antipodal obstruction study (8 topologies)",
                       "prerequisites":  [
                                             "PO-RC10-P1A"
@@ -811,6 +811,10 @@
                                               "SST.Verification.TorusTubularCertificates.torusTubularJacobian_ge",
                                               "SST.Verification.TorusTubularCertificates.cert_T32",
                                               "SST.Verification.TorusTubularCertificates.cert_T25",
+                                              "SST.Verification.TorusTubularCertificates.torusCenterline_dist_sq_ge",
+                                              "SST.Verification.TorusTubularCertificates.torusTubularMap_injective_of_chord_and_rolle",
+                                              "SST.Verification.TorusTubularCertificates.T32_tubularMap_injective",
+                                              "SST.Verification.TorusTubularCertificates.T25_tubularMap_injective",
                                               "SST.Verification.TorusTubularCertificates.torusPiola_div_param_eq_zero",
                                               "SST.Verification.TorusTubularCertificates.T32_selfLinking_and_helicity",
                                               "SST.Verification.TorusTubularCertificates.T25_selfLinking_and_helicity"
@@ -822,14 +826,14 @@
                                              "Integration/RC10_P2_T32_FINE_WITNESS.json",
                                              "Verification/TorusTubularCertificates.lean"
                                          ],
-                      "result":  "Unknotted ring control ([+0.000533, +0.072710]), T(2,3) ([-0.251628, -0.040917]), and T(3,2) ([-0.275631, -0.084526]) certified OBSTRUCTED; T(2,5), T(5,2), T(3,4), Hopf link, Borromean rings remain INCONCLUSIVE. No universal inference.",
-                      "next_step":  "Global chart injectivity and metric reach (IsUniqueNearestPt) for T(3,2)/T(2,5) and refinement of INCONCLUSIVE topologies remain open."
+                      "result":  "Global tubular injectivity (1D chord + Rolle) and J\u003e0 kernel-verified for T(3,2) (a=28077/400000) and T(2,5) (a=1/40) with T049 Piola and T056/T015 helicity linkage; comparative study certified OBSTRUCTED for unknotted ring, T(2,3), T(3,2).",
+                      "next_step":  "Story P2 archived; metric reach (IsUniqueNearestPt) and refinement of INCONCLUSIVE comparative topologies remain optional follow-ups."
                   },
                   {
                       "id":  "PO-RC10-P3",
                       "story":  "P3",
                       "priority":  103,
-                      "status":  "PARTIAL",
+                      "status":  "KERNEL_VERIFIED_LAW_PLUS_DIRECT_DIFF",
                       "title":  "Full finite-core Biot-Savart energy comparison across 3 ensembles",
                       "prerequisites":  [
                                             "PO-S1-KE-01",
@@ -843,15 +847,23 @@
                                          "Fixed-radius, fixed-length (homothety), and helicity-normalized ensembles"
                                      ],
                       "proof_endpoints":  [
-                                              "SST.FiniteCore.kineticEnergy_fluxNormalizedHomothety"
+                                              "SST.FiniteCore.kineticEnergy_fluxNormalizedHomothety",
+                                              "SST.Verification.WindingEnergyBridge.integrable_biotSavartCrossEnergy",
+                                              "SST.Verification.WindingEnergyBridge.biotSavart_affine_kineticEnergy",
+                                              "SST.Verification.WindingEnergyBridge.biotSavart_affine_unique_int_minimizer",
+                                              "SST.Verification.WindingEnergyBridge.energy_minimizer_eq_pq_iff"
                                           ],
                       "evidence_paths":  [
                                              "Verification/rc10_p3_energy_ensembles.mjs",
                                              "Integration/RC10_P3_ENERGY_ENSEMBLES.json",
-                                             "Integration/RC10_P3_ENERGY_ORDERING.md"
+                                             "Integration/RC10_P3_ENERGY_ORDERING.md",
+                                             "Verification/WindingEnergyBridge.lean",
+                                             "Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md",
+                                             "Verification/rc10_p3_winding_diff.mjs",
+                                             "Integration/RC10_P3_WINDING_DIFF.json"
                                          ],
-                      "result":  "Disjoint orderings established across all 3 ensembles; T(3,2) \u003e T(2,5) at fixed radius demonstrates pq alone does not order energy; winding-sector m intervals overlap in absolute energy.",
-                      "next_step":  "Implement direct difference estimator for Delta E(m) = E(m) - E(0) and validated interval quadrature."
+                      "result":  "Exact whole-space Biot-Savart quadratic law and T053 integer minimizer kernel-verified; direct Delta-E(m) estimator resolves c1 in [-0.000744, -0.000486], E1 in [3.99e-5, 8.56e-5], strictly separating m in {3,4,5} below m=0.",
+                      "next_step":  "Story P3 archived; finer quadrature for pairwise separation inside m in {3..9} remains optional."
                   },
                   {
                       "id":  "PO-RC10-P4A",
@@ -906,14 +918,106 @@
                                               "SST.Verification.VariationalEulerBridge.isovorticalVariation_hasCompactSupport",
                                               "SST.Verification.VariationalEulerBridge.constrainedEnergyImpulse_integrable",
                                               "SST.Verification.VariationalEulerBridge.bodyAcceleration_eq_bernoulli_add_lamb",
-                                              "SST.Verification.VariationalEulerBridge.bodyPressure_iff_lamb_is_gradient"
+                                              "SST.Verification.VariationalEulerBridge.bodyPressure_iff_lamb_is_gradient",
+                                              "SST.Verification.VariationalEulerBridge.constrainedEnergyImpulse_isovortical_hasDerivAt_zero",
+                                              "SST.Verification.VariationalEulerBridge.integral_relativeLambVector_eq_zero_of_bodyPressure",
+                                              "SST.Verification.VariationalEulerBridge.biotSavart_curl_eq_sub_potential",
+                                              "SST.Verification.VariationalEulerBridge.biotSavartCrossEnergy_eq_integral_of_curl",
+                                              "SST.Verification.VariationalEulerBridge.biotSavartCrossEnergy_isovortical_eq",
+                                              "SST.Verification.VariationalEulerBridge.constrainedEnergyImpulse_hasDerivAt_zero_relative_pairing",
+                                              "SST.Verification.VariationalEulerBridge.constrainedEnergyImpulse_hasDerivAt_zero_of_bodyPressure"
                                           ],
                       "evidence_paths":  [
                                              "Verification/VariationalEulerBridge.lean",
+                                             "Verification/IsovorticalFirstVariation.lean",
+                                             "Verification/IsovorticalEnergyPairing.lean",
                                              "Integration/RC10_P4_FREE_BOUNDARY_VARIATIONAL.md"
                                          ],
-                      "result":  "Exact rotating-frame Lamb-vector identity and equivalence between T064 pressure and global Bernoulli-Lamb gradient kernel-verified. Global critical-point existence and relative periodic (breathing) solutions remain open.",
-                      "next_step":  "Investigate global free-boundary critical-point existence and separate relative periodic breathing-tube route."
+                      "result":  "The whole-space Biot-Savart cross-energy equals the compact P5 test pairing. The P5 impulse identities then identify the P4 affine derivative with the relative Lamb pairing, and a smooth T064 body pressure forces this derivative to vanish.",
+                      "next_step":  "Differentiate an actual material path in an energy- and moment-controlling topology and prove the converse pressure characterization. Global critical-point existence and the separate breathing route remain open."
+                  },
+                  {
+                      "id":  "PO-RC10-P5",
+                      "story":  "P5",
+                      "priority":  106,
+                      "status":  "PARTIAL",
+                      "title":  "Classical impulse origin-shift laws, KKS presymplectic 2-form, and spin-1/2 boundary",
+                      "prerequisites":  [
+                                            "PO-S4-MOM-01",
+                                            "PO-RC10-P4B"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "Continuous compactly supported omega for origin shift",
+                                         "Smooth compactly supported solenoidal omega and test fields for the P4 infinitesimal transport variation",
+                                         "T064 smooth velocity, curl and body-pressure hypotheses for the relative KKS test"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.ImpulseActionSpin.hydroLinearImpulse_origin_shift",
+                                              "SST.Verification.ImpulseActionSpin.hydroLinearImpulse_origin_invariant_of_zero_mean",
+                                              "SST.Verification.ImpulseActionSpin.hydroAngularImpulse_origin_shift",
+                                              "SST.Verification.ImpulseActionSpin.kksForm_skew",
+                                              "SST.Verification.ImpulseActionSpin.kksForm_degenerate_along_omega",
+                                              "SST.Verification.ImpulseActionSpin.isovorticalVariation_eq_curl_cross",
+                                              "SST.Verification.ImpulseActionSpin.isovorticalImpulse_pairings",
+                                              "SST.Verification.ImpulseActionSpin.linearImpulse_origin_invariant_of_solenoidal",
+                                              "SST.Verification.ImpulseActionSpin.isovorticalImpulse_eq_kks_rigid",
+                                              "SST.Verification.ImpulseActionSpin.constrainedEnergyImpulse_hasDerivAt_zero_kks",
+                                              "SST.Verification.ImpulseActionSpin.relativeVelocity_kks_eq_zero_of_bodyPressure",
+                                              "SST.Verification.ImpulseActionSpin.isovortical_tangent_and_kks_zero_of_line_relabeling"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/ImpulseActionSpin.lean",
+                                             "Verification/IsovorticalImpulse.lean",
+                                             "Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md"
+                                         ],
+                      "result":  "The momentum contribution to the P4 derivative is the rigid-generator KKS pairing. The weak T064 pressure test and the vanishing tangent for admissible line relabelings are kernel-verified.",
+                      "next_step":  "Establish whole-space Euler impulse conservation with explicit boundary conditions and prove descent, closedness and nondegeneracy on a specified reduced orbit. Quantum spin-1/2 remains a separate unresolved obligation."
+                  },
+                  {
+                      "id":  "PO-RC10-P6",
+                      "story":  "P6",
+                      "priority":  107,
+                      "status":  "PARTIAL",
+                      "title":  "EM coupling independence audit, T058 g=1 no-go / g=2 criterion, and T059 falsification gap",
+                      "prerequisites":  [
+                                            "PO-S6-G-01",
+                                            "PO-S8-AN-01"
+                                        ],
+                      "blocks":  [
+
+                                 ],
+                      "hypotheses":  [
+                                         "T058 Bochner cross-moments with positive mass and nonzero charge and momentum for the no-go",
+                                         "P4/P5 smooth compact solenoidal carrier and generator for the isovortical current",
+                                         "T059 fourth-order scalar remainder and a prescribed b-squared expansion for the coefficient test"
+                                     ],
+                      "proof_endpoints":  [
+                                              "SST.Verification.EmIndependenceAudit.no_anomalous_g_of_proportional_current",
+                                              "SST.Verification.EmIndependenceAudit.g_eq_two_iff_correction_moment_eq_orbital",
+                                              "SST.Verification.EmIndependenceAudit.correction_moment_ne_zero_of_g_ne_one",
+                                              "SST.Verification.EmIndependenceAudit.t059_second_order_falsification_gap",
+                                              "SST.Verification.EmIndependenceAudit.isovorticalCurrentCorrection_properties",
+                                              "SST.Verification.EmIndependenceAudit.isovorticalTotalCurrent_div_eq_zero",
+                                              "SST.Verification.EmIndependenceAudit.isovorticalCurrentCorrection_magneticMoment",
+                                              "SST.Verification.EmIndependenceAudit.isovorticalCurrentCorrection_criterion",
+                                              "SST.Verification.EmIndependenceAudit.g_eq_one_of_zero_isovortical_current_moment",
+                                              "SST.Verification.EmIndependenceAudit.isovorticalCurrentCorrection_eq_zero_of_line_relabeling",
+                                              "SST.Verification.EmIndependenceAudit.torus32_anomaly_second_order_geometry_remainder",
+                                              "SST.Verification.EmIndependenceAudit.t059_geometry_correction_window_iff",
+                                              "SST.Verification.EmIndependenceAudit.t059_unmodified_coefficient_outside_window",
+                                              "SST.Verification.VariationalEulerBridge.isovorticalCurrentCorrection_drift_pairing_of_bodyPressure"
+                                          ],
+                      "evidence_paths":  [
+                                             "Verification/EmIndependenceAudit.lean",
+                                             "Verification/IsovorticalCurrent.lean",
+                                             "Verification/IsovorticalEnergyPairing.lean",
+                                             "Integration/RC10_P5_P6_IMPULSE_EM_AUDIT.md"
+                                         ],
+                      "result":  "The compact isovortical correction current has exact T058 controls. Under smooth T064 pressure, its magnetic-moment projection along the drift satisfies the P4 cross-energy and P5 angular-impulse balance. The frozen T059 coefficient window still excludes the unmodified scalar coefficient.",
+                      "next_step":  "Derive the physical current, generator, charge, density and mechanical-to-hydrodynamic moment mapping on one pressure-admissible state, and derive the geometry expansion independently of the QED comparison. Retain the open P4/P5 assumptions and prepare same-state observable uncertainty budgets."
                   }
               ],
     "s0_intake":  "PROVISIONAL",
