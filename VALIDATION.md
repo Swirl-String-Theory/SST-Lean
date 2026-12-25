@@ -1,5 +1,28 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 01 · Symplectic structure, action–phase mass shell, Kirchhoff point vortices & 3D KKS Helicity Casimir (`SST_T082`, `SST_T083`)
+
+Production Wave-1 Story 01 formalizing finite-dimensional canonical symplectic
+mechanics, the Canon v0.8.36 action–phase mass-shell Hamiltonian, 2D Kirchhoff–Routh
+point-vortex dynamics (`SST_T082`), and 3D continuum incompressible vortex
+Lie–Poisson / KKS symplectic reduction with exact Helicity Casimir invariance
+(`SST_T083`).
+
+- **Lean modules & ledgers (zero warnings, zero `sorry`, clean axioms).**
+  - [SST/Symplectic/CanonicalPoisson.lean](SST/Symplectic/CanonicalPoisson.lean) (`SST_T082`)
+  - [SST/Symplectic/PointVortexHamiltonian.lean](SST/Symplectic/PointVortexHamiltonian.lean) (`SST_T082`)
+  - [SST/Symplectic/VortexLiePoisson.lean](SST/Symplectic/VortexLiePoisson.lean) (`SST_T083`)
+  - [Integration/T082_SYMPLECTIC_POISSON.md](Integration/T082_SYMPLECTIC_POISSON.md) · [Integration/T083_VORTEX_LIE_POISSON_KKS.md](Integration/T083_VORTEX_LIE_POISSON_KKS.md)
+  - [Verification/test_extended_symplectic.py](Verification/test_extended_symplectic.py) (4 FP64 numerical checks: `Sp(2n)` inverse/det, fixed-`P` vs. fixed-`V` mass-shell rate, 3-vortex RK4 `E(2)` conservation of `H, Q, P, L`, Chronos–Kelvin invariance).
+- **Online Windows certification G0–G6 PASS.**
+  `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story01-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story01-windows`
+  exited `0`: G0 (`80` theorem IDs, `2280` declarations; online verified `3` pinned files, `66` Canon locators, `48` constant locators, `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`138` replayed kernel modules), G3/G4 (`2280` audited declarations, allowlisted axioms only, 8 Lean-generated `SolenoidalField`/`kksQuotientForm` exclusions in `Verification/PublicTheoremExclusions.json`), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **200/200** Python tests in `38.207s`).
+- **Unexecuted gates.** G7, G8, G9, Linux CI, and GPU runs remain `NOT_RUN`. Physical provenance of `ħ` (`D4`) remains `UNRESOLVED` and scientific status remains `EXPLORATORY_NOT_CERTIFIED` (`RELEASE_QUALIFIED = false`).
+
+[T082 ledger](Integration/T082_SYMPLECTIC_POISSON.md) ·
+[T083 ledger](Integration/T083_VORTEX_LIE_POISSON_KKS.md) ·
+[Certificate](.lake/certification/extended-story01-windows/CERTIFICATE.json)
+
 ## Extended SST Epic Story 00 · Governance, owner decision JSON & 46 verified `SST_CANON-v0.8.36` locators
 
 Governance tranche establishing whole-epic authorization for the eight extended

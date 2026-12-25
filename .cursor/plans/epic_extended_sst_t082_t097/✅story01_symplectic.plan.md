@@ -4,13 +4,13 @@ overview: Formalize canonical symplectic/Poisson algebra, Noether theorem, Canon
 todos:
   - id: s01-lean
     content: Implement SST/Symplectic/CanonicalPoisson.lean, PointVortexHamiltonian.lean, and VortexLiePoisson.lean
-    status: pending
+    status: completed
   - id: s01-registry
     content: Wire SST.lean, register SST_T082 and SST_T083 in THEOREM_REGISTRY.json, write Integration ledgers and Verification/test_extended_symplectic.py
-    status: pending
+    status: completed
   - id: s01-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Symplectic/*.lean` bouwen zonder waarschuwingen en zonder `sorry`
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T082`, `SST_T083`), ledgers en `Verification/test_extended_symplectic.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 01 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Symplectic/*.lean` bouwen zonder waarschuwingen en zonder `sorry`
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T082`, `SST_T083`), ledgers en `Verification/test_extended_symplectic.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 01 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story01-windows/CERTIFICATE.json` (`G0–G6 PASS`, `80` IDs, `2280` decls, `138` modules, `200/200` Python-tests)
+- Commit: *(volgt direct in Story 01 commit; bijgehouden in `epic.plan.md`)*

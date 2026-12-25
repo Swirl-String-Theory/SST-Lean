@@ -2985,6 +2985,46 @@
       "module": "SST.Vorticity.ThinTubeHelicity",
       "kind": "support",
       "reason": "Curl-linearity helper under the regularity used by T011 and T016."
+    },
+    "SST.Symplectic.SolenoidalField.compactSupport": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.Symplectic.SolenoidalField.div_free": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.Symplectic.SolenoidalField.mk.congr_simp": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.Symplectic.SolenoidalField.mk.inj": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.Symplectic.SolenoidalField.mk.injEq": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.Symplectic.SolenoidalField.mk.sizeOf_spec": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
+    },
+    "SST.Symplectic.SolenoidalField.smooth": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated projection exposing a structure hypothesis."
+    },
+    "SST.Symplectic.kksQuotientForm.congr_simp": {
+      "module": "SST.Symplectic.VortexLiePoisson",
+      "kind": "generated",
+      "reason": "Lean-generated congruence theorem for quotient bilinear lift."
     }
   }
 }

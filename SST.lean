@@ -130,3 +130,6 @@ import SST.ElectronClosure.FermionicExchange
 import SST.ElectronClosure.ElectronMagneticMoment
 import SST.ElectronClosure.JointElectronClosure
 import SST.ElectronClosure.FalsifiablePredictions
+import SST.Symplectic.CanonicalPoisson
+import SST.Symplectic.PointVortexHamiltonian
+import SST.Symplectic.VortexLiePoisson

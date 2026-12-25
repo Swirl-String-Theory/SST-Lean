@@ -924,3 +924,33 @@ example : ¬ (SST.intervalContainmentAccepted (0 : ℝ) 1 0 2 ∧
 example : ¬ SST.g9EmpiricalValidationGateOpen true false true true true true true true :=
   SST.g9EmpiricalValidationGate_blocked_if_any_prerequisite_missing
     true false true true true true true true (Or.inr (Or.inl rfl))
+
+-- T082: Sp(2n) J^2 = -I, Canon action-phase mass-shell clock dilation, and Kirchhoff central extension.
+example : SST.Symplectic.symplecticJ 2 * SST.Symplectic.symplecticJ 2 = -1 ∧
+    SST.Symplectic.IsSymplecticMatrix (1 : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ) :=
+  ⟨(SST.Symplectic.symplecticJ_skew_sq_and_group_closure 2 0 0 1 1 1).2.1,
+    (SST.Symplectic.symplecticJ_skew_sq_and_group_closure 2 0 0 1 1 1).2.2.2.2.1⟩
+
+example : SST.swirlClock (3 * 5 ^ 2 / SST.Symplectic.actionPhaseMassShell 5 3 20) 5 =
+    20 / SST.Symplectic.actionPhaseMassShell 5 3 20 :=
+  (SST.Symplectic.actionPhaseMassShell_hamilton_clock_and_fixedMomentum_guard
+    (c := 5) (P := 3) (I := 0) (Ω₀ := 0) (E₀ := fun _ => 20)
+    (by norm_num) (by norm_num) (hasDerivAt_const (0 : ℝ) (20 : ℝ))).2.2.2.1
+
+example : SST.Symplectic.vortexPoissonBracket (fun _ : Fin 2 => (3 : ℝ))
+    (SST.Symplectic.vortexLinearImpulseX (fun _ : Fin 2 => (3 : ℝ)))
+    (SST.Symplectic.vortexLinearImpulseY (fun _ : Fin 2 => (3 : ℝ))) (fun _ => (0, 0)) = 6 := by
+  have h := (SST.Symplectic.vortexPoissonBracket_central_extension_and_angular_algebra
+    (fun _ : Fin 2 => (3 : ℝ)) (fun _ => by norm_num)
+    (SST.Symplectic.vortexLinearImpulseX (fun _ : Fin 2 => (3 : ℝ)))
+    (SST.Symplectic.vortexLinearImpulseY (fun _ : Fin 2 => (3 : ℝ))) (fun _ => (0, 0))).2.2.1
+  simpa using h.trans (by norm_num)
+
+-- T083: Solenoidal Lie bracket self-vanishing and KKS skew-symmetry.
+example (η : SST.Symplectic.SolenoidalField) :
+    SST.Symplectic.vortexLieBracket η η = 0 :=
+  (SST.Symplectic.vortexLieBracket_skew_and_jacobi η η η).2.1
+
+example (ω η₁ η₂ : SST.EulerSpace3 → SST.EulerSpace3) :
+    SST.Symplectic.kksTwoForm ω η₁ η₂ = -SST.Symplectic.kksTwoForm ω η₂ η₁ :=
+  (SST.Symplectic.kksTwoForm_skew_and_relabeling_degenerate ω η₁ η₂).1
