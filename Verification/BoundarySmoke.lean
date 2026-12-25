@@ -862,3 +862,65 @@ example : SST.slaterTwoBody SST.spinUp SST.spinUp = 0 :=
 example : ¬ SST.d6FermionicExchangeGateOpen true true true true true false 1 :=
   SST.d6FermionicExchangeGate_blocked_if_any_prerequisite_missing true true true true true false 1
     (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+
+-- T078: magnetic anomaly split, T(2,3) sign & T(p,2) QED exclusion, fitted-g circularity, and D8 gate.
+example : SST.torusPQLeadingCoeff 2 3 = -(15 / 16) :=
+  (SST.torus_pq_anomaly_coefficients_and_Tp2_exclusion 2 3 0 3 (by decide)).2.2.1.1
+
+example : |(2.002 : ℝ) - 2| = 2 * |SST.magneticAnomaly 2.002 - SST.magneticAnomaly 2| :=
+  (SST.magneticMoment_separate_g_and_anomaly_falsifiers 2.002 2 0 0 0 0 0).1
+
+example : SST.gyromagneticRatio (2 * 5 * 13 / (3 * (7 / 2))) 3 5 * (7 / 2) = 13 :=
+  (SST.magneticMoment_mass_inertia_and_calibrated_circularity
+    (e := 3) (hbar := 7) (m_e := 5) (E₀ := 11) (c := 2) (K := 1) (α := 1) (μ_target := 13)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.2.1
+
+example : ¬ SST.d8MagneticMomentGateOpen true true true true true false 1 1 :=
+  SST.d8MagneticMomentGate_blocked_if_any_prerequisite_missing true true true true true false 1 1
+    (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
+
+-- T079: single-parameter-freeze four-group hierarchy, transitive circularity, partial-PASS exclusion, and D9 gate.
+example : SST.classicalElectronRadiusExpr 2 3 (5 * 7 ^ 2) =
+    SST.siFineStructureFromCharge 2 3 11 7 * SST.reducedComptonLengthExpr 11 5 7 :=
+  (SST.jointElectron_fourGroup_cross_consistency
+    (e := 2) (M_I := 5) (E₀ := 5 * 7 ^ 2) (eps0 := 3) (mu0 := 1 / (3 * 7 ^ 2))
+    (hbar := 11) (c := 7) (g_e := 2) (r := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) rfl (by norm_num)).2.2.2.1
+
+example : SST.bohrMagneton ((1 + 1 / 10 : ℝ) * 2) 11 ((1 + 1 / 5) * 5) /
+    SST.bohrMagneton 2 11 5 = (1 + 1 / 10) / (1 + 1 / 5) :=
+  (SST.single_parameter_freeze_couples_mass_and_moment_errors
+    (e_ref := 2) (m_ref := 5) (eps0 := 3) (hbar := 11) (c := 7) (E₀ := 13)
+    (δ_e := 1 / 10) (δ_M := 1 / 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)).2.1
+
+example : ¬ SST.d9JointElectronClosureGateOpen true true true true true true false true true true true :=
+  SST.partial_sector_pass_not_joint_closure.1
+
+example : ¬ SST.jointFourBoxContains 0 1 2 0 1 0 0 1 0 0 1 0 :=
+  SST.joint_four_observable_box_containment_and_mismatch 0 1 2 0 1 0 0 1 0 0 1 0
+    (Or.inl (Or.inl (by norm_num)))
+
+-- T080: uncertainty trichotomy, Fan et al. (2023) 3-sigma rejection, K=2 rejection, and G9 gate.
+example : SST.predictionRejected 2 (1 / 2) 0 1 0 0 :=
+  (SST.physical_and_carrier_exclusion_criteria_T059_T069_T070_T078
+    (e := 1) (hbar := 1) (E₀ := 1) (c := 1) (ε := 1 / 2) (a_lo := 2 / 1000) (a_hi := 3 / 1000)
+    one_ne_zero one_ne_zero (by norm_num) le_rfl).1
+
+example : SST.intervalDisjointRejected (2 / 1000 : ℝ) (3 / 1000)
+    (115965218059 / 100000000000000 - 3 * (13 / 100000000000000))
+    (115965218059 / 100000000000000 + 3 * (13 / 100000000000000)) :=
+  (SST.physical_and_carrier_exclusion_criteria_T059_T069_T070_T078
+    (e := 1) (hbar := 1) (E₀ := 1) (c := 1) (ε := 1 / 2) (a_lo := 2 / 1000) (a_hi := 3 / 1000)
+    one_ne_zero one_ne_zero (by norm_num) le_rfl).2.2.1
+
+example : ¬ (SST.intervalContainmentAccepted (0 : ℝ) 1 0 2 ∧
+    SST.intervalDisjointRejected (0 : ℝ) 1 0 2) :=
+  (SST.uncertainty_budget_trichotomy_and_monotonicity 0 0 0 0 0 0 0 1 0 1 0 2
+    (by norm_num)).2.2.1
+
+example : ¬ SST.g9EmpiricalValidationGateOpen true false true true true true true true :=
+  SST.g9EmpiricalValidationGate_blocked_if_any_prerequisite_missing
+    true false true true true true true true (Or.inr (Or.inl rfl))
