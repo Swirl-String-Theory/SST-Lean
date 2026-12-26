@@ -19,7 +19,7 @@ todos:
     status: completed
   - id: story05-geometric-phase
     content: Story 05 — Geometric phase, U(1) Berry holonomy, spin-1/2 solid angle, and toroidal eigenmodes (SST_T090–T091)
-    status: pending
+    status: completed
   - id: story06-quantum
     content: Story 06 — Quantum mechanics, Hilbert/Born/Robertson, unitary/Ehrenfest, R<->T bridge, and hbar->0 Madelung limit (SST_T092–T093)
     status: pending
@@ -37,7 +37,7 @@ isProject: true
 ## Autorisatie en reikwijdte
 
 - **Beslisrecord:** [`Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json`](../../../Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json) (`whole_epic`, `commit_after_each_story: true`, `push: false`, 46 nieuwe geverifieerde `SST_CANON-v0.8.36`-ankers toegevoegd zonder Canon-pinwijziging).
-- **Baseline:** `HEAD` `edff52620f76c7d94a110687d7681bb5b9c0d8c0` (`78` families `SST_T001`–`SST_T081`, `2.226` declaraties, `135` modules, `196/196` Python-tests, `G0–G6 PASS`).
+- **Baseline:** `HEAD` `edff5262804cc900756dd5fa2567af0cc7b4c71d` (`78` families `SST_T001`–`SST_T081`, `2.226` declaraties, `135` modules, `196/196` Python-tests, `G0–G6 PASS`).
 - **Epistemische grens:** `empirical_status = "NOT_RUN"`, `G7–G9 = NOT_RUN`, `RELEASE_QUALIFIED = false`, uitsluitend `{propext, Classical.choice, Quot.sound}`, nul `sorry`, `-DwarningAsError=true`. Externe bronnen (`SST-Workbench`, `SwirlStringTheory`) blijven strikt read-only.
 - **Uitgesteld (`SST_T098+`):** Meerdeeltjesdynamica en Kosmologie.
 
@@ -49,8 +49,8 @@ isProject: true
 | 1 | Story 01 · Symplectische structuur | `SST_T082`, `SST_T083` | [✅story01_symplectic.plan.md](✅story01_symplectic.plan.md) | `completed` | `287d8dea` |
 | 1 | Story 02 · Relativiteit & PPN | `SST_T084`, `SST_T085` | [✅story02_relativity.plan.md](✅story02_relativity.plan.md) | `completed` | `3bc00759` |
 | 2 | Story 03 · Zwaartekracht & UFF/WEP | `SST_T086`, `SST_T087` | [✅story03_gravity.plan.md](✅story03_gravity.plan.md) | `completed` | `60105946` |
-| 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [✅story04_radiation.plan.md](✅story04_radiation.plan.md) | `completed` | `.lake/certification/extended-story04-windows/CERTIFICATE.json` |
-| 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [story05_geometric_phase.plan.md](story05_geometric_phase.plan.md) | `pending` | — |
+| 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [✅story04_radiation.plan.md](✅story04_radiation.plan.md) | `completed` | `ec6c0f34` |
+| 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [✅story05_geometric_phase.plan.md](✅story05_geometric_phase.plan.md) | `completed` | `git log` op de [T090-ledger](../../../Integration/T090_BERRY_HOLONOMY.md) |
 | 3 | Story 06 · Kwantummechanica | `SST_T092`, `SST_T093` | [story06_quantum.plan.md](story06_quantum.plan.md) | `pending` | — |
 | 4 | Story 07 · Verstrengeling & Bell | `SST_T094`, `SST_T095` | [story07_entanglement.plan.md](story07_entanglement.plan.md) | `pending` | — |
 | 4 | Story 08 · Deeltjesfamilies | `SST_T096`, `SST_T097` | [story08_particles.plan.md](story08_particles.plan.md) | `pending` | — |
@@ -62,7 +62,7 @@ isProject: true
 - [x] Story 02 · Relativiteit & PPN (`SST_T084`–`SST_T085`)
 - [x] Story 03 · Zwaartekracht & UFF/WEP (`SST_T086`–`SST_T087`)
 - [x] Story 04 · Straling & $T^{\mu\nu}$ (`SST_T088`–`SST_T089`)
-- [ ] Story 05 · Geometrische fase (`SST_T090`–`SST_T091`)
+- [x] Story 05 · Geometrische fase (`SST_T090`–`SST_T091`)
 - [ ] Story 06 · Kwantummechanica (`SST_T092`–`SST_T093`)
 - [ ] Story 07 · Verstrengeling & Bell (`SST_T094`–`SST_T095`)
 - [ ] Story 08 · Deeltjesfamilies (`SST_T096`–`SST_T097`)

@@ -142,3 +142,6 @@ import SST.Gravity.EquivalencePrinciple
 import SST.Radiation.WavePropagation
 import SST.Radiation.DispersionCausalCone
 import SST.Radiation.StressEnergyMomentum
+import SST.GeometricPhase.BerryHolonomy
+import SST.GeometricPhase.SpinHalfBerryPhase
+import SST.GeometricPhase.ToroidalEigenmodes

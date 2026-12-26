@@ -32,4 +32,4 @@ isProject: true
 ## Trace
 
 - Certificaat: `.lake/certification/extended-story04-windows/CERTIFICATE.json` (`86` IDs, `2388` decls, `147` modules, `212/212` tests, `G0–G6 PASS`, `G7–G9 NOT_RUN`)
-- Commit: *(volgt direct na ✅-hernoeming)*
+- Commit: `ec6c0f34`

@@ -1,5 +1,39 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 05 · Berry holonomy and toroidal eigenmodes (`SST_T090`, `SST_T091`)
+
+T090 proves the local Berry connection and curvature, integer-turn invariance of
+closed-loop holonomy, material circulation and gauge guards, and the normalized
+spin-half latitude phase with the T075 equatorial central element. T091 proves
+Bishop reference-frame holonomy invariance, the flat-torus mode spectrum and
+cyclic characters, the high-mode dispersion law, the small-gap inverse-cubic
+zeta limit and phase/basis invariance of complex overlap.
+
+Online Windows certification exited 0 with G0–G6 PASS. The run covered 88
+theorem families, 2,442 declarations, 150 kernel-replayed modules and 215/215
+Python tests. G0 verified the 3 pinned sources, 66 Canon locators, 48 constant
+locators and 7 Workbench locators. G3/G4 used the existing allowlist with
+complete public-theorem coverage. G7–G9 were NOT_RUN. The physical gauge-sector
+derivation and Workbench parity remain open.
+
+[Certificate](.lake/certification/extended-story05-windows/CERTIFICATE.json) ·
+[T090 ledger](Integration/T090_BERRY_HOLONOMY.md) ·
+[T091 ledger](Integration/T091_TOROIDAL_EIGENMODES.md)
+
+
+## Euler vortex literature branch integration
+
+Merge commit `116cb383` integrates the literature branch tip `9d367c2d`.
+The production baseline already contained the literature proofs and registry
+entries. G6 now also compiles `SolerDyadic`, `ThreeVortexCollapse` and
+`DraftTubeBenchmark` with `-DwarningAsError=true`.
+
+Online Windows certification exited 0 with G0–G6 PASS, 86 registered theorem
+families, 2,388 audited declarations, 147 kernel-replayed modules and 212/212
+Python tests. G7–G9 were NOT_RUN.
+[Certificate](.lake/certification/euler-vortex-literature-reconciled/CERTIFICATE.json)
+
+
 ## Extended SST Epic Story 04 · Propagating radiation excitations, dispersion regimes, causal cone & stress–energy–momentum (`SST_T088`, `SST_T089`)
 
 Production Wave-2 Story 04 formalizing Canon `L_rad` and the Normalization No-Go

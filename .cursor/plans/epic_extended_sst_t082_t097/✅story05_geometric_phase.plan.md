@@ -4,13 +4,13 @@ overview: Formalize U(1) Berry connection/curvature/holonomy, Canon material swi
 todos:
   - id: s05-lean
     content: Implement SST/GeometricPhase/BerryHolonomy.lean, SpinHalfBerryPhase.lean, and ToroidalEigenmodes.lean
-    status: pending
+    status: completed
   - id: s05-registry
     content: Wire SST.lean, register SST_T090 and SST_T091 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_geometric_phase.py
-    status: pending
+    status: completed
   - id: s05-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/GeometricPhase/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T090`, `SST_T091`), ledgers en `Verification/test_extended_geometric_phase.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 05 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/GeometricPhase/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T090`, `SST_T091`), ledgers en `Verification/test_extended_geometric_phase.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 05 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story05-windows/CERTIFICATE.json` (G0–G6 PASS, 88 families, 2442 declaraties, 150 modules, 215/215 Python-tests)
+- Commit: `git log -1 --format=%h -- Integration/T090_BERRY_HOLONOMY.md`

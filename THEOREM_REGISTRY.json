@@ -8807,6 +8807,188 @@
       "notes": [
         "Authorized by Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json (Story 04, Wave 2). Empirical gates G7-G9 remain NOT_RUN."
       ]
+    },
+    {
+      "id": "SST_T090",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Local Abelian Berry connection, gauge-covariant derivative, closed holonomy, curvature and rectangular Stokes; normalized material disk flux and kinetic-energy guard, local right Maurer-Cartan identity and real tangent dimension guard; normalized T076 spinors, spin-half latitude solid-angle phase and T075 equatorial lift.",
+      "canon": [
+        "material_swirl_tonic_stokes",
+        "material_swirl_tonic_holonomy",
+        "material_swirl_tonic_nogauge",
+        "canon_gauge_dimension_guard"
+      ],
+      "inventory": "SST/GeometricPhase/BerryHolonomy.lean",
+      "declarations": [
+        "SST.GeometricPhase.phaseFactor",
+        "SST.GeometricPhase.phaseFactor_add",
+        "SST.GeometricPhase.phaseFactor_add_turns",
+        "SST.GeometricPhase.conj_phaseFactor",
+        "SST.GeometricPhase.phaseFactor_neg_mul_self",
+        "SST.GeometricPhase.hasDerivAt_phaseFactor",
+        "SST.GeometricPhase.spinorPairing",
+        "SST.GeometricPhase.berryConnection",
+        "SST.GeometricPhase.berryConnection_gauge",
+        "SST.GeometricPhase.berryConnection_path_gauge",
+        "SST.GeometricPhase.berryHolonomy_gauge",
+        "SST.GeometricPhase.berryCurvature_mixed",
+        "SST.GeometricPhase.berryCurvature_rectangular_stokes",
+        "SST.GeometricPhase.materialHolonomy",
+        "SST.GeometricPhase.materialHolonomy_polar_stokes",
+        "SST.GeometricPhase.materialVelocity_gradient_guard",
+        "SST.GeometricPhase.rightMaurerCartan",
+        "SST.GeometricPhase.director_gauge_dimension_guard",
+        "SST.GeometricPhase.blochDirection",
+        "SST.GeometricPhase.spinPlus",
+        "SST.GeometricPhase.spinMinus",
+        "SST.GeometricPhase.blochSpinors_eigenvectors",
+        "SST.GeometricPhase.blochSpinors_normalized",
+        "SST.GeometricPhase.spinPlusConnection",
+        "SST.GeometricPhase.spinMinusConnection",
+        "SST.GeometricPhase.spinConnections_exact",
+        "SST.GeometricPhase.spinCurvatures_exact",
+        "SST.GeometricPhase.solidAngle",
+        "SST.GeometricPhase.solidAngle_polar_area",
+        "SST.GeometricPhase.spinPhases_solidAngle",
+        "SST.GeometricPhase.spinPhases_equator",
+        "SST.GeometricPhase.spinPhases_equator_matches_spinLift"
+      ],
+      "declaration_kinds": {
+        "SST.GeometricPhase.phaseFactor": "definition",
+        "SST.GeometricPhase.phaseFactor_add": "substantive_proof",
+        "SST.GeometricPhase.phaseFactor_add_turns": "substantive_proof",
+        "SST.GeometricPhase.conj_phaseFactor": "substantive_proof",
+        "SST.GeometricPhase.phaseFactor_neg_mul_self": "substantive_proof",
+        "SST.GeometricPhase.hasDerivAt_phaseFactor": "substantive_proof",
+        "SST.GeometricPhase.spinorPairing": "definition",
+        "SST.GeometricPhase.berryConnection": "definition",
+        "SST.GeometricPhase.berryConnection_gauge": "substantive_proof",
+        "SST.GeometricPhase.berryConnection_path_gauge": "substantive_proof",
+        "SST.GeometricPhase.berryHolonomy_gauge": "substantive_proof",
+        "SST.GeometricPhase.berryCurvature_mixed": "substantive_proof",
+        "SST.GeometricPhase.berryCurvature_rectangular_stokes": "substantive_proof",
+        "SST.GeometricPhase.materialHolonomy": "definition",
+        "SST.GeometricPhase.materialHolonomy_polar_stokes": "substantive_proof",
+        "SST.GeometricPhase.materialVelocity_gradient_guard": "substantive_proof",
+        "SST.GeometricPhase.rightMaurerCartan": "substantive_proof",
+        "SST.GeometricPhase.director_gauge_dimension_guard": "substantive_proof",
+        "SST.GeometricPhase.blochDirection": "definition",
+        "SST.GeometricPhase.spinPlus": "definition",
+        "SST.GeometricPhase.spinMinus": "definition",
+        "SST.GeometricPhase.blochSpinors_eigenvectors": "substantive_proof",
+        "SST.GeometricPhase.blochSpinors_normalized": "substantive_proof",
+        "SST.GeometricPhase.spinPlusConnection": "definition",
+        "SST.GeometricPhase.spinMinusConnection": "definition",
+        "SST.GeometricPhase.spinConnections_exact": "substantive_proof",
+        "SST.GeometricPhase.spinCurvatures_exact": "substantive_proof",
+        "SST.GeometricPhase.solidAngle": "definition",
+        "SST.GeometricPhase.solidAngle_polar_area": "substantive_proof",
+        "SST.GeometricPhase.spinPhases_solidAngle": "substantive_proof",
+        "SST.GeometricPhase.spinPhases_equator": "substantive_proof",
+        "SST.GeometricPhase.spinPhases_equator_matches_spinLift": "substantive_proof"
+      },
+      "assumptions": [
+        "Berry connection uses a differentiable normalized state, commuting mixed derivatives where stated, and integer phase-lift winding for closed loops.",
+        "Disk flux uses a C^1 material velocity and the calibrated circulation normalization for nonzero Gamma_0. The kinetic-energy increase uses positive density, a nonzero added gradient, and a nonnegative velocity-gradient inner product.",
+        "Maurer-Cartan assumes a smooth invertible local director representative evaluated via compatible derivative data. The spin-half result concerns north-chart latitude loops."
+      ],
+      "unresolved_obligations": [
+        "Derive a physical state bundle and interacting gauge sector from independent substrate data.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T012",
+        "SST_T026",
+        "SST_T075",
+        "SST_T076",
+        "SST_T088"
+      ],
+      "notes": [
+        "Extended SST Wave 3, Story 05. See the corresponding Integration ledger."
+      ]
+    },
+    {
+      "id": "SST_T091",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Bishop angle and reference-frame holonomy invariance, T054 thin-limit candidate holonomy, flat two-torus Fourier eigenmodes with cyclic characters, winding restriction and holonomy shift, inverse-cubic closed-carrier small-gap zeta(3) limit, and complex eigenvector and subspace overlap invariance.",
+      "canon": [
+        "locked_carrier_dispersion",
+        "cubic_spectral_zeta3"
+      ],
+      "inventory": "SST/GeometricPhase/ToroidalEigenmodes.lean",
+      "declarations": [
+        "SST.GeometricPhase.bishopAngle",
+        "SST.GeometricPhase.bishopAngle_parallel",
+        "SST.GeometricPhase.bishopHolonomy_frame_invariant",
+        "SST.GeometricPhase.torusNativeTwistHolonomy_tendsto",
+        "SST.GeometricPhase.torusFourierBasis",
+        "SST.GeometricPhase.torusMode",
+        "SST.GeometricPhase.torusFourier_lift",
+        "SST.GeometricPhase.torusPositiveLaplacian",
+        "SST.GeometricPhase.torusMode_eigenvalue",
+        "SST.GeometricPhase.torusMode_winding",
+        "SST.GeometricPhase.torusMode_cyclic_character",
+        "SST.GeometricPhase.torusMode_cyclic_character_periodic",
+        "SST.GeometricPhase.torusMode_cyclic_character_eq_iff",
+        "SST.GeometricPhase.torusMode_holonomy_shift",
+        "SST.GeometricPhase.carrierFrequency",
+        "SST.GeometricPhase.carrierFrequency_tendsto_spacing",
+        "SST.GeometricPhase.zetaThree_eq_series",
+        "SST.GeometricPhase.carrierCubicSum_tendsto_zetaThree",
+        "SST.GeometricPhase.modeOverlap",
+        "SST.GeometricPhase.modeOverlap_phase_invariant",
+        "SST.GeometricPhase.modeSubspaceOverlap",
+        "SST.GeometricPhase.modeSubspaceOverlap_unitary"
+      ],
+      "declaration_kinds": {
+        "SST.GeometricPhase.bishopAngle": "definition",
+        "SST.GeometricPhase.bishopAngle_parallel": "substantive_proof",
+        "SST.GeometricPhase.bishopHolonomy_frame_invariant": "substantive_proof",
+        "SST.GeometricPhase.torusNativeTwistHolonomy_tendsto": "substantive_proof",
+        "SST.GeometricPhase.torusFourierBasis": "definition",
+        "SST.GeometricPhase.torusMode": "definition",
+        "SST.GeometricPhase.torusFourier_lift": "substantive_proof",
+        "SST.GeometricPhase.torusPositiveLaplacian": "definition",
+        "SST.GeometricPhase.torusMode_eigenvalue": "substantive_proof",
+        "SST.GeometricPhase.torusMode_winding": "substantive_proof",
+        "SST.GeometricPhase.torusMode_cyclic_character": "substantive_proof",
+        "SST.GeometricPhase.torusMode_cyclic_character_periodic": "substantive_proof",
+        "SST.GeometricPhase.torusMode_cyclic_character_eq_iff": "substantive_proof",
+        "SST.GeometricPhase.torusMode_holonomy_shift": "substantive_proof",
+        "SST.GeometricPhase.carrierFrequency": "definition",
+        "SST.GeometricPhase.carrierFrequency_tendsto_spacing": "substantive_proof",
+        "SST.GeometricPhase.zetaThree_eq_series": "substantive_proof",
+        "SST.GeometricPhase.carrierCubicSum_tendsto_zetaThree": "substantive_proof",
+        "SST.GeometricPhase.modeOverlap": "definition",
+        "SST.GeometricPhase.modeOverlap_phase_invariant": "substantive_proof",
+        "SST.GeometricPhase.modeSubspaceOverlap": "definition",
+        "SST.GeometricPhase.modeSubspaceOverlap_unitary": "substantive_proof"
+      },
+      "assumptions": [
+        "The flat product metric has constant positive radii. The twisted boundary condition uses a prescribed unitary phase.",
+        "Bishop holonomy uses an integrable connection and a frame change whose phase lift changes by an integer number of turns.",
+        "The zeta(3) leading term takes the gap to zero at fixed positive spacing. For an E012 eigenvector, the scalar overlap uses normalized vectors."
+      ],
+      "unresolved_obligations": [
+        "Identify the general T054 twist integral with the geometric ribbon and close the A008 seed provenance and A030/E012 numerical parity interfaces.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T036",
+        "SST_T047",
+        "SST_T054",
+        "SST_T057",
+        "SST_T090"
+      ],
+      "notes": [
+        "Extended SST Wave 3, Story 05. See the corresponding Integration ledger."
+      ]
     }
   ]
 }
