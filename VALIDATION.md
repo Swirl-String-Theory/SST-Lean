@@ -1,5 +1,19 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 06 · Quantum mechanics (`SST_T092`, `SST_T093`)
+
+Online Windows certification passed G0–G6 with 90 theorem families,
+2,483 registered declarations and 153 kernel-replayed modules. The
+four targeted Python checks passed and the full G6 regression suite
+passed. G7–G9 were NOT_RUN. The effective bridge and bounded local Bohm
+limit leave the microscopic derivation and convergence of evolving
+solutions open.
+
+[Certificate](.lake/certification/extended-story06-windows/CERTIFICATE.json) ·
+[T092 ledger](Integration/T092_HILBERT_BORN_RULE.md) ·
+[T093 ledger](Integration/T093_UNITARY_EVOLUTION_CLASSICAL_LIMIT.md)
+
+
 ## Extended SST Epic Story 05 · Berry holonomy and toroidal eigenmodes (`SST_T090`, `SST_T091`)
 
 T090 proves the local Berry connection and curvature, integer-turn invariance of

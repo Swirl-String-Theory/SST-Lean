@@ -4,13 +4,13 @@ overview: Formalize Hilbert-space states, density matrices, purity, Born rule, L
 todos:
   - id: s06-lean
     content: Implement SST/Quantum/HilbertStatesBornRule.lean, UnitaryEvolutionEhrenfest.lean, and ClassicalLimitMadelung.lean
-    status: pending
+    status: completed
   - id: s06-registry
     content: Wire SST.lean, register SST_T092 and SST_T093 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_quantum.py
-    status: pending
+    status: completed
   - id: s06-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Quantum/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T092`, `SST_T093`), ledgers en `Verification/test_extended_quantum.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 06 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Quantum/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T092`, `SST_T093`), ledgers en `Verification/test_extended_quantum.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 06 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story06-windows/CERTIFICATE.json` (G0–G6 PASS, 90 families, 2483 declaraties, 153 modules)
+- Commit: `git log -1 --format=%h -- Integration/T092_HILBERT_BORN_RULE.md`

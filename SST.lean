@@ -145,3 +145,6 @@ import SST.Radiation.StressEnergyMomentum
 import SST.GeometricPhase.BerryHolonomy
 import SST.GeometricPhase.SpinHalfBerryPhase
 import SST.GeometricPhase.ToroidalEigenmodes
+import SST.Quantum.HilbertStatesBornRule
+import SST.Quantum.UnitaryEvolutionEhrenfest
+import SST.Quantum.ClassicalLimitMadelung

@@ -22,7 +22,7 @@ todos:
     status: completed
   - id: story06-quantum
     content: Story 06 — Quantum mechanics, Hilbert/Born/Robertson, unitary/Ehrenfest, R<->T bridge, and hbar->0 Madelung limit (SST_T092–T093)
-    status: pending
+    status: completed
   - id: story07-entanglement
     content: Story 07 — Entanglement, bipartite states, SST-77/76 gap, Bell-CHSH, Tsirelson SOS, and no-signalling (SST_T094–T095)
     status: pending
@@ -50,8 +50,8 @@ isProject: true
 | 1 | Story 02 · Relativiteit & PPN | `SST_T084`, `SST_T085` | [✅story02_relativity.plan.md](✅story02_relativity.plan.md) | `completed` | `3bc00759` |
 | 2 | Story 03 · Zwaartekracht & UFF/WEP | `SST_T086`, `SST_T087` | [✅story03_gravity.plan.md](✅story03_gravity.plan.md) | `completed` | `60105946` |
 | 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [✅story04_radiation.plan.md](✅story04_radiation.plan.md) | `completed` | `ec6c0f34` |
-| 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [✅story05_geometric_phase.plan.md](✅story05_geometric_phase.plan.md) | `completed` | `git log` op de [T090-ledger](../../../Integration/T090_BERRY_HOLONOMY.md) |
-| 3 | Story 06 · Kwantummechanica | `SST_T092`, `SST_T093` | [story06_quantum.plan.md](story06_quantum.plan.md) | `pending` | — |
+| 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [✅story05_geometric_phase.plan.md](✅story05_geometric_phase.plan.md) | `completed` | `ba682035` |
+| 3 | Story 06 · Kwantummechanica | `SST_T092`, `SST_T093` | [✅story06_quantum.plan.md](✅story06_quantum.plan.md) | `completed` | `git log` op de [T092-ledger](../../../Integration/T092_HILBERT_BORN_RULE.md) |
 | 4 | Story 07 · Verstrengeling & Bell | `SST_T094`, `SST_T095` | [story07_entanglement.plan.md](story07_entanglement.plan.md) | `pending` | — |
 | 4 | Story 08 · Deeltjesfamilies | `SST_T096`, `SST_T097` | [story08_particles.plan.md](story08_particles.plan.md) | `pending` | — |
 
@@ -63,7 +63,7 @@ isProject: true
 - [x] Story 03 · Zwaartekracht & UFF/WEP (`SST_T086`–`SST_T087`)
 - [x] Story 04 · Straling & $T^{\mu\nu}$ (`SST_T088`–`SST_T089`)
 - [x] Story 05 · Geometrische fase (`SST_T090`–`SST_T091`)
-- [ ] Story 06 · Kwantummechanica (`SST_T092`–`SST_T093`)
+- [x] Story 06 · Kwantummechanica (`SST_T092`–`SST_T093`)
 - [ ] Story 07 · Verstrengeling & Bell (`SST_T094`–`SST_T095`)
 - [ ] Story 08 · Deeltjesfamilies (`SST_T096`–`SST_T097`)
 

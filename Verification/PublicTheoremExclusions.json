@@ -2211,6 +2211,106 @@
       "kind": "generated",
       "reason": "Lean-generated constructor, recursor, equation or extensionality theorem."
     },
+    "SST.Quantum.BridgeDensityRole.hydrodynamic.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.BridgeDensityRole.modeSupport.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.BridgeDensityRole.ofNat_ctorIdx": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.BridgeDensityRole.substrate.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.DensityState.mk.inj": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.DensityState.mk.injEq": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.DensityState.mk.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.DensityState.positive": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.DensityState.trace_one": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.MadelungJet.mk.inj": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.MadelungJet.mk.injEq": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.MadelungJet.mk.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.ClassicalLimitMadelung",
+      "reason": "Lean-generated constructor index, injectivity, or sizeOf lemma."
+    },
+    "SST.Quantum.ProjectiveMeasurement.complete": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.ProjectiveMeasurement.hermitian": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.ProjectiveMeasurement.idempotent": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.ProjectiveMeasurement.mk.inj": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.ProjectiveMeasurement.mk.injEq": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.ProjectiveMeasurement.mk.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Quantum.ProjectiveMeasurement.orthogonal": {
+      "kind": "generated",
+      "module": "SST.Quantum.HilbertStatesBornRule",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Quantum.unitaryEvolution.congr_simp": {
+      "kind": "generated",
+      "module": "SST.Quantum.UnitaryEvolutionEhrenfest",
+      "reason": "Lean-generated simp congruence lemma for the matrix propagator."
+    },
     "SST.Relativity.boost_apply_0": {
       "module": "SST.Relativity.Minkowski",
       "kind": "support",

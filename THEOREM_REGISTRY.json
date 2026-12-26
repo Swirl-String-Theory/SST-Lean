@@ -8989,6 +8989,165 @@
       "notes": [
         "Extended SST Wave 3, Story 05. See the corresponding Integration ledger."
       ]
+    },
+    {
+      "id": "SST_T092",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Finite positive trace-one density operators and purity via the Hermitian spectral theorem, orthogonal projective Born weights, Lüders state update with repeatability, and Robertson uncertainty for bounded symmetric Hilbert-space observables.",
+      "canon": [
+        "rt_phase_rate_equation",
+        "two_component_bridge"
+      ],
+      "inventory": "SST/Quantum/HilbertStatesBornRule.lean",
+      "declarations": [
+        "SST.Quantum.density_purity_le_one",
+        "SST.Quantum.bornWeight",
+        "SST.Quantum.projectiveBorn_normalized",
+        "SST.Quantum.ludersUpdate",
+        "SST.Quantum.luders_repeat",
+        "SST.Quantum.centeredAction",
+        "SST.Quantum.robertson_uncertainty"
+      ],
+      "declaration_kinds": {
+        "SST.Quantum.density_purity_le_one": "substantive_proof",
+        "SST.Quantum.bornWeight": "definition",
+        "SST.Quantum.projectiveBorn_normalized": "substantive_proof",
+        "SST.Quantum.ludersUpdate": "definition",
+        "SST.Quantum.luders_repeat": "substantive_proof",
+        "SST.Quantum.centeredAction": "definition",
+        "SST.Quantum.robertson_uncertainty": "substantive_proof"
+      },
+      "assumptions": [
+        "Density matrices are positive semidefinite and normalized. A projective measurement resolves the identity by orthogonal Hermitian idempotents.",
+        "The Lüders update is conditioned on a positive measurement weight. The standard-deviation interpretation of Robertson uses a unit vector."
+      ],
+      "unresolved_obligations": [
+        "Physical derivation of the measuring interaction and environment-dependent R-to-T conversion.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T075",
+        "SST_T076",
+        "SST_T077",
+        "SST_T090"
+      ],
+      "notes": [
+        "Extended SST Wave 3, Story 06. See the corresponding Integration ledger."
+      ]
+    },
+    {
+      "id": "SST_T093",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Finite-dimensional matrix-exponential evolution, Schrödinger, von Neumann, Heisenberg and Ehrenfest equations, constant-rate R↔T occupations, delayed-mode locking and contraction uniqueness, local polar Madelung equations, uniform quadratic Bohm bound, density roles and Hamilton-Jacobi dimensional audit.",
+      "canon": [
+        "rt_phase_rate_equation",
+        "madelung_ansatz_appendix",
+        "schrodinger_bridge_appendix",
+        "continuity_bridge_appendix",
+        "hamjac_bridge_appendix",
+        "quantum_potential_appendix",
+        "two_component_bridge"
+      ],
+      "inventory": "SST/Quantum/UnitaryEvolutionEhrenfest.lean",
+      "declarations": [
+        "SST.Quantum.schrodingerGenerator",
+        "SST.Quantum.unitaryEvolution",
+        "SST.Quantum.unitaryEvolution_zero",
+        "SST.Quantum.unitaryEvolution_add",
+        "SST.Quantum.unitaryEvolution_adjoint",
+        "SST.Quantum.unitaryEvolution_isUnitary",
+        "SST.Quantum.schrodingerEvolution_hasDerivAt",
+        "SST.Quantum.schrodingerEvolution_ode",
+        "SST.Quantum.evolveDensity",
+        "SST.Quantum.evolveObservable",
+        "SST.Quantum.evolveDensityState",
+        "SST.Quantum.evolveDensity_vonNeumann",
+        "SST.Quantum.evolveObservable_heisenberg",
+        "SST.Quantum.quantumPictures_trace_eq",
+        "SST.Quantum.quantumExpectation_ehrenfest",
+        "SST.Quantum.rtTransfer",
+        "SST.Quantum.rtOccupation",
+        "SST.Quantum.rtOccupation_solves",
+        "SST.Quantum.rtOccupation_bounds",
+        "SST.Quantum.delayedPhase_locked_mode",
+        "SST.Quantum.delayedPhase_locked_exists",
+        "SST.Quantum.delayedPhase_locked_unique",
+        "SST.Quantum.bridgeDensityRoles_distinct",
+        "SST.Quantum.madelungWave_phaseFactor",
+        "SST.Quantum.twoBranchMadelung",
+        "SST.Quantum.twoBranchMadelung_totalDensity",
+        "SST.Quantum.bohmPotential",
+        "SST.Quantum.schrodingerPolarResidual",
+        "SST.Quantum.schrodingerPolar_equivalence",
+        "SST.Quantum.madelung_amplitude_iff_density",
+        "SST.Quantum.bohmPotential_uniform_bound",
+        "SST.Quantum.bohmPotential_tendsto_zero",
+        "SST.Quantum.phaseVelocity_scale_nonuniqueness",
+        "SST.Quantum.madelung_phaseTime_dimensions"
+      ],
+      "declaration_kinds": {
+        "SST.Quantum.schrodingerGenerator": "definition",
+        "SST.Quantum.unitaryEvolution": "definition",
+        "SST.Quantum.unitaryEvolution_zero": "substantive_proof",
+        "SST.Quantum.unitaryEvolution_add": "substantive_proof",
+        "SST.Quantum.unitaryEvolution_adjoint": "substantive_proof",
+        "SST.Quantum.unitaryEvolution_isUnitary": "substantive_proof",
+        "SST.Quantum.schrodingerEvolution_hasDerivAt": "substantive_proof",
+        "SST.Quantum.schrodingerEvolution_ode": "substantive_proof",
+        "SST.Quantum.evolveDensity": "definition",
+        "SST.Quantum.evolveObservable": "definition",
+        "SST.Quantum.evolveDensityState": "definition",
+        "SST.Quantum.evolveDensity_vonNeumann": "substantive_proof",
+        "SST.Quantum.evolveObservable_heisenberg": "substantive_proof",
+        "SST.Quantum.quantumPictures_trace_eq": "substantive_proof",
+        "SST.Quantum.quantumExpectation_ehrenfest": "substantive_proof",
+        "SST.Quantum.rtTransfer": "definition",
+        "SST.Quantum.rtOccupation": "definition",
+        "SST.Quantum.rtOccupation_solves": "substantive_proof",
+        "SST.Quantum.rtOccupation_bounds": "substantive_proof",
+        "SST.Quantum.delayedPhase_locked_mode": "substantive_proof",
+        "SST.Quantum.delayedPhase_locked_exists": "substantive_proof",
+        "SST.Quantum.delayedPhase_locked_unique": "substantive_proof",
+        "SST.Quantum.bridgeDensityRoles_distinct": "substantive_proof",
+        "SST.Quantum.madelungWave_phaseFactor": "substantive_proof",
+        "SST.Quantum.twoBranchMadelung": "definition",
+        "SST.Quantum.twoBranchMadelung_totalDensity": "substantive_proof",
+        "SST.Quantum.bohmPotential": "definition",
+        "SST.Quantum.schrodingerPolarResidual": "definition",
+        "SST.Quantum.schrodingerPolar_equivalence": "substantive_proof",
+        "SST.Quantum.madelung_amplitude_iff_density": "substantive_proof",
+        "SST.Quantum.bohmPotential_uniform_bound": "substantive_proof",
+        "SST.Quantum.bohmPotential_tendsto_zero": "substantive_proof",
+        "SST.Quantum.phaseVelocity_scale_nonuniqueness": "substantive_proof",
+        "SST.Quantum.madelung_phaseTime_dimensions": "substantive_proof"
+      },
+      "assumptions": [
+        "The propagator has a fixed Hermitian Hamiltonian and a nonzero action scale for the Schrödinger equation.",
+        "The constant-rate population bounds use nonnegative rates with positive total rate, initial probability in [0,1], and forward time. Delay uniqueness assumes |κ| |τ| < 1.",
+        "The polar equation uses smooth local derivative data, nonzero amplitude and effective mass. A uniform Bohm estimate requires a uniform Laplacian-to-amplitude bound and positive effective mass."
+      ],
+      "unresolved_obligations": [
+        "Derive the effective Schrödinger bridge and environment-dependent rates from independent Euler dynamics and source data.",
+        "Prove convergence of evolving solutions in the semiclassical limit beyond the quantum-potential residual estimate.",
+        "G7 independent review, G8 Workbench parity, and G9 empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T029",
+        "SST_T076",
+        "SST_T090",
+        "SST_T092"
+      ],
+      "notes": [
+        "Extended SST Wave 3, Story 06. See the corresponding Integration ledger."
+      ],
+      "dimension_check": "SST.Quantum.madelung_phaseTime_dimensions"
     }
   ]
 }
