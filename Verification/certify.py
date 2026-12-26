@@ -519,8 +519,11 @@ def certify(args, report):
           "independent_twist_route=UNRESOLVED", flush=True)
     print("G5-T045 audit_execution=PASS calibrated_geometric_leading=TARGET_DEPENDENT "
           "independent_fine_structure=UNRESOLVED", flush=True)
-    run_check(report, "boundary_examples", lambda: lake(
-        "env", "lean", "-DwarningAsError=true", "Verification/BoundarySmoke.lean"))
+    def boundary_examples():
+        for module in ("BoundarySmoke", "SolerDyadic", "ThreeVortexCollapse", "DraftTubeBenchmark"):
+            lake("env", "lean", "-DwarningAsError=true", f"Verification/{module}.lean")
+
+    run_check(report, "boundary_examples", boundary_examples)
     run_check(report, "negative_regressions", lambda: subprocess.run(
         [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Verification", "-p", "test_*.py"],
         cwd=ROOT, check=True))
