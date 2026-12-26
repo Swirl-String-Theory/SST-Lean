@@ -4,13 +4,13 @@ overview: Formalize torus-knot classification, exact Alexander polynomials Delta
 todos:
   - id: s08-lean
     content: Implement SST/Particles/TorusKnotClassification.lean, MassSpectrumRatios.lean, and TopologicalChargeAssignment.lean
-    status: pending
+    status: completed
   - id: s08-registry
     content: Wire SST.lean, register SST_T096 and SST_T097 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_particles.py
-    status: pending
+    status: completed
   - id: s08-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/ARCHITECTURE/VALIDATION, check off, ✅-rename Story 08 + archive completed Epic under ✅done/, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Particles/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T096`, `SST_T097`), ledgers en `Verification/test_extended_particles.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`ARCHITECTURE.md`/`VALIDATION.md` bijgewerkt, Story 08 afgevinkt, `✅`-hernoemd, hele Epic gearchiveerd onder `.cursor/plans/✅done/` en gecommit
+- [x] Lean-modules `SST/Particles/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T096`, `SST_T097`), ledgers en `Verification/test_extended_particles.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`ARCHITECTURE.md`/`VALIDATION.md` bijgewerkt, Story 08 afgevinkt, `✅`-hernoemd, hele Epic gearchiveerd onder `.cursor/plans/✅done/` en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story08-windows/CERTIFICATE.json` (G0–G6 PASS, 94 families, 2556 declaraties, 159 modules, 227 Python-tests)
+- Commit: `git log -1 --format=%h -- Integration/T096_TORUS_KNOT_CLASSIFICATION.md`

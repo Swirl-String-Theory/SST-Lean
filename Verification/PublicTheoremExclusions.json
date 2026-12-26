@@ -516,6 +516,61 @@
       "kind": "generated",
       "reason": "Lean-generated constructor injectivity or sizeOf lemma."
     },
+    "AddMonoidHom.mk.congr_simp": {
+      "kind": "generated",
+      "module": "SST.Particles.TopologicalChargeAssignment",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.ChargeDescriptor.mk.inj": {
+      "kind": "generated",
+      "module": "SST.Particles.TopologicalChargeAssignment",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.ChargeDescriptor.mk.injEq": {
+      "kind": "generated",
+      "module": "SST.Particles.TopologicalChargeAssignment",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.ChargeDescriptor.mk.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Particles.TopologicalChargeAssignment",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.TorusKnotType.coprime": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Particles.TorusKnotType.mk.inj": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.TorusKnotType.mk.injEq": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.TorusKnotType.mk.sizeOf_spec": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
+    "SST.Particles.TorusKnotType.p_pos": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "SST.Particles.TorusKnotType.q_pos": {
+      "kind": "generated",
+      "module": "SST.Particles.TorusKnotClassification",
+      "reason": "Lean-generated projection of an explicit structure hypothesis."
+    },
+    "ZeroHom.mk.congr_simp": {
+      "kind": "generated",
+      "module": "SST.Particles.TopologicalChargeAssignment",
+      "reason": "Lean-generated constructor injectivity, congruence, or sizeOf lemma."
+    },
     "SST.FiniteCore.AdmissibleRemainderDerivative.deriv_bound": {
       "module": "SST.FiniteCore.ContinuumRemainder",
       "kind": "generated",

@@ -11,6 +11,7 @@
 - `SST/ElectronClosure/` covers the density conversions, calibrated horn mass and identifiability of the horn product.
 - `SST/FiniteCore/` gives the legacy variational radius model, its normalization, and contact and tangent-subtraction results under explicit model assumptions.
 - `SST/FiniteCore/TwistClosure/` covers affine twist energy/helicity (T046), circular tube frame invariance (T047), Schur complement spectral algebra (T048), conditional closed two-form / flux lemmas (T049), Euler pressure–chirality algebra (T050), B001 spherical-reduction identities (T051), and GP phase-gradient parity (T052). The integer-sector module contains the general affine-lattice results (T053).
+- `SST/Particles/` defines torus-knot descriptors and Alexander polynomials, proves the conditional spinorial framing ladder, and formalizes calibrated mass ratios and additive boundary charge (T096–T097). Physical carrier assignments are recorded as open obligations in the register.
 
 ## Certification
 

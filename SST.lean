@@ -151,3 +151,6 @@ import SST.Quantum.ClassicalLimitMadelung
 import SST.Entanglement.BipartiteStates
 import SST.Entanglement.BellCHSH
 import SST.Entanglement.TsirelsonNoSignalling
+import SST.Particles.TorusKnotClassification
+import SST.Particles.MassSpectrumRatios
+import SST.Particles.TopologicalChargeAssignment

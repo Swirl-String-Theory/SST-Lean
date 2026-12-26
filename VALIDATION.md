@@ -1,5 +1,19 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 08 · Particle families (`SST_T096`, `SST_T097`)
+
+Online Windows certification passed G0–G6 on the staged source snapshot.
+The run covered 94 families, 2,556 registered declarations, 159
+kernel-replayed modules and 227/227 Python tests. All 421 normalized
+source fingerprints matched. G7–G9 were NOT_RUN. The physical dressing,
+carrier assignments and empirical applicability remain open.
+
+[Certificate](.lake/certification/extended-story08-windows/CERTIFICATE.json) ·
+[T096 ledger](Integration/T096_TORUS_KNOT_CLASSIFICATION.md) ·
+[T097 ledger](Integration/T097_PARTICLE_MASS_CHARGE_SPECTRUM.md) ·
+[Archived epic](.cursor/plans/✅done/✅epic_extended_sst_t082_t097/✅epic.plan.md)
+
+
 ## Extended SST Epic Story 07 · Entanglement and Bell bounds (`SST_T094`, `SST_T095`)
 
 Online Windows certification passed G0–G6 on the staged source snapshot.
@@ -173,7 +187,7 @@ commit/SHA-256 (`38fc8c3e39b2135d388b324b71fc56be491b9818`, LF SHA-256
   - [Integration/DEFERRED_RESEARCH.md](Integration/DEFERRED_RESEARCH.md) (updates active extended roadmap `SST_T082`–`SST_T097`; keeps Many-Body Vortex Dynamics and Cosmology deferred to `SST_T098+`)
   - [Integration/Decisions/README.md](Integration/Decisions/README.md)
   - [CANON_MAPPING.json](CANON_MAPPING.json) (+46 verified `\label{...}` locators across symplectic, relativity/PPN, gravity, radiation, geometric phase, quantum bridge, entanglement, and particle families; total `66` Canon locators)
-  - Epic and Story plans under `.cursor/plans/epic_extended_sst_t082_t097/`.
+  - [Archived epic and Story plans](.cursor/plans/✅done/✅epic_extended_sst_t082_t097/✅epic.plan.md).
 - **Online Windows certification G0–G6 PASS.**
   `LEAN_NUM_THREADS=4 python -B Verification/certify.py --report .lake/certification/extended-story00-windows/CERTIFICATE.json --evidence-dir .lake/certification/extended-story00-windows`
   exited `0`: G0 (`78` theorem IDs, `2226` declarations; online source content verified `3` pinned files, **`66` Canon locators**, `48` constant locators, and `7` Workbench locators), G1 (`48` checked inventory entries), G2 (`135` replayed kernel modules), G3/G4 (`2226` audited declarations), G5 (all 5 dependency audits `PASS`), G6 (`BoundarySmoke.lean` + **196/196** Python tests in `19.465s`).

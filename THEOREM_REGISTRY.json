@@ -9279,6 +9279,154 @@
       "notes": [
         "See the Story 07 integration ledgers for the supplementary SST-76 and SST-77 source pins."
       ]
+    },
+    {
+      "id": "SST_T096",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Positive coprime torus-knot labels, classical descriptor formulas, cyclotomic Alexander polynomial identity, degree, examples and conditional spinorial framing ladder.",
+      "canon": [
+        "sl_torus_pq",
+        "winding_energy_chi",
+        "spinorial_lepton_ladder"
+      ],
+      "inventory": "SST/Particles/TorusKnotClassification.lean",
+      "declarations": [
+        "SST.Particles.torusCrossingNumber",
+        "SST.Particles.torusBraidIndex",
+        "SST.Particles.torusSeifertGenus",
+        "SST.Particles.torusAlexander",
+        "SST.Particles.torusAlexander_mul",
+        "SST.Particles.torusAlexander_swap",
+        "SST.Particles.torusAlexander_degree",
+        "SST.Particles.torusAlexander_degree_eq_twice_genus",
+        "SST.Particles.torusAlexander_23",
+        "SST.Particles.torusAlexander_25",
+        "SST.Particles.torusAlexander_27",
+        "SST.Particles.torusAlexander_34",
+        "SST.Particles.torusKnotDeterminant",
+        "SST.Particles.torusKnotDeterminant_examples",
+        "SST.Particles.framingEnergy",
+        "SST.Particles.periodicFraming_ground",
+        "SST.Particles.antiperiodicFraming_ground",
+        "SST.Particles.torusFramedSelfLinking",
+        "SST.Particles.spinorialLadder"
+      ],
+      "declaration_kinds": {
+        "SST.Particles.torusCrossingNumber": "definition",
+        "SST.Particles.torusBraidIndex": "definition",
+        "SST.Particles.torusSeifertGenus": "definition",
+        "SST.Particles.torusAlexander": "definition",
+        "SST.Particles.torusAlexander_mul": "substantive_proof",
+        "SST.Particles.torusAlexander_swap": "substantive_proof",
+        "SST.Particles.torusAlexander_degree": "substantive_proof",
+        "SST.Particles.torusAlexander_degree_eq_twice_genus": "substantive_proof",
+        "SST.Particles.torusAlexander_23": "substantive_proof",
+        "SST.Particles.torusAlexander_25": "substantive_proof",
+        "SST.Particles.torusAlexander_27": "substantive_proof",
+        "SST.Particles.torusAlexander_34": "substantive_proof",
+        "SST.Particles.torusKnotDeterminant": "definition",
+        "SST.Particles.torusKnotDeterminant_examples": "substantive_proof",
+        "SST.Particles.framingEnergy": "definition",
+        "SST.Particles.periodicFraming_ground": "substantive_proof",
+        "SST.Particles.antiperiodicFraming_ground": "substantive_proof",
+        "SST.Particles.torusFramedSelfLinking": "definition",
+        "SST.Particles.spinorialLadder": "substantive_proof"
+      },
+      "assumptions": [
+        "The descriptor formulas are those for positive coprime torus windings. The spinorial ladder uses a positive framing stiffness and the odd-winding superselection input."
+      ],
+      "unresolved_obligations": [
+        "Identify the physical carrier, independently derive dressing and boundary-winding inputs, and establish empirical applicability.",
+        "Independent review, Workbench parity, and empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T036",
+        "SST_T054",
+        "SST_T057",
+        "SST_T075"
+      ],
+      "notes": [
+        "See the Story 08 integration ledgers for source scope and nominal benchmark inputs."
+      ]
+    },
+    {
+      "id": "SST_T097",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Calibrated horn-mass transparency identity, explicit kernel and common-scale mass ratios, Koide bounds, nominal benchmark ratio exclusions, and additive rational boundary charge with non-uniqueness.",
+      "canon": [
+        "pure_geometric_mass_baseline",
+        "m0_me_quarter_reduction",
+        "explicit_mass_kernel"
+      ],
+      "inventory": "SST/Particles/MassSpectrumRatios.lean",
+      "declarations": [
+        "SST.Particles.calibratedMassBaseline",
+        "SST.Particles.calibratedMassBaseline_reduces",
+        "SST.Particles.calibratedMassBaseline_dimension",
+        "SST.Particles.invariantMassKernel",
+        "SST.Particles.masterMass",
+        "SST.Particles.masterMass_factorization",
+        "SST.Particles.masterMass_ratio",
+        "SST.Particles.masterMass_ratio_scaleInvariant",
+        "SST.Particles.koideRatio",
+        "SST.Particles.koideRatio_bounds",
+        "SST.Particles.leptonHierarchy_excludes_ladder",
+        "SST.Particles.canonLeptonHierarchy_nominal_bounds",
+        "SST.Particles.boundaryCharge",
+        "SST.Particles.boundaryCharge_conjugation",
+        "SST.Particles.boundaryCharge_additive",
+        "SST.Particles.leptonCharge_sectors",
+        "SST.Particles.fractionalCharge_image",
+        "SST.Particles.descriptorCharge",
+        "SST.Particles.helicity_does_not_determine_charge",
+        "SST.Particles.lepton_normalization_does_not_determine_other_sector"
+      ],
+      "declaration_kinds": {
+        "SST.Particles.calibratedMassBaseline": "definition",
+        "SST.Particles.calibratedMassBaseline_reduces": "substantive_proof",
+        "SST.Particles.calibratedMassBaseline_dimension": "substantive_proof",
+        "SST.Particles.invariantMassKernel": "definition",
+        "SST.Particles.masterMass": "definition",
+        "SST.Particles.masterMass_factorization": "substantive_proof",
+        "SST.Particles.masterMass_ratio": "substantive_proof",
+        "SST.Particles.masterMass_ratio_scaleInvariant": "substantive_proof",
+        "SST.Particles.koideRatio": "definition",
+        "SST.Particles.koideRatio_bounds": "substantive_proof",
+        "SST.Particles.leptonHierarchy_excludes_ladder": "substantive_proof",
+        "SST.Particles.canonLeptonHierarchy_nominal_bounds": "substantive_proof",
+        "SST.Particles.boundaryCharge": "definition",
+        "SST.Particles.boundaryCharge_conjugation": "substantive_proof",
+        "SST.Particles.boundaryCharge_additive": "substantive_proof",
+        "SST.Particles.leptonCharge_sectors": "substantive_proof",
+        "SST.Particles.fractionalCharge_image": "substantive_proof",
+        "SST.Particles.descriptorCharge": "definition",
+        "SST.Particles.helicity_does_not_determine_charge": "substantive_proof",
+        "SST.Particles.lepton_normalization_does_not_determine_other_sector": "substantive_proof"
+      },
+      "assumptions": [
+        "The mass normalization retains the measured electron mass and prescribed Canon substitutions. Kernel coefficients and dressing are explicit model inputs. Charge is a prescribed homomorphism on integer boundary winding."
+      ],
+      "unresolved_obligations": [
+        "Identify the physical carrier, independently derive dressing and boundary-winding inputs, and establish empirical applicability.",
+        "Independent review, Workbench parity, and empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T001",
+        "SST_T058",
+        "SST_T070",
+        "SST_T080",
+        "SST_T096"
+      ],
+      "notes": [
+        "See the Story 08 integration ledgers for source scope and nominal benchmark inputs."
+      ],
+      "dimension_check": "SST.Particles.calibratedMassBaseline_dimension"
     }
   ]
 }

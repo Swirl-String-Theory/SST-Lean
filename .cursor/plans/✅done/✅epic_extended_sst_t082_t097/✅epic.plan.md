@@ -28,7 +28,7 @@ todos:
     status: completed
   - id: story08-particles
     content: Story 08 — Particle families, torus-knot Alexander polynomials, spinorial Z2 ladder, mass ratios, and charge assignment (SST_T096–T097)
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -36,7 +36,7 @@ isProject: true
 
 ## Autorisatie en reikwijdte
 
-- **Beslisrecord:** [`Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json`](../../../Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json) (`whole_epic`, `commit_after_each_story: true`, `push: false`, 46 nieuwe geverifieerde `SST_CANON-v0.8.36`-ankers toegevoegd zonder Canon-pinwijziging).
+- **Beslisrecord:** [`Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json`](../../../../Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json) (`whole_epic`, `commit_after_each_story: true`, `push: false`, 46 nieuwe geverifieerde `SST_CANON-v0.8.36`-ankers toegevoegd zonder Canon-pinwijziging).
 - **Baseline:** `HEAD` `edff5262804cc900756dd5fa2567af0cc7b4c71d` (`78` families `SST_T001`–`SST_T081`, `2.226` declaraties, `135` modules, `196/196` Python-tests, `G0–G6 PASS`).
 - **Epistemische grens:** `empirical_status = "NOT_RUN"`, `G7–G9 = NOT_RUN`, `RELEASE_QUALIFIED = false`, uitsluitend `{propext, Classical.choice, Quot.sound}`, nul `sorry`, `-DwarningAsError=true`. Externe bronnen (`SST-Workbench`, `SwirlStringTheory`) blijven strikt read-only.
 - **Uitgesteld (`SST_T098+`):** Meerdeeltjesdynamica en Kosmologie.
@@ -52,8 +52,8 @@ isProject: true
 | 2 | Story 04 · Straling & $T^{\mu\nu}$ | `SST_T088`, `SST_T089` | [✅story04_radiation.plan.md](✅story04_radiation.plan.md) | `completed` | `ec6c0f34` |
 | 3 | Story 05 · Geometrische fase | `SST_T090`, `SST_T091` | [✅story05_geometric_phase.plan.md](✅story05_geometric_phase.plan.md) | `completed` | `ba682035` |
 | 3 | Story 06 · Kwantummechanica | `SST_T092`, `SST_T093` | [✅story06_quantum.plan.md](✅story06_quantum.plan.md) | `completed` | `f27f880b` |
-| 4 | Story 07 · Verstrengeling & Bell | `SST_T094`, `SST_T095` | [✅story07_entanglement.plan.md](✅story07_entanglement.plan.md) | `completed` | `git log` op de [T094-ledger](../../../Integration/T094_BIPARTITE_ENTANGLEMENT.md) |
-| 4 | Story 08 · Deeltjesfamilies | `SST_T096`, `SST_T097` | [story08_particles.plan.md](story08_particles.plan.md) | `pending` | — |
+| 4 | Story 07 · Verstrengeling & Bell | `SST_T094`, `SST_T095` | [✅story07_entanglement.plan.md](✅story07_entanglement.plan.md) | `completed` | `6f3b1a5d` |
+| 4 | Story 08 · Deeltjesfamilies | `SST_T096`, `SST_T097` | [✅story08_particles.plan.md](✅story08_particles.plan.md) | `completed` | `git log` op de [T096-ledger](../../../../Integration/T096_TORUS_KNOT_CLASSIFICATION.md) |
 
 ## Voortgangschecklijst
 
@@ -65,9 +65,11 @@ isProject: true
 - [x] Story 05 · Geometrische fase (`SST_T090`–`SST_T091`)
 - [x] Story 06 · Kwantummechanica (`SST_T092`–`SST_T093`)
 - [x] Story 07 · Verstrengeling & Bell (`SST_T094`–`SST_T095`)
-- [ ] Story 08 · Deeltjesfamilies (`SST_T096`–`SST_T097`)
+- [x] Story 08 · Deeltjesfamilies (`SST_T096`–`SST_T097`)
 
 ## Trace
+
+- Eindcertificaat: `.lake/certification/extended-story08-windows/CERTIFICATE.json` (G0–G6 PASS, G7–G9 NOT_RUN).
 
 - Baseline `HEAD`: `edff5262`
 - Beslisrecord: `Integration/Decisions/EXTENDED_SST_T082_T097_EXECUTE.json`
