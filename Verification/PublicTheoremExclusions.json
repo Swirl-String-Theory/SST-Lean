@@ -501,6 +501,21 @@
       "kind": "support",
       "reason": "Coordinate translation used in the T017 Euler transport and local energy proofs."
     },
+    "SST.Entanglement.BellGapContract.mk.inj": {
+      "module": "SST.Entanglement.TsirelsonNoSignalling",
+      "kind": "generated",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Entanglement.BellGapContract.mk.injEq": {
+      "module": "SST.Entanglement.TsirelsonNoSignalling",
+      "kind": "generated",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
+    "SST.Entanglement.BellGapContract.mk.sizeOf_spec": {
+      "module": "SST.Entanglement.TsirelsonNoSignalling",
+      "kind": "generated",
+      "reason": "Lean-generated constructor injectivity or sizeOf lemma."
+    },
     "SST.FiniteCore.AdmissibleRemainderDerivative.deriv_bound": {
       "module": "SST.FiniteCore.ContinuumRemainder",
       "kind": "generated",

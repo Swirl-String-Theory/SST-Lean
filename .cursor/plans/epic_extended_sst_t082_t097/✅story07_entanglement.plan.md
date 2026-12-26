@@ -4,13 +4,13 @@ overview: Formalize bipartite tensor states, partial trace, separability criteri
 todos:
   - id: s07-lean
     content: Implement SST/Entanglement/BipartiteStates.lean, BellCHSH.lean, and TsirelsonNoSignalling.lean
-    status: pending
+    status: completed
   - id: s07-registry
     content: Wire SST.lean, register SST_T094 and SST_T095 in THEOREM_REGISTRY.json, write ledgers and Verification/test_extended_entanglement.py
-    status: pending
+    status: completed
   - id: s07-certify
     content: Pass lake build, -DwarningAsError=true, and full G0-G6 certify.py; update ROADMAP/VALIDATION, check off, ✅-rename, and commit
-    status: pending
+    status: completed
 isProject: true
 ---
 
@@ -25,11 +25,11 @@ isProject: true
 
 ## Checklist
 
-- [ ] Lean-modules `SST/Entanglement/*.lean` groen
-- [ ] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T094`, `SST_T095`), ledgers en `Verification/test_extended_entanglement.py` bijgewerkt
-- [ ] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 07 afgevinkt, `✅`-hernoemd en gecommit
+- [x] Lean-modules `SST/Entanglement/*.lean` groen
+- [x] `SST.lean`, `THEOREM_REGISTRY.json` (`SST_T094`, `SST_T095`), ledgers en `Verification/test_extended_entanglement.py` bijgewerkt
+- [x] `python -B Verification/certify.py` (`G0–G6 PASS`), `ROADMAP.md`/`VALIDATION.md` bijgewerkt, Story 07 afgevinkt, `✅`-hernoemd en gecommit
 
 ## Trace
 
-- Certificaat: *(in te vullen na G0–G6)*
-- Commit: *(in te vullen na commit)*
+- Certificaat: `.lake/certification/extended-story07-windows/CERTIFICATE.json` (G0–G6 PASS, 92 families, 2517 declaraties, 156 modules, 223 Python-tests)
+- Commit: `git log -1 --format=%h -- Integration/T094_BIPARTITE_ENTANGLEMENT.md`

@@ -9148,6 +9148,137 @@
         "Extended SST Wave 3, Story 06. See the corresponding Integration ledger."
       ],
       "dimension_check": "SST.Quantum.madelung_phaseTime_dimensions"
+    },
+    {
+      "id": "SST_T094",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Finite partial traces preserving positivity and normalization, pure-state two-qubit factorization and purity, the four Bell reductions, and the SST-77 overlap and delay estimates.",
+      "canon": [
+        "two_component_bridge",
+        "pauli_barrier_regularized"
+      ],
+      "inventory": "SST/Entanglement/BipartiteStates.lean",
+      "declarations": [
+        "SST.Entanglement.partialTraceB",
+        "SST.Entanglement.partialTraceB_trace",
+        "SST.Entanglement.partialTraceB_positive",
+        "SST.Entanglement.partialTraceState",
+        "SST.Entanglement.pureReducedA",
+        "SST.Entanglement.pureReducedA_eq_partialTrace",
+        "SST.Entanglement.twoQubit_purity_iff_det_zero",
+        "SST.Entanglement.twoQubit_product_iff_det_zero",
+        "SST.Entanglement.bellPhi",
+        "SST.Entanglement.bellPsi",
+        "SST.Entanglement.bellPsi_minus_is_singlet",
+        "SST.Entanglement.bellStates_maximally_mixed",
+        "SST.Entanglement.normalizedOverlap",
+        "SST.Entanglement.normalizedOverlap_abs_le_one",
+        "SST.Entanglement.angledFilament_overlap",
+        "SST.Entanglement.sharedCirculation_delay_threshold"
+      ],
+      "declaration_kinds": {
+        "SST.Entanglement.partialTraceB": "definition",
+        "SST.Entanglement.partialTraceB_trace": "substantive_proof",
+        "SST.Entanglement.partialTraceB_positive": "substantive_proof",
+        "SST.Entanglement.partialTraceState": "definition",
+        "SST.Entanglement.pureReducedA": "definition",
+        "SST.Entanglement.pureReducedA_eq_partialTrace": "substantive_proof",
+        "SST.Entanglement.twoQubit_purity_iff_det_zero": "substantive_proof",
+        "SST.Entanglement.twoQubit_product_iff_det_zero": "substantive_proof",
+        "SST.Entanglement.bellPhi": "definition",
+        "SST.Entanglement.bellPsi": "definition",
+        "SST.Entanglement.bellPsi_minus_is_singlet": "substantive_proof",
+        "SST.Entanglement.bellStates_maximally_mixed": "substantive_proof",
+        "SST.Entanglement.normalizedOverlap": "definition",
+        "SST.Entanglement.normalizedOverlap_abs_le_one": "substantive_proof",
+        "SST.Entanglement.angledFilament_overlap": "substantive_proof",
+        "SST.Entanglement.sharedCirculation_delay_threshold": "substantive_proof"
+      },
+      "assumptions": [
+        "Pure-state purity uses trace one. Shared circulation uses real Hilbert space velocity fields and nonzero norms. The angled-filament relation is the adopted approximation, with explicit scale inputs."
+      ],
+      "unresolved_obligations": [
+        "Derive the physical SST-77 measurement interface, including its four Bell conditions.",
+        "Independent review, Workbench parity, and empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T077",
+        "SST_T091",
+        "SST_T092"
+      ],
+      "notes": [
+        "See the Story 07 integration ledgers for the supplementary SST-76 and SST-77 source pins."
+      ]
+    },
+    {
+      "id": "SST_T095",
+      "formal_proof_status": "PROOF_DECLARED",
+      "physical_applicability": "CONDITIONAL",
+      "provenance_independence": "UNRESOLVED",
+      "empirical_status": "NOT_RUN",
+      "scope": "Integrated bounded-response CHSH inequality, exact singlet correlation and violation, triangular readout comparisons, visibility threshold, state-vector Tsirelson bound and complete local POVM marginals.",
+      "canon": [
+        "pauli_barrier_regularized"
+      ],
+      "inventory": "SST/Entanglement/BellCHSH.lean",
+      "declarations": [
+        "SST.Entanglement.chsh",
+        "SST.Entanglement.classicalCHSH_pointwise",
+        "SST.Entanglement.classicalCHSH_integral",
+        "SST.Entanglement.singletCorrelation",
+        "SST.Entanglement.singletCorrelation_eq",
+        "SST.Entanglement.singletCHSH_violation",
+        "SST.Entanglement.triangularCorrelation",
+        "SST.Entanglement.triangularCHSH_bound",
+        "SST.Entanglement.triangularCorrelation_ne_cos",
+        "SST.Entanglement.triangularCHSH_standard_angles",
+        "SST.Entanglement.visibility_violation_iff",
+        "SST.Entanglement.tsirelson_sos",
+        "SST.Entanglement.tsirelson_bound",
+        "SST.Entanglement.jointWeight",
+        "SST.Entanglement.jointWeight_identity_right",
+        "SST.Entanglement.povm_no_signalling",
+        "SST.Entanglement.closesBellGap",
+        "SST.Entanglement.overlapPenalty_does_not_determine_bellClosure"
+      ],
+      "declaration_kinds": {
+        "SST.Entanglement.chsh": "definition",
+        "SST.Entanglement.classicalCHSH_pointwise": "substantive_proof",
+        "SST.Entanglement.classicalCHSH_integral": "substantive_proof",
+        "SST.Entanglement.singletCorrelation": "definition",
+        "SST.Entanglement.singletCorrelation_eq": "substantive_proof",
+        "SST.Entanglement.singletCHSH_violation": "substantive_proof",
+        "SST.Entanglement.triangularCorrelation": "definition",
+        "SST.Entanglement.triangularCHSH_bound": "substantive_proof",
+        "SST.Entanglement.triangularCorrelation_ne_cos": "substantive_proof",
+        "SST.Entanglement.triangularCHSH_standard_angles": "substantive_proof",
+        "SST.Entanglement.visibility_violation_iff": "substantive_proof",
+        "SST.Entanglement.tsirelson_sos": "substantive_proof",
+        "SST.Entanglement.tsirelson_bound": "substantive_proof",
+        "SST.Entanglement.jointWeight": "definition",
+        "SST.Entanglement.jointWeight_identity_right": "substantive_proof",
+        "SST.Entanglement.povm_no_signalling": "substantive_proof",
+        "SST.Entanglement.closesBellGap": "definition",
+        "SST.Entanglement.overlapPenalty_does_not_determine_bellClosure": "substantive_proof"
+      },
+      "assumptions": [
+        "The classical response functions are bounded almost everywhere and their products are integrable. The Tsirelson state-vector bound uses unit vectors. No-signalling uses completeness of the local POVM family."
+      ],
+      "unresolved_obligations": [
+        "Derive the physical SST-77 measurement interface, including its four Bell conditions.",
+        "Independent review, Workbench parity, and empirical validation."
+      ],
+      "related_theorems": [
+        "SST_T077",
+        "SST_T092",
+        "SST_T094"
+      ],
+      "notes": [
+        "See the Story 07 integration ledgers for the supplementary SST-76 and SST-77 source pins."
+      ]
     }
   ]
 }

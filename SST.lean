@@ -148,3 +148,6 @@ import SST.GeometricPhase.ToroidalEigenmodes
 import SST.Quantum.HilbertStatesBornRule
 import SST.Quantum.UnitaryEvolutionEhrenfest
 import SST.Quantum.ClassicalLimitMadelung
+import SST.Entanglement.BipartiteStates
+import SST.Entanglement.BellCHSH
+import SST.Entanglement.TsirelsonNoSignalling

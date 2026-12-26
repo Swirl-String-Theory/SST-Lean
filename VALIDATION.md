@@ -1,5 +1,18 @@
 # SST-Lean validation
 
+## Extended SST Epic Story 07 · Entanglement and Bell bounds (`SST_T094`, `SST_T095`)
+
+Online Windows certification passed G0–G6 on the staged source snapshot.
+The run covered 92 families, 2,517 registered declarations, 156
+kernel-replayed modules and 223/223 Python tests. The snapshot retained
+the original bytes of the historical release and Ruban fixtures. G7–G9
+were NOT_RUN. The SST-77 physical measurement interface remains open.
+
+[Certificate](.lake/certification/extended-story07-windows/CERTIFICATE.json) ·
+[T094 ledger](Integration/T094_BIPARTITE_ENTANGLEMENT.md) ·
+[T095 ledger](Integration/T095_BELL_TSIRELSON_NOSIGNALLING.md)
+
+
 ## Extended SST Epic Story 06 · Quantum mechanics (`SST_T092`, `SST_T093`)
 
 Online Windows certification passed G0–G6 with 90 theorem families,
