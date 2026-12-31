@@ -1,0 +1,2052 @@
+{
+  "ring_benchmark_gate": "INCONCLUSIVE",
+  "gate_checks": {
+    "six_prequalification_cases": false,
+    "six_independent_volume_cases": false,
+    "positive_controls": true,
+    "negative_controls": true
+  },
+  "cases": [
+    {
+      "alpha": 0.1,
+      "profile": "constant",
+      "earlier_screen": "INCONCLUSIVE",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.050707872619938796,
+            "lamb": 0.07605367524940686,
+            "pressure": 0.09429023264688022
+          },
+          "reference_l2": {
+            "helmholtz": 10.962851321351785,
+            "lamb": 9.546820644175375,
+            "pressure": 9.546820644175375
+          },
+          "raw_l2": {
+            "helmholtz": 0.555902868354434,
+            "lamb": 0.7260707969364472,
+            "pressure": 0.9001719395773349
+          },
+          "regions": {
+            "interior": {
+              "points": 47,
+              "volume": 0.11812388377497623,
+              "raw_l2": {
+                "helmholtz": 0.4514115902664291,
+                "lamb": 0.3433932717670084,
+                "pressure": 0.6102472234055755
+              }
+            },
+            "exterior": {
+              "points": 3370,
+              "volume": 8.469733794078083,
+              "raw_l2": {
+                "helmholtz": 0.3244311563611313,
+                "lamb": 0.6397342128330148,
+                "pressure": 0.6617460593975658
+              }
+            },
+            "interface_collar": {
+              "points": 64,
+              "volume": 0.1608495438637974,
+              "raw_l2": {
+                "helmholtz": 3.469087932913904,
+                "lamb": 5.531693811707066,
+                "pressure": 1.608002187856783
+              }
+            }
+          },
+          "boundary_normal_max": 0.016660621449666388,
+          "boundary_normal_rms": 0.008099864575887083,
+          "pressure_jump_over_speed_squared": 0.14357135095064735
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.009281945214655874,
+            "lamb": 5.517659558933573e-16,
+            "pressure": 0.015078966657240732
+          },
+          "reference_l2": {
+            "helmholtz": 11.28120017612676,
+            "lamb": 10.100301621364725,
+            "pressure": 10.100301621364725
+          },
+          "raw_l2": {
+            "helmholtz": 0.10471148199037478,
+            "lamb": 5.573002578923534e-15,
+            "pressure": 0.1523021113766332
+          },
+          "regions": {
+            "interior": {
+              "points": 199,
+              "volume": 0.1250353876128738,
+              "raw_l2": {
+                "helmholtz": 0.07078248422016017,
+                "lamb": 5.573002578923534e-15,
+                "pressure": 0.10322142076396869
+              }
+            },
+            "exterior": {
+              "points": 13244,
+              "volume": 8.321513452681716,
+              "raw_l2": {
+                "helmholtz": 0.07716433365385435,
+                "lamb": 0.0,
+                "pressure": 0.11198781820023156
+              }
+            },
+            "interface_collar": {
+              "points": 246,
+              "volume": 0.15450352670354603,
+              "raw_l2": {
+                "helmholtz": 2.3078465664202965,
+                "lamb": 3.7723193795905643,
+                "pressure": 1.1066961975588157
+              }
+            }
+          },
+          "boundary_normal_max": 0.01303087306175936,
+          "boundary_normal_rms": 0.004639810582729595,
+          "pressure_jump_over_speed_squared": 0.043441560640455686
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 0.0003732405206050092,
+            "lamb": 1.1142717925522154e-15,
+            "pressure": 0.0004826499207233855
+          },
+          "reference_l2": {
+            "helmholtz": 11.33182760533034,
+            "lamb": 10.189407829880823,
+            "pressure": 10.189407829880823
+          },
+          "raw_l2": {
+            "helmholtz": 0.00422949723481971,
+            "lamb": 1.1353769727646885e-14,
+            "pressure": 0.004917916881310222
+          },
+          "regions": {
+            "interior": {
+              "points": 803,
+              "volume": 0.1261349450416302,
+              "raw_l2": {
+                "helmholtz": 8.443714331488167e-05,
+                "lamb": 1.1353769727646885e-14,
+                "pressure": 0.0001016315398845144
+              }
+            },
+            "exterior": {
+              "points": 52482,
+              "volume": 8.243905118563761,
+              "raw_l2": {
+                "helmholtz": 0.004228654304643073,
+                "lamb": 0.0,
+                "pressure": 0.004916866632478124
+              }
+            },
+            "interface_collar": {
+              "points": 1004,
+              "volume": 0.1576561149314234,
+              "raw_l2": {
+                "helmholtz": 1.5370024910171436,
+                "lamb": 2.5537195212409123,
+                "pressure": 0.7300261227383307
+              }
+            }
+          },
+          "boundary_normal_max": 0.0058712249981154405,
+          "boundary_normal_rms": 0.002533552203921651,
+          "pressure_jump_over_speed_squared": 0.016694380539152412
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 0.0003732405212609985,
+          "lamb": 1.073596915258149e-15,
+          "pressure": 0.00048264999963271925
+        },
+        "reference_l2": {
+          "helmholtz": 11.33182760533034,
+          "lamb": 10.189408123836609,
+          "pressure": 10.189408123836609
+        },
+        "raw_l2": {
+          "helmholtz": 0.004229497242253268,
+          "lamb": 1.0939317130057306e-14,
+          "pressure": 0.0049179178272273655
+        },
+        "regions": {
+          "interior": {
+            "points": 803,
+            "volume": 0.12613494504163023,
+            "raw_l2": {
+              "helmholtz": 8.443713765859064e-05,
+              "lamb": 1.0939317130057305e-14,
+              "pressure": 0.0001016315512356273
+            }
+          },
+          "exterior": {
+            "points": 52482,
+            "volume": 8.243905118563761,
+            "raw_l2": {
+              "helmholtz": 0.004228654312191057,
+              "lamb": 0.0,
+              "pressure": 0.0049168675783626895
+            }
+          },
+          "interface_collar": {
+            "points": 1004,
+            "volume": 0.1576561149314234,
+            "raw_l2": {
+              "helmholtz": 1.5370024910171651,
+              "lamb": 2.5537322900095702,
+              "pressure": 0.73001250054051
+            }
+          }
+        },
+        "boundary_normal_max": 0.005872641417494215,
+        "boundary_normal_rms": 0.002533553437394073,
+        "pressure_jump_over_speed_squared": 0.01704936800320144
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": false,
+        "pressure_trace": true
+      },
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "alpha": 0.1,
+      "profile": "smooth",
+      "earlier_screen": "PASS",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.08605083329448829,
+            "lamb": 0.12772056830847128,
+            "pressure": 0.035559772702030534
+          },
+          "reference_l2": {
+            "helmholtz": 15.683596411163856,
+            "lamb": 19.542731410136753,
+            "pressure": 19.542731410136753
+          },
+          "raw_l2": {
+            "helmholtz": 1.3495865402350957,
+            "lamb": 2.4960087620024787,
+            "pressure": 0.6949350869212956
+          },
+          "regions": {
+            "interior": {
+              "points": 47,
+              "volume": 0.11812388377497623,
+              "raw_l2": {
+                "helmholtz": 0.31171834558746414,
+                "lamb": 0.5253452639201186,
+                "pressure": 0.33286564062445895
+              }
+            },
+            "exterior": {
+              "points": 3370,
+              "volume": 8.469733794078083,
+              "raw_l2": {
+                "helmholtz": 0.335369200567044,
+                "lamb": 0.30976321159336984,
+                "pressure": 0.26899108537366634
+              }
+            },
+            "interface_collar": {
+              "points": 64,
+              "volume": 0.1608495438637974,
+              "raw_l2": {
+                "helmholtz": 1.2695444072260613,
+                "lamb": 2.4203551075024525,
+                "pressure": 0.5475208090250764
+              }
+            }
+          },
+          "boundary_normal_max": 0.007907705261894998,
+          "boundary_normal_rms": 0.003900400515105426,
+          "pressure_jump_over_speed_squared": 3.8817768464811386e-33
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.026379665049707027,
+            "lamb": 0.03374880889771473,
+            "pressure": 0.016537008548034346
+          },
+          "reference_l2": {
+            "helmholtz": 15.624098059247586,
+            "lamb": 19.33155660466026,
+            "pressure": 19.33155660466026
+          },
+          "raw_l2": {
+            "helmholtz": 0.41215847350672896,
+            "lamb": 0.6524170095460341,
+            "pressure": 0.3196861168180765
+          },
+          "regions": {
+            "interior": {
+              "points": 199,
+              "volume": 0.1250353876128738,
+              "raw_l2": {
+                "helmholtz": 0.07368351434795511,
+                "lamb": 0.05008667288472479,
+                "pressure": 0.07785483149429284
+              }
+            },
+            "exterior": {
+              "points": 13246,
+              "volume": 8.32270725789008,
+              "raw_l2": {
+                "helmholtz": 0.022109150843316418,
+                "lamb": 0.0,
+                "pressure": 0.029493365779143715
+              }
+            },
+            "interface_collar": {
+              "points": 244,
+              "volume": 0.1533097214951819,
+              "raw_l2": {
+                "helmholtz": 0.40491546333243333,
+                "lamb": 0.6504915676196952,
+                "pressure": 0.308655114770894
+              }
+            }
+          },
+          "boundary_normal_max": 0.00321014210424762,
+          "boundary_normal_rms": 0.0014343152998261607,
+          "pressure_jump_over_speed_squared": 2.8186877937244575e-235
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 0.008947717514278463,
+            "lamb": 0.011060470205342414,
+            "pressure": 0.004822861078385398
+          },
+          "reference_l2": {
+            "helmholtz": 15.622223707026691,
+            "lamb": 19.31220859701129,
+            "pressure": 19.31220859701129
+          },
+          "raw_l2": {
+            "helmholtz": 0.13978324467533892,
+            "lamb": 0.213602107786601,
+            "pressure": 0.09314009918018562
+          },
+          "regions": {
+            "interior": {
+              "points": 803,
+              "volume": 0.1261349450416302,
+              "raw_l2": {
+                "helmholtz": 0.009329451352643516,
+                "lamb": 0.016411165429710776,
+                "pressure": 0.005709697630002438
+              }
+            },
+            "exterior": {
+              "points": 52482,
+              "volume": 8.243853282284977,
+              "raw_l2": {
+                "helmholtz": 0.004237232784386822,
+                "lamb": 0.0,
+                "pressure": 0.004944929451954875
+              }
+            },
+            "interface_collar": {
+              "points": 1004,
+              "volume": 0.15770795121020761,
+              "raw_l2": {
+                "helmholtz": 0.1394071830565242,
+                "lamb": 0.21297073531383925,
+                "pressure": 0.09283331891613025
+              }
+            }
+          },
+          "boundary_normal_max": 0.001077327678135188,
+          "boundary_normal_rms": 0.0004752810466850071,
+          "pressure_jump_over_speed_squared": 0.0
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 0.008947717514289555,
+          "lamb": 0.011061089742464097,
+          "pressure": 0.004824301069382239
+        },
+        "reference_l2": {
+          "helmholtz": 15.62222370702669,
+          "lamb": 19.312208827918482,
+          "pressure": 19.312208827918482
+        },
+        "raw_l2": {
+          "helmholtz": 0.1397832446755122,
+          "lamb": 0.2136140749708137,
+          "pressure": 0.09316790970066026
+        },
+        "regions": {
+          "interior": {
+            "points": 803,
+            "volume": 0.12613494504163023,
+            "raw_l2": {
+              "helmholtz": 0.009329451360561835,
+              "lamb": 0.016391059295068823,
+              "pressure": 0.005706945950134899
+            }
+          },
+          "exterior": {
+            "points": 52482,
+            "volume": 8.243853282284977,
+            "raw_l2": {
+              "helmholtz": 0.004237232792573915,
+              "lamb": 0.0,
+              "pressure": 0.0049449296555929756
+            }
+          },
+          "interface_collar": {
+            "points": 1004,
+            "volume": 0.15770795121020764,
+            "raw_l2": {
+              "helmholtz": 0.13940718305591918,
+              "lamb": 0.21298428627676258,
+              "pressure": 0.09286139045165034
+            }
+          }
+        },
+        "boundary_normal_max": 0.001077454289319683,
+        "boundary_normal_rms": 0.00047527959522147286,
+        "pressure_jump_over_speed_squared": 0.0
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    },
+    {
+      "alpha": 0.2,
+      "profile": "constant",
+      "earlier_screen": "PASS",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.007356206504113751,
+            "lamb": 5.189458814621773e-16,
+            "pressure": 0.01183562659561458
+          },
+          "reference_l2": {
+            "helmholtz": 5.762218116995868,
+            "lamb": 2.608940431417487,
+            "pressure": 2.608940431417487
+          },
+          "raw_l2": {
+            "helmholtz": 0.042388066390367095,
+            "lamb": 1.353898891864261e-15,
+            "pressure": 0.030878444756458987
+          },
+          "regions": {
+            "interior": {
+              "points": 205,
+              "volume": 0.5150201332588966,
+              "raw_l2": {
+                "helmholtz": 0.027478304036387766,
+                "lamb": 1.353898891864261e-15,
+                "pressure": 0.01969552994086719
+              }
+            },
+            "exterior": {
+              "points": 3030,
+              "volume": 7.616326432915723,
+              "raw_l2": {
+                "helmholtz": 0.03227523787051002,
+                "lamb": 0.0,
+                "pressure": 0.023781598998513398
+              }
+            },
+            "interface_collar": {
+              "points": 246,
+              "volume": 0.6173606555422374,
+              "raw_l2": {
+                "helmholtz": 1.0877664922583898,
+                "lamb": 0.9137620350196869,
+                "pressure": 0.2541512220753095
+              }
+            }
+          },
+          "boundary_normal_max": 0.007061288132518069,
+          "boundary_normal_rms": 0.0024569660539624596,
+          "pressure_jump_over_speed_squared": 0.015513211242708658
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.0003743591223178572,
+            "lamb": 1.1028189958205493e-15,
+            "pressure": 0.00048747425714482285
+          },
+          "reference_l2": {
+            "helmholtz": 5.710577144876636,
+            "lamb": 2.565331432027197,
+            "pressure": 2.565331432027197
+          },
+          "raw_l2": {
+            "helmholtz": 0.002137806647884432,
+            "lamb": 2.829096233815125e-15,
+            "pressure": 0.0012505330341577225
+          },
+          "regions": {
+            "interior": {
+              "points": 807,
+              "volume": 0.5064750012411321,
+              "raw_l2": {
+                "helmholtz": 0.00011008095291409862,
+                "lamb": 2.829096233815125e-15,
+                "pressure": 5.1996159836492994e-05
+              }
+            },
+            "exterior": {
+              "points": 11882,
+              "volume": 7.46635936600396,
+              "raw_l2": {
+                "helmholtz": 0.002134970596412137,
+                "lamb": 0.0,
+                "pressure": 0.0012494515872501733
+              }
+            },
+            "interface_collar": {
+              "points": 1000,
+              "volume": 0.6282179997530439,
+              "raw_l2": {
+                "helmholtz": 0.7676621149550116,
+                "lamb": 0.6476929535650514,
+                "pressure": 0.18141122891036737
+              }
+            }
+          },
+          "boundary_normal_max": 0.003376560227101786,
+          "boundary_normal_rms": 0.0012745083936290796,
+          "pressure_jump_over_speed_squared": 0.005211056539150782
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 9.31340176577757e-05,
+            "lamb": 2.180890327493527e-15,
+            "pressure": 0.00012083519449818083
+          },
+          "reference_l2": {
+            "helmholtz": 5.704436009098336,
+            "lamb": 2.559626046130836,
+            "pressure": 2.559626046130836
+          },
+          "raw_l2": {
+            "helmholtz": 0.0005312770439990159,
+            "lamb": 5.5822636860072415e-15,
+            "pressure": 0.00030929291112682917
+          },
+          "regions": {
+            "interior": {
+              "points": 3217,
+              "volume": 0.5049874571196573,
+              "raw_l2": {
+                "helmholtz": 2.647494031855016e-05,
+                "lamb": 5.5822636860072415e-15,
+                "pressure": 1.202193061973466e-05
+              }
+            },
+            "exterior": {
+              "points": 47044,
+              "volume": 7.390460058289557,
+              "raw_l2": {
+                "helmholtz": 0.0005306169758078435,
+                "lamb": 0.0,
+                "pressure": 0.0003090591821277648
+              }
+            },
+            "interface_collar": {
+              "points": 4028,
+              "volume": 0.6322486631275994,
+              "raw_l2": {
+                "helmholtz": 0.5357449250430021,
+                "lamb": 0.4537125720086179,
+                "pressure": 0.1301540448826958
+              }
+            }
+          },
+          "boundary_normal_max": 0.0019429969804844087,
+          "boundary_normal_rms": 0.0006811791921515282,
+          "pressure_jump_over_speed_squared": 0.002273917689449216
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 9.313402592153604e-05,
+          "lamb": 2.1834487401663185e-15,
+          "pressure": 0.00012083529018262397
+        },
+        "reference_l2": {
+          "helmholtz": 5.704436009098335,
+          "lamb": 2.5596263778190322,
+          "pressure": 2.5596263778190322
+        },
+        "raw_l2": {
+          "helmholtz": 0.0005312770911391079,
+          "lamb": 5.588812989945443e-15,
+          "pressure": 0.0003092931961228615
+        },
+        "regions": {
+          "interior": {
+            "points": 3217,
+            "volume": 0.5049874571196573,
+            "raw_l2": {
+              "helmholtz": 2.6474916878808324e-05,
+              "lamb": 5.588812989945442e-15,
+              "pressure": 1.2021913770382601e-05
+            }
+          },
+          "exterior": {
+            "points": 47044,
+            "volume": 7.390460058289557,
+            "raw_l2": {
+              "helmholtz": 0.0005306170241760927,
+              "lamb": 0.0,
+              "pressure": 0.000309059467994741
+            }
+          },
+          "interface_collar": {
+            "points": 4028,
+            "volume": 0.6322486631275994,
+            "raw_l2": {
+              "helmholtz": 0.535744925042822,
+              "lamb": 0.45370432605856054,
+              "pressure": 0.1301392700998636
+            }
+          }
+        },
+        "boundary_normal_max": 0.0019422942287002885,
+        "boundary_normal_rms": 0.0006811850164973643,
+        "pressure_jump_over_speed_squared": 0.002441049444578756
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    },
+    {
+      "alpha": 0.2,
+      "profile": "smooth",
+      "earlier_screen": "PASS",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.031005629307869157,
+            "lamb": 0.04114265408296014,
+            "pressure": 0.01778076944699831
+          },
+          "reference_l2": {
+            "helmholtz": 7.913309606781209,
+            "lamb": 4.923553209535063,
+            "pressure": 4.923553209535063
+          },
+          "raw_l2": {
+            "helmholtz": 0.24535714426625801,
+            "lamb": 0.20256804655894928,
+            "pressure": 0.08754456447877153
+          },
+          "regions": {
+            "interior": {
+              "points": 203,
+              "volume": 0.5101946469429826,
+              "raw_l2": {
+                "helmholtz": 0.040022848020317,
+                "lamb": 0.015211586868956269,
+                "pressure": 0.02025322385915593
+              }
+            },
+            "exterior": {
+              "points": 3028,
+              "volume": 7.6109982917752355,
+              "raw_l2": {
+                "helmholtz": 0.010681697276964957,
+                "lamb": 0.0,
+                "pressure": 0.007240580632573406
+              }
+            },
+            "interface_collar": {
+              "points": 250,
+              "volume": 0.6275142829986398,
+              "raw_l2": {
+                "helmholtz": 0.2418350702898966,
+                "lamb": 0.2019960918226807,
+                "pressure": 0.0848612496089464
+              }
+            }
+          },
+          "boundary_normal_max": 0.0018578145926369531,
+          "boundary_normal_rms": 0.0007235279226331559,
+          "pressure_jump_over_speed_squared": 1.4125367612701102e-163
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.010621164801519171,
+            "lamb": 0.014085466007132707,
+            "pressure": 0.0056123951144158345
+          },
+          "reference_l2": {
+            "helmholtz": 7.91305098729888,
+            "lamb": 4.919115158757538,
+            "pressure": 4.919115158757538
+          },
+          "raw_l2": {
+            "helmholtz": 0.08404581861892539,
+            "lamb": 0.06928802935385052,
+            "pressure": 0.02760801788425968
+          },
+          "regions": {
+            "interior": {
+              "points": 811,
+              "volume": 0.5095663284122645,
+              "raw_l2": {
+                "helmholtz": 0.004931266095820126,
+                "lamb": 0.004467727494524167,
+                "pressure": 0.0018409998735734014
+              }
+            },
+            "exterior": {
+              "points": 11878,
+              "volume": 7.4638335255104735,
+              "raw_l2": {
+                "helmholtz": 0.0021470224020242773,
+                "lamb": 0.0,
+                "pressure": 0.001277180436723527
+              }
+            },
+            "interface_collar": {
+              "points": 1000,
+              "volume": 0.6276525130753977,
+              "raw_l2": {
+                "helmholtz": 0.08387355087763201,
+                "lamb": 0.06914383864651082,
+                "pressure": 0.02751694352749149
+              }
+            }
+          },
+          "boundary_normal_max": 0.0006484419870096987,
+          "boundary_normal_rms": 0.0002529072830751764,
+          "pressure_jump_over_speed_squared": 0.0
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 0.0023623713969197027,
+            "lamb": 0.004506587171074669,
+            "pressure": 0.003454322840904931
+          },
+          "reference_l2": {
+            "helmholtz": 7.912971863693893,
+            "lamb": 4.918021658408328,
+            "pressure": 4.918021658408328
+          },
+          "raw_l2": {
+            "helmholtz": 0.018693378395420845,
+            "lamb": 0.02216349331285034,
+            "pressure": 0.016988434546705036
+          },
+          "regions": {
+            "interior": {
+              "points": 3221,
+              "volume": 0.5058121251912246,
+              "raw_l2": {
+                "helmholtz": 0.000904581922476455,
+                "lamb": 0.0033434002389397944,
+                "pressure": 0.002780851209149503
+              }
+            },
+            "exterior": {
+              "points": 47050,
+              "volume": 7.391116651154158,
+              "raw_l2": {
+                "helmholtz": 0.0005372141726532509,
+                "lamb": 0.0,
+                "pressure": 0.0003186077952994412
+              }
+            },
+            "interface_collar": {
+              "points": 4018,
+              "volume": 0.630767402191432,
+              "raw_l2": {
+                "helmholtz": 0.01866374904226415,
+                "lamb": 0.02190986331931395,
+                "pressure": 0.016756260441191145
+              }
+            }
+          },
+          "boundary_normal_max": 0.00012189823266191258,
+          "boundary_normal_rms": 4.545149755861458e-05,
+          "pressure_jump_over_speed_squared": 0.0
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 0.00236237139714517,
+          "lamb": 0.004506919322522365,
+          "pressure": 0.003454759576979551
+        },
+        "reference_l2": {
+          "helmholtz": 7.912971863693892,
+          "lamb": 4.918021706865197,
+          "pressure": 4.918021706865197
+        },
+        "raw_l2": {
+          "helmholtz": 0.01869337839720496,
+          "lamb": 0.022165127059255177,
+          "pressure": 0.016990582591585857
+        },
+        "regions": {
+          "interior": {
+            "points": 3221,
+            "volume": 0.5058121251912246,
+            "raw_l2": {
+              "helmholtz": 0.0009045819440380278,
+              "lamb": 0.003342882390776551,
+              "pressure": 0.0027803902324774663
+            }
+          },
+          "exterior": {
+            "points": 47050,
+            "volume": 7.391116651154158,
+            "raw_l2": {
+              "helmholtz": 0.0005372142311885323,
+              "lamb": 0.0,
+              "pressure": 0.0003186078224559516
+            }
+          },
+          "interface_collar": {
+            "points": 4018,
+            "volume": 0.6307674021914319,
+            "raw_l2": {
+              "helmholtz": 0.0186637490413212,
+              "lamb": 0.021911594987000883,
+              "pressure": 0.01675851473168533
+            }
+          }
+        },
+        "boundary_normal_max": 0.00012194571545411082,
+        "boundary_normal_rms": 4.5450662818329126e-05,
+        "pressure_jump_over_speed_squared": 0.0
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    },
+    {
+      "alpha": 0.35,
+      "profile": "constant",
+      "earlier_screen": "PASS",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.00047741509929018997,
+            "lamb": 9.310370901023718e-16,
+            "pressure": 0.0006445301570967601
+          },
+          "reference_l2": {
+            "helmholtz": 3.3065196093870717,
+            "lamb": 0.8382757710154022,
+            "pressure": 0.8382757710154022
+          },
+          "raw_l2": {
+            "helmholtz": 0.001578582387620489,
+            "lamb": 7.804658345495021e-16,
+            "pressure": 0.0005402940143829648
+          },
+          "regions": {
+            "interior": {
+              "points": 615,
+              "volume": 1.5414412850397539,
+              "raw_l2": {
+                "helmholtz": 0.00026167900448704573,
+                "lamb": 7.804658345495021e-16,
+                "pressure": 6.947378568925464e-05
+              }
+            },
+            "exterior": {
+              "points": 2090,
+              "volume": 5.2640023848726,
+              "raw_l2": {
+                "helmholtz": 0.0015567422564818725,
+                "lamb": 0.0,
+                "pressure": 0.0005358087486035133
+              }
+            },
+            "interface_collar": {
+              "points": 776,
+              "volume": 1.9432635518045025,
+              "raw_l2": {
+                "helmholtz": 0.508225055887407,
+                "lamb": 0.2479530161308824,
+                "pressure": 0.07109261409997421
+              }
+            }
+          },
+          "boundary_normal_max": 0.002544366930274531,
+          "boundary_normal_rms": 0.0008596480379489272,
+          "pressure_jump_over_speed_squared": 0.0029517736202049638
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.00011920951986800661,
+            "lamb": 1.8141692534741815e-15,
+            "pressure": 0.00015997037772759297
+          },
+          "reference_l2": {
+            "helmholtz": 3.312290598097514,
+            "lamb": 0.8422024646017101,
+            "pressure": 0.8422024646017101
+          },
+          "raw_l2": {
+            "helmholtz": 0.0003948565718625171,
+            "lamb": 1.5278978164806003e-15,
+            "pressure": 0.0001347274463854453
+          },
+          "regions": {
+            "interior": {
+              "points": 2465,
+              "volume": 1.5448342051056307,
+              "raw_l2": {
+                "helmholtz": 6.508510516654674e-05,
+                "lamb": 1.5278978164806003e-15,
+                "pressure": 1.715326593177812e-05
+              }
+            },
+            "exterior": {
+              "points": 8150,
+              "volume": 5.1345687675447005,
+              "raw_l2": {
+                "helmholtz": 0.0003894555705449322,
+                "lamb": 0.0,
+                "pressure": 0.000133631022885469
+              }
+            },
+            "interface_collar": {
+              "points": 3074,
+              "volume": 1.9216493943478046,
+              "raw_l2": {
+                "helmholtz": 0.3562959951245482,
+                "lamb": 0.17541638127100967,
+                "pressure": 0.0503954967133965
+              }
+            }
+          },
+          "boundary_normal_max": 0.001359903459916139,
+          "boundary_normal_rms": 0.0004985358398598599,
+          "pressure_jump_over_speed_squared": 0.0020010141184887806
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 2.9759336903898474e-05,
+            "lamb": 3.634124551246323e-15,
+            "pressure": 3.984141752420407e-05
+          },
+          "reference_l2": {
+            "helmholtz": 3.3101304565334946,
+            "lamb": 0.8413811641986332,
+            "pressure": 0.8413811641986332
+          },
+          "raw_l2": {
+            "helmholtz": 9.850728745183553e-05,
+            "lamb": 3.0576839457704667e-15,
+            "pressure": 3.352181825983864e-05
+          },
+          "regions": {
+            "interior": {
+              "points": 9851,
+              "volume": 1.5431283202947315,
+              "raw_l2": {
+                "helmholtz": 1.6267192684311207e-05,
+                "lamb": 3.0576839457704667e-15,
+                "pressure": 4.286071113921334e-06
+              }
+            },
+            "exterior": {
+              "points": 32114,
+              "volume": 5.0583584421575924,
+              "raw_l2": {
+                "helmholtz": 9.71548461132539e-05,
+                "lamb": 0.0,
+                "pressure": 3.324668244881075e-05
+              }
+            },
+            "interface_collar": {
+              "points": 12324,
+              "volume": 1.9262094160844905,
+              "raw_l2": {
+                "helmholtz": 0.2438484524782061,
+                "lamb": 0.120627277243549,
+                "pressure": 0.034668093466917696
+              }
+            }
+          },
+          "boundary_normal_max": 0.000677379164413158,
+          "boundary_normal_rms": 0.00031487491220494784,
+          "pressure_jump_over_speed_squared": 0.0013152600634251193
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 2.9759395179195964e-05,
+          "lamb": 3.62539455668453e-15,
+          "pressure": 3.9841460876747654e-05
+        },
+        "reference_l2": {
+          "helmholtz": 3.3101304565334946,
+          "lamb": 0.8413810859462021,
+          "pressure": 0.8413810859462021
+        },
+        "raw_l2": {
+          "helmholtz": 9.850748035067262e-05,
+          "lamb": 3.0503384090866798e-15,
+          "pressure": 3.352185161816107e-05
+        },
+        "regions": {
+          "interior": {
+            "points": 9851,
+            "volume": 1.5431283202947315,
+            "raw_l2": {
+              "helmholtz": 1.6267270736110016e-05,
+              "lamb": 3.0503384090866798e-15,
+              "pressure": 4.286092663388233e-06
+            }
+          },
+          "exterior": {
+            "points": 32114,
+            "volume": 5.0583584421575924,
+            "raw_l2": {
+              "helmholtz": 9.71550286286626e-05,
+              "lamb": 0.0,
+              "pressure": 3.324671330509014e-05
+            }
+          },
+          "interface_collar": {
+            "points": 12324,
+            "volume": 1.9262094160844905,
+            "raw_l2": {
+              "helmholtz": 0.24384845247718565,
+              "lamb": 0.1206246217252354,
+              "pressure": 0.03466740398984417
+            }
+          }
+        },
+        "boundary_normal_max": 0.0006774610280055954,
+        "boundary_normal_rms": 0.0003149253317336311,
+        "pressure_jump_over_speed_squared": 0.0013356269948569628
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    },
+    {
+      "alpha": 0.35,
+      "profile": "smooth",
+      "earlier_screen": "PASS",
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.01741386048000756,
+            "lamb": 0.025068924248958173,
+            "pressure": 0.008857553799986378
+          },
+          "reference_l2": {
+            "helmholtz": 4.663455307308051,
+            "lamb": 1.6768940910849772,
+            "pressure": 1.6768940910849772
+          },
+          "raw_l2": {
+            "helmholtz": 0.08120876007621318,
+            "lamb": 0.04203793094293486,
+            "pressure": 0.014853179628664443
+          },
+          "regions": {
+            "interior": {
+              "points": 617,
+              "volume": 1.5485789835487096,
+              "raw_l2": {
+                "helmholtz": 0.004806817615631426,
+                "lamb": 0.002354009132573033,
+                "pressure": 0.001633385939394996
+              }
+            },
+            "exterior": {
+              "points": 2092,
+              "volume": 5.266817251890217,
+              "raw_l2": {
+                "helmholtz": 0.0016040909171142353,
+                "lamb": 0.0,
+                "pressure": 0.0005840517790740931
+              }
+            },
+            "interface_collar": {
+              "points": 772,
+              "volume": 1.93331098627793,
+              "raw_l2": {
+                "helmholtz": 0.08105050345220345,
+                "lamb": 0.04197197015827018,
+                "pressure": 0.014751538190091212
+              }
+            }
+          },
+          "boundary_normal_max": 0.0005864044965207331,
+          "boundary_normal_rms": 0.00024379036112613604,
+          "pressure_jump_over_speed_squared": 9.620582135045417e-291
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 0.004263938917044357,
+            "lamb": 0.007654762237266963,
+            "pressure": 0.005391191903855142
+          },
+          "reference_l2": {
+            "helmholtz": 4.663437578473634,
+            "lamb": 1.6763212042596811,
+            "pressure": 1.6763212042596811
+          },
+          "raw_l2": {
+            "helmholtz": 0.01988461297806083,
+            "lamb": 0.012831840251896886,
+            "pressure": 0.009037369304665494
+          },
+          "regions": {
+            "interior": {
+              "points": 2469,
+              "volume": 1.5486166826605525,
+              "raw_l2": {
+                "helmholtz": 0.000759977026907703,
+                "lamb": 0.0017892363138850222,
+                "pressure": 0.0016192885565277668
+              }
+            },
+            "exterior": {
+              "points": 8138,
+              "volume": 5.125684343520348,
+              "raw_l2": {
+                "helmholtz": 0.0004016655390228463,
+                "lamb": 0.0,
+                "pressure": 0.00014520167861411178
+              }
+            },
+            "interface_collar": {
+              "points": 3082,
+              "volume": 1.9267513408172348,
+              "raw_l2": {
+                "helmholtz": 0.019866024589751195,
+                "lamb": 0.012706484866526868,
+                "pressure": 0.00888993053921885
+              }
+            }
+          },
+          "boundary_normal_max": 0.00021157363892297917,
+          "boundary_normal_rms": 0.0001308616805760939,
+          "pressure_jump_over_speed_squared": 0.0
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 0.0008094019819250992,
+            "lamb": 0.005440499380378287,
+            "pressure": 0.005303428551697131
+          },
+          "reference_l2": {
+            "helmholtz": 4.663443591202318,
+            "lamb": 1.6761979262078641,
+            "pressure": 1.6761979262078641
+          },
+          "raw_l2": {
+            "helmholtz": 0.003774600485315059,
+            "lamb": 0.009119353778925254,
+            "pressure": 0.008889595940146308
+          },
+          "regions": {
+            "interior": {
+              "points": 9859,
+              "volume": 1.5451656431305842,
+              "raw_l2": {
+                "helmholtz": 0.00016874140078279126,
+                "lamb": 0.0017147045869033233,
+                "pressure": 0.0016768422455662577
+              }
+            },
+            "exterior": {
+              "points": 32120,
+              "volume": 5.057302867025987,
+              "raw_l2": {
+                "helmholtz": 0.00010045247118122654,
+                "lamb": 0.0,
+                "pressure": 3.624198019810677e-05
+              }
+            },
+            "interface_collar": {
+              "points": 12310,
+              "volume": 1.9252276683802436,
+              "raw_l2": {
+                "helmholtz": 0.003769488621077947,
+                "lamb": 0.008956695904453329,
+                "pressure": 0.00872993714647599
+              }
+            }
+          },
+          "boundary_normal_max": 0.00021792496770527492,
+          "boundary_normal_rms": 0.00011201892408008414,
+          "pressure_jump_over_speed_squared": 0.0
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 0.0008094019831131673,
+          "lamb": 0.005433461505113305,
+          "pressure": 0.005296198514676405
+        },
+        "reference_l2": {
+          "helmholtz": 4.663443591202317,
+          "lamb": 1.6761974796505128,
+          "pressure": 1.6761974796505128
+        },
+        "raw_l2": {
+          "helmholtz": 0.0037746004908555467,
+          "lamb": 0.009107554480649004,
+          "pressure": 0.00887747460202938
+        },
+        "regions": {
+          "interior": {
+            "points": 9859,
+            "volume": 1.5451656431305842,
+            "raw_l2": {
+              "helmholtz": 0.0001687414586965149,
+              "lamb": 0.0017164842438977424,
+              "pressure": 0.0016785089483474455
+            }
+          },
+          "exterior": {
+            "points": 32120,
+            "volume": 5.057302867025987,
+            "raw_l2": {
+              "helmholtz": 0.00010045267146974337,
+              "lamb": 0.0,
+              "pressure": 3.624201043504565e-05
+            }
+          },
+          "interface_collar": {
+            "points": 12310,
+            "volume": 1.9252276683802436,
+            "raw_l2": {
+              "helmholtz": 0.0037694886186959765,
+              "lamb": 0.008944340694452584,
+              "pressure": 0.008717273056218548
+            }
+          }
+        },
+        "boundary_normal_max": 0.00021755253103984736,
+        "boundary_normal_rms": 0.00011201903164732132,
+        "pressure_jump_over_speed_squared": 0.0
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "positive_controls": {
+    "abc_beltrami": {
+      "grids": [
+        {
+          "points_per_axis": 24,
+          "helmholtz": 0.00015531356329834045,
+          "lamb": 0.0,
+          "pressure": 6.091977800359181e-16
+        },
+        {
+          "points_per_axis": 36,
+          "helmholtz": 3.081862327379511e-05,
+          "lamb": 0.0,
+          "pressure": 8.710823168417225e-16
+        },
+        {
+          "points_per_axis": 54,
+          "helmholtz": 6.099906830272e-06,
+          "lamb": 0.0,
+          "pressure": 8.462136456459922e-16
+        }
+      ],
+      "status": "PASS"
+    },
+    "smooth_swirl_column": {
+      "grids": [
+        {
+          "points_per_axis": 24,
+          "helmholtz": 0.02900067927985206,
+          "lamb": 0.024901359052530752,
+          "pressure": 0.02885062013033085
+        },
+        {
+          "points_per_axis": 36,
+          "helmholtz": 0.01336593379102703,
+          "lamb": 0.007436045570643732,
+          "pressure": 0.013145227770699546
+        },
+        {
+          "points_per_axis": 54,
+          "helmholtz": 0.004156287369312484,
+          "lamb": 0.001903132533515915,
+          "pressure": 0.004876335972689334
+        }
+      ],
+      "status": "PASS"
+    },
+    "hill_sphere": {
+      "grids": [
+        {
+          "spacing": 0.02,
+          "grid_shape": [
+            81,
+            81
+          ],
+          "normalized": {
+            "helmholtz": 0.0002813849687775182,
+            "lamb": 1.4976191095136024e-15,
+            "pressure": 0.0003162368914976919
+          },
+          "reference_l2": {
+            "helmholtz": 7.30358816941212,
+            "lamb": 4.401579446841694,
+            "pressure": 4.401579446841694
+          },
+          "raw_l2": {
+            "helmholtz": 0.002055119929013881,
+            "lamb": 6.5918894916324325e-15,
+            "pressure": 0.0013919418019493477
+          },
+          "regions": {
+            "interior": {
+              "points": 1300,
+              "volume": 2.073903540711381,
+              "raw_l2": {
+                "helmholtz": 0.001974290457213031,
+                "lamb": 6.5918894916324325e-15,
+                "pressure": 0.0011917203676242937
+              }
+            },
+            "exterior": {
+              "points": 1676,
+              "volume": 5.491453692992501,
+              "raw_l2": {
+                "helmholtz": 0.0005706970415093972,
+                "lamb": 0.0,
+                "pressure": 0.0007192388653315497
+              }
+            },
+            "interface_collar": {
+              "points": 505,
+              "volume": 1.1833499880129748,
+              "raw_l2": {
+                "helmholtz": 0.9744418214464732,
+                "lamb": 1.4525102507606817,
+                "pressure": 0.4544452189367948
+              }
+            }
+          },
+          "boundary_normal_max": 0.00548522773161253,
+          "boundary_normal_rms": 0.0024340024656014842,
+          "pressure_jump_over_speed_squared": 0.0008526527213574335
+        },
+        {
+          "spacing": 0.01,
+          "grid_shape": [
+            161,
+            161
+          ],
+          "normalized": {
+            "helmholtz": 6.954510020653339e-05,
+            "lamb": 2.9702256736792194e-15,
+            "pressure": 7.72914739335589e-05
+          },
+          "reference_l2": {
+            "helmholtz": 7.3006622621284585,
+            "lamb": 4.413836173430529,
+            "pressure": 4.413836173430529
+          },
+          "raw_l2": {
+            "helmholtz": 0.0005077252885937804,
+            "lamb": 1.3110089521737402e-14,
+            "pressure": 0.00034115190354570515
+          },
+          "regions": {
+            "interior": {
+              "points": 5125,
+              "volume": 2.0553492944992793,
+              "raw_l2": {
+                "helmholtz": 0.0004881649384133823,
+                "lamb": 1.3110089521737403e-14,
+                "pressure": 0.0002924413427964451
+              }
+            },
+            "exterior": {
+              "points": 6561,
+              "volume": 5.368950429058421,
+              "raw_l2": {
+                "helmholtz": 0.00013957063294796752,
+                "lamb": 0.0,
+                "pressure": 0.00017567777980231368
+              }
+            },
+            "interface_collar": {
+              "points": 2003,
+              "volume": 1.176752643440436,
+              "raw_l2": {
+                "helmholtz": 0.6768068367057485,
+                "lamb": 1.016459682114379,
+                "pressure": 0.30870236119861066
+              }
+            }
+          },
+          "boundary_normal_max": 0.0028585692885453873,
+          "boundary_normal_rms": 0.0012318839178825085,
+          "pressure_jump_over_speed_squared": 0.00024677805469608996
+        },
+        {
+          "spacing": 0.005,
+          "grid_shape": [
+            321,
+            321
+          ],
+          "normalized": {
+            "helmholtz": 1.7298559589643143e-05,
+            "lamb": 5.8840489723491876e-15,
+            "pressure": 1.9145248924881346e-05
+          },
+          "reference_l2": {
+            "helmholtz": 7.296647738545754,
+            "lamb": 4.416801674601028,
+            "pressure": 4.416801674601028
+          },
+          "raw_l2": {
+            "helmholtz": 0.00012622149570986862,
+            "lamb": 2.598867735450635e-14,
+            "pressure": 8.456076751206946e-05
+          },
+          "regions": {
+            "interior": {
+              "points": 20343,
+              "volume": 2.0450794281146942,
+              "raw_l2": {
+                "helmholtz": 0.00012137163779316748,
+                "lamb": 2.598867735450635e-14,
+                "pressure": 7.244646247995241e-05
+              }
+            },
+            "exterior": {
+              "points": 25991,
+              "volume": 5.313072491325347,
+              "raw_l2": {
+                "helmholtz": 3.465243885559195e-05,
+                "lamb": 0.0,
+                "pressure": 4.361230877139054e-05
+              }
+            },
+            "interface_collar": {
+              "points": 7955,
+              "volume": 1.1695442590967744,
+              "raw_l2": {
+                "helmholtz": 0.47817779238438857,
+                "lamb": 0.7186095478712371,
+                "pressure": 0.21854317833522724
+              }
+            }
+          },
+          "boundary_normal_max": 0.0014878170545047364,
+          "boundary_normal_rms": 0.0006347721994102466,
+          "pressure_jump_over_speed_squared": 9.407307093913054e-05
+        }
+      ],
+      "expanded_box": {
+        "spacing": 0.005,
+        "grid_shape": [
+          401,
+          401
+        ],
+        "normalized": {
+          "helmholtz": 1.7298746528455192e-05,
+          "lamb": 5.920310208709693e-15,
+          "pressure": 1.9145450608205806e-05
+        },
+        "reference_l2": {
+          "helmholtz": 7.296647738545754,
+          "lamb": 4.416797229978555,
+          "pressure": 4.416797229978555
+        },
+        "raw_l2": {
+          "helmholtz": 0.0001262228597365288,
+          "lamb": 2.6148809730442733e-14,
+          "pressure": 8.456157321301464e-05
+        },
+        "regions": {
+          "interior": {
+            "points": 20343,
+            "volume": 2.0450794281146942,
+            "raw_l2": {
+              "helmholtz": 0.00012137297291340086,
+              "lamb": 2.6148809730442733e-14,
+              "pressure": 7.244719401710878e-05
+            }
+          },
+          "exterior": {
+            "points": 25991,
+            "volume": 5.313072491325347,
+            "raw_l2": {
+              "helmholtz": 3.46527310068093e-05,
+              "lamb": 0.0,
+              "pressure": 4.361265576994174e-05
+            }
+          },
+          "interface_collar": {
+            "points": 7955,
+            "volume": 1.1695442590967744,
+            "raw_l2": {
+              "helmholtz": 0.47817779238591773,
+              "lamb": 0.7186562742275684,
+              "pressure": 0.21858488986958308
+            }
+          }
+        },
+        "boundary_normal_max": 0.001486728990021613,
+        "boundary_normal_rms": 0.0006335688847194371,
+        "pressure_jump_over_speed_squared": 0.00010785833106401797
+      },
+      "checks": {
+        "fine_residuals": true,
+        "expanded_residuals": true,
+        "refinement": true,
+        "truncation": true,
+        "normal_speed": true,
+        "pressure_trace": true
+      },
+      "status": "PASS"
+    }
+  },
+  "negative_controls": {
+    "abc_wrong_pressure": {
+      "metrics": {
+        "points_per_axis": 54,
+        "helmholtz": 6.099906830272e-06,
+        "lamb": 0.3535512339505287,
+        "pressure": 0.3535512339505287
+      },
+      "detected": true
+    },
+    "circular_constant_patch": {
+      "audit": {
+        "grids": [
+          {
+            "spacing": 0.02,
+            "grid_shape": [
+              81,
+              81
+            ],
+            "normalized": {
+              "helmholtz": 0.05126333733152451,
+              "lamb": 0.07667998418810094,
+              "pressure": 0.09765021196356365
+            },
+            "reference_l2": {
+              "helmholtz": 10.845596438223822,
+              "lamb": 9.332521441561797,
+              "pressure": 9.332521441561797
+            },
+            "raw_l2": {
+              "helmholtz": 0.5559814687742485,
+              "lamb": 0.7156175965740716,
+              "pressure": 0.911322696923012
+            },
+            "regions": {
+              "interior": {
+                "points": 46,
+                "volume": 0.11561060965210442,
+                "raw_l2": {
+                  "helmholtz": 0.4519142495749815,
+                  "lamb": 0.2976349675703463,
+                  "pressure": 0.5711605592513944
+                }
+              },
+              "exterior": {
+                "points": 3371,
+                "volume": 8.472548661095699,
+                "raw_l2": {
+                  "helmholtz": 0.32386556570813757,
+                  "lamb": 0.6507856564229498,
+                  "pressure": 0.7101300398396524
+                }
+              },
+              "interface_collar": {
+                "points": 64,
+                "volume": 0.16054795096905283,
+                "raw_l2": {
+                  "helmholtz": 3.4490372989724185,
+                  "lamb": 5.5263785733364905,
+                  "pressure": 1.7304713400430998
+                }
+              }
+            },
+            "boundary_normal_max": 0.029342269613042614,
+            "boundary_normal_rms": 0.014969427673536017,
+            "pressure_jump_over_speed_squared": 0.283985430816089
+          },
+          {
+            "spacing": 0.01,
+            "grid_shape": [
+              161,
+              161
+            ],
+            "normalized": {
+              "helmholtz": 0.010494461255106875,
+              "lamb": 0.0009291962326181094,
+              "pressure": 0.017184139778037042
+            },
+            "reference_l2": {
+              "helmholtz": 11.138685655897648,
+              "lamb": 9.847774632891952,
+              "pressure": 9.847774632891952
+            },
+            "raw_l2": {
+              "helmholtz": 0.11689450504863257,
+              "lamb": 0.009150515088555387,
+              "pressure": 0.1692255357942227
+            },
+            "regions": {
+              "interior": {
+                "points": 194,
+                "volume": 0.12189379495928399,
+                "raw_l2": {
+                  "helmholtz": 0.03874593889074578,
+                  "lamb": 5.5667780841030325e-15,
+                  "pressure": 0.05703574580141943
+                }
+              },
+              "exterior": {
+                "points": 13251,
+                "volume": 8.325924248767357,
+                "raw_l2": {
+                  "helmholtz": 0.11028634335238148,
+                  "lamb": 0.009150515088555387,
+                  "pressure": 0.15932421556598864
+                }
+              },
+              "interface_collar": {
+                "points": 244,
+                "volume": 0.15323432327149578,
+                "raw_l2": {
+                  "helmholtz": 2.3819003406184103,
+                  "lamb": 3.883741485465523,
+                  "pressure": 1.2508554441261432
+                }
+              }
+            },
+            "boundary_normal_max": 0.02394789857455171,
+            "boundary_normal_rms": 0.013393951735326039,
+            "pressure_jump_over_speed_squared": 0.2876929674920159
+          },
+          {
+            "spacing": 0.005,
+            "grid_shape": [
+              321,
+              321
+            ],
+            "normalized": {
+              "helmholtz": 0.000383357724359083,
+              "lamb": 1.0933068935345627e-15,
+              "pressure": 0.000502354677008574
+            },
+            "reference_l2": {
+              "helmholtz": 11.267931734347073,
+              "lamb": 10.076139249888413,
+              "pressure": 10.076139249888413
+            },
+            "raw_l2": {
+              "helmholtz": 0.004319648667912789,
+              "lamb": 1.101631250211718e-14,
+              "pressure": 0.005061795678371108
+            },
+            "regions": {
+              "interior": {
+                "points": 794,
+                "volume": 0.1247212283475148,
+                "raw_l2": {
+                  "helmholtz": 7.265571842379294e-05,
+                  "lamb": 1.101631250211718e-14,
+                  "pressure": 8.226956322382181e-05
+                }
+              },
+              "exterior": {
+                "points": 52499,
+                "volume": 8.24654248559645,
+                "raw_l2": {
+                  "helmholtz": 0.004319037596592678,
+                  "lamb": 0.0,
+                  "pressure": 0.005061127068997911
+                }
+              },
+              "interface_collar": {
+                "points": 996,
+                "volume": 0.15643246459285018,
+                "raw_l2": {
+                  "helmholtz": 1.6053607533527714,
+                  "lamb": 2.6749489896204137,
+                  "pressure": 0.9224742497500943
+                }
+              }
+            },
+            "boundary_normal_max": 0.020806399267292434,
+            "boundary_normal_rms": 0.012817704184522468,
+            "pressure_jump_over_speed_squared": 0.2714611047634075
+          }
+        ],
+        "expanded_box": {
+          "spacing": 0.005,
+          "grid_shape": [
+            401,
+            401
+          ],
+          "normalized": {
+            "helmholtz": 0.00038364518633278596,
+            "lamb": 1.0738787405420003e-15,
+            "pressure": 0.0005026385972515311
+          },
+          "reference_l2": {
+            "helmholtz": 11.27342971833471,
+            "lamb": 10.086531785216511,
+            "pressure": 10.086531785216511
+          },
+          "raw_l2": {
+            "helmholtz": 0.004324997044900086,
+            "lamb": 1.0831712049945162e-14,
+            "pressure": 0.00506988018765421
+          },
+          "regions": {
+            "interior": {
+              "points": 795,
+              "volume": 0.12486574160957993,
+              "raw_l2": {
+                "helmholtz": 7.299335226205371e-05,
+                "lamb": 1.0831712049945162e-14,
+                "pressure": 8.279230044892036e-05
+              }
+            },
+            "exterior": {
+              "points": 52500,
+              "volume": 8.246680715673207,
+              "raw_l2": {
+                "helmholtz": 0.004324381043446568,
+                "lamb": 0.0,
+                "pressure": 0.005069204133999247
+              }
+            },
+            "interface_collar": {
+              "points": 994,
+              "volume": 0.1561497212540271,
+              "raw_l2": {
+                "helmholtz": 1.60611936454054,
+                "lamb": 2.689682437446901,
+                "pressure": 0.9314878597592334
+              }
+            }
+          },
+          "boundary_normal_max": 0.020806342395763885,
+          "boundary_normal_rms": 0.012817728661744953,
+          "pressure_jump_over_speed_squared": 0.27147694364703273
+        },
+        "checks": {
+          "fine_residuals": true,
+          "expanded_residuals": true,
+          "refinement": true,
+          "truncation": true,
+          "normal_speed": false,
+          "pressure_trace": false
+        },
+        "status": "INCONCLUSIVE"
+      },
+      "detected": true
+    },
+    "historical_p2": {
+      "evidence": "RC10_P2_TOPOLOGY_WITNESS.json",
+      "record": {
+        "key": "unknotted_ring",
+        "label": "Unknotted vortex ring (control)",
+        "aStar": "1/10",
+        "components": 1,
+        "t0_over_pi": "0/1",
+        "th0_over_pi": "1/4",
+        "J_min_lower": 0.8599896421043631,
+        "max_shell_bound": 1.5968279247445493e-08,
+        "total_length_enclosure": [
+          6.2338589130172135,
+          6.332038611311511
+        ],
+        "plus_enclosure": [
+          -0.1976760842357362,
+          -0.1635122537706093
+        ],
+        "minus_enclosure": [
+          0.1982090286462433,
+          0.23622261954610227
+        ],
+        "strain_enclosure": [
+          0.0005329444105070801,
+          0.07271036577549299
+        ],
+        "strain_midpoint": 0.036621655093000034,
+        "strain_halfwidth": 0.03608871068249297,
+        "dimensionless_norm_R0": [
+          0.0005329444105070801,
+          0.07271036577549299
+        ],
+        "dimensionless_norm_L": [
+          0.0033223002635822656,
+          0.46040484353300465
+        ],
+        "excludes_zero": true,
+        "verdict": "OBSTRUCTED",
+        "boxes_total": 900000,
+        "elapsed_s": 93.67
+      }
+    }
+  },
+  "sensitivity_outside_fixed_ladder": {
+    "thin_constant": {
+      "spacing": 0.0025,
+      "grid_shape": [
+        641,
+        641
+      ],
+      "normalized": {
+        "helmholtz": 9.266472956874287e-05,
+        "lamb": 2.2612444236860583e-15,
+        "pressure": 0.0001189108283846173
+      },
+      "reference_l2": {
+        "helmholtz": 11.347431823250792,
+        "lamb": 10.217807521721031,
+        "pressure": 10.217807521721031
+      },
+      "raw_l2": {
+        "helmholtz": 0.0010515067012012815,
+        "lamb": 2.3104960280789145e-14,
+        "pressure": 0.0012150079566824214
+      },
+      "regions": {
+        "interior": {
+          "points": 3221,
+          "volume": 0.12648562532158716,
+          "raw_l2": {
+            "helmholtz": 1.3750999895847102e-05,
+            "lamb": 2.3104960280789142e-14,
+            "pressure": 1.3131637819002802e-05
+          }
+        },
+        "exterior": {
+          "points": 208990,
+          "volume": 8.207036761628016,
+          "raw_l2": {
+            "helmholtz": 0.0010514167835226264,
+            "lamb": 0.0,
+            "pressure": 0.0012149369921480634
+          }
+        },
+        "interface_collar": {
+          "points": 4014,
+          "volume": 0.1576135070810591,
+          "raw_l2": {
+            "helmholtz": 1.0378337758186476,
+            "lamb": 1.7421867552374999,
+            "pressure": 0.5003500766187913
+          }
+        }
+      },
+      "boundary_normal_max": 0.0030484969316122586,
+      "boundary_normal_rms": 0.0013129507853650681,
+      "pressure_jump_over_speed_squared": 0.0054810083879729896
+    },
+    "smooth_swirl_column": {
+      "points_per_axis": 90,
+      "helmholtz": 0.0006540839438000172,
+      "lamb": 0.00023979494888001088,
+      "pressure": 0.0007601019364926137
+    }
+  },
+  "sources_sha256": {
+    "Integration/FraenkelNorburyRingBenchmark_Evidence.json": "a2111a8fc0743f82c3e691f11caf784c1b88c30aad45af761794719ba94d71c4",
+    "Integration/RC10_P2_TOPOLOGY_WITNESS.json": "ad77ddefa49cdf38609404a85063bac91af643a148ef1fa3f0ffea4740fc5409",
+    "Verification/ConstructiveEulerEquilibriumContract.md": "0c700e5449fbe2f629ddd35c7e66286b231083f6fcbe1d0c83c47bc1bcd87e2b",
+    "Verification/ring_volume_verification.py": "874875d6ce45c6951214f791735e2eb9d20f9139e6927a4297a8efbaacf41021",
+    "Verification/grad_shafranov_ring_benchmark.py": "8dc5d9cbc3a5e006525194ffcf1a576ac1d6e44c31eeb7198c34cc3ab21cc6d6"
+  },
+  "base_box": [
+    0.2,
+    1.8,
+    -0.8,
+    0.8
+  ],
+  "expanded_box": [
+    0.1,
+    2.1,
+    -1.0,
+    1.0
+  ],
+  "backend": "CPU FP64",
+  "python": "3.13.9",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "duration_seconds": 36.509190800003125
+}

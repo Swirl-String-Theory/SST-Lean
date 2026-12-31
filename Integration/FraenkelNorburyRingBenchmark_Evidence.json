@@ -1,0 +1,679 @@
+{
+  "backend": "CPU FP64",
+  "python": "3.13.9",
+  "numpy": "2.5.3",
+  "scipy": "1.17.1",
+  "cases": [
+    {
+      "alpha": 0.1,
+      "profile": "constant",
+      "grids": [
+        {
+          "normal_speed_max": 0.0010200102148298833,
+          "normal_speed_rms": 0.0006173570948538523,
+          "stream_function_spread": 2.2988325353662242e-05,
+          "circulation": 1.0000000000000002,
+          "speed": 0.32786686643406726,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.011109765994927055,
+            0.00045302027322778637,
+            7.392311730045763e-05,
+            -9.225487665356677e-06,
+            -1.0894914543000823e-07
+          ],
+          "level": 0.21646201362631853,
+          "norbury_speed": 1.0299784226636222,
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 7,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 5.363904236260383e-13,
+          "fit_residual_norm": 4.196884764106388e-05
+        },
+        {
+          "normal_speed_max": 0.0003694669213388958,
+          "normal_speed_rms": 0.00022325183426925906,
+          "stream_function_spread": 8.36515321397946e-06,
+          "circulation": 1.0,
+          "speed": 0.3278816346928786,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.011111959083596159,
+            0.000453003836968741,
+            7.39527774619922e-05,
+            -9.226444386272024e-06,
+            -1.0914893592744071e-07
+          ],
+          "level": 0.21646224417503745,
+          "norbury_speed": 1.0300248182484375,
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 3,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 2.8588153192968833e-13,
+          "fit_residual_norm": 1.533891913604337e-05
+        },
+        {
+          "normal_speed_max": 1.2444350344227816e-05,
+          "normal_speed_rms": 7.516682789986152e-06,
+          "stream_function_spread": 2.0542059573636084e-06,
+          "circulation": 1.0000000000000002,
+          "speed": 0.32787684807770834,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.011111260307643197,
+            0.0004530084979906301,
+            7.393984323128497e-05,
+            -9.225784475711788e-06,
+            -1.089826465278891e-07
+          ],
+          "level": 0.21646217865396938,
+          "norbury_speed": 1.030009780773243,
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 3,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.5875706571094673e-13,
+          "fit_residual_norm": 5.481043247243165e-07
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "reference_speed": false,
+        "optimizer": true
+      },
+      "screen": "INCONCLUSIVE"
+    },
+    {
+      "alpha": 0.1,
+      "profile": "smooth",
+      "grids": [
+        {
+          "normal_speed_max": 0.00015214088582302042,
+          "normal_speed_rms": 9.730073675125727e-05,
+          "stream_function_spread": 2.731025279953392e-05,
+          "circulation": 1.0,
+          "speed": 0.33942800822279795,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.008267661567948528,
+            0.00038248232636136855,
+            4.53255544775571e-05,
+            -6.09253649726761e-06,
+            8.893236415212861e-08
+          ],
+          "level": 0.2108863998244475,
+          "interior_consistency_max": 0.0002706202315786027,
+          "core_coefficients": [
+            -2.2558203582925693,
+            0.1420543916934234,
+            -0.002164523276236054,
+            -0.07460013601389841,
+            -0.00986011987296537,
+            0.011430235394629229,
+            0.006858578623052209,
+            -0.1888361658418155
+          ],
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 7,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.0590232096259295e-10,
+          "fit_residual_norm": 0.00024123949421044327
+        },
+        {
+          "normal_speed_max": 4.19851769990863e-06,
+          "normal_speed_rms": 1.9560232861654336e-06,
+          "stream_function_spread": 3.3632852869391883e-07,
+          "circulation": 1.0000000000000002,
+          "speed": 0.33945789272654286,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.008288249572237338,
+            0.0003847188575122683,
+            4.3226893936999764e-05,
+            -6.305042927206989e-06,
+            9.713058223559502e-08
+          ],
+          "level": 0.21087181970706054,
+          "interior_consistency_max": 0.00021110680627183832,
+          "core_coefficients": [
+            -2.257000224006335,
+            0.1414783744906697,
+            -0.0010331490396619444,
+            -0.10580752479319862,
+            -0.009473040026516388,
+            0.012154500094939378,
+            0.005080563860853324,
+            -0.1365750248008557
+          ],
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.4850931905715894e-10,
+          "fit_residual_norm": 0.0005415749072166329
+        },
+        {
+          "normal_speed_max": 3.0490189140455498e-06,
+          "normal_speed_rms": 1.4638906440792275e-06,
+          "stream_function_spread": 2.1600086258510842e-07,
+          "circulation": 1.0,
+          "speed": 0.33939259540442146,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.008288062976093748,
+            0.00038459382356110985,
+            4.365280878152323e-05,
+            -6.272831259438459e-06,
+            9.279204168726155e-08
+          ],
+          "level": 0.210903395454781,
+          "interior_consistency_max": 0.00015774024494997,
+          "core_coefficients": [
+            -2.2578694953953224,
+            0.14163186033176506,
+            -0.0013240277022914194,
+            -0.08706103621441658,
+            -0.009519403712958526,
+            0.011917306270849687,
+            0.005425181251159658,
+            -0.16241032707833788
+          ],
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 9.764533328055309e-12,
+          "fit_residual_norm": 0.00038974615223508706
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "interior_consistency": true,
+        "optimizer": true
+      },
+      "screen": "PASS"
+    },
+    {
+      "alpha": 0.2,
+      "profile": "constant",
+      "grids": [
+        {
+          "normal_speed_max": 0.001097725874689217,
+          "normal_speed_rms": 0.0006113814329153604,
+          "stream_function_spread": 2.814663046085686e-05,
+          "circulation": 0.9999999999999999,
+          "speed": 0.270807073405826,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.03403061239959543,
+            0.002724202435234302,
+            0.0006521893266892324,
+            -0.00016479539979020072,
+            2.252352180165959e-06
+          ],
+          "level": 0.13768024666805156,
+          "norbury_speed": 0.8503296066899837,
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 6,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.9372625374541755e-10,
+          "fit_residual_norm": 6.599904984921573e-05
+        },
+        {
+          "normal_speed_max": 0.00040984496232980127,
+          "normal_speed_rms": 0.00022187311660993032,
+          "stream_function_spread": 1.114861339279738e-05,
+          "circulation": 0.9999999999999999,
+          "speed": 0.2708212112470727,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.03403742574869514,
+            0.002724083655664773,
+            0.0006524772187166565,
+            -0.00016480910335568352,
+            2.245616350736147e-06
+          ],
+          "level": 0.13768079880720788,
+          "norbury_speed": 0.8503740217429895,
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 3,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 2.563018878758609e-13,
+          "fit_residual_norm": 2.7405445869391073e-05
+        },
+        {
+          "normal_speed_max": 4.375206327562758e-05,
+          "normal_speed_rms": 2.1819374500022917e-05,
+          "stream_function_spread": 5.2740606963919134e-06,
+          "circulation": 0.9999999999999999,
+          "speed": 0.27081663359250413,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.03403526074417213,
+            0.0027241152583215565,
+            0.0006523531117208306,
+            -0.0001647975733339089,
+            2.2502405949575578e-06
+          ],
+          "level": 0.13768063028898397,
+          "norbury_speed": 0.8503596406959177,
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 2,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 3.7195757721448914e-09,
+          "fit_residual_norm": 1.3489449654797147e-05
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "reference_speed": true,
+        "optimizer": true
+      },
+      "screen": "PASS"
+    },
+    {
+      "alpha": 0.2,
+      "profile": "smooth",
+      "grids": [
+        {
+          "normal_speed_max": 0.00015092529539260433,
+          "normal_speed_rms": 9.070499473816372e-05,
+          "stream_function_spread": 4.965426329273104e-05,
+          "circulation": 0.9999999999999999,
+          "speed": 0.28214330822693295,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.02497279290649896,
+            0.002296801833533629,
+            0.0003178698686706556,
+            -0.00010813870260241692,
+            7.754558620190997e-06
+          ],
+          "level": 0.13260657249891747,
+          "interior_consistency_max": 0.0003519244747579864,
+          "core_coefficients": [
+            -2.260498151080556,
+            0.27673878473933045,
+            -0.012561152926707439,
+            -0.07615720113682713,
+            -0.056938077947391634,
+            0.051200090750168736,
+            0.02910919531606842,
+            -0.19603224607302736
+          ],
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 7,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.5992919919294767e-11,
+          "fit_residual_norm": 0.0004045231081932835
+        },
+        {
+          "normal_speed_max": 2.7031143768817217e-05,
+          "normal_speed_rms": 1.2235882121451792e-05,
+          "stream_function_spread": 2.59843465055809e-06,
+          "circulation": 1.0,
+          "speed": 0.2821580559474637,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.02503455430085033,
+            0.0023030216799235395,
+            0.0003152857292691991,
+            -0.00010951110687420274,
+            7.782219706246087e-06
+          ],
+          "level": 0.13259956896000494,
+          "interior_consistency_max": 0.0002609338319143617,
+          "core_coefficients": [
+            -2.2616224546523824,
+            0.2756406126212704,
+            -0.009183294199425221,
+            -0.10836169673178105,
+            -0.05576583767722243,
+            0.052053144001502696,
+            0.02384986192477567,
+            -0.1427606710712374
+          ],
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.6083202061453107e-10,
+          "fit_residual_norm": 0.000634873477800123
+        },
+        {
+          "normal_speed_max": 2.8144793814530663e-05,
+          "normal_speed_rms": 1.2559086588987502e-05,
+          "stream_function_spread": 1.8598600542707455e-06,
+          "circulation": 1.0000000000000002,
+          "speed": 0.2820989051078399,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.025034824648781987,
+            0.0023033230375045922,
+            0.0003162570580697103,
+            -0.00010937999038494076,
+            7.750276129022932e-06
+          ],
+          "level": 0.13262609675059456,
+          "interior_consistency_max": 0.00020595030518605166,
+          "core_coefficients": [
+            -2.2625014859934405,
+            0.27591907733147863,
+            -0.010064977950162307,
+            -0.08923546612477178,
+            -0.055880711281699184,
+            0.05168366792157253,
+            0.024886253739631586,
+            -0.1689917871358828
+          ],
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 2.0787036209863788e-11,
+          "fit_residual_norm": 0.000512508483049152
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "interior_consistency": true,
+        "optimizer": true
+      },
+      "screen": "PASS"
+    },
+    {
+      "alpha": 0.35,
+      "profile": "constant",
+      "grids": [
+        {
+          "normal_speed_max": 0.0014513575806829127,
+          "normal_speed_rms": 0.0006397145680462539,
+          "stream_function_spread": 5.928561618040451e-05,
+          "circulation": 0.9999999999999998,
+          "speed": 0.22265512021344927,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.07875712360422644,
+            0.01077580006370607,
+            0.003235704778610401,
+            -0.0014473132116941852,
+            0.00010840663690347006
+          ],
+          "level": 0.07934194645076333,
+          "norbury_speed": 0.6971946985497265,
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 7,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 2.7760156686157917e-11,
+          "fit_residual_norm": 0.0001599116378869336
+        },
+        {
+          "normal_speed_max": 0.0007502887850519446,
+          "normal_speed_rms": 0.00031569433662500363,
+          "stream_function_spread": 3.7702382687479497e-05,
+          "circulation": 0.9999999999999999,
+          "speed": 0.22266811047488141,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.07877369062724564,
+            0.010775178927063894,
+            0.0032373888420205565,
+            -0.0014474294260437854,
+            0.00010830915125348963
+          ],
+          "level": 0.07934311037221117,
+          "norbury_speed": 0.6972355527867051,
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 3,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 2.108253281913812e-13,
+          "fit_residual_norm": 0.0001368086672207611
+        },
+        {
+          "normal_speed_max": 0.0005292578135633715,
+          "normal_speed_rms": 0.00023053898307460492,
+          "stream_function_spread": 3.4390376078163865e-05,
+          "circulation": 0.9999999999999998,
+          "speed": 0.22266392178734098,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.07876849063273385,
+            0.010775322268313868,
+            0.0032366930155625353,
+            -0.0014473312161632575,
+            0.00010836304629512249
+          ],
+          "level": 0.0793427525829785,
+          "norbury_speed": 0.6972223792668415,
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 2,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 1.2543929009961556e-09,
+          "fit_residual_norm": 0.00013269204866097513
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "reference_speed": true,
+        "optimizer": true
+      },
+      "screen": "PASS"
+    },
+    {
+      "alpha": 0.35,
+      "profile": "smooth",
+      "grids": [
+        {
+          "normal_speed_max": 0.00024036053116204247,
+          "normal_speed_rms": 0.0001320000285756285,
+          "stream_function_spread": 7.913890930216771e-05,
+          "circulation": 1.0,
+          "speed": 0.23391879491905096,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.056731272194109394,
+            0.009095174583280628,
+            0.0012898783964169133,
+            -0.000916693853365406,
+            0.00014693032934945648
+          ],
+          "level": 0.0750075712651749,
+          "interior_consistency_max": 0.000557533858638673,
+          "core_coefficients": [
+            -2.2741170151353107,
+            0.46434511101886106,
+            -0.05016237105841176,
+            -0.07591849797047356,
+            -0.21707775859027165,
+            0.1787442521831264,
+            0.10740159796334554,
+            -0.2243064233699923
+          ],
+          "grid": [
+            12,
+            72
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 7,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 3.63375493198881e-10,
+          "fit_residual_norm": 0.0011974505254982374
+        },
+        {
+          "normal_speed_max": 0.00021502376645670844,
+          "normal_speed_rms": 0.00011068528475327501,
+          "stream_function_spread": 2.0791871697428688e-05,
+          "circulation": 0.9999999999999999,
+          "speed": 0.23392226245307374,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.056853016200426904,
+            0.009101480288490364,
+            0.001301073045575359,
+            -0.0009229683314810768,
+            0.00014632316176398766
+          ],
+          "level": 0.07500600725916143,
+          "interior_consistency_max": 0.00042587103828915784,
+          "core_coefficients": [
+            -2.2751383428834795,
+            0.4625173580478104,
+            -0.0424137871705952,
+            -0.1101468803711297,
+            -0.2140171234059463,
+            0.17899881316149638,
+            0.09538334721301138,
+            -0.1689309959833313
+          ],
+          "grid": [
+            20,
+            120
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 3.1611909562064007e-10,
+          "fit_residual_norm": 0.0013172200298606634
+        },
+        {
+          "normal_speed_max": 0.00021843165449795762,
+          "normal_speed_rms": 0.00011055436466802458,
+          "stream_function_spread": 2.000162243269432e-05,
+          "circulation": 1.0000000000000002,
+          "speed": 0.23387077515490315,
+          "boundary_free_cosine_coefficients_2_to_6": [
+            -0.05685719092429446,
+            0.009104651861875705,
+            0.0013020677207969877,
+            -0.0009228278121072371,
+            0.00014619744405481214
+          ],
+          "level": 0.07502548455066843,
+          "interior_consistency_max": 0.0004417561780290652,
+          "core_coefficients": [
+            -2.276043345970543,
+            0.4629485189838897,
+            -0.04442912111017972,
+            -0.09025294506437982,
+            -0.21425541757523014,
+            0.17855231882466446,
+            0.09774509438290904,
+            -0.19598137482558223
+          ],
+          "grid": [
+            32,
+            192
+          ],
+          "optimizer_converged": true,
+          "optimizer_evaluations": 4,
+          "optimizer_message": "`gtol` termination condition is satisfied.",
+          "optimizer_optimality": 7.973522209761144e-11,
+          "fit_residual_norm": 0.0012604537322258983
+        }
+      ],
+      "checks": {
+        "speed_refinement": true,
+        "boundary_normal_speed": true,
+        "interior_consistency": true,
+        "optimizer": true
+      },
+      "screen": "PASS"
+    }
+  ],
+  "circular_constant_patch_control": {
+    "normal_speed_max": 0.01921228859458474,
+    "normal_speed_rms": 0.01258044435578073,
+    "stream_function_spread": 0.0017845986503348954,
+    "circulation": 1.0000000000000002,
+    "speed": 0.32813027674275197,
+    "boundary_free_cosine_coefficients_2_to_6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "level": 0.21636796996711155,
+    "norbury_speed": 1.030851666835415
+  },
+  "thin_constant_patch_sensitivity": {
+    "normal_speed_max": 1.1190801155314107e-05,
+    "normal_speed_rms": 6.7007306077813886e-06,
+    "stream_function_spread": 1.8332198738202354e-06,
+    "circulation": 0.9999999999999999,
+    "speed": 0.3278844215688083,
+    "boundary_free_cosine_coefficients_2_to_6": [
+      -0.011112366743881738,
+      0.00045300090512573186,
+      7.395925574462065e-05,
+      -9.226652517322489e-06,
+      -1.0922072139815608e-07
+    ],
+    "level": 0.2164622807240246,
+    "norbury_speed": 1.0300335734120867,
+    "grid": [
+      48,
+      288
+    ],
+    "optimizer_converged": true
+  },
+  "source_sha256": "8dc5d9cbc3a5e006525194ffcf1a576ac1d6e44c31eeb7198c34cc3ab21cc6d6",
+  "reference_doi": "10.1017/S0022112073001266",
+  "smooth_glue_scale": 0.02,
+  "screen_tolerances": {
+    "boundary_max": 0.005,
+    "refinement": 0.002,
+    "reference_speed": 0.005,
+    "smooth_interior": 0.02
+  },
+  "duration_seconds": 25.08203130000038,
+  "ring_benchmark_gate": "NOT_RUN",
+  "open_checks": [
+    "independent Lamb and pressure residuals",
+    "Helmholtz residual",
+    "positive and negative controls for the full residual pipeline"
+  ]
+}

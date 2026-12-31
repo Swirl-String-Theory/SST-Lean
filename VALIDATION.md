@@ -1,5 +1,70 @@
 # SST-Lean validation
 
+## Constructive Euler Story 01 - Final G0–G6 certification
+
+Windows certification of the Story 01 witness and ring-benchmark tranche
+passed. The run covered 94 families, 2,556 audited declarations, 159
+kernel-replayed modules and 237/237 Python tests. The constructive Euler
+boundary gate axiom-checked 13 endpoints and separately replayed
+`Verification.RubanPressureResidual` with `Verification.ConstructiveEulerWitness`.
+G5 audit execution passed. Physical closure remains UNRESOLVED. G7–G9 were
+NOT_RUN.
+
+[Certificate](.lake/certification/euler-story01-final/CERTIFICATE.json) ·
+[Witness ledger](Integration/T064_CONSTRUCTIVE_EULER_WITNESSES.md) ·
+[Story plan](.cursor/plans/epic_constructive_euler_equilibrium/✅story01_witness_and_ring_benchmark.plan.md)
+
+## Constructive Euler Story 01 - Thin-ring reference cross-check
+
+The Windows certification passed with 430 matching source hashes, 159
+kernel-replayed modules, 2,556 audited declarations and 234/234 Python tests.
+G5 audit execution passed. Physical closure remains UNRESOLVED. G7–G9 were
+NOT_RUN.
+
+The separate thin-ring cross-check passed under its finer ladder and pinned
+independent contour reference. A second execution reproduced the evidence
+exactly, and the runner rejected modified reference bytes. The original
+RING_BENCHMARK_GATE remains INCONCLUSIVE.
+
+[Certificate](.lake/certification/euler-ring-reference-crosscheck/CERTIFICATE.json) |
+[Cross-check evidence](Integration/FraenkelNorburyRingReferenceCrossCheck_Evidence.json)
+
+## Constructive Euler Story 01 - Independent ring volume audit
+
+The Windows certification of the original volume-audit snapshot passed. It
+covered 428 matching LF-normalized source hashes, 159 kernel-replayed modules,
+2,556 audited declarations and 234/234 Python tests. G5 audit execution passed
+with physical closure UNRESOLVED. G7–G9 were NOT_RUN. The volume and
+interface audit reported RING_BENCHMARK_GATE = INCONCLUSIVE.
+
+[Certificate](.lake/certification/euler-ring-volume-retry/CERTIFICATE.json) |
+[Volume and control results](Integration/FRAENKEL_NORBURY_RING_VOLUME_AUDIT.md)
+
+## Constructive Euler Story 01 - Ring prequalification
+
+Windows certification passed with 425 matching source hashes, 159 kernel-replayed
+modules, 2,556 audited declarations and 230/230 Python tests. G5 audit
+execution passed with physical closure UNRESOLVED. G7-G9 were NOT_RUN.
+
+The CPU FP64 prequalification covered six ring cases and an independent rerun
+reproduced the numerical output exactly except elapsed time. The complete
+RING_BENCHMARK_GATE remains NOT_RUN.
+
+[Certificate](.lake/certification/euler-ring-prequalification/CERTIFICATE.json) |
+[Results and external comparison](Integration/FRAENKEL_NORBURY_RING_PREQUALIFICATION.md)
+
+## Project audit Story 01 - Evidence baseline on `ff8035b5`
+
+Windows certification passed on the updated T036 registry. The 94 families,
+2,556 declarations, 159 kernel-replayed modules and 227/227 regressions were
+checked. All 421 LF-normalized source hashes match. G5 audit execution passed
+and physical closure remains UNRESOLVED. G7-G9 were NOT_RUN. The first
+kernel replay was stopped under memory pressure. The passing run used
+`LEAN_NUM_THREADS=2`.
+
+[Certificate](.lake/certification/projectaudit-story01-two-threads/CERTIFICATE.json) |
+[App_07 evidence contract](Integration/APP07_SST_LEAN_EVIDENCE_CONTRACT.md)
+
 ## Extended SST Epic Story 08 · Particle families (`SST_T096`, `SST_T097`)
 
 Online Windows certification passed G0–G6 on the staged source snapshot.

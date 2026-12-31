@@ -4,7 +4,7 @@ overview: Constructive Euler equilibrium verification epic under Verification/ (
 todos:
   - id: story01-witness-ring
     content: Execute Story 01 — T064 non-zero Lean witnesses, equilibrium contract, and Fraenkel-Norbury vortex-ring calibration gate
-    status: pending
+    status: completed
   - id: story02-free-boundary
     content: Execute Story 02 — C_q t-dependent multi-harmonic free-boundary tubes and solver for T(2,3) (m=0,3,6), T(2,5), and T(3,4)
     status: pending
@@ -62,13 +62,13 @@ Dit epic richt zich op de eerste wetenschappelijke topprioriteit na de v0.3.4-re
 
 | Story | Bestand | Status | Commit / Certificaat |
 |---|---|---|---|
-| Story 01 · `T064`-getuigen & Fraenkel–Norbury ring | [story01_witness_and_ring_benchmark.plan.md](story01_witness_and_ring_benchmark.plan.md) | `PENDING` | — |
+| Story 01 · `T064`-getuigen & Fraenkel–Norbury ring | [✅story01_witness_and_ring_benchmark.plan.md](✅story01_witness_and_ring_benchmark.plan.md) | `COMPLETED` | [Finale certificering](../../../.lake/certification/euler-story01-final/CERTIFICATE.json) · [Volumeaudit](../../../Integration/FRAENKEL_NORBURY_RING_VOLUME_AUDIT.md) |
 | Story 02 · $C_q$ vrije-rand-buizen (`T(2,3)` `m=0,3,6`, `T(2,5)`, `T(3,4)`) | [story02_free_boundary_tube_solver.plan.md](story02_free_boundary_tube_solver.plan.md) | `PENDING` | — |
 | Story 03 · 3D isovorticale Lamb-relaxatie & volledige Euler-residutoets | [story03_isovortical_lamb_relaxation.plan.md](story03_isovortical_lamb_relaxation.plan.md) | `PENDING` | — |
 | Story 04 · 3D Euler tijdsevolutie, RPO-detectie & stabiliteitsbrug | [story04_time_evolution_rpo_stability.plan.md](story04_time_evolution_rpo_stability.plan.md) | `PENDING` | — |
 | Story 05 · `G0–G6` eindcertificering, ledgers & Go/No-Go Prioriteit 02–05 | [story05_certify_docs_and_handoff.plan.md](story05_certify_docs_and_handoff.plan.md) | `PENDING` | — |
 
-- [ ] Story 01 · Niet-triviale `T064` Lean-getuigen & Fraenkel–Norbury vortexring-kalibratie
+- [x] ✅ Story 01 · Niet-triviale `T064` Lean-getuigen & Fraenkel–Norbury vortexring-kalibratie
 - [ ] Story 02 · $C_q$-symmetrische $t$-afhankelijke vrije-rand-buizen voor `T(2,3)` (`m = 0, 3, 6`), `T(2,5)` en `T(3,4)`
 - [ ] Story 03 · 3D isovorticale Lamb-gradiëntrelaxatie & volledige Euler-residutoets
 - [ ] Story 04 · 3D Euler tijdsevolutie-audit, RPO-detectie, Yang-rekpoort & stabiliteits-/overdrachtsbrug
@@ -77,3 +77,4 @@ Dit epic richt zich op de eerste wetenschappelijke topprioriteit na de v0.3.4-re
 ## Trace
 
 - Setup afgerond op baseline `48aaebbc8f9c79f75faf3496c3d8f522cda46838`; gepauzeerd voor eigenaarsreview vóór start van Story 01.
+- Story 01 afgerond: contract, Lean-getuigen, ringbenchmark/volume/Protas-vervolgtoets, finale `G0–G6` certificaat `.lake/certification/euler-story01-final/CERTIFICATE.json`. Plan hernoemd naar `✅story01_witness_and_ring_benchmark.plan.md`.

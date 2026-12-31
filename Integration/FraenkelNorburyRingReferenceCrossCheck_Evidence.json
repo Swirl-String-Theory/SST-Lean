@@ -1,0 +1,267 @@
+{
+  "crosscheck_status": "PASS",
+  "original_ring_benchmark_gate": "INCONCLUSIVE",
+  "checks": {
+    "six_prequalification_cases": true,
+    "thin_volume_and_interface": true,
+    "other_five_volume_cases": true,
+    "positive_controls": true,
+    "negative_controls": true
+  },
+  "protas_reference": {
+    "url": "https://arxiv.org/src/1810.06068v2/anc/W.dat",
+    "sha256": "bb0e2cadaf1057805e04f8a8465ca26e57907afc92fb3c5d5161018c5c403403",
+    "cases": {
+      "0.1": {
+        "estimate": 1.030009780773243,
+        "protas": 1.030061451383,
+        "absolute_error": 5.167060975708182e-05,
+        "historical_reference_passed": false,
+        "passed": true
+      },
+      "0.2": {
+        "estimate": 0.8503596406959177,
+        "protas": 0.8504014410027,
+        "absolute_error": 4.1800306782247e-05,
+        "historical_reference_passed": true,
+        "passed": true
+      }
+    }
+  },
+  "thin_constant_profile": {
+    "grids": [
+      {
+        "spacing": 0.01,
+        "grid_shape": [
+          161,
+          161
+        ],
+        "normalized": {
+          "helmholtz": 0.009281945214655874,
+          "lamb": 5.517659558933573e-16,
+          "pressure": 0.015078966657240732
+        },
+        "reference_l2": {
+          "helmholtz": 11.28120017612676,
+          "lamb": 10.100301621364725,
+          "pressure": 10.100301621364725
+        },
+        "raw_l2": {
+          "helmholtz": 0.10471148199037478,
+          "lamb": 5.573002578923534e-15,
+          "pressure": 0.1523021113766332
+        },
+        "regions": {
+          "interior": {
+            "points": 199,
+            "volume": 0.1250353876128738,
+            "raw_l2": {
+              "helmholtz": 0.07078248422016017,
+              "lamb": 5.573002578923534e-15,
+              "pressure": 0.10322142076396869
+            }
+          },
+          "exterior": {
+            "points": 13244,
+            "volume": 8.321513452681716,
+            "raw_l2": {
+              "helmholtz": 0.07716433365385435,
+              "lamb": 0.0,
+              "pressure": 0.11198781820023156
+            }
+          },
+          "interface_collar": {
+            "points": 246,
+            "volume": 0.15450352670354603,
+            "raw_l2": {
+              "helmholtz": 2.3078465664202965,
+              "lamb": 3.7723193795905643,
+              "pressure": 1.1066961975588157
+            }
+          }
+        },
+        "boundary_normal_max": 0.01303087306175936,
+        "boundary_normal_rms": 0.004639810582729595,
+        "pressure_jump_over_speed_squared": 0.043441560640455686
+      },
+      {
+        "spacing": 0.005,
+        "grid_shape": [
+          321,
+          321
+        ],
+        "normalized": {
+          "helmholtz": 0.0003732405206050092,
+          "lamb": 1.1142717925522154e-15,
+          "pressure": 0.0004826499207233855
+        },
+        "reference_l2": {
+          "helmholtz": 11.33182760533034,
+          "lamb": 10.189407829880823,
+          "pressure": 10.189407829880823
+        },
+        "raw_l2": {
+          "helmholtz": 0.00422949723481971,
+          "lamb": 1.1353769727646885e-14,
+          "pressure": 0.004917916881310222
+        },
+        "regions": {
+          "interior": {
+            "points": 803,
+            "volume": 0.1261349450416302,
+            "raw_l2": {
+              "helmholtz": 8.443714331488167e-05,
+              "lamb": 1.1353769727646885e-14,
+              "pressure": 0.0001016315398845144
+            }
+          },
+          "exterior": {
+            "points": 52482,
+            "volume": 8.243905118563761,
+            "raw_l2": {
+              "helmholtz": 0.004228654304643073,
+              "lamb": 0.0,
+              "pressure": 0.004916866632478124
+            }
+          },
+          "interface_collar": {
+            "points": 1004,
+            "volume": 0.1576561149314234,
+            "raw_l2": {
+              "helmholtz": 1.5370024910171436,
+              "lamb": 2.5537195212409123,
+              "pressure": 0.7300261227383307
+            }
+          }
+        },
+        "boundary_normal_max": 0.0058712249981154405,
+        "boundary_normal_rms": 0.002533552203921651,
+        "pressure_jump_over_speed_squared": 0.016694380539152412
+      },
+      {
+        "spacing": 0.0025,
+        "grid_shape": [
+          641,
+          641
+        ],
+        "normalized": {
+          "helmholtz": 9.266472956874287e-05,
+          "lamb": 2.2612444236860583e-15,
+          "pressure": 0.0001189108283846173
+        },
+        "reference_l2": {
+          "helmholtz": 11.347431823250792,
+          "lamb": 10.217807521721031,
+          "pressure": 10.217807521721031
+        },
+        "raw_l2": {
+          "helmholtz": 0.0010515067012012815,
+          "lamb": 2.3104960280789145e-14,
+          "pressure": 0.0012150079566824214
+        },
+        "regions": {
+          "interior": {
+            "points": 3221,
+            "volume": 0.12648562532158716,
+            "raw_l2": {
+              "helmholtz": 1.3750999895847102e-05,
+              "lamb": 2.3104960280789142e-14,
+              "pressure": 1.3131637819002802e-05
+            }
+          },
+          "exterior": {
+            "points": 208990,
+            "volume": 8.207036761628016,
+            "raw_l2": {
+              "helmholtz": 0.0010514167835226264,
+              "lamb": 0.0,
+              "pressure": 0.0012149369921480634
+            }
+          },
+          "interface_collar": {
+            "points": 4014,
+            "volume": 0.1576135070810591,
+            "raw_l2": {
+              "helmholtz": 1.0378337758186476,
+              "lamb": 1.7421867552374999,
+              "pressure": 0.5003500766187913
+            }
+          }
+        },
+        "boundary_normal_max": 0.0030484969316122586,
+        "boundary_normal_rms": 0.0013129507853650681,
+        "pressure_jump_over_speed_squared": 0.0054810083879729896
+      }
+    ],
+    "expanded_box": {
+      "spacing": 0.0025,
+      "grid_shape": [
+        801,
+        801
+      ],
+      "normalized": {
+        "helmholtz": 9.266472962522321e-05,
+        "lamb": 2.2067515276704507e-15,
+        "pressure": 0.00011891082398707067
+      },
+      "reference_l2": {
+        "helmholtz": 11.347431823250792,
+        "lamb": 10.217807453404873,
+        "pressure": 10.217807453404873
+      },
+      "raw_l2": {
+        "helmholtz": 0.0010515067018421883,
+        "lamb": 2.254816220724372e-14,
+        "pressure": 0.0012150079036256057
+      },
+      "regions": {
+        "interior": {
+          "points": 3221,
+          "volume": 0.12648562532158716,
+          "raw_l2": {
+            "helmholtz": 1.3751002237791884e-05,
+            "lamb": 2.254816220724372e-14,
+            "pressure": 1.3131639985017499e-05
+          }
+        },
+        "exterior": {
+          "points": 208990,
+          "volume": 8.207036761628018,
+          "raw_l2": {
+            "helmholtz": 0.0010514167841329588,
+            "lamb": 0.0,
+            "pressure": 0.0012149369390647372
+          }
+        },
+        "interface_collar": {
+          "points": 4014,
+          "volume": 0.1576135070810591,
+          "raw_l2": {
+            "helmholtz": 1.0378337758186456,
+            "lamb": 1.7421897311664891,
+            "pressure": 0.5003629023305206
+          }
+        }
+      },
+      "boundary_normal_max": 0.003048178533675288,
+      "boundary_normal_rms": 0.0013129541056729802,
+      "pressure_jump_over_speed_squared": 0.005566692334421275
+    },
+    "checks": {
+      "fine_residuals": true,
+      "expanded_residuals": true,
+      "refinement": true,
+      "truncation": true,
+      "normal_speed": true,
+      "pressure_trace": true
+    },
+    "status": "PASS"
+  },
+  "source_sha256": {
+    "Integration/FraenkelNorburyRingVolume_Evidence.json": "02f082264fc3dc4b9e17eadd4cb58572b4ddfa551602523154e786502918702d",
+    "Integration/FraenkelNorburyRingBenchmark_Evidence.json": "a2111a8fc0743f82c3e691f11caf784c1b88c30aad45af761794719ba94d71c4",
+    "Integration/FRAENKEL_NORBURY_RING_REFERENCE_CROSSCHECK.md": "974aeb5545571b733dfd3fda18b0b278ec8503188feb26a8f2b59790a8618c4c",
+    "Verification/ring_volume_verification.py": "874875d6ce45c6951214f791735e2eb9d20f9139e6927a4297a8efbaacf41021",
+    "Verification/ring_reference_crosscheck.py": "05aae9a18083a92bb1b2e0d7370b8b48520d74b3c0d615a377063a2076745613"
+  }
+}

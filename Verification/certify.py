@@ -343,6 +343,48 @@ def check_kernel(evidence_dir=None):
     return sorted(modules)
 
 
+def constructive_euler_axioms(output):
+    namespace = "SST.Verification.ConstructiveEulerWitness."
+    expected = {
+        "abcBeltramiVelocity_contDiff", "abcBeltramiVelocity_ne_zero",
+        "abcBeltramiVelocity_div", "abcBeltramiVelocity_curl", "abcBeltramiVelocity_euler",
+        "swirlColumnVelocity_contDiff", "swirlColumnVelocity_eq_zero_of_one_le",
+        "swirlColumnVelocity_ne_zero", "swirlColumnVelocity_div", "swirlColumnPressure_hasFDerivAt",
+        "swirlColumnVelocity_euler", "axisymmetric_gradShafranov_lamb_is_gradient",
+        "numericalResidualSmall_not_existence_proof",
+    }
+    records = {}
+    pattern = r"^'" + re.escape(namespace) + r"(\w+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+    for name, raw in re.findall(pattern, output, re.MULTILINE):
+        axioms = [axiom.strip() for axiom in raw.split(",") if axiom.strip()]
+        require(name not in records and set(axioms) <= TRUSTED_AXIOMS,
+                f"Duplicate endpoint or unapproved axiom in constructive Euler witness {name}")
+        records[name] = axioms
+    require(records.keys() == expected, "Incomplete or unexpected constructive Euler axiom audit")
+    return records
+
+
+def check_constructive_euler_witness(evidence_dir=None):
+    build_dir = ROOT / ".lake/build/lib/lean/Verification"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    modules = ("RubanPressureResidual", "ConstructiveEulerWitness")
+    for module in modules:
+        output = lake("env", "lean", "-DwarningAsError=true", "-o",
+                      str(build_dir / f"{module}.olean"), f"Verification/{module}.lean", capture=True)
+    axioms = constructive_euler_axioms(output)
+    qualified = [f"Verification.{module}" for module in modules]
+    replay = lake("env", "leanchecker", *qualified, "--verbose", capture=True)
+    replayed = re.findall(r"^replaying (\S+)\s*$", replay, re.MULTILINE)
+    require(sorted(replayed) == sorted(qualified), "Incomplete constructive Euler kernel replay")
+    if evidence_dir is not None:
+        (evidence_dir / "constructive-euler-witness-axioms.json").write_text(
+            json.dumps(axioms, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        (evidence_dir / "constructive-euler-witness-replay.log").write_text(
+            replay, encoding="utf-8", newline="\n")
+    print(f"PASS G6 constructive Euler: {len(axioms)} axiom-checked endpoints, "
+          f"{len(replayed)} separately replayed verification modules", flush=True)
+
+
 def check_environment_coverage(payload, registered, exclusions, report):
     """Compare Lean's public theorem inventory with registration and exact exclusions."""
     inventory = {entry["name"]: entry["module"] for entry in payload["public_theorems"]}
@@ -541,6 +583,7 @@ def certify(args, report):
     def boundary_examples():
         for module in ("BoundarySmoke", "SolerDyadic", "ThreeVortexCollapse", "DraftTubeBenchmark"):
             lake("env", "lean", "-DwarningAsError=true", f"Verification/{module}.lean")
+        check_constructive_euler_witness(evidence_dir)
 
     run_check(report, "boundary_examples", boundary_examples)
     run_check(report, "negative_regressions", lambda: subprocess.run(
