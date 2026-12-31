@@ -513,7 +513,9 @@ def certify(args, report):
 
     registry, mapping, config = run_check(report, "registry", metadata)
     if args.bootstrap:
-        run_check(report, "cache_bootstrap", lambda: lake("exe", "cache", "get", *CACHE_MODULES))
+        # Fetch the full Mathlib lake cache (not only CACHE_MODULES) so Windows CI
+        # does not rebuild large transitive Mathlib slices under the job timeout.
+        run_check(report, "cache_bootstrap", lambda: lake("exe", "cache", "get"))
     run_check(report, "build", lambda: lake("build"))
     report["toolchain"] = run_check(report, "toolchain_pins", lambda: check_toolchain(config))
     report["kernel_modules"] = run_check(report, "kernel_replay", lambda: check_kernel(evidence_dir))
