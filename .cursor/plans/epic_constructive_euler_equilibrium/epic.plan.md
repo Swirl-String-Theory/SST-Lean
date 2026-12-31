@@ -77,4 +77,4 @@ Dit epic richt zich op de eerste wetenschappelijke topprioriteit na de v0.3.4-re
 ## Trace
 
 - Setup afgerond op baseline `48aaebbc8f9c79f75faf3496c3d8f522cda46838`; gepauzeerd voor eigenaarsreview vóór start van Story 01.
-- Story 01 afgerond: contract, Lean-getuigen, ringbenchmark/volume/Protas-vervolgtoets, finale `G0–G6` certificaat `.lake/certification/euler-story01-final/CERTIFICATE.json`. Plan hernoemd naar `✅story01_witness_and_ring_benchmark.plan.md`.
+- Story 01 afgerond: contract, Lean-getuigen, ringbenchmark/volume/Protas-vervolgtoets, finale `G0–G6` certificaat `.lake/certification/euler-story01-final/CERTIFICATE.json`. Plan hernoemd naar `✅story01_witness_and_ring_benchmark.plan.md`. Commit `3318e562`.
