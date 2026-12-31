@@ -4,8 +4,10 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -288,8 +290,25 @@ def validate_parity_cases(suite, registry, workbench):
                 and (atol > 0 or rtol > 0), f"Invalid tolerance for {case_id}")
 
 
+def lake_executable():
+    found = shutil.which("lake")
+    if found:
+        return found
+    # lean-action may register a bash-style PATH entry that cmd/Python miss on Windows.
+    for candidate in (
+        Path.home() / ".elan" / "bin" / "lake.exe",
+        Path.home() / ".elan" / "bin" / "lake",
+    ):
+        if candidate.is_file():
+            return str(candidate)
+    raise FileNotFoundError(
+        "lake not found via shutil.which('lake') or ~/.elan/bin; "
+        f"PATH={os.environ.get('PATH', '')!r}"
+    )
+
+
 def lake(*args, capture=False):
-    return subprocess.run(["lake", *args], cwd=ROOT, check=True, encoding="utf-8",
+    return subprocess.run([lake_executable(), *args], cwd=ROOT, check=True, encoding="utf-8",
                           stdout=subprocess.PIPE if capture else None).stdout
 
 

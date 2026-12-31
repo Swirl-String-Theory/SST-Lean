@@ -456,6 +456,18 @@ def pin_numpy():
     return version("numpy")
 
 
+def pin_scipy():
+    from importlib.metadata import version
+    return version("scipy")
+
+
+def requirements_release_text(numpy_version, scipy_version=None):
+    lines = [f"numpy=={numpy_version}"]
+    if scipy_version is not None:
+        lines.append(f"scipy=={scipy_version}")
+    return "\n".join(lines) + "\n"
+
+
 def reuse_dependency_cache(deps, packages):
     if not (deps / "mathlib").is_dir():
         raise ValueError("Dependency cache does not contain Mathlib")
@@ -483,9 +495,16 @@ def certify_candidate(candidate, evidence_dir, dependency_cache=None):
         if dependency_cache is not None:
             reuse_dependency_cache(dependency_cache, work / ".lake/packages")
         versions = {"lake": capture_version(["lake", "--version"], cwd=work), "python": platform.python_version(),
-                    "python_dependencies": {"numpy": pin_numpy()}}
-        if ("numpy==" + versions["python_dependencies"]["numpy"]) != files["requirements-release.txt"].decode().strip():
-            raise ValueError("Installed NumPy differs from requirements-release.txt")
+                    "python_dependencies": {"numpy": pin_numpy(), "scipy": pin_scipy()}}
+        required = files["requirements-release.txt"].decode()
+        installed = requirements_release_text(
+            versions["python_dependencies"]["numpy"],
+            versions["python_dependencies"]["scipy"],
+        )
+        # Historical SOURCE archives may still pin NumPy only; accept either form.
+        numpy_only = requirements_release_text(versions["python_dependencies"]["numpy"]).strip()
+        if required.strip() not in {installed.strip(), numpy_only}:
+            raise ValueError("Installed Python pins differ from requirements-release.txt")
         command = [sys.executable, "-E", "-B", "Verification/certify.py", "--bootstrap", "--report",
                    str(evidence_dir / "CERTIFICATE.json"), "--evidence-dir", str(evidence_dir)]
         if Path("/usr/bin/time").is_file():

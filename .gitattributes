@@ -1,3 +1,10 @@
 # Keep the release launchers usable in their native shells.
 scripts/export_release.sh text eol=lf
 scripts/export_release.cmd text eol=crlf
+
+# Historical release sidecars are hashed as exact bytes in SHA256SUMS.txt.
+# Prevent LF/CRLF smudging from breaking unmodified manifest verification.
+Releases/**/*.json -text
+Releases/**/*.md -text
+Releases/**/*.txt -text
+Releases/**/*.log -text
