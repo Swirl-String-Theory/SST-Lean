@@ -8,3 +8,8 @@ Releases/**/*.json -text
 Releases/**/*.md -text
 Releases/**/*.txt -text
 Releases/**/*.log -text
+
+# Bundled numerical fixtures are pinned by raw SHA-256 in certification.
+Integration/fixtures/** -text
+*.xyz -text
+
