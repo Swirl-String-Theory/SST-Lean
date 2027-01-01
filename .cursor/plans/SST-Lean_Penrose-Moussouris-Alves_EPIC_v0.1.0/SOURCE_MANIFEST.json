@@ -1,0 +1,185 @@
+{
+  "epic_version": "v0.1.0",
+  "date": "2026-12-30",
+  "audited_head": "ff8035b5f92c278f7d53431d542390f35c8171e0",
+  "registry_schema": 3,
+  "registry_entries": 94,
+  "status": "PROPOSED / VERIFY_ONLY / NO_ALLOCATION",
+  "papers": [
+    {
+      "paper": "01",
+      "title": "Angular Momentum: An Approach to Combinatorial Space-Time",
+      "authors": "R. Penrose",
+      "year": 1971,
+      "source": {
+        "filename": "Penrose-AngularMomentum.pdf",
+        "sha256": "bdf1625d531c2175912384a00f956d8786b6c140681b1ebaf24ad2e12b7c9ecd",
+        "bytes": 740827,
+        "pages": 32,
+        "library_file_id": "libfile_8531581cfcbc8191bbbbe443b799fbae",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Penrose_01_AngularMomentum_v0.1.0.plan.md",
+        "sha256": "a84610be5e14b340bf2b451534162ac9208ed506cc8c3bbdfadaf57ccd7839e0",
+        "bytes": 21236,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_23c26cbac7008191b790a34f93e013eb"
+      },
+      "audit_note": "Original plan recovered exact saved bytes; source audit in plan."
+    },
+    {
+      "paper": "02",
+      "title": "On the Nature of Quantum Geometry",
+      "authors": "R. Penrose",
+      "year": 1972,
+      "source": {
+        "filename": "Penrose-OnTheNatureOfQuantumGeometry.pdf",
+        "sha256": "dcfd340015f6c6b95caa8feae7bb6c5f1f62a85cf5b33420ef24472ae90eaf13",
+        "bytes": 807281,
+        "pages": 29,
+        "library_file_id": "libfile_c978b1ac1a408191a4e182122f526a55",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Penrose_02_QuantumGeometry_v0.1.0.plan.md",
+        "sha256": "5bcaac1b0272ab55b8064e5d13465d20927045c166f6956de61c88e282d6956e",
+        "bytes": 28586,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_a6b6b3c235b081918f6195377093ac2a"
+      },
+      "audit_note": "Original plan recovered exact saved bytes; source audit in plan."
+    },
+    {
+      "paper": "03",
+      "title": "Applications of Negative Dimensional Tensors",
+      "authors": "R. Penrose",
+      "year": 1971,
+      "source": {
+        "filename": "Penrose-ApplicationsOfNegativeDimensionalTensors.pdf",
+        "sha256": "9ac2c4784c09a78161305c013269f354bfbebc10b8f0508951602e5af05223bd",
+        "bytes": 2226463,
+        "pages": 24,
+        "library_file_id": "libfile_a5148b70fdb48191a260728a56c25707",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Penrose_03_NegativeDimensionalTensors_v0.2.0.plan.md",
+        "sha256": "39e709292c6c76101575037470b74218d37d64374b7e078ba880a7b79e74a2dc",
+        "bytes": 67761,
+        "version": "v0.2.0",
+        "library_file_id": "libfile_feb90d60576881919a3bc8ce151d5002"
+      },
+      "audit_note": "Active v0.2.0 append-only Reidemeister update; predecessor preserved in archive."
+    },
+    {
+      "paper": "04",
+      "title": "Theory of Quantized Directions",
+      "authors": "R. Penrose",
+      "year": null,
+      "source": {
+        "filename": "Penrose-TheoryOfQuantizedDirections.pdf",
+        "sha256": "54139f238423828ef91cd45fa9cd9bf4de52d0eeaa98b9a5a6354eaf91815072",
+        "bytes": 2943064,
+        "pages": 53,
+        "library_file_id": "libfile_74278a9471848191b75076a5f4235e14",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Penrose_04_TheoryOfQuantizedDirections_v0.1.0.plan.md",
+        "sha256": "dcf57a930ae28f6565be4d040ddac685846ce604e937179139f6e44a4d8da7e9",
+        "bytes": 43119,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_2d152c0bd1fc81918f9ba8f9c7898697"
+      },
+      "audit_note": "Undated manuscript (1967 attributed); missing announced sections 5–6; alternative derived results not source reconstruction."
+    },
+    {
+      "paper": "05",
+      "title": "Combinatorial Quantum Theory and Quantized Directions",
+      "authors": "R. Penrose",
+      "year": 1979,
+      "source": {
+        "filename": "Penrose-CombinatorialQuantumTheoryAndQuantizedDirections.pdf",
+        "sha256": "1c88c5ab52fba62b08db4b771afbac9689ab1ae2e73881512a8f6819326fdc32",
+        "bytes": 753970,
+        "pages": 7,
+        "library_file_id": "libfile_88a7ea55b810819186035269f94997e4",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Penrose_05_CombinatorialQuantumTheoryAndQuantizedDirections_v0.1.0.plan.md",
+        "sha256": "1699914599721015deec2d09d5cb0f8010142c959283d97c4cdcd902f4ef8a69",
+        "bytes": 45658,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_39e6bdb4814881918dd34a36c03d006c"
+      },
+      "audit_note": "All pages reviewed, individual plan exact external fixtures."
+    },
+    {
+      "paper": "06",
+      "title": "Quantum Models of Space-Time Based on Recoupling Theory",
+      "authors": "J. P. Moussouris",
+      "year": 1984,
+      "source": {
+        "filename": "Moussoris-QuantumModelsSpaceTimeRecoupling.pdf",
+        "sha256": "bd95ba5fcc09a6f14a5ee698897e44d07a3784b9b97ca853be2c7a743def2b23",
+        "bytes": 12502326,
+        "pages": 112,
+        "library_file_id": "libfile_7a3e1e9de3e081918cae59f96990dadf",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Moussouris_06_RecouplingTheory_v0.1.0.plan.md",
+        "sha256": "a1a6c768b9a1a8cb967f9523a3ad44427335543718e0706b10302158b15e9457",
+        "bytes": 59370,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_72474a2689a08191942d6ac566dce055"
+      },
+      "audit_note": "1983 submission, 1984 archive. OCR chapter-level and targeted visual equation checks; continuous measure / curvature open."
+    },
+    {
+      "paper": "07",
+      "title": "Knotted solutions for linear and nonlinear theories: Electromagnetism and fluid dynamics",
+      "authors": "D. W. F. Alves; C. Hoyos; H. Nastase; J. Sonnenschein",
+      "year": 2017,
+      "source": {
+        "filename": "penrose.pdf",
+        "sha256": "83ffd8c0012ff180ffa9fc4defbdb4a0839e6c54148e85b1ecdc54d8254548ca",
+        "bytes": 355194,
+        "pages": 5,
+        "library_file_id": "libfile_8322db752b2481919788e400e234d0d9",
+        "included_in_zip": false
+      },
+      "active_plan": {
+        "path": "plans/SST-Lean_Alves_07_KnottedElectromagnetismFluidDynamics_v0.1.0.plan.md",
+        "sha256": "51ddf6672a6388053aa09c91b1c3970b83293a4a4892e8683454e0598aa8c9ed",
+        "bytes": 31056,
+        "version": "v0.1.0",
+        "library_file_id": "libfile_58ac36a5a1908191b992c997491cbbdc"
+      },
+      "audit_note": "All pages read; selected equations visually checked; independent symbolic reference files included. Source labels not rewritten."
+    }
+  ],
+  "archived_plan": {
+    "paper": "03",
+    "path": "archive/SST-Lean_Penrose_03_NegativeDimensionalTensors_v0.1.0.plan.md",
+    "sha256": "8b3a0a32997d04895e8a88b5844724f3e921ae5555aaa9cc8444cac83f3949ca",
+    "bytes": 51658,
+    "library_file_id": "libfile_e6d0b51256cc81918ce1d97e7901b526",
+    "active": false
+  },
+  "p07_reference_evidence": {
+    "scripts": [
+      "evidence/p7_checks.py",
+      "evidence/p7_potential.py"
+    ],
+    "stdout": [
+      "evidence/p7_checks.stdout.txt",
+      "evidence/p7_potential.stdout.txt"
+    ],
+    "versions": "evidence/versions.txt",
+    "scope": "External exact rational/symbolic checks; no Lean proof, empirical validation or CPU/GPU solver."
+  },
+  "limitations": "No source PDFs embedded. Plans preserved byte-for-byte, historical next-paper references retained. No registry change or proof status promotion. No Lean kernel run."
+}

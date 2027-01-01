@@ -1,5 +1,25 @@
 # SST-Lean validation
 
+## Penrose–Moussouris–Alves E6
+
+The E6 research checks cover operational radar and independent rod calibration,
+conformal and Jacobi geometry, local ray reduction, the twistor Hermitian form,
+finite latent probabilities and massive Lorentz kinematics. All 12 E6 test
+groups and 43 E1–E5 regression groups passed. Four E6 research modules built
+with warnings treated as errors and passed kernel replay. The transitive
+axiom audit covered 52 declarations and found only `propext`,
+`Classical.choice` and `Quot.sound`. The scoped EG6 gate passed.
+
+Production certification of the final E6 checkout passed G0–G6 under the
+pinned Windows toolchain with 94 theorem families, 2,556 audited declarations,
+159 kernel-replayed modules and 237 passing regressions. G5 audit execution
+passed and physical closure remains `UNRESOLVED`. Production G7–G9 were
+`NOT_RUN`. The Poincaré continuum lane P06-S12 is `DEFERRED` pending measure
+normalization and stationary-phase proofs.
+
+[EG6 evidence](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/EG6_VALIDATION.md) ·
+[Production certificate](.lake/certification/penrose-eg6/CERTIFICATE-final.json)
+
 ## Constructive Euler Story 01 - Final G0–G6 certification
 
 Windows certification of the Story 01 witness and ring-benchmark tranche
@@ -4231,3 +4251,97 @@ The T011 certification run exited with status 0. Lean checked positive separatio
 ## SST_T081 Minkowski / SR Story S0 (2026-12-18)
 
 Hand-rolled Minkowski product on `Fin 4 → ℝ` under `SST/Relativity/Minkowski.lean` (signature `(−,+,+,+)`). `lake build SST.Relativity.Minkowski` completed successfully on Lean `v4.34.0-rc2`. `python -B -m unittest Verification.test_minkowski_sr_s0 -v` ran 5 scalar checks (γ-identity, compose bound, form preservation, boost composition, null preservation) with exit 0. Registry family `SST_T081` does not allocate Electron Closure contract IDs T060–T080. Full G0–G6 recertify of the library was `NOT_RUN` for this story; RC10 remains `BROKEN_CERTIFICATION_INCOMPLETE`.
+
+## Penrose–Moussouris–Alves E7
+
+EG7 and EG8 passed for P07-S02–S10. The reference checks cover the
+Euler potential and helicity boundaries, the Bateman field, the
+normalized unit Hopf certificate, the finite-energy incompressible
+initial velocity, null stress, light-cone reduction and local
+invariant electrodynamics. All 14 new exact test groups and 55 E1–E6
+regression groups passed, and both frozen P07 output replays matched.
+Four research modules compiled with warnings treated as errors and
+passed kernel replay. The transitive audit covered 29 declarations
+and found only the existing allowed axioms.
+
+The final Windows production certification passed G0–G6 with 94
+theorem families, 2,556 audited declarations, 159 kernel-replayed
+modules and 237 passing regressions. The G5 audit passed and physical
+closure remains `UNRESOLVED`. Production G7–G9 were `NOT_RUN`.
+General topology formalization, formal Leray projection and physical
+validation remain outside the checked E7 scope.
+
+[EG7 and EG8 evidence](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/EG7_EG8_VALIDATION.md) ·
+[Production certificate](.lake/certification/penrose-eg7/CERTIFICATE.json)
+
+## Penrose–Moussouris–Alves E8
+
+EG9 was assessed for P01-S08, P02-S10, P03-S10, P04-S12, P05-S10,
+P06-S13 and P07-S11. The physical bridge is `BLOCKED`. Independent
+normalization, a common material carrier and its evolution, preparation and
+readout, causal metrology and a blind joint prediction remain unresolved.
+The five calibrated routes remain target-dependent, and all five candidate
+independent routes have open inputs. Joint empirical validation is `NOT_RUN`.
+
+The two E8 research modules compiled with warnings treated as errors and
+passed kernel replay. The transitive audit covered 14 public declarations.
+The five exact boundary controls, the five route audits and all 69 E1–E7
+regression groups passed their execution checks.
+
+Windows production certification passed G0–G6 with 94 theorem families,
+2,556 audited declarations, 159 kernel-replayed modules and 237 passing
+regressions. The G5 audit passed and physical closure remains
+`UNRESOLVED`. Production G7–G9 were `NOT_RUN`.
+
+[EG9 assessment](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/EG9_ASSESSMENT.md) ·
+[Production certificate](.lake/certification/penrose-eg8/CERTIFICATE.json)
+
+## Penrose–Moussouris–Alves P01-S09
+
+The P01 verification and registry handoff passed for the scoped mathematical
+results. The pinned Windows build and kernel replay covered 17 research and
+verification modules and the isolated P01 aggregate. The inventory includes
+929 declarations and 35,728 reachable declarations. The direct axioms check
+covered 524 public definitions and theorems with only the existing allowed
+foundational axioms. The handoff records actual registered dependencies and
+the broader T001–T097 references separately.
+
+All 69 E1–E7 regression groups and the five E8 exact controls passed.
+The E8 route audit again reported the physical gate EG9 as `BLOCKED`.
+Production certification passed G0–G6 with 159 replayed modules, 2,556 audited
+declarations and 237 passing regressions. All 445 production input fingerprints
+match E8. Independent review, Workbench parity and empirical validation are
+`NOT_RUN`. P01-S09 contributes its evidence to EG10.
+
+[P01-S09 audit and register handoff](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/P01_S09_VALIDATION.md) ·
+[Production certificate](.lake/certification/penrose-p01-s09/CERTIFICATE.json)
+
+## Penrose–Moussouris–Alves P02-S11
+
+The P02 verification and register handoff passed for the scoped mathematical
+results. The pinned Windows build and kernel replay covered 15 research
+modules and the isolated P02 aggregate. The inventory includes 840 direct
+declarations and 32,640 reachable declarations. The direct axiom checks covered
+493 public definitions and theorems with only the allowed foundational axioms.
+The dependency audit records the actual T082 symplectic and T084 radar inputs
+and the registered dependencies of the shared carrier boundary. The dossier
+also records T085 as the separately checked production PPN comparison.
+
+All 69 E1–E7 regression groups and the five E8 exact controls passed.
+The E8 route audit again reported the physical gate EG9 as `BLOCKED`.
+Production certification passed G0–G6 with 159 replayed modules, 2,556 audited
+declarations and 237 passing regressions. All 445 production input fingerprints
+match P01-S09. Independent review, Workbench parity and empirical validation
+are `NOT_RUN`. P02-S11 contributes its evidence to EG10.
+
+[P02-S11 audit and register handoff](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/P02_S11_VALIDATION.md) ·
+[Production certificate](.lake/certification/penrose-p02-s11/CERTIFICATE.json)
+
+
+### E9 Penrose–Moussouris–Alves verification and handoff
+
+The scoped verification sequence P03-S11 → P04-S13 → P05-S11 → P06-S14 → P07-S12 is complete. **EG10 PASS** covers 40 research modules, 5 Lean fixtures, the aggregate kernel replay, 938 public axiom checks and 69 E1–E7 reference groups. Both frozen P07 SymPy transcripts matched. Production G0–G6 execution passed with 445 matching P02-S11 input fingerprints. Production G7–G9 were `NOT_RUN`.
+
+**EG9 BLOCKED** after replay of five controls and five independent route audits. Six requirement groups remain unresolved. **EG11 NOT_RUN** for independent review and Workbench parity. Joint empirical validation was `NOT_RUN`. **EG12** recorded the `VERIFY_ONLY / NO_ALLOCATION` decision. The dossier relates the results and open obligations to existing T-families.
+
+[E9 handoff](.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/evidence/E9_HANDOFF.md) · [Production certificate](.lake/certification/penrose-e9/CERTIFICATE.json)

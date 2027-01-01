@@ -1,0 +1,22 @@
+import sympy as s
+x,y,z=s.symbols('x y z',real=True); X=s.Matrix([x,y,z]); r=s.symbols('r',nonnegative=True)
+R=1+x*x+y*y+z*z
+def simp(f):return s.factor(s.cancel(f))
+def ss(v):return v.applyfunc(simp)
+def grad(f):return s.Matrix([s.diff(f,a) for a in X])
+a=(R-2+2*s.I*z)/R;b=2*(x-s.I*y)/R
+P=ss((a*grad(b)-b*grad(a))/2)
+A=ss(P.applyfunc(s.im)); B=ss(grad(a).cross(grad(b)).applyfunc(s.im))
+print('A',A.T,'B',B.T)
+print('A.B',simp(A.dot(B)))
+print('div A',simp(sum(s.diff(A[i],X[i]) for i in range(3))))
+print('A at origin',A.subs(dict.fromkeys(X,0)).T)
+print('A.B radial:',s.integrate(4*s.pi*r*r*4/(1+r*r)**3,(r,0,s.oo)))
+def curl(v): return s.Matrix([s.diff(v[2],y)-s.diff(v[1],z),s.diff(v[0],z)-s.diff(v[2],x),s.diff(v[1],x)-s.diff(v[0],y)])
+def div(v): return sum(s.diff(v[i],X[i]) for i in range(3))
+w=ss(B/4)
+print('curl A - B',ss(curl(A)-B).T,'div B/4',simp(div(w)))
+print('norm A squared',simp(A.dot(A)),'norm w squared',simp(w.dot(w)))
+print('w.curl w',simp(w.dot(curl(w))))
+print('H(w)',s.integrate(4*s.pi*r*r*4/(1+r*r)**5,(r,0,s.oo)))
+print('integral w^2',s.integrate(4*s.pi*r*r/(1+r*r)**4,(r,0,s.oo)))

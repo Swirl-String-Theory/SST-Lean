@@ -13,3 +13,6 @@ Releases/**/*.log -text
 Integration/fixtures/** -text
 *.xyz -text
 
+# Keep the frozen Penrose epic manifest valid after a Windows checkout.
+/.cursor/plans/SST-Lean_Penrose-Moussouris-Alves_EPIC_v0.1.0/** text=auto eol=lf
+

@@ -1,0 +1,20 @@
+Bateman residual Matrix([[0], [0], [0]])
+null 0
+div F 0
+Maxwell residual Matrix([[0], [0], [0]])
+rho residual 0
+sample {x: 0, y: 0, z: 0, t: 0} F Matrix([[-4, 4*I, 0]]) rho 16 v Matrix([[0, 0, -1]])
+sample {x: 1, y: 2, z: 3, t: 1} F Matrix([[31/2500 + 17*I/2500, 0, -17/2500 + 31*I/2500]]) rho 1/5000 v Matrix([[0, -1, 0]])
+sample {x: 1, y: 0, z: 0, t: 0} F Matrix([[-1, 0, -I]]) rho 1 v Matrix([[0, -1, 0]])
+v RS residual Matrix([[0], [0], [0]])
+speed 1
+Euler dust acceleration Matrix([[0], [0], [0]])
+continuity 0
+div v -4*(-t + z)/(t**2 - 2*t*z + x**2 + y**2 + z**2 + 1)
+vorticity Matrix([[2*(t**2*y + 2*t*x - 2*t*y*z + x**2*y - 2*x*z + y**3 + y*z**2 + 3*y)/(t**2 - 2*t*z + x**2 + y**2 + z**2 + 1)**2, -2*(t**2*x - 2*t*x*z - 2*t*y + x**3 + x*y**2 + x*z**2 + 3*x + 2*y*z)/(t**2 - 2*t*z + x**2 + y**2 + z**2 + 1)**2, -4*(t**2 - 2*t*z + z**2 + 1)/(t**2 - 2*t*z + x**2 + y**2 + z**2 + 1)**2]]) helicity density 4/(t**2 - 2*t*z + x**2 + y**2 + z**2 + 1)
+beta Matrix([[(q*x + y)/(q**2 + 1), -(-q*y + x)/(q**2 + 1)]]) beta Burgers Matrix([[0], [0]])
+div planar 4*q*(q**2 + 1)/(q**2 + x**2 + y**2 + 1)**2
+steady Euler residual Matrix([[0], [0]])
+eq38 sample Matrix([[0, 4/3]]) Matrix([[0, -1/2]])
+pressure gradient curl -16*q*(q**2 + 1)*(-q**2 + 2*x**2 + 2*y**2 - 1)/(q**2 + x**2 + y**2 + 1)**4
+SST scale U/c 0.003648676278574026 Gamma 9.683619203488876e-09 t0 1.2880886766444368e-21 omega 7.763440655383073e+20 head U2 1196498262270.0967 p0 837548.7835890676 Hscale 2.3752846889138838e-18
